@@ -4,11 +4,11 @@ title: AliExpress API Models
 
 # AliExpress API Models
 
-Official public catalog snapshot: **2026-11-03T03:36:17.754545+00:00**, rechecked on 2026-11-03 with no catalog ID/path/method differences. **496 catalog records across 36 categories** remain fully represented. Four additional APIs referenced by official integration solutions have readable details and are included separately: **500 models / 920 documented HTTP operations** in total. One further guide reference has an empty public detail and remains a documented gap. [Operation manifest](manifest.md) · [Complete catalog scope](catalog-manifest.md) · [Integration solutions](integration-solutions.md) · [Guide-reference coverage](guide-reference-manifest.md) · [Validation and source gaps](validation-report.md).
+Official public catalog reviewed on **2026-12-02**. **497 catalog records across 36 categories** and four APIs from official integration guides have readable details, for **501 models / 922 documented HTTP operations**. One guide reference still has an empty public detail. [Operation manifest](manifest.md) · [Complete catalog scope](catalog-manifest.md) · [Integration solutions](integration-solutions.md) · [Guide-reference coverage](guide-reference-manifest.md) · [Validation and source gaps](validation-report.md).
 
 ## Modules
 
-- [系统工具](system-tools/README.md) — 4 APIs. 系统工具
+- [系统工具](system-tools/README.md) — 5 APIs. 系统工具
 - [AE-服务市场](service-market/README.md) — 4 APIs. AE-服务市场
 - [AE-支付](payments/README.md) — 2 APIs. AE支付
 - [AE-Logistics](logistics-services/README.md) — 16 APIs. 本对本物流API类目
@@ -53,4 +53,4 @@ Official public catalog snapshot: **2026-11-03T03:36:17.754545+00:00**, rechecke
 - Each file represents one official API record; the four guide-only supplements are explicitly distinguished from category-list records. A GET/POST record has two unique method operationIds in the same named file. Business request and response schemas are retained as definitions; they do not assert the complete HTTP envelope or serialization of complex parameters. All original field trees and constraints remain under `x-aliexpress-reference`. Source demo values are redacted; parseable response samples preserve structural shapes. SDK code sample values are omitted, with the official detail linked.
 - Non-sensitive contract defaults are preserved in the original field metadata. Binary `byte[]` fields are modeled as `string` with `format: binary` and an explicit source-type/wire note; this does not prescribe multipart or other wire placement.
 - POP, fully managed, semi-managed, overseas-managed and local cross-border product categories remain distinct. Shared merchant-workbench APIs, dropshipping, AI, supply-chain and system tools are included as shown in the public AliExpress catalog. Catalog inclusion is not evidence of a current app permission, seller authorization or live call.
-- The catalog also exposes 32 MIRAVIA records in six categories. They are recorded as excluded in the scope manifest because MIRAVIA is a separate marketplace. The newer `openservice.aliexpress.com` entry was reachable, but its directory request timed out in this session; collection used the accessible official `open.aliexpress.com` reference. No claim is made that app-private interfaces are covered.
+- The catalog also exposes 32 MIRAVIA records in six categories. They are recorded as excluded in the scope manifest because MIRAVIA is a separate marketplace. The `openservice.aliexpress.com` directory timed out during the 2026-12-02 review. Coverage reflects the accessible official `open.aliexpress.com` reference. No claim is made that app-private interfaces are covered.

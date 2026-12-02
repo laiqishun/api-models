@@ -1,6 +1,39 @@
 # AliExpress source validation
 
-Snapshot: 2026-11-03. Sources: the official public category and detail responses at `open.aliexpress.com`, and the official SDK download linked by those detail responses.
+## 2026-12-02 source review
+
+The public catalog and API details were retrieved on 2026-12-02, with detail collection complete at 11:34:44 UTC+08:00. Sources were the [official API reference](https://open.aliexpress.com/doc/api.htm), its [public category response](https://open.aliexpress.com/handler/share/apidoc/getApiCategoryMixed), the detail request for each included API, and the Java SDK linked by the detail responses. The `openservice.aliexpress.com` directory timed out during this review.
+
+| Check | Result |
+|---|---:|
+| Public catalog categories / records | 42 / 529 |
+| Included AliExpress and shared categories / records | 36 / 497 |
+| Separate MIRAVIA categories / records listed as excluded | 6 / 32 |
+| Official integration solutions / guide-to-API references | 4 / 47 |
+| Supplemental models from integration solutions | 4 |
+| Guide reference with an empty public detail | 1 |
+| Readable detail records / valid Swagger models | 501 / 501 |
+| Exact API name and request-class matches in the official Java SDK | 501 / 501 |
+| Unique documented HTTP operations | 922 |
+| Request and response field nodes compared recursively | 12,909 |
+
+The category comparison used category ID, API name or path, and HTTP methods. It found one added record and zero removals, category moves, or method changes. The [catalog scope](catalog-manifest.md) and [model manifest](manifest.md) account for each directory entry. All four guides were re-fetched. Their Chinese and English content matched the baseline, and the [guide-reference manifest](guide-reference-manifest.md) still accounts for all 47 references.
+
+| API | Source difference and model update |
+|---|---|
+| [`/wl/gray/first`](system-tools/operations/wlGrayFirst.json) | Newly listed under System Tools. Detail ID `7625` documents GET and POST. The Java SDK class `WlGrayFirstRequest` and `GopExecutor` establish `/rest/wl/gray/first`. The detail marks the common `access_token` parameter optional and does not specify a business permission group. |
+| [`aliexpress.offer.product.post`](pop-products/operations/aliexpressOfferProductPost.json) | Added `isv.7CHK_CARGO_PRICE_MUST_LESS_THAT_SKU_PRICE`. |
+| [`aliexpress.pop.choice.product.edit`](semi-managed-products/operations/aliexpressPopChoiceProductEdit.json) | Added `CHK_POP_CHOICE_SKU_CHANGE_ERROR`. |
+| [`aliexpress.draft.product.edit`](semi-managed-products/operations/aliexpressDraftProductEdit.json) | Added `isv.13CHK_SKU_LOGISTIC_ATTR_EMPTY`. |
+| [`aliexpress.ds.freight.query`](dropshipping/operations/aliexpressDsFreightQuery.json) | Added `INVALID_PROVINCE_NAME`. |
+| [`aliexpress.logistics.order.createorder`](logistics/operations/aliexpressLogisticsOrderCreateorder.json) | Added `-2`. |
+| [`aliexpress.ds.product.get`](dropshipping/operations/aliexpressDsProductGet.json) | Detail ID changed from `13514` to `15457`, and the document timestamp and section IDs changed. The common parameters and endpoint field values match the earlier detail. |
+
+Existing business request and response trees matched the current details. The raw SDK examples changed across all 500 earlier details. The sanitized metadata and response example shapes still match. `aliexpress.offer.redefining.getcanusedproductbysizetemplateid` continues to return a successful public detail response with an empty `apiList`. Its contract and lifecycle remain open. The new catalog entry is documented with its public detail and SDK evidence. App permissions, seller authorization and live API calls remain unverified for this review.
+
+## 2026-11-03 baseline validation
+
+Sources were the official public category and detail responses at `open.aliexpress.com` and the official SDK download linked by those detail responses.
 
 | Check | Result |
 |---|---:|

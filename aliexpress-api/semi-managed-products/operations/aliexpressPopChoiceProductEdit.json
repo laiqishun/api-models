@@ -317,11 +317,11 @@
     "description": "AE-半托管-商品相关API"
   },
   "x-aliexpress-sdk": {
-    "download": "https://ae-open-platform-public.oss-ap-southeast-1.aliyuncs.com/online/oss_1793422815637_0_lT6D.zip",
+    "download": "https://ae-open-platform-public.oss-ap-southeast-1.aliyuncs.com/online/oss_1796101217835_0_s0qI.zip",
     "request-class": "AliexpressPopChoiceProductEditRequest",
     "routing-source": "com/global/iop/api/TopExecutor.java and GopExecutor.java"
   },
-  "x-aliexpress-snapshot": "2026-11-03T03:36:17.754545+00:00",
+  "x-aliexpress-snapshot": "2026-12-02T03:34:44.991498+00:00",
   "x-aliexpress-transport-note": "Business object/array parameters may be serialized JSON strings; original trees and field metadata are retained. Do not infer wire locations from BusinessRequest definitions; follow the official page and SDK.",
   "x-aliexpress-catalog-record": {
     "responseDemo": "",
@@ -475,6 +475,13 @@
           "code": "600001",
           "data": [],
           "solution": "1. 检查 product_sku_list 中每个 SKU 的 sku_property_list：凡是传入机型属性（property_id=263619383）的节点，必须同时填写 parent_property_id 和 parent_value_id，两者均不可为空。2. parent_property_id 必须固定为品牌属性 ID 263624052，parent_value_id 填写该机型所属品牌对应的属性值 ID（需与类目属性接口返回的品牌值保持一致）；同时确认机型属性在同一个 SKU 内只出现一次，且不要把品牌属性 263624052 直接当作销售属性传入。",
+          "id": 1938
+        },
+        {
+          "codeDesc": "提交的 SKU 列表与商品当前实际 SKU 不一致（数量不等或 sku_id 不匹配），编辑被拒绝",
+          "code": "CHK_POP_CHOICE_SKU_CHANGE_ERROR",
+          "data": [],
+          "solution": "1. 编辑前先调用商品详情查询接口获取该 product_id 当前完整的 SKU 列表，在 product_sku_list 中一次性全量提交所有 SKU（每个 SKU 必须携带正确的 sku_id），不支持只提交部分 SKU，也不支持在本次请求中新增或删除 SKU。2. 若商品的规格/销售属性近期被修改过，请重新拉取最新 SKU 数据后再构造请求，并避免多个进程同时编辑同一商品，以防 SKU 结构在提交期间发生变化。",
           "id": 1938
         }
       ],

@@ -1,6 +1,6 @@
 # Official catalog scope
 
-All 528 API catalog records are accounted for. MIRAVIA is a separate marketplace and is excluded from AliExpress models. The four solutionDocs entries and their additional API references are covered separately in [integration solutions](integration-solutions.md) and the [guide-reference manifest](guide-reference-manifest.md).
+All 529 API catalog records from the 2026-12-02 public directory are accounted for. MIRAVIA is a separate marketplace and is excluded from AliExpress models. The four solutionDocs entries and their additional API references are covered separately in [integration solutions](integration-solutions.md) and the [guide-reference manifest](guide-reference-manifest.md).
 
 | Category | API | Scope | Source |
 |---|---|---|---|
@@ -8,6 +8,7 @@ All 528 API catalog records are accounted for. MIRAVIA is a separate marketplace
 | 系统工具 | `/auth/token/refresh` | included | [Official](https://open.aliexpress.com/doc/api.htm?#/api?cid=3&path=%2Fauth%2Ftoken%2Frefresh&methodType=GET%2FPOST) |
 | 系统工具 | `/auth/token/security/create` | included | [Official](https://open.aliexpress.com/doc/api.htm?#/api?cid=3&path=%2Fauth%2Ftoken%2Fsecurity%2Fcreate&methodType=GET%2FPOST) |
 | 系统工具 | `/auth/token/security/refresh` | included | [Official](https://open.aliexpress.com/doc/api.htm?#/api?cid=3&path=%2Fauth%2Ftoken%2Fsecurity%2Frefresh&methodType=GET%2FPOST) |
+| 系统工具 | `/wl/gray/first` | included | [Official](https://open.aliexpress.com/doc/api.htm?#/api?cid=3&path=%2Fwl%2Fgray%2Ffirst&methodType=GET%2FPOST) |
 | AE-服务市场 | `taobao.appstore.subscribe.get` | included | [Official](https://open.aliexpress.com/doc/api.htm?#/api?cid=21393&path=taobao.appstore.subscribe.get&methodType=GET%2FPOST) |
 | AE-服务市场 | `taobao.vas.order.search` | included | [Official](https://open.aliexpress.com/doc/api.htm?#/api?cid=21393&path=taobao.vas.order.search&methodType=GET%2FPOST) |
 | AE-服务市场 | `taobao.vas.subscribe.get` | included | [Official](https://open.aliexpress.com/doc/api.htm?#/api?cid=21393&path=taobao.vas.subscribe.get&methodType=GET%2FPOST) |

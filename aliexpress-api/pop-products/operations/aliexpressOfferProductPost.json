@@ -711,11 +711,11 @@
     "description": "AE-POP-商品"
   },
   "x-aliexpress-sdk": {
-    "download": "https://ae-open-platform-public.oss-ap-southeast-1.aliyuncs.com/online/oss_1793422815637_0_lT6D.zip",
+    "download": "https://ae-open-platform-public.oss-ap-southeast-1.aliyuncs.com/online/oss_1796101217835_0_s0qI.zip",
     "request-class": "AliexpressOfferProductPostRequest",
     "routing-source": "com/global/iop/api/TopExecutor.java and GopExecutor.java"
   },
-  "x-aliexpress-snapshot": "2026-11-03T03:36:17.754545+00:00",
+  "x-aliexpress-snapshot": "2026-12-02T03:34:44.991498+00:00",
   "x-aliexpress-transport-note": "Business object/array parameters may be serialized JSON strings; original trees and field metadata are retained. Do not infer wire locations from BusinessRequest definitions; follow the official page and SDK.",
   "x-aliexpress-catalog-record": {
     "responseDemo": "",
@@ -2388,6 +2388,13 @@
           "code": "isv.7CHK_HS_CODE_IS_NULL",
           "data": [],
           "solution": "1）先调用类目属性查询接口，确认该 category_id 下海关监管属性（HS Code）对应的属性 ID 及可选值，并在 aeop_ae_product_propertys 中按 attr_name_id + attr_value_id 完整提交；2）若使用 hscode 字段，请传与商品实际材质/用途匹配的字符串型 HS 编码（如 \"9503000090\"），不要传 JSON 对象或 pvList 结构，补齐后重新发布即可。",
+          "id": 51
+        },
+        {
+          "codeDesc": "商品发布时 SKU 的申报货值大于等于零售价或区域零售价，校验规则要求货值必须小于售价，因此发布被拦截。",
+          "code": "isv.7CHK_CARGO_PRICE_MUST_LESS_THAT_SKU_PRICE",
+          "data": [],
+          "solution": "1）逐个 SKU 检查并调整价格，确保「货值 < 零售价」且「货值 < 每一个区域零售价」（分国家报价需全部满足），可通过下调货值或上调对应售价来修复；2）价格字段请用标准十进制字符串（如 40.00），不要传 4E+1 这类科学计数法或带千分位的格式，并在批量提交前先做本地校验，避免整单因单个 SKU 价格不合规而失败。",
           "id": 51
         }
       ],
