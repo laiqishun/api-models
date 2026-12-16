@@ -1,0 +1,884 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "description": "APIs that enable integrators to manage different aspects of billing for their account like Addresses, Taxes, Payments, Invoices etc..",
+    "title": "Advertising Billing",
+    "version": "3.0"
+  },
+  "servers": [
+    {
+      "description": "Production server for NA",
+      "url": "https://advertising-api.amazon.com"
+    },
+    {
+      "description": "Production server for EU",
+      "url": "https://advertising-api-eu.amazon.com"
+    },
+    {
+      "description": "Production server for FE",
+      "url": "https://advertising-api-fe.amazon.com"
+    }
+  ],
+  "paths": {
+    "/invoices/{invoiceId}": {
+      "get": {
+        "description": "\n\n**Requires one of these permissions**:\n[\"nemo_transactions_view\",\"nemo_transactions_edit\"]",
+        "operationId": "getInvoice",
+        "parameters": [
+          {
+            "description": "ID of invoice to fetch",
+            "in": "path",
+            "name": "invoiceId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/vnd.invoice.v1.1+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/invoice"
+                }
+              }
+            },
+            "description": "Successful Operation"
+          },
+          "400": {
+            "content": {},
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {},
+            "description": "Unauthorized - Request failed because user is not authenticated or is not allowed to invoke the operation."
+          },
+          "403": {
+            "content": {},
+            "description": "Forbidden - Request failed because user does not have access to a specified resource,"
+          },
+          "404": {
+            "content": {},
+            "description": "Not Found - Requested invoice was not found."
+          },
+          "429": {
+            "content": {},
+            "description": "Too Many Requests - Request was rate-limited. Retry later."
+          },
+          "500": {
+            "content": {},
+            "description": "Internal Server Error - Something went wrong on the server. Retry later and report an error if unresolved."
+          }
+        },
+        "summary": "Get invoice data by invoice ID",
+        "tags": [
+          "invoice"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "adProgram": {
+        "description": "Sponsored Ads only. This field indicates the ad type (such as Sponsored Products, Sponsored Brands or Sponsored Display).\n",
+        "enum": [
+          "AMAZON LIVE",
+          "CREATOR CONNECTIONS",
+          "SPONSORED BRANDS",
+          "SPONSORED DISPLAY",
+          "SPONSORED DISPLAY FOR FIRE TV",
+          "SPONSORED PRODUCT"
+        ],
+        "title": "Program Name",
+        "type": "string"
+      },
+      "address": {
+        "properties": {
+          "addressLine1": {
+            "title": "Address Line 1",
+            "type": "string"
+          },
+          "addressLine2": {
+            "title": "Address Line 2",
+            "type": "string"
+          },
+          "addressLine3": {
+            "title": "Address Line 3",
+            "type": "string"
+          },
+          "attentionName": {
+            "title": "Company Name",
+            "type": "string"
+          },
+          "city": {
+            "title": "City",
+            "type": "string"
+          },
+          "companyName": {
+            "title": "Company Name",
+            "type": "string"
+          },
+          "countryCode": {
+            "$ref": "#/components/schemas/countryCode"
+          },
+          "postalCode": {
+            "title": "Postal Code",
+            "type": "string"
+          },
+          "stateOrRegion": {
+            "title": "State Or Region",
+            "type": "string"
+          }
+        },
+        "required": [
+          "addressLine1",
+          "addressLine2",
+          "addressLine3",
+          "city",
+          "companyName",
+          "countryCode",
+          "postalCode",
+          "stateOrRegion"
+        ],
+        "title": "Address",
+        "type": "object"
+      },
+      "adjustment": {
+        "properties": {
+          "accountingDate": {
+            "$ref": "#/components/schemas/date"
+          },
+          "amount": {
+            "$ref": "#/components/schemas/currencyAmount"
+          },
+          "comments": {
+            "title": "Comments",
+            "type": "string"
+          },
+          "fees": {
+            "description": "Charges can include different fees (see feeType below).\n",
+            "items": {
+              "$ref": "#/components/schemas/fee"
+            },
+            "title": "Fees",
+            "type": "array"
+          },
+          "portfolioId": {
+            "description": "Sponsored Ads only. This identifier maps to one of the portfolios listed in the portfolios section.\n",
+            "format": "int64",
+            "title": "Portfolio ID",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "accountingDate",
+          "amount"
+        ],
+        "title": "Adjustment",
+        "type": "object"
+      },
+      "adjustments": {
+        "description": "List of adjustments (positive and negative) applied to this invoice.",
+        "items": {
+          "$ref": "#/components/schemas/adjustment"
+        },
+        "title": "Adjustments",
+        "type": "array"
+      },
+      "billingAggregation": {
+        "properties": {
+          "billingAggregationId": {
+            "description": "An identifier that helps associate this invoice with specific billing entities, such as campaigns or rodeo advertiser accounts.",
+            "example": "123",
+            "type": "string"
+          },
+          "billingAggregationResourcePath": {
+            "description": "The resource path to suffix to the base URL endpoints to retrieve the corresponding billing aggregation entity, such as a specific campaign or all active campaigns under DSP Rodeo Advertiser. An example URL after suffixing will be 'https://advertising-api.amazon.com/dsp/orders/123'. The base URL endpoints for the different regions and marketplaces can be found in the Amazon Advertising API Reference Portal.",
+            "example": "/dsp/orders/123",
+            "type": "string"
+          },
+          "billingLevel": {
+            "$ref": "#/components/schemas/billingLevel"
+          }
+        },
+        "type": "object"
+      },
+      "billingLevel": {
+        "description": "Configured on the Rodeo portal and only applicable to ADSP-SS, this flag reflects the basis on which campaigns are consolidated. Possible values include:\n- 'CAMPAIGN': Billing is based on individual campaigns. \n- 'ACCOUNT': Billing is based on the Rodeo DSP advertiser account.",
+        "enum": [
+          "ACCOUNT",
+          "CAMPAIGN"
+        ],
+        "type": "string"
+      },
+      "contactInfo": {
+        "properties": {
+          "address": {
+            "$ref": "#/components/schemas/address"
+          },
+          "email": {
+            "$ref": "#/components/schemas/email"
+          }
+        },
+        "required": [
+          "address",
+          "email"
+        ],
+        "title": "Contact Info",
+        "type": "object"
+      },
+      "countryCode": {
+        "description": "ISO 3611 country code",
+        "type": "string"
+      },
+      "currencyAmount": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "number"
+          },
+          "currencyCode": {
+            "$ref": "#/components/schemas/currencyCode"
+          }
+        },
+        "title": "Currency Amount",
+        "type": "object"
+      },
+      "currencyCode": {
+        "description": "The currency used for all monetary values for entities under this profile\n|Region|`countryCode`|Country Name|`currencyCode`|\n|-|-|-|-|\n|NA|US|United States|USD|\n|NA|CA|Canada|CAD|\n|NA|MX|Mexico|MXN|\n|NA|BR|Brazil|BRL|\n|EU|UK|United Kingdom|GBP|\n|EU|DE|Germany|EUR|\n|EU|FR|France|EUR|\n|EU|ES|Spain|EUR|\n|EU|IT|Italy|EUR|\n|EU|NL|Netherlands|EUR|\n|EU|AE|United Arab Emirates|AED|\n|EU|SA|Saudi Arabia|SAR|\n|EU|TR|Turkey|TRY|\n|EU|SE|Sweden|SEK|\n|EU|EG|Egypt|EGP|\n|EU|PL|Poland|PLN|\n|IN|IN|India|INR|\n|FE|JP|Japan|JPY|\n|FE|SG|Singapore|SGD|\n|FE|AU|Australia|AUD|",
+        "enum": [
+          "AED",
+          "AUD",
+          "BRL",
+          "CAD",
+          "EGP",
+          "EUR",
+          "GBP",
+          "INR",
+          "JPY",
+          "MXN",
+          "PLN",
+          "SAR",
+          "SEK",
+          "SGD",
+          "TRY",
+          "USD"
+        ],
+        "type": "string"
+      },
+      "date": {
+        "description": "Date in YYYYMMDD format",
+        "type": "string"
+      },
+      "documentType": {
+        "enum": [
+          "CREDIT_NOTE",
+          "INVOICE"
+        ],
+        "title": "Document Type",
+        "type": "string"
+      },
+      "email": {
+        "properties": {
+          "displayName": {
+            "description": "Customer name used in email communication.\n",
+            "title": "Display Name",
+            "type": "string"
+          },
+          "emailAddress": {
+            "title": "Email Address",
+            "type": "string"
+          }
+        },
+        "required": [
+          "displayName",
+          "emailAddress"
+        ],
+        "title": "Email",
+        "type": "object"
+      },
+      "fee": {
+        "properties": {
+          "cost": {
+            "$ref": "#/components/schemas/currencyAmount"
+          },
+          "feeIdentifiers": {
+            "description": "Identifiers describing attributes for different fee types.\n* countryCode: ISO 3611 country code for country specific Regulatory Advertising Fees.\n",
+            "properties": {
+              "countryCode": {
+                "$ref": "#/components/schemas/countryCode"
+              }
+            },
+            "title": "Fee Identifiers",
+            "type": "object"
+          },
+          "feeType": {
+            "description": "* `PLATFORM_FEE`: Billable fee set at the Rodeo Entity level by internal users which reflects the cost of using the Amazon DSP\n  * Supply Cost * Platform Fee %\n* `AGENCY_FEE`: Non-billable fee set at the Rodeo Order level by external users which reflects the fee that the agency is charging the end customer\n  * Total Cost * Agency Fee %\n* `AUDIENCE_FEE`: Billable fee automatically calculated at the Rodeo Line Item level when external users choose Amazon 1P data segments for campaign targeting\n  * Impressions with Audience Fees * Audience Fee (CPM)/1000\n* `3P_[AUTO_]NON_ABSORBED_FEE`: Billable fee automatically calculated at the Rodeo Line Item level when external users choose Automotive data segments and/or DMP data segments for campaign targeting\n  * Impressions * Billable 3p Fee / 1000\n* `REGULATORY_ADVERTISING_FEE`: Fees derive from ads serving in specific countries and/or for ads purchased from advertisers in specific countries during the period in which you are billed.\n* `OMNICHANNEL_METRICS_FEE`: Billable fee set at DSP order level by internal users, which reflects the cost of using Omnichannel metrics measurement\n  * Supply Cost * Omnichannel Metrics Fee %\n* `3P_PREBID_FEE`: Billable fee automatically calculated when external users choose third party prebid targeting products for supply quality filtering.\n  * Impressions with 3P Prebid Fees * 3P Prebid Fee (CPM)/1000 %\n* `REWARDED_ADS_COST`: Billable, non taxable cost calculated for the rewards distributed when external users choose Rewarded Ads creative template for campaign targeting\n",
+            "enum": [
+              "3P_AUTO_NON_ABSORBED_FEE",
+              "3P_NON_ABSORBED_FEE",
+              "3P_PREBID_FEE",
+              "AUDIENCE_FEE",
+              "OMNICHANNEL_METRICS_FEE",
+              "PLATFORM_FEE",
+              "REGULATORY_ADVERTISING_FEE",
+              "REWARDED_ADS_COST"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "cost",
+          "feeType"
+        ],
+        "title": "Fee",
+        "type": "object"
+      },
+      "governmentInvoiceInformation": {
+        "description": "Government invoice data is provided in marketplaces (such as Italy or India) that require a government-assigned invoice ID. This object contains this identifier, along with the type of transaction (which will always be a debit in the case of an invoice) and presigned url link to download e-invoice document with expiry time of 45 sec.\n",
+        "properties": {
+          "countryCode": {
+            "$ref": "#/components/schemas/countryCode"
+          },
+          "governmentDocumentS3Link": {
+            "description": "PreSigned URL to grant time-limited download access for govt invoice pdf",
+            "type": "string"
+          },
+          "governmentInvoiceId": {
+            "description": "Government generated ID",
+            "type": "string"
+          },
+          "governmentXmlDocumentS3Link": {
+            "description": "PreSigned URL to grant time-limited download access for govt invoice XML",
+            "type": "string"
+          },
+          "transactionType": {
+            "enum": [
+              "CREDIT",
+              "DEBIT"
+            ],
+            "type": "string"
+          }
+        },
+        "title": "Government Invoice Information",
+        "type": "object"
+      },
+      "invoice": {
+        "properties": {
+          "adjustments": {
+            "$ref": "#/components/schemas/adjustments"
+          },
+          "governmentInvoiceInformation": {
+            "$ref": "#/components/schemas/governmentInvoiceInformation"
+          },
+          "invoiceLines": {
+            "$ref": "#/components/schemas/invoiceLines"
+          },
+          "invoiceSummary": {
+            "$ref": "#/components/schemas/invoiceSummary"
+          },
+          "issuerContactInfo": {
+            "$ref": "#/components/schemas/contactInfo"
+          },
+          "payerContactInfo": {
+            "$ref": "#/components/schemas/contactInfo"
+          },
+          "payments": {
+            "$ref": "#/components/schemas/payments"
+          },
+          "portfolios": {
+            "$ref": "#/components/schemas/portfolios"
+          },
+          "promotions": {
+            "$ref": "#/components/schemas/promotions"
+          },
+          "taxDetail": {
+            "$ref": "#/components/schemas/taxDetail"
+          },
+          "thirdPartyContactInfo": {
+            "$ref": "#/components/schemas/thirdPartyContactInformation"
+          }
+        },
+        "required": [
+          "adjustments",
+          "invoiceLines",
+          "invoiceSummary",
+          "issuerContactInfo",
+          "payerContactInfo",
+          "payments",
+          "portfolios",
+          "promotions",
+          "taxDetail",
+          "thirdPartyContactInfo"
+        ],
+        "title": "Invoice",
+        "type": "object"
+      },
+      "invoiceLine": {
+        "properties": {
+          "campaignId": {
+            "format": "int64",
+            "title": "Campaign ID",
+            "type": "integer"
+          },
+          "campaignName": {
+            "title": "Campaign Name",
+            "type": "string"
+          },
+          "campaignTags": {
+            "additionalProperties": {
+              "description": "The key-value pair for the campaign tag.",
+              "type": "string"
+            },
+            "description": "Campaign tags in the form of string key-value pairs.",
+            "title": "Campaign Tags",
+            "type": "object"
+          },
+          "commissionAmount": {
+            "$ref": "#/components/schemas/currencyAmount"
+          },
+          "commissionRate": {
+            "title": "Commission Rate",
+            "type": "number"
+          },
+          "cost": {
+            "$ref": "#/components/schemas/currencyAmount"
+          },
+          "costEventCount": {
+            "description": "Number of clicks/impressions charged",
+            "format": "int64",
+            "title": "Event Count",
+            "type": "integer"
+          },
+          "costEventType": {
+            "description": "Type of event charged (clicks or impressions)",
+            "enum": [
+              "CLICKS",
+              "IMPRESSIONS"
+            ],
+            "title": "Cost Event Type",
+            "type": "string"
+          },
+          "costPerEventType": {
+            "description": "Ad spends cost (Cost exclusive of adjustments/promotions/fees/etc) per unit (thousand impressions/clicks).\n",
+            "title": "Cost Per Event Type",
+            "type": "number"
+          },
+          "costPerUnit": {
+            "title": "Cost per Unit",
+            "type": "number"
+          },
+          "fees": {
+            "description": "Charges can include different fees (see feeType below).\n",
+            "items": {
+              "$ref": "#/components/schemas/fee"
+            },
+            "title": "Fees",
+            "type": "array"
+          },
+          "name": {
+            "title": "Invoice Line Name",
+            "type": "string"
+          },
+          "portfolioId": {
+            "description": "Sponsored Ads only. This identifier maps to one of the portfolios listed in the portfolios section.\n",
+            "format": "int64",
+            "title": "Portfolio ID",
+            "type": "integer"
+          },
+          "priceType": {
+            "description": "Metric used for performance measurement.",
+            "enum": [
+              "CPC",
+              "CPM",
+              "FIXED_PRICE"
+            ],
+            "title": "Price Type",
+            "type": "string"
+          },
+          "programName": {
+            "$ref": "#/components/schemas/adProgram"
+          },
+          "promotionAmount": {
+            "$ref": "#/components/schemas/currencyAmount"
+          },
+          "purchaseOrderNumber": {
+            "title": "DSP only. Campaign-level purchase order number.",
+            "type": "string"
+          },
+          "supplyCost": {
+            "$ref": "#/components/schemas/currencyAmount"
+          }
+        },
+        "required": [
+          "cost",
+          "costEventCount",
+          "costEventType",
+          "costPerUnit",
+          "name",
+          "priceType"
+        ],
+        "title": "Invoice Line",
+        "type": "object"
+      },
+      "invoiceLines": {
+        "description": "Line items for this invoice. For Sponsored Ads, this will be a per-campaign breakdown of charges. For DSP, this will be the line items for the campaign getting invoiced.",
+        "items": {
+          "$ref": "#/components/schemas/invoiceLine"
+        },
+        "title": "Invoice Lines",
+        "type": "array"
+      },
+      "invoiceStatus": {
+        "description": "* `ISSUED`: An invoice is issued when its charges are finalized and tax is computed on the total amount. \n* `PAID_IN_PART`: When a partial payment is received, the invoice status will change to paid in part.\n* `PAID_IN_PART`: One full payment has been received, the invoice will be paid in full.\n* `WRITTEN_OFF`: If an invoice is written off because of an error, the status will be updated to written off.\n",
+        "enum": [
+          "ACCUMULATING",
+          "ISSUED",
+          "PAID_IN_FULL",
+          "PAID_IN_PART",
+          "PROCESSING",
+          "WRITTEN_OFF"
+        ],
+        "title": "Invoice Status",
+        "type": "string"
+      },
+      "invoiceSummary": {
+        "properties": {
+          "amountDue": {
+            "$ref": "#/components/schemas/currencyAmount"
+          },
+          "billingAggregation": {
+            "$ref": "#/components/schemas/billingAggregation"
+          },
+          "downloadableDocuments": {
+            "description": "List of downloadable documents associated with this invoice and accessible from the advertising console.\n",
+            "items": {
+              "$ref": "#/components/schemas/documentType"
+            },
+            "type": "array"
+          },
+          "dueDate": {
+            "$ref": "#/components/schemas/date"
+          },
+          "fees": {
+            "description": "Regulatory Advertising Fees.\n",
+            "items": {
+              "$ref": "#/components/schemas/fee"
+            },
+            "title": "Fees",
+            "type": "array"
+          },
+          "fromDate": {
+            "$ref": "#/components/schemas/date"
+          },
+          "id": {
+            "title": "Invoice Id",
+            "type": "string"
+          },
+          "invoiceDate": {
+            "$ref": "#/components/schemas/date"
+          },
+          "paymentMethod": {
+            "$ref": "#/components/schemas/paymentMethod"
+          },
+          "paymentTermsDays": {
+            "type": "integer"
+          },
+          "paymentTermsType": {
+            "enum": [
+              "EOM",
+              "NET"
+            ],
+            "type": "string"
+          },
+          "purchaseOrderNumber": {
+            "title": "Sponsored Ads only. Account-level purchase order number.",
+            "type": "string"
+          },
+          "remainingAmountDue": {
+            "$ref": "#/components/schemas/currencyAmount"
+          },
+          "remainingFees": {
+            "description": "Remaining Regulatory Advertising Fees.\n",
+            "items": {
+              "$ref": "#/components/schemas/fee"
+            },
+            "title": "Remaining Fees",
+            "type": "array"
+          },
+          "remainingTaxAmountDue": {
+            "$ref": "#/components/schemas/currencyAmount"
+          },
+          "status": {
+            "$ref": "#/components/schemas/invoiceStatus"
+          },
+          "taxAmountDue": {
+            "$ref": "#/components/schemas/currencyAmount"
+          },
+          "taxRate": {
+            "type": "number"
+          },
+          "toDate": {
+            "$ref": "#/components/schemas/date"
+          }
+        },
+        "required": [
+          "amountDue",
+          "fromDate",
+          "id",
+          "invoiceDate",
+          "remainingAmountDue",
+          "status",
+          "toDate"
+        ],
+        "title": "Invoice Summary",
+        "type": "object"
+      },
+      "payment": {
+        "properties": {
+          "amount": {
+            "$ref": "#/components/schemas/currencyAmount"
+          },
+          "currentPaymentAttemptDate": {
+            "$ref": "#/components/schemas/date"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "lastPaymentAttemptDate": {
+            "$ref": "#/components/schemas/date"
+          },
+          "nextPaymentAttemptDate": {
+            "$ref": "#/components/schemas/date"
+          },
+          "paymentMethod": {
+            "$ref": "#/components/schemas/paymentMethod"
+          },
+          "reason": {
+            "description": "Provides additional details and reason for the payment status",
+            "type": "string"
+          },
+          "refundedAmount": {
+            "$ref": "#/components/schemas/currencyAmount"
+          },
+          "status": {
+            "enum": [
+              "FAILED",
+              "PROCESSING",
+              "REFUNDED",
+              "SUCCEEDED",
+              "VERIFICATION_REQUIRED",
+              "VOIDED"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "id",
+          "paymentMethod",
+          "status"
+        ],
+        "title": "Payment",
+        "type": "object"
+      },
+      "paymentMethod": {
+        "enum": [
+          "CREDIT_CARD",
+          "DEDUCT_FROM_PAYMENT",
+          "DIRECT_DEBIT",
+          "ELECTRONIC_FUNDS_TRANSFER",
+          "PREPAY",
+          "UNIFIED_BILLING"
+        ],
+        "type": "string"
+      },
+      "payments": {
+        "description": "List of payments made against the invoice.",
+        "items": {
+          "$ref": "#/components/schemas/payment"
+        },
+        "title": "Payments",
+        "type": "array"
+      },
+      "portfolio": {
+        "properties": {
+          "feeAmount": {
+            "$ref": "#/components/schemas/currencyAmount"
+          },
+          "id": {
+            "title": "Portfolio ID",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Portfolio Name",
+            "type": "string"
+          },
+          "totalAmount": {
+            "$ref": "#/components/schemas/currencyAmount"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "totalAmount"
+        ],
+        "title": "Portfolio",
+        "type": "object"
+      },
+      "portfolios": {
+        "description": "Sponsored Ads only. This is a list of portfolios with their name, ID and the total cost of the campaign(s) they contain. This totalAmount corresponds to the sum of the invoice lines tagged with the ID of this portfolio.\n",
+        "items": {
+          "$ref": "#/components/schemas/portfolio"
+        },
+        "title": "Portfolios",
+        "type": "array"
+      },
+      "promotion": {
+        "properties": {
+          "amount": {
+            "$ref": "#/components/schemas/currencyAmount"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "lastConsumedDate": {
+            "$ref": "#/components/schemas/date"
+          }
+        },
+        "required": [
+          "amount",
+          "description",
+          "lastConsumedDate"
+        ],
+        "title": "Promotion",
+        "type": "object"
+      },
+      "promotions": {
+        "description": "List of promotions applied to the charges in this invoice.",
+        "items": {
+          "$ref": "#/components/schemas/promotion"
+        },
+        "title": "Promotions",
+        "type": "array"
+      },
+      "taxBreakup": {
+        "properties": {
+          "issuerJurisdiction": {
+            "description": "Tax jurisdiction of issuer (Amazon billing entity)\n",
+            "title": "Issuer Jurisdiction",
+            "type": "string"
+          },
+          "issuerTaxInformation": {
+            "properties": {
+              "taxId": {
+                "description": "Tax registration with government (Ex: VAT ID, GST ID)\n",
+                "title": "Tax ID",
+                "type": "string"
+              }
+            },
+            "required": [
+              "taxId"
+            ],
+            "title": "Issuer Tax Registration Info",
+            "type": "object"
+          },
+          "payerJurisdiction": {
+            "description": "Tax jurisdiction of payer (billed customer)\n",
+            "title": "Issuer Jurisdiction",
+            "type": "string"
+          },
+          "payerTaxInformation": {
+            "properties": {
+              "taxId": {
+                "description": "Tax registration with government (Ex: VAT ID, GST ID)\n",
+                "title": "Tax ID",
+                "type": "string"
+              }
+            },
+            "title": "Payer Tax Registration Info",
+            "type": "object"
+          },
+          "taxAmount": {
+            "$ref": "#/components/schemas/currencyAmount"
+          },
+          "taxName": {
+            "title": "Tax Name",
+            "type": "string"
+          },
+          "taxRate": {
+            "title": "Tax Rate",
+            "type": "number"
+          },
+          "taxedJurisdictionName": {
+            "description": "Tax jurisdiction for which tax applies, this can be at the country, state or local level.\n",
+            "title": "Taxed Jurisdiction Name",
+            "type": "string"
+          },
+          "thirdPartyTaxInformation": {
+            "properties": {
+              "taxId": {
+                "description": "Tax registration with government (Ex: VAT ID, GST ID)\n",
+                "title": "Tax ID",
+                "type": "string"
+              }
+            },
+            "required": [
+              "taxId"
+            ],
+            "title": "Third Party Tax Registration Info",
+            "type": "object"
+          }
+        },
+        "required": [
+          "issuerJurisdiction",
+          "issuerTaxInformation",
+          "payerTaxInformation",
+          "taxAmount",
+          "taxName",
+          "taxRate",
+          "taxedJurisdictionName"
+        ],
+        "title": "Tax Breakup",
+        "type": "object"
+      },
+      "taxDetail": {
+        "properties": {
+          "permanentAccountNumber": {
+            "description": "**IN only** field that represents the tax account number of the billed entity entered on AMS portal.\n",
+            "title": "Permanent Account Number",
+            "type": "string"
+          },
+          "taxBreakups": {
+            "description": "List of taxes applied on the transaction for this invoice.",
+            "items": {
+              "$ref": "#/components/schemas/taxBreakup"
+            },
+            "title": "TaxBreakups",
+            "type": "array"
+          },
+          "taxCalculationDate": {
+            "$ref": "#/components/schemas/date"
+          }
+        },
+        "required": [
+          "taxBreakups",
+          "taxCalculationDate"
+        ],
+        "title": "Tax Detail",
+        "type": "object"
+      },
+      "thirdPartyContactInformation": {
+        "description": "Additional contacts. This field is used in cases such as Loi Sapin in France where both advertiser and agency addresses need to be provided.\n",
+        "items": {
+          "$ref": "#/components/schemas/contactInfo"
+        },
+        "title": "Third Party Contact Info",
+        "type": "array"
+      }
+    }
+  }
+}

@@ -1,0 +1,520 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "description": "APIs that enable integrators to manage different aspects of billing for their account like Addresses, Taxes, Payments, Invoices etc..",
+    "title": "Advertising Billing",
+    "version": "3.0"
+  },
+  "servers": [
+    {
+      "description": "Production server for NA",
+      "url": "https://advertising-api.amazon.com"
+    },
+    {
+      "description": "Production server for EU",
+      "url": "https://advertising-api-eu.amazon.com"
+    },
+    {
+      "description": "Production server for FE",
+      "url": "https://advertising-api-fe.amazon.com"
+    }
+  ],
+  "paths": {
+    "/billing/notifications": {
+      "post": {
+        "description": "Gets an array of all currently valid billing notifications associated for each advertising account.\n\n**Authorized resource type**:\nGlobal Ad Account ID, Profile ID\n\n**Parameter name**:\nAmazon-Ads-AccountId\n\n**Parameter in**:\nheader\n\n**Requires one of these permissions**:\n[\"advertiser_campaign_edit\",\"adv_billing_view\",\"adv_billing_edit\",\"MasterAccount_Viewer\",\"MasterAccount_Manager\",\"ManagerAccount_Dev\"]\n\n**Authorized resource type**:\nGlobal Manager Account ID, Profile ID\n\n**Parameter name**:\nAmazon-Advertising-API-Manager-Account\n\n**Parameter in**:\nheader\n\n**Requires one of these permissions**:\n[\"advertiser_campaign_edit\",\"adv_billing_view\",\"adv_billing_edit\",\"MasterAccount_Viewer\",\"MasterAccount_Manager\",\"ManagerAccount_Dev\"]",
+        "operationId": "bulkGetBillingNotifications",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AdPaymentsAccountIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/AdPaymentsClientHeader"
+          },
+          {
+            "$ref": "#/components/parameters/AdPaymentsManagerAccountIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/AdPaymentsMarketplaceIdHeader"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/vnd.billingnotifications.v1+json": {
+              "schema": {
+                "$ref": "#/components/schemas/bulkGetBillingNotificationsRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/vnd.bulkgetbillingnotificationsresponse.v1+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/bulkGetBillingNotificationsResponse"
+                }
+              }
+            },
+            "description": "Successful Request"
+          },
+          "400": {
+            "content": {
+              "application/vnd.bulkgetbillingnotificationserrorresponse.v1+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/bulkGetBillingNotificationsErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/vnd.bulkgetbillingnotificationserrorresponse.v1+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/bulkGetBillingNotificationsErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Request failed because user is not authenticated or is not allowed to invoke the operation."
+          },
+          "403": {
+            "content": {
+              "application/vnd.bulkgetbillingnotificationserrorresponse.v1+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/bulkGetBillingNotificationsErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Request failed because user does not have access to a specified resource,"
+          },
+          "404": {
+            "content": {
+              "application/vnd.bulkgetbillingnotificationserrorresponse.v1+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/bulkGetBillingNotificationsErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found - Requested account was not found."
+          },
+          "429": {
+            "content": {
+              "application/vnd.bulkgetbillingnotificationserrorresponse.v1+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/bulkGetBillingNotificationsErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests - Request was rate-limited. Retry later."
+          },
+          "500": {
+            "content": {
+              "application/vnd.bulkgetbillingnotificationserrorresponse.v1+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/bulkGetBillingNotificationsErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Something went wrong on the server. Retry later and report an error if unresolved."
+          }
+        },
+        "summary": "Get the billing notifications for a list advertising accounts.",
+        "tags": [
+          "Billing Notifications"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "advertiserMarketplace": {
+        "properties": {
+          "advertiserId": {
+            "example": "A123C5343OPX47",
+            "type": "string"
+          },
+          "advertiserType": {
+            "$ref": "#/components/schemas/advertiserTypes"
+          },
+          "marketplaceId": {
+            "example": "A2NODRKZP88ZB9",
+            "type": "string"
+          }
+        },
+        "required": [
+          "advertiserId",
+          "marketplaceId"
+        ],
+        "title": "Advertiser Marketplace",
+        "type": "object"
+      },
+      "advertiserTypes": {
+        "enum": [
+          "AGENCY",
+          "DSP_ADVERTISING_ACCOUNT",
+          "SELLER",
+          "VENDOR"
+        ],
+        "title": "Advertiser Types",
+        "type": "string"
+      },
+      "billingNotification": {
+        "properties": {
+          "advertiserMarketplaces": {
+            "items": {
+              "$ref": "#/components/schemas/advertiserMarketplace"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "type": "array"
+          },
+          "description": {
+            "example": "The credit card associated with your billing account in 5 countries has expired. To continue advertising without interruption, update your credit card information in payment settings.",
+            "type": "string"
+          },
+          "impact": {
+            "$ref": "#/components/schemas/billingNotificationImpact"
+          },
+          "notificationName": {
+            "$ref": "#/components/schemas/billingNotificationNames"
+          },
+          "paymentDueDate": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "priority": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/billingNotificationSeverity"
+          },
+          "suspensionDate": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "title": {
+            "example": "Your credit card has expired",
+            "type": "string"
+          }
+        },
+        "required": [
+          "description",
+          "impact",
+          "notificationName",
+          "priority",
+          "severity",
+          "title"
+        ],
+        "title": "Billing Notification",
+        "type": "object"
+      },
+      "billingNotificationImpact": {
+        "enum": [
+          "CAMPAIGNS_SUSPENDED",
+          "NO_IMPACT"
+        ],
+        "title": "Billing Notification Impact",
+        "type": "string"
+      },
+      "billingNotificationNames": {
+        "enum": [
+          "ACCOUNT_ERROR",
+          "ACCOUNT_ERROR_IN_SELLER",
+          "AUTHOR_REGISTRATION_NOT_FOUND",
+          "BAD_DEBT_SUSPENSION",
+          "BILLING_ADDRESS_REGISTRATION_NOT_FOUND",
+          "BILLING_PROFILE_ERROR",
+          "BILLING_PROFILE_INVALID_DSA_INFO",
+          "BILLING_PROFILE_INVALID_PERMISSION",
+          "BILLING_PROFILE_INVALID_TAX",
+          "CNPJ_VERIFICATION_IN_PROGRESS",
+          "CREDIT_CARD_ALLOWED_AMOUNT_FAILURE",
+          "CREDIT_CARD_AUTHENTICATION_FAILURE",
+          "CREDIT_CARD_AUTHORIZATION_FAILURE",
+          "CREDIT_CARD_AUTH_EXPIRED_FAILURE",
+          "CREDIT_CARD_CHARGE_DISPUTE_CAUSED_SUSPENSION",
+          "CREDIT_CARD_CLOSED_FAILURE",
+          "CREDIT_CARD_EXPIRED",
+          "CREDIT_CARD_EXPIRES_SOON",
+          "CREDIT_CARD_GENERIC_FAILURE",
+          "CREDIT_CARD_INELIGIBLE_CARD",
+          "CREDIT_CARD_INELIGIBLE_SHARED_CARD",
+          "CREDIT_CARD_INSUF_BAL",
+          "CREDIT_CARD_INTERNAL_FAILURE",
+          "CREDIT_CARD_INVALID_ACCOUNT_FAILURE",
+          "CREDIT_CARD_INVALID_ADDRESS_FAILURE",
+          "CREDIT_CARD_INVALID_BANK_HOLDER_FAILURE",
+          "CREDIT_CARD_INVALID_CARD_FAILURE",
+          "CREDIT_CARD_INVALID_DETAILS",
+          "CREDIT_CARD_ISSUE_WITH_CARD",
+          "CREDIT_CARD_LOCKED_CARD",
+          "CREDIT_CARD_MFA_EXPIRED_FAILURE",
+          "CREDIT_CARD_PAYMENT_FAILURE_CAUSED_SUSPENSION",
+          "CREDIT_CARD_TRANSACTION_SIZE_FAILURE",
+          "CREDIT_CARD_VERIFICATION_FAILURE",
+          "CREDIT_CARD_VERIFICATION_FAILURE_CAUSED_SUSPENSION",
+          "CREDIT_CARD_VERIFICATION_PENDING",
+          "CREDIT_CARD_VOLUME_FAILURE",
+          "CREDIT_CARD_WITH_VERIFICATION_PAYMENT_FAILURE",
+          "CREDIT_CARD_WITH_VERIFICATION_PAYMENT_FAILURE_CAUSED_SUSPENSION",
+          "CREDIT_CARD_WITH_VERIFICATION_PENDING_CAUSED_SUSPENSION",
+          "CREDIT_CARD_WITH_VERIFICATION_SUSPENSION_WITH_PAYMENT_IN_PROGRESS",
+          "DEDUCT_FROM_PROCEEDS_PAYMENT_FAILURE_CAUSED_SUSPENSION",
+          "DEDUCT_FROM_PROCEEDS_WITH_CREDIT_CARD_FALLBACK_PAYMENT_FAILURE_CAUSED_SUSPENSION",
+          "DEDUCT_FROM_PROCEEDS_WITH_CREDIT_LIMIT_ELIGIBLE",
+          "DEDUCT_FROM_PROCEEDS_WITH_MONTHLY_INVOICE_ELIGIBLE",
+          "DIRECT_DEBIT_PAYMENT_PENDING",
+          "DPS_DENIED_PARTY",
+          "DPS_VERIFICATION_PENDING",
+          "INACTIVE_SELLER_ACCOUNT_CAUSED_SUSPENSION",
+          "INVALID_PAYMENT_REGISTRATION",
+          "MERCH_ON_DEMAND_REGISTRATION_NOT_FOUND",
+          "PAY_BY_INVOICE_OVERDUE_PAYMENT",
+          "PAY_BY_INVOICE_OVERDUE_PAYMENT_CAUSED_SUSPENSION",
+          "PAY_BY_INVOICE_OVERDUE_PAYMENT_PENDING_SUSPENSION",
+          "PAY_BY_INVOICE_UPCOMING_PAYMENT",
+          "PENDING_PAYMENT_REGISTRATION",
+          "PENDING_VALID_CNPJ_REGISTRATION",
+          "POLICY_VIOLATIONS",
+          "PREPAY_INSUFFICIENT_BALANCE",
+          "PRE_AUTH_FAILURE_SUSPENSION",
+          "RO_INSUFFICIENT_BALANCE",
+          "SAFETY_BUDGET_BREACH_SUSPENSION",
+          "SELLER_ACCOUNT_BALANCE_LOW",
+          "SELLER_ACCOUNT_BALANCE_RESERVED",
+          "SELLER_ACCOUNT_INSUFFICIENT_AVAILABLE_BALANCE_CAUSED_SUSPENSION",
+          "SELLER_ACCOUNT_INSUFFICIENT_GROSS_BALANCE_CAUSED_SUSPENSION",
+          "SELLER_ACCOUNT_MISSING_BACKUP",
+          "SELLER_ACCOUNT_PAYMENT_FAILURE_CAUSED_SUSPENSION",
+          "SELLER_ACCOUNT_WITH_CREDIT_CARD_FALLBACK_PAYMENT_FAILURE_CAUSED_SUSPENSION",
+          "STORED_VALUE_AUTO_RELOAD_PAYMENT_FAILURE",
+          "SUSPICIOUS_ACTIVITY",
+          "TAX_ID_VALIDATION_IN_PROGRESS",
+          "TAX_ID_VALIDATION_REJECTED"
+        ],
+        "example": "CREDIT_CARD_EXPIRED",
+        "title": "Billing Notification Names",
+        "type": "string"
+      },
+      "billingNotificationSeverity": {
+        "enum": [
+          "ALERT",
+          "INFO",
+          "WARNING"
+        ],
+        "title": "Billing Notification Severity",
+        "type": "string"
+      },
+      "bulkGetBillingNotificationsError": {
+        "properties": {
+          "advertiserMarketplace": {
+            "$ref": "#/components/schemas/advertiserMarketplace"
+          },
+          "advertiserMarketplaces": {
+            "items": {
+              "$ref": "#/components/schemas/advertiserMarketplace"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "type": "array"
+          },
+          "description": {
+            "type": "string"
+          },
+          "errorCode": {
+            "$ref": "#/components/schemas/bulkGetBillingNotificationsErrorCodes"
+          },
+          "index": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "description",
+          "errorCode",
+          "index"
+        ],
+        "title": "Bulk Get Billing Notifications Error",
+        "type": "object"
+      },
+      "bulkGetBillingNotificationsErrorCodes": {
+        "enum": [
+          "BAD_REQUEST",
+          "INTERNAL_ERROR",
+          "NOT_AUTHORIZED",
+          "NOT_FOUND"
+        ],
+        "title": "Bulk Get Billing Notifications Error Codes",
+        "type": "string"
+      },
+      "bulkGetBillingNotificationsErrorResponse": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "title": "Bulk Get Billing Notifications Error Response",
+        "type": "object"
+      },
+      "bulkGetBillingNotificationsRequestBody": {
+        "description": "The properties needed to get the billing notifications for a set of advertisers.",
+        "properties": {
+          "advertiserMarketplaces": {
+            "items": {
+              "$ref": "#/components/schemas/advertiserMarketplace"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "type": "array"
+          },
+          "locale": {
+            "$ref": "#/components/schemas/locale"
+          }
+        },
+        "title": "Bulk Get Billing Notifications Request Body",
+        "type": "object"
+      },
+      "bulkGetBillingNotificationsResponse": {
+        "properties": {
+          "error": {
+            "items": {
+              "$ref": "#/components/schemas/bulkGetBillingNotificationsError"
+            },
+            "maxItems": 30,
+            "minItems": 0,
+            "type": "array"
+          },
+          "success": {
+            "items": {
+              "$ref": "#/components/schemas/bulkGetBillingNotificationsSuccess"
+            },
+            "maxItems": 30,
+            "minItems": 0,
+            "type": "array"
+          }
+        },
+        "required": [
+          "error",
+          "success"
+        ],
+        "title": "Bulk Get Billing Notifications Response",
+        "type": "object"
+      },
+      "bulkGetBillingNotificationsSuccess": {
+        "properties": {
+          "advertiserMarketplace": {
+            "$ref": "#/components/schemas/advertiserMarketplace"
+          },
+          "billingNotifications": {
+            "items": {
+              "$ref": "#/components/schemas/billingNotification"
+            },
+            "maxItems": 30,
+            "minItems": 0,
+            "type": "array"
+          },
+          "index": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "billingNotifications",
+          "index"
+        ],
+        "title": "Bulk Get Billing Notifications Map",
+        "type": "object"
+      },
+      "locale": {
+        "enum": [
+          "ar_AE",
+          "bn_IN",
+          "cs_CZ",
+          "de_DE",
+          "en_AE",
+          "en_AU",
+          "en_CA",
+          "en_GB",
+          "en_IN",
+          "en_NG",
+          "en_SG",
+          "en_US",
+          "en_ZA",
+          "es_CL",
+          "es_CO",
+          "es_ES",
+          "es_MX",
+          "es_US",
+          "fr_BE",
+          "fr_CA",
+          "fr_FR",
+          "he_IL",
+          "hi_IN",
+          "it_IT",
+          "ja_JP",
+          "ko_KR",
+          "ml_IN",
+          "mr_IN",
+          "nl_BE",
+          "nl_NL",
+          "pl_PL",
+          "pt_BR",
+          "pt_PT",
+          "sv_SE",
+          "ta_IN",
+          "te_IN",
+          "tr_TR",
+          "zh_CN",
+          "zh_TW"
+        ],
+        "example": "en_US",
+        "title": "Locale",
+        "type": "string"
+      }
+    },
+    "parameters": {
+      "AdPaymentsAccountIdHeader": {
+        "description": "The header used to pass global account associated with the advertiser account. Use `GET` method on the Global Ads Account resource to list the global ads account associated with the access token passed in the HTTP Authorization header and choose `AdvertisingAccountIdentifier` id from the response to pass it as input.",
+        "in": "header",
+        "name": "Amazon-Ads-AccountId",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "AdPaymentsClientHeader": {
+        "description": "The identifier of a client associated with a \"Login with Amazon\" account.",
+        "in": "header",
+        "name": "Amazon-Advertising-API-ClientId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "AdPaymentsManagerAccountIdHeader": {
+        "description": "The header used to pass the ID of a manager account.  Use `GET` method on the Manager Accounts resource to list the manager accounts associated with the access token passed in the HTTP Authorization header and choose `managerAccountId` from the response to pass it as input.",
+        "in": "header",
+        "name": "Amazon-Advertising-API-Manager-Account",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "AdPaymentsMarketplaceIdHeader": {
+        "description": "The marketplace from which the caller is making the request.",
+        "in": "header",
+        "name": "Amazon-Advertising-API-MarketplaceId",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

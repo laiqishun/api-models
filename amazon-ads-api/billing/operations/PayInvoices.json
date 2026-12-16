@@ -1,0 +1,410 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "description": "APIs that enable integrators to manage different aspects of billing for their account like Addresses, Taxes, Payments, Invoices etc..",
+    "title": "Advertising Billing",
+    "version": "3.0"
+  },
+  "servers": [
+    {
+      "description": "Production server for NA",
+      "url": "https://advertising-api.amazon.com"
+    },
+    {
+      "description": "Production server for EU",
+      "url": "https://advertising-api-eu.amazon.com"
+    },
+    {
+      "description": "Production server for FE",
+      "url": "https://advertising-api-fe.amazon.com"
+    }
+  ],
+  "paths": {
+    "/billing/invoices/pay": {
+      "post": {
+        "description": "Executes payment on a set of or all of an advertisers open invoices.\n\n**Authorized resource type**:\nGlobal Ad Account ID, Profile ID\n\n**Parameter name**:\nAmazon-Ads-AccountId\n\n**Parameter in**:\nheader\n\n**Requires one of these permissions**:\n[\"adv_billing_edit\"]",
+        "operationId": "PayInvoices",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AdPaymentsAccountIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/AdPaymentsClientHeader"
+          },
+          {
+            "$ref": "#/components/parameters/AdPaymentsProfileHeader"
+          },
+          {
+            "$ref": "#/components/parameters/AdPaymentsOriginHeader"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdPaymentsPayInvoicesInput"
+              }
+            }
+          },
+          "description": "This API executes payment on one or multiple open invoices.",
+          "required": true
+        },
+        "responses": {
+          "207": {
+            "content": {
+              "application/vnd.invoices.v1+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdPaymentsPayInvoicesOutput"
+                }
+              }
+            },
+            "description": "Successful response of the operation."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdPaymentsError"
+                }
+              }
+            },
+            "description": "The operation failed due to invalid client input."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdPaymentsError"
+                }
+              }
+            },
+            "description": "The operation failed due to reaching the rate limit."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdPaymentsError"
+                }
+              }
+            },
+            "description": "Internal Server Error. Something went wrong on the server. Retry later and report an error if unresolved."
+          }
+        },
+        "tags": [
+          "Pay Invoices"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdPayInvoicesMode": {
+        "description": "Enum defining different Payment Agreement types.",
+        "enum": [
+          "EXECUTE",
+          "PREVIEW"
+        ],
+        "type": "string"
+      },
+      "AdPaymentsCountryCode": {
+        "description": "Enum defining country codes.",
+        "enum": [
+          "AE",
+          "AU",
+          "BE",
+          "BR",
+          "CA",
+          "CL",
+          "CO",
+          "DE",
+          "EG",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NG",
+          "NL",
+          "PL",
+          "SA",
+          "SE",
+          "SG",
+          "TR",
+          "UK",
+          "US",
+          "ZA"
+        ],
+        "type": "string"
+      },
+      "AdPaymentsCountryCodeList": {
+        "description": "A list of country codes.",
+        "items": {
+          "$ref": "#/components/schemas/AdPaymentsCountryCode"
+        },
+        "minItems": 0,
+        "type": "array"
+      },
+      "AdPaymentsCurrencyAmount": {
+        "properties": {
+          "amount": {
+            "description": "A monetary amount.",
+            "minLength": 1,
+            "type": "number"
+          },
+          "currencyCode": {
+            "$ref": "#/components/schemas/AdPaymentsCurrencyCode"
+          }
+        },
+        "required": [
+          "amount",
+          "currencyCode"
+        ],
+        "type": "object"
+      },
+      "AdPaymentsCurrencyCode": {
+        "description": "Enum defining different currency codes.",
+        "enum": [
+          "AED",
+          "AUD",
+          "BGN",
+          "BRL",
+          "CAD",
+          "CHF",
+          "CLP",
+          "CNY",
+          "COP",
+          "CZK",
+          "DKK",
+          "EGP",
+          "EUR",
+          "GBP",
+          "HKD",
+          "HUF",
+          "ILS",
+          "INR",
+          "JPY",
+          "KRW",
+          "MXN",
+          "NGN",
+          "NZD",
+          "PLN",
+          "RON",
+          "SAR",
+          "SEK",
+          "SGD",
+          "TRY",
+          "TWD",
+          "USD",
+          "VND",
+          "ZAR"
+        ],
+        "type": "string"
+      },
+      "AdPaymentsError": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "details"
+        ],
+        "type": "object"
+      },
+      "AdPaymentsForeignExchange": {
+        "description": "Foreign exchange information on credit card.",
+        "properties": {
+          "currencyConversionConsentStatus": {
+            "$ref": "#/components/schemas/CurrencyConversionConsentStatus"
+          },
+          "feePercentage": {
+            "description": "Percentage fee amazon is taking in transaction.",
+            "type": "number"
+          },
+          "rate": {
+            "description": "Rate used for currency conversion.",
+            "type": "number"
+          },
+          "targetCurrencyCode": {
+            "description": "Currency the customer is paying in (credit card currency).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AdPaymentsIdempotenceId": {
+        "description": "Idempotency Id that will be used as a identifier to ensure idempotency while creating /updating the given resource. Requests with same idempotency Id will be considered identical and processed in an idempotent manner.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "AdPaymentsLocale": {
+        "description": "Enum defining supported language locales.",
+        "enum": [
+          "ar_AE",
+          "de_DE",
+          "en_AU",
+          "en_CA",
+          "en_GB",
+          "en_IN",
+          "en_SG",
+          "en_US",
+          "es_CO",
+          "es_ES",
+          "es_MX",
+          "es_US",
+          "fr_CA",
+          "fr_FR",
+          "hi_IN",
+          "it_IT",
+          "ja_JP",
+          "ko_KR",
+          "nl_NL",
+          "pl_PL",
+          "pt_BR",
+          "sv_SE",
+          "ta_IN",
+          "th_TH",
+          "tr_TR",
+          "vi_VN",
+          "zh_CN",
+          "zh_TW"
+        ],
+        "type": "string"
+      },
+      "AdPaymentsPayInvoicesInput": {
+        "description": "Represents the input to the pay invoices API.",
+        "properties": {
+          "idempotenceId": {
+            "$ref": "#/components/schemas/AdPaymentsIdempotenceId"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/AdPayInvoicesMode"
+          },
+          "paymentAgreementId": {
+            "$ref": "#/components/schemas/AdPaymentsPaymentAgreementId"
+          },
+          "reasonLocale": {
+            "$ref": "#/components/schemas/AdPaymentsLocale"
+          },
+          "targetCountryCodes": {
+            "$ref": "#/components/schemas/AdPaymentsCountryCodeList"
+          }
+        },
+        "required": [
+          "idempotenceId"
+        ],
+        "type": "object"
+      },
+      "AdPaymentsPayInvoicesOutput": {
+        "description": "Represents the output of the pay invoices API.",
+        "properties": {
+          "failure": {
+            "$ref": "#/components/schemas/AdPaymentsPaymentResultList"
+          },
+          "success": {
+            "$ref": "#/components/schemas/AdPaymentsPaymentResultList"
+          }
+        },
+        "required": [
+          "failure",
+          "success"
+        ],
+        "type": "object"
+      },
+      "AdPaymentsPaymentAgreementId": {
+        "description": "ID of a payment agreement that must belong to the customer. A one-time payment will be collected using the payment agreement's associated payment profile. If not provided, the latest payment agreement of the advertiser will be used to collect payments.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "AdPaymentsPaymentResult": {
+        "description": "Represents the result of a payment execution.",
+        "properties": {
+          "countryCode": {
+            "$ref": "#/components/schemas/AdPaymentsCountryCode"
+          },
+          "foreignExchange": {
+            "$ref": "#/components/schemas/AdPaymentsForeignExchange"
+          },
+          "invoiceCFID": {
+            "description": "The customer facing ID of the invoice.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "paymentAmount": {
+            "$ref": "#/components/schemas/AdPaymentsCurrencyAmount"
+          },
+          "reason": {
+            "description": "A human-readable reason explaining the payment result.",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "invoiceCFID"
+        ],
+        "type": "object"
+      },
+      "AdPaymentsPaymentResultList": {
+        "items": {
+          "$ref": "#/components/schemas/AdPaymentsPaymentResult"
+        },
+        "maxItems": 100,
+        "minItems": 0,
+        "type": "array"
+      },
+      "CurrencyConversionConsentStatus": {
+        "description": "Enum defining different ConsentStatus for Currency conversion.",
+        "enum": [
+          "NOT_SELECTED",
+          "OPTED_IN",
+          "OPTED_OUT"
+        ],
+        "type": "string"
+      }
+    },
+    "parameters": {
+      "AdPaymentsAccountIdHeader": {
+        "description": "The header used to pass global account associated with the advertiser account. Use `GET` method on the Global Ads Account resource to list the global ads account associated with the access token passed in the HTTP Authorization header and choose `AdvertisingAccountIdentifier` id from the response to pass it as input.",
+        "in": "header",
+        "name": "Amazon-Ads-AccountId",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "AdPaymentsClientHeader": {
+        "description": "The identifier of a client associated with a \"Login with Amazon\" account.",
+        "in": "header",
+        "name": "Amazon-Advertising-API-ClientId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "AdPaymentsOriginHeader": {
+        "description": "Optional. Browser origin of the request; used to choose the marketplace for card pre-authorization. Set automatically by browsers.",
+        "in": "header",
+        "name": "Origin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "AdPaymentsProfileHeader": {
+        "description": "The identifier of a profile associated with the advertiser account. Use `GET` method on Profiles resource to list profiles associated with the access token passed in the HTTP Authorization header and choose profile id `profileId` from the response to pass it as input.",
+        "in": "header",
+        "name": "Amazon-Advertising-API-Scope",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

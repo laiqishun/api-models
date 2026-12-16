@@ -1,0 +1,429 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "description": "APIs that enable integrators to manage different aspects of billing for their account like Addresses, Taxes, Payments, Invoices etc..",
+    "title": "Advertising Billing",
+    "version": "3.0"
+  },
+  "servers": [
+    {
+      "description": "Production server for NA",
+      "url": "https://advertising-api.amazon.com"
+    },
+    {
+      "description": "Production server for EU",
+      "url": "https://advertising-api-eu.amazon.com"
+    },
+    {
+      "description": "Production server for FE",
+      "url": "https://advertising-api-fe.amazon.com"
+    }
+  ],
+  "paths": {
+    "/billingProfiles": {
+      "post": {
+        "description": "Creates one or more billing profiles. A Billing Profile contains billing information (address, taxes, agreements etc..) that will be used for invoicing and other billing workflows. Currently, Billing Profiles can only be created for a Global Sponsored Ads vendor account. Please note that you need to link (`POST /billingProfileUsages`) a billingProfile to a country for that billingInformation to be used for that country.\n\n**Authorized resource type**:\nGlobal Ad Account ID, Profile ID\n\n**Parameter name**:\nAmazon-Ads-AccountId\n\n**Parameter in**:\nheader\n\n**Requires one of these permissions**:\n[\"adv_billing_view\",\"adv_billing_edit\",\"billing-profile-view\",\"billing-profile-edit\",\"MasterAccount_Manager\",\"ManagerAccount_Dev\"]\n\n**Authorized resource type**:\nGlobal Manager Account ID, Profile ID\n\n**Parameter name**:\nAmazon-Advertising-API-Manager-Account\n\n**Parameter in**:\nheader\n\n**Requires one of these permissions**:\n[\"adv_billing_view\",\"adv_billing_edit\",\"billing-profile-view\",\"billing-profile-edit\",\"MasterAccount_Manager\",\"ManagerAccount_Dev\"]",
+        "operationId": "CreateBillingProfiles",
+        "parameters": [
+          {
+            "description": "The identifier of a client associated with a \"Login with Amazon\" account.",
+            "in": "header",
+            "name": "Amazon-Advertising-API-ClientId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The identifier of an account. Account can be a global advertising account.",
+            "in": "header",
+            "name": "Amazon-Ads-AccountId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The identifier of a manager account.",
+            "in": "header",
+            "name": "Amazon-Advertising-API-Manager-Account",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBillingProfilesRequest"
+              }
+            }
+          },
+          "description": "The request body accepts a list of billing profiles to be created in batch.",
+          "required": true
+        },
+        "responses": {
+          "207": {
+            "content": {
+              "application/vnd.billingProfile.v1+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateOrUpdateBillingProfilesResponse"
+                }
+              }
+            },
+            "description": "Updates one or more billing profiles under a global or manager account which can then be applied in Sponsored Products/Brands/Display segments. Please note that `isBillTo` and `billingParty` are immutable attributes and cannot be updated -- in this case, user can always create a new billing profile with same details but with different `isBillTo` and `billingParty` attribute values."
+          },
+          "400": {
+            "content": {
+              "application/vnd.billingProfile.v1+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingProfileErrorResponse"
+                }
+              }
+            },
+            "description": "Billing profile(s) couldn't be created because of invalid request payload."
+          },
+          "401": {
+            "content": {
+              "application/vnd.billingProfile.v1+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingProfileErrorResponse"
+                }
+              }
+            },
+            "description": "Billing profile(s) couldn't be created because of unauthenticated access."
+          },
+          "500": {
+            "content": {
+              "application/vnd.billingProfile.v1+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingProfileErrorResponse"
+                }
+              }
+            },
+            "description": "Billing profile(s) couldn't be created because of internal error."
+          }
+        },
+        "summary": "API to create one or more billing profile(s).",
+        "tags": [
+          "Billing Profiles"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BaseBillingProfile": {
+        "description": "Billing profile object which contains details regarding address, tax, etc.",
+        "properties": {
+          "address": {
+            "description": "Address details to be used for a billing profile",
+            "properties": {
+              "addressLine1": {
+                "maxLength": 60,
+                "type": "string"
+              },
+              "addressLine2": {
+                "maxLength": 60,
+                "type": "string"
+              },
+              "addressLine3": {
+                "maxLength": 60,
+                "type": "string"
+              },
+              "billingName": {
+                "description": "The name of the person or organization who is going to recieve the invoice",
+                "maxLength": 50,
+                "type": "string"
+              },
+              "city": {
+                "maxLength": 50,
+                "type": "string"
+              },
+              "contactName": {
+                "description": "Contact name for the billing profile which will also be printed on the invoice.",
+                "maxLength": 50,
+                "type": "string"
+              },
+              "countryCode": {
+                "type": "string"
+              },
+              "faxNumber": {
+                "maxLength": 100,
+                "type": "string"
+              },
+              "phoneNumber": {
+                "maxLength": 100,
+                "type": "string"
+              },
+              "postalCode": {
+                "maxLength": 20,
+                "type": "string"
+              },
+              "primaryEmail": {
+                "type": "string"
+              },
+              "secondaryEmails": {
+                "items": {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                "maxItems": 100,
+                "minItems": 0,
+                "type": "array"
+              },
+              "stateOrRegion": {
+                "maxLength": 50,
+                "type": "string"
+              }
+            },
+            "required": [
+              "addressLine1",
+              "billingName",
+              "city",
+              "contactName",
+              "countryCode",
+              "primaryEmail"
+            ],
+            "type": "object"
+          },
+          "agreements": {
+            "description": "List of tax-type and corresponding details.",
+            "items": {
+              "properties": {
+                "consent": {
+                  "default": "false",
+                  "description": "Consent on the provided agreement document.",
+                  "type": "boolean"
+                },
+                "documentName": {
+                  "description": "Agreement document name against which consent needs to be provided. The content of the agreement can be checked by providing agreement name in `POST /billingProfileAgreementContents/{billingProfileAgreementContentId}` API. Check following table for supported values: <br/><br/><table border=1><caption> **Supported Agreement Document Names** </caption><tr>    <th>Agreement document name</th><th>Description</th></tr><tr>    <td>BILLING_PROFILE_TAX_AGREEMENT</td>    <td>Global tax agreement. Advertiser needs to consent to this if they provide taxes in the billing profile</td></tr><tr>    <td>BILLING_PROFILE_CANADIAN_NON_RESIDENCY_AGREEMENT</td>    <td>If advetiser is non-resident of canada and wants to advertise in canada without providing canada GST, they need to consent to this agreement</td></tr> <tr><td>BILLING_PROFILE_DSA_AGREEMENT</td><td>Relevant for Authors, If you choose to display your BILLING_NAME or any name other than “Author” then you must provide consent for BILLING_PROFILE_DSA_AGREEMENT.</td></tr> </table>",
+                  "type": "string"
+                },
+                "locale": {
+                  "$ref": "#/components/schemas/Locale"
+                }
+              },
+              "required": [
+                "consent",
+                "documentName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "billingProfileName": {
+            "description": "Name of a billing profile. This name will only be used to identify the billing profile and will not be used for billing. This is for the client to organize the billing profiles and doesn't affect the billing process.",
+            "type": "string"
+          },
+          "displayInfo": {
+            "description": "Object determines publicly displayed information about the advertiser",
+            "properties": {
+              "displayName": {
+                "description": "Relevant for only authors. Required if author chooses displayNameField as DISPLAY_NAME.The value inside this field will be shown publicly.",
+                "maxLength": 100,
+                "type": "string"
+              },
+              "displayNameField": {
+                "description": "Determines the name field that will be displayed publicly.For non-authors, the default and only allowed value for this is BILLING_NAME. For author accounts, If BILLING_NAME is chosen then the value inside address.billingName will bedisplayed publicly. If DISPLAY_NAME is chosen then the value inside displayInfo.displayName will beshown publicly. You may choose to display “Author” as your displayName or you may provide an alternatename to display for your ads.",
+                "enum": [
+                  "BILLING_NAME",
+                  "DISPLAY_NAME"
+                ],
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "holdingCompany": {
+            "description": "Type of holding company for agency billing profile. Agency Holding Companies are conglomerate entities that own multiple smaller advertising agencies. There are six holding companies, WPP, Omnicom, Publicis, Interpublic, Dentsu, and Havas. A holding company is provided if the billing party is an agency. If your agency is not associated with any of the above, choose NO_HOLDING_COMPANY Check following table for supported values: <br/><br/><table border=1><caption> **Supported Holding Company** </caption><tr>    <th>Holding Company</th>    </tr><tr>    <td>NO_HOLDING_COMPANY</td>    </tr><tr>    <td>WPP</td>    </tr><tr>    <td>OMNICOM</td>    </tr><tr>    <td>PUBLICIS_GROUPE</td>    </tr><tr>    <td>INTERPUBLIC</td>    </tr><tr>    <td>DENTSU</td>    </tr><tr>    <td>HAVAS</td>    </tr></table>",
+            "type": "string"
+          },
+          "isDefault": {
+            "default": "false",
+            "description": "Attribute to indicate if a billing profile is default or not under that global account. Once marked as default, for new countries this billing profile will get automatically applied, if all information provided are sufficient",
+            "type": "boolean"
+          },
+          "purchaseOrderNumber": {
+            "description": "Number to track spend against the budgeted amounts.",
+            "maxLength": 64,
+            "type": "string"
+          },
+          "taxes": {
+            "description": "List of tax-type and values.",
+            "items": {
+              "properties": {
+                "countryCode": {
+                  "description": "Code of the country to which the tax value belongs to which would override the countryCode provided in the address.",
+                  "type": "string"
+                },
+                "type": {
+                  "description": "Type of tax. Check following table for supported tax types: <br/><br/><table border=1><caption> **Supported Tax Types** </caption><tr> <th>Tax Type</th>    </tr><tr>    <td>VAT</td>    </tr><tr>    <td>GST</td>    </tr><tr>    <td>RFC</td>    </tr><tr>    <td>SDI</td>    </tr><tr>    <td>PEC</td>    </tr><tr>    <td>CNPJ</td>    </tr><tr>    <td>TAX_OFFICE</td>    </tr><tr>    <td>TAX_REGIME</td>    </tr><tr>    <td>PAN</td>    </tr><tr>    <td>SIREN</td>    </tr><tr>    <td>ROUTING_CODE</td>    </tr><tr>    <td>NIS</td>    </tr><tr>    <td>RCI</td>    </tr></table> <br/><br/> Check following table for supported values for TAX_REGIME: <br/><br/><table border=1><caption> **Supported Tax (for TAX_REGIME) Values** </caption><tr> <th>Value</th> <th>Description</th>    </tr><tr>    <td>601</td><td>General de Ley Personas Morales</td>    </tr><tr>    <td>603</td><td>Personas Morales con Fines no Lucrativos</td>    </tr><tr>    <td>605</td><td>Sueldos y Salarios e Ingresos Asimilados a Salarios</td>    </tr><tr>    <td>606</td><td>Arrendamiento</td>    </tr><tr>    <td>607</td><td>Régimen de Enajenación o Adquisición de Bienes</td>    </tr><tr>    <td>608</td><td>Demás ingresos</td>    </tr><tr>    <td>610</td><td>Residentes en el Extranjero sin Establecimiento Permanente en  México</td>    </tr><tr>    <td>611</td><td>Ingresos por Dividendos (socios y accionistas)</td>    </tr><tr>    <td>612</td><td>Personas Físicas con Actividades Empresariales y Profesionales</td>    </tr><tr>    <td>614</td><td>Ingresos por intereses</td>    </tr><tr>    <td>615</td><td>Régimen de los ingresos Ingresos por obtención de premios</td>    </tr><tr>    <td>616</td><td>Sin obligaciones fiscales</td>    </tr><tr>    <td>620</td><td>Sociedades Cooperativas de Producción que optan por diferir  sus ingresos</td>    </tr><tr>    <td>621</td><td>Incorporación Fiscal</td>    </tr><tr>    <td>622</td><td>Actividades Agrícolas, Ganaderas, Silvícolas y Pesqueras</td>    </tr><tr>    <td>623</td><td>Opcional para Grupos de Sociedades</td>    </tr><tr>    <td>624</td><td>Coordinados</td>    </tr><tr>    <td>625</td><td>Régimen de las Actividades Empresariales con ingresos a través  de Plataformas Tecnológicas</td>    </tr><tr>    <td>626</td><td>Régimen Simplificado de Confianza</td>    </tr></table>",
+                  "type": "string"
+                },
+                "value": {
+                  "description": "Value of the tax type. For example, VAT number for VAT tax type, etc.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "value"
+              ],
+              "type": "object"
+            },
+            "maxItems": 10,
+            "minItems": 0,
+            "type": "array"
+          }
+        },
+        "required": [
+          "address",
+          "billingParty",
+          "billingProfileName",
+          "isBillTo",
+          "purchaseOrderNumber"
+        ],
+        "type": "object"
+      },
+      "BillingProfileErrorResponse": {
+        "description": "Contains the machine-readable error code and human-readable details.",
+        "properties": {
+          "code": {
+            "description": "The code describing the error reason.",
+            "type": "string"
+          },
+          "details": {
+            "description": "A human-readable description of the response.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "CreateBillingProfile": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BaseBillingProfile"
+          },
+          {
+            "properties": {
+              "billingParty": {
+                "description": "Choose `AGENCY` if you are an agency representing an advertiser. Choose `BRAND_OWNER` if you are advertising for your product's sales",
+                "type": "string"
+              },
+              "isBillTo": {
+                "description": "Whether the billingProfile created should be used for invoicing, taxation and other billing workflows. If the `billTo=false` is setthe `billingName` of that profile is used to determine the 'Advertiser Name' shown to consumers.To ensure accuracy of the information shown on the store, we request that you review the ‘Advertiser Name’ and ‘Payer Name’ in our ad systems and update them if required",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "billingParty",
+              "isBillTo"
+            ],
+            "type": "object"
+          }
+        ],
+        "description": "Object encapsulating information for creating a billing profile",
+        "type": "object"
+      },
+      "CreateBillingProfilesRequest": {
+        "description": "Contains a list of one or more billing profiles to be created.",
+        "properties": {
+          "billingProfiles": {
+            "items": {
+              "$ref": "#/components/schemas/CreateBillingProfile"
+            },
+            "maxItems": 100,
+            "minItems": 0,
+            "type": "array"
+          }
+        },
+        "required": [
+          "billingProfiles"
+        ],
+        "type": "object"
+      },
+      "CreateOrUpdateBillingProfilesResponse": {
+        "description": "Contains a list of one or more responses corresponding to each billing profile along with index.",
+        "properties": {
+          "billingProfiles": {
+            "description": "Segregated list of success and error responses for each billing profile in request payload.",
+            "properties": {
+              "error": {
+                "description": "List of error responses for each billing profile in request payload.",
+                "items": {
+                  "properties": {
+                    "billingProfileId": {
+                      "description": "Billing profile identifier corresponding to a billing profile in request payload.",
+                      "type": "string"
+                    },
+                    "errors": {
+                      "description": "List of errors for a particular billing profile in request payload.",
+                      "items": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      },
+                      "maxItems": 200,
+                      "minItems": 0,
+                      "type": "array"
+                    },
+                    "index": {
+                      "description": "Indicates the index of a billing profile in request payload.",
+                      "format": "int64",
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                },
+                "maxItems": 100,
+                "minItems": 0,
+                "type": "array"
+              },
+              "success": {
+                "description": "List of success responses for each billing profile in request payload.",
+                "items": {
+                  "properties": {
+                    "billingProfileId": {
+                      "description": "Billing profile identifier corresponding to a billing profile in the list.",
+                      "type": "string"
+                    },
+                    "index": {
+                      "description": "Indicates the index of billing profile in the list of request payload.",
+                      "format": "int64",
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                },
+                "maxItems": 100,
+                "minItems": 0,
+                "type": "array"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "description": "Contains the machine-readable error code and human-readable details.",
+        "properties": {
+          "errorCode": {
+            "description": "The code describing the error reason.",
+            "type": "string"
+          },
+          "errorMessage": {
+            "description": "A human-readable description of the response.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Locale": {
+        "description": "Preferred locale can be chosen among the list of valid language codes. Check the table below for supported language code. <br/><br/><table border=1><caption> **Supported Locales Table** </caption><tr>    <th>Locale code</th>    <th>Language</th></tr><tr>    <td>en_US</td>    <td>English</td></tr><tr>    <td>ja_JP</td>    <td>Japanese</td></tr><tr>    <td>ar_SA</td>    <td>Arabic</td></tr><tr>    <td>de_DE</td>    <td>German</td></tr><tr>    <td>fr_FR</td>    <td>French</td></tr><tr>    <td>it_IT</td>    <td>Italian</td></tr><tr>    <td>es_MX</td>    <td>Spanish</td></tr><tr>    <td>nl_NL</td>    <td>Dutch</td></tr><tr>    <td>sv_SE</td>    <td>Swedish</td></tr><tr>    <td>pl_PL</td>    <td>Polish</td></tr><tr>    <td>tr_TR</td>    <td>Turkish</td></tr> <tr>    <td>pt_BR</td>    <td>Portuguese</td></tr> </table>",
+        "type": "string"
+      }
+    }
+  }
+}

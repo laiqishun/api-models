@@ -1,0 +1,549 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "description": "APIs that enable integrators to manage different aspects of billing for their account like Addresses, Taxes, Payments, Invoices etc..",
+    "title": "Advertising Billing",
+    "version": "3.0"
+  },
+  "servers": [
+    {
+      "description": "Production server for NA",
+      "url": "https://advertising-api.amazon.com"
+    },
+    {
+      "description": "Production server for EU",
+      "url": "https://advertising-api-eu.amazon.com"
+    },
+    {
+      "description": "Production server for FE",
+      "url": "https://advertising-api-fe.amazon.com"
+    }
+  ],
+  "paths": {
+    "/billing/paymentAgreements": {
+      "post": {
+        "description": "Creates or updates payment agreements.\n\n**Authorized resource type**:\nGlobal Ad Account ID, Profile ID\n\n**Parameter name**:\nAmazon-Ads-AccountId\n\n**Parameter in**:\nheader\n\n**Requires one of these permissions**:\n[\"adv_billing_edit\",\"MasterAccount_Manager\",\"ManagerAccount_Dev\",\"billing_edit\"]\n\n**Authorized resource type**:\nGlobal Manager Account ID, Profile ID\n\n**Parameter name**:\nAmazon-Advertising-API-Manager-Account\n\n**Parameter in**:\nheader\n\n**Requires one of these permissions**:\n[\"adv_billing_edit\",\"MasterAccount_Manager\",\"ManagerAccount_Dev\",\"billing_edit\"]",
+        "operationId": "CreatePaymentAgreements",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AdPaymentsClientHeader"
+          },
+          {
+            "$ref": "#/components/parameters/AdPaymentsAccountIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/AdPaymentsProfileHeader"
+          },
+          {
+            "$ref": "#/components/parameters/AdPaymentsManagerAccountIdHeader"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdPaymentsCreatePaymentAgreementsInput"
+              }
+            }
+          },
+          "description": "This API creates or updates payment agreements.",
+          "required": true
+        },
+        "responses": {
+          "207": {
+            "content": {
+              "application/vnd.paymentagreements.v1+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdPaymentsCreatePaymentAgreementsOutput"
+                }
+              }
+            },
+            "description": "Successful response of the operation."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdPaymentsError"
+                }
+              }
+            },
+            "description": "The operation failed due to invalid client input."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdPaymentsError"
+                }
+              }
+            },
+            "description": "The operation failed due to reaching the rate limit."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdPaymentsError"
+                }
+              }
+            },
+            "description": "Internal Server Error. Something went wrong on the server. Retry later and report an error if unresolved."
+          }
+        },
+        "tags": [
+          "Create Payment Agreement"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdPaymentsBulkCreationResult": {
+        "properties": {
+          "id": {
+            "description": "The identifier of the resource that this result is referencing.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "index": {
+            "description": "The index of the item in the input list.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "reason": {
+            "description": "A human readable reason giving more details regarding this result.",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "index"
+        ],
+        "type": "object"
+      },
+      "AdPaymentsCountryCode": {
+        "description": "Enum defining country codes.",
+        "enum": [
+          "AE",
+          "AU",
+          "BE",
+          "BR",
+          "CA",
+          "CL",
+          "CO",
+          "DE",
+          "EG",
+          "ES",
+          "FR",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NG",
+          "NL",
+          "PL",
+          "SA",
+          "SE",
+          "SG",
+          "TR",
+          "UK",
+          "US",
+          "ZA"
+        ],
+        "type": "string"
+      },
+      "AdPaymentsCreatePaymentAgreementsInput": {
+        "description": "Represents the input of the create payment agreement API.",
+        "properties": {
+          "paymentAgreements": {
+            "$ref": "#/components/schemas/AdPaymentsPaymentAgreementList"
+          }
+        },
+        "required": [
+          "paymentAgreements"
+        ],
+        "type": "object"
+      },
+      "AdPaymentsCreatePaymentAgreementsOutput": {
+        "description": "Represent the output of the create payment agreement API.",
+        "properties": {
+          "error": {
+            "items": {
+              "$ref": "#/components/schemas/AdPaymentsBulkCreationResult"
+            },
+            "type": "array"
+          },
+          "success": {
+            "items": {
+              "$ref": "#/components/schemas/AdPaymentsBulkCreationResult"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "error",
+          "success"
+        ],
+        "type": "object"
+      },
+      "AdPaymentsCurrencyAmount": {
+        "properties": {
+          "amount": {
+            "description": "A monetary amount.",
+            "minLength": 1,
+            "type": "number"
+          },
+          "currencyCode": {
+            "$ref": "#/components/schemas/AdPaymentsCurrencyCode"
+          }
+        },
+        "required": [
+          "amount",
+          "currencyCode"
+        ],
+        "type": "object"
+      },
+      "AdPaymentsCurrencyCode": {
+        "description": "Enum defining different currency codes.",
+        "enum": [
+          "AED",
+          "AUD",
+          "BGN",
+          "BRL",
+          "CAD",
+          "CHF",
+          "CLP",
+          "CNY",
+          "COP",
+          "CZK",
+          "DKK",
+          "EGP",
+          "EUR",
+          "GBP",
+          "HKD",
+          "HUF",
+          "ILS",
+          "INR",
+          "JPY",
+          "KRW",
+          "MXN",
+          "NGN",
+          "NZD",
+          "PLN",
+          "RON",
+          "SAR",
+          "SEK",
+          "SGD",
+          "TRY",
+          "TWD",
+          "USD",
+          "VND",
+          "ZAR"
+        ],
+        "type": "string"
+      },
+      "AdPaymentsEntityMarketplace": {
+        "description": "Represents an advertiser and marketplace combination.",
+        "properties": {
+          "countryCode": {
+            "$ref": "#/components/schemas/AdPaymentsCountryCode"
+          },
+          "entityId": {
+            "description": "The identifier of the entity.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "entityType": {
+            "$ref": "#/components/schemas/AdPaymentsEntityType"
+          }
+        },
+        "required": [
+          "entityId",
+          "entityType"
+        ],
+        "type": "object"
+      },
+      "AdPaymentsEntityMarketplaceList": {
+        "description": "A list of uniquely identifiable advertising entities.",
+        "items": {
+          "$ref": "#/components/schemas/AdPaymentsEntityMarketplace"
+        },
+        "maxItems": 100,
+        "minItems": 0,
+        "type": "array"
+      },
+      "AdPaymentsEntityType": {
+        "description": "Enum defining different advertiser types.",
+        "enum": [
+          "AGENCY",
+          "DSP_ADVERTISING_ACCOUNT",
+          "GLOBAL_ACCOUNT",
+          "MANAGER_ACCOUNT",
+          "SELLER",
+          "VENDOR"
+        ],
+        "type": "string"
+      },
+      "AdPaymentsError": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "details"
+        ],
+        "type": "object"
+      },
+      "AdPaymentsExpiryDetails": {
+        "description": "Indicates the month a payment method will expire.",
+        "properties": {
+          "month": {
+            "description": "The month the payment method will expire.",
+            "type": "integer"
+          },
+          "year": {
+            "description": "The year the payment method will expire.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "month",
+          "year"
+        ],
+        "type": "object"
+      },
+      "AdPaymentsForeignExchange": {
+        "description": "Foreign exchange information on credit card.",
+        "properties": {
+          "currencyConversionConsentStatus": {
+            "$ref": "#/components/schemas/CurrencyConversionConsentStatus"
+          },
+          "feePercentage": {
+            "description": "Percentage fee amazon is taking in transaction.",
+            "type": "number"
+          },
+          "rate": {
+            "description": "Rate used for currency conversion.",
+            "type": "number"
+          },
+          "targetCurrencyCode": {
+            "description": "Currency the customer is paying in (credit card currency).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AdPaymentsPaymentAgreement": {
+        "description": "Represents an agreement between two parties indicating what profile to use during payment execution.",
+        "properties": {
+          "paymentAgreementId": {
+            "description": "The ID associated to this payment agreement.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "paymentProfile": {
+            "$ref": "#/components/schemas/AdPaymentsPaymentProfile"
+          },
+          "target": {
+            "$ref": "#/components/schemas/AdPaymentsTarget"
+          }
+        },
+        "required": [
+          "paymentProfile",
+          "target"
+        ],
+        "type": "object"
+      },
+      "AdPaymentsPaymentAgreementList": {
+        "items": {
+          "$ref": "#/components/schemas/AdPaymentsPaymentAgreement"
+        },
+        "maxItems": 100,
+        "minItems": 0,
+        "type": "array"
+      },
+      "AdPaymentsPaymentAgreementType": {
+        "description": "Enum defining different Payment Agreement types.",
+        "enum": [
+          "AUTO_PAY",
+          "PAY_NOW"
+        ],
+        "type": "string"
+      },
+      "AdPaymentsPaymentMethod": {
+        "description": "Represents a payment method.",
+        "properties": {
+          "brand": {
+            "description": "The processor used to execute payments on the card, such as Visa, MasterCard, etc. Only valued for credit card payment methods.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "countryCode": {
+            "$ref": "#/components/schemas/AdPaymentsCountryCode"
+          },
+          "expiryDetails": {
+            "$ref": "#/components/schemas/AdPaymentsExpiryDetails"
+          },
+          "foreignExchange": {
+            "$ref": "#/components/schemas/AdPaymentsForeignExchange"
+          },
+          "instrumentId": {
+            "description": "Identifies a credit card or direct debit payment method.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "priority": {
+            "description": "A numerical priority assigned to each payment method within a given profile, dictating the sequential order in which these payment methods are utilized during payment execution. Lower numerical values indicate higher priority, with the option possessing the lowest value being selected first.",
+            "type": "integer"
+          },
+          "sellerAccountId": {
+            "description": "The seller account ID associated to this payment method, only valued for seller payable payment methods.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "tail": {
+            "description": "The last four digits of a credit card or bank account number.",
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/AdPaymentsPaymentMethodType"
+          },
+          "vendorCode": {
+            "description": "The vendor code associated to this payment method, only valued for deduct from payment payment methods.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "vendorCodeBalance": {
+            "$ref": "#/components/schemas/AdPaymentsCurrencyAmount"
+          },
+          "vendorCodeName": {
+            "description": "The name of the vendor code this payment method represents.",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "priority",
+          "type"
+        ],
+        "type": "object"
+      },
+      "AdPaymentsPaymentMethodList": {
+        "items": {
+          "$ref": "#/components/schemas/AdPaymentsPaymentMethod"
+        },
+        "maxItems": 100,
+        "minItems": 1,
+        "type": "array"
+      },
+      "AdPaymentsPaymentMethodType": {
+        "description": "Enum defining different PaymentMethod.",
+        "enum": [
+          "CREDIT_CARD",
+          "DEDUCT_FOR_PAYMENT",
+          "DIRECT_DEBIT",
+          "PAY_BY_INVOICE",
+          "SELLER_PAYABLE"
+        ],
+        "type": "string"
+      },
+      "AdPaymentsPaymentProfile": {
+        "description": "Represents a list of payment methods and the scope of advertisers able to access them.",
+        "properties": {
+          "defaultFor": {
+            "$ref": "#/components/schemas/AdPaymentsEntityMarketplaceList"
+          },
+          "eligibleEntities": {
+            "$ref": "#/components/schemas/AdPaymentsEntityMarketplaceList"
+          },
+          "paymentMethods": {
+            "$ref": "#/components/schemas/AdPaymentsPaymentMethodList"
+          },
+          "paymentProfileId": {
+            "description": "The ID associated to this payment profile.",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AdPaymentsTarget": {
+        "properties": {
+          "agreementType": {
+            "$ref": "#/components/schemas/AdPaymentsPaymentAgreementType"
+          },
+          "countryCode": {
+            "$ref": "#/components/schemas/AdPaymentsCountryCode"
+          },
+          "entityId": {
+            "description": "The ID associated to the entity in this target.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "entityType": {
+            "$ref": "#/components/schemas/AdPaymentsEntityType"
+          }
+        },
+        "required": [
+          "agreementType",
+          "countryCode"
+        ],
+        "type": "object"
+      },
+      "CurrencyConversionConsentStatus": {
+        "description": "Enum defining different ConsentStatus for Currency conversion.",
+        "enum": [
+          "NOT_SELECTED",
+          "OPTED_IN",
+          "OPTED_OUT"
+        ],
+        "type": "string"
+      }
+    },
+    "parameters": {
+      "AdPaymentsAccountIdHeader": {
+        "description": "The header used to pass global account associated with the advertiser account. Use `GET` method on the Global Ads Account resource to list the global ads account associated with the access token passed in the HTTP Authorization header and choose `AdvertisingAccountIdentifier` id from the response to pass it as input.",
+        "in": "header",
+        "name": "Amazon-Ads-AccountId",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "AdPaymentsClientHeader": {
+        "description": "The identifier of a client associated with a \"Login with Amazon\" account.",
+        "in": "header",
+        "name": "Amazon-Advertising-API-ClientId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "AdPaymentsManagerAccountIdHeader": {
+        "description": "The header used to pass the ID of a manager account.  Use `GET` method on the Manager Accounts resource to list the manager accounts associated with the access token passed in the HTTP Authorization header and choose `managerAccountId` from the response to pass it as input.",
+        "in": "header",
+        "name": "Amazon-Advertising-API-Manager-Account",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "AdPaymentsProfileHeader": {
+        "description": "The identifier of a profile associated with the advertiser account. Use `GET` method on Profiles resource to list profiles associated with the access token passed in the HTTP Authorization header and choose profile id `profileId` from the response to pass it as input.",
+        "in": "header",
+        "name": "Amazon-Advertising-API-Scope",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

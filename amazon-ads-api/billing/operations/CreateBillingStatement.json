@@ -1,0 +1,277 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "description": "APIs that enable integrators to manage different aspects of billing for their account like Addresses, Taxes, Payments, Invoices etc..",
+    "title": "Advertising Billing",
+    "version": "3.0"
+  },
+  "servers": [
+    {
+      "description": "Production server for NA",
+      "url": "https://advertising-api.amazon.com"
+    },
+    {
+      "description": "Production server for EU",
+      "url": "https://advertising-api-eu.amazon.com"
+    },
+    {
+      "description": "Production server for FE",
+      "url": "https://advertising-api-fe.amazon.com"
+    }
+  ],
+  "paths": {
+    "/billingStatements": {
+      "post": {
+        "description": "Request to create billing statement for advertiser advertising in Sponsored Products/Brands/Display segment.\n\n**Authorized resource type**:\nGlobal Ad Account ID, Profile ID\n\n**Parameter name**:\nAmazon-Ads-AccountId\n\n**Parameter in**:\nheader\n\n**Requires one of these permissions**:\n[\"nemo_transactions_view\",\"nemo_transactions_edit\",\"ManagerAccount_Dev\",\"MasterAccount_Viewer\",\"MasterAccount_Manager\",\"billing_edit\",\"billing_view\"]\n\n**Authorized resource type**:\nGlobal Manager Account ID, Profile ID\n\n**Parameter name**:\nAmazon-Advertising-API-Manager-Account\n\n**Parameter in**:\nheader\n\n**Requires one of these permissions**:\n[\"nemo_transactions_view\",\"nemo_transactions_edit\",\"ManagerAccount_Dev\",\"MasterAccount_Viewer\",\"MasterAccount_Manager\",\"billing_edit\",\"billing_view\"]\n\n**Authorized resource type**:\nDSP Rodeo Entity ID, DSP Advertiser Account ID\n\n**Parameter name**:\nAmazon-Ads-AccountId\n\n**Parameter in**:\nheader\n\n**Requires one of these permissions**:\n[]",
+        "operationId": "CreateBillingStatement",
+        "parameters": [
+          {
+            "description": "The identifier of a client associated with a \"Login with Amazon\" account.",
+            "in": "header",
+            "name": "Amazon-Advertising-API-ClientId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The identifier of a profile associated with the advertiser account. Use `GET` method on Profiles resource to list profiles associated with the access token passed in the HTTP Authorization header and choose profile id `profileId` from the response to pass it as input.",
+            "in": "header",
+            "name": "Amazon-Advertising-API-Scope",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The identifier of a profile associated with the advertiser account. Used for authentication of Global Account.",
+            "in": "header",
+            "name": "Amazon-Ads-AccountId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The identifier of a manager account.",
+            "in": "header",
+            "name": "Amazon-Advertising-API-Manager-Account",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/vnd.createbillingstatementsrequest.v1+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBillingStatementRequest"
+              }
+            }
+          },
+          "description": "The request body accepts filters required for generation of the billing statement report.",
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/vnd.createbillingstatementsrequest.v1+json": {
+                "example": {
+                  "billingStatementRequestId": "dummy_billing_statement_request_id",
+                  "details": "Billing statement creation request accepted"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/CreateBillingStatementResponse"
+                }
+              }
+            },
+            "description": "Billing statement creation request accepted and request identifier is generated."
+          },
+          "400": {
+            "content": {
+              "application/vnd.createbillingstatementsrequest.v1+json": {
+                "example": {
+                  "billingStatementRequestId": "billing_statement_request_id",
+                  "code": "INVALID_ARGUMENT",
+                  "details": "startDate must be in yyyyMMdd format"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BillingStatementErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request, caused due to invalid argument passed in the request."
+          },
+          "401": {
+            "content": {
+              "application/vnd.createbillingstatementsrequest.v1+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingStatementErrorResponse"
+                }
+              }
+            },
+            "description": "**Unauthorized** - The request failed because the user is not authenticated or is not allowed to invoke the operation."
+          },
+          "403": {
+            "content": {
+              "application/vnd.createbillingstatementsrequest.v1+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingStatementErrorResponse"
+                }
+              }
+            },
+            "description": "**Forbidden** - The request failed because the caller is not authorized to the requested account."
+          },
+          "404": {
+            "content": {
+              "application/vnd.createbillingstatementsrequest.v1+json": {
+                "example": {
+                  "billingStatementRequestId": "billing_statement_request_id",
+                  "code": "ACCOUNT_NOT_FOUND",
+                  "details": "Valid account does not exist for the given account Id"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BillingStatementErrorResponse"
+                }
+              }
+            },
+            "description": "Account doesn't exists for which billing statement is requested."
+          },
+          "500": {
+            "content": {
+              "application/vnd.createbillingstatementsrequest.v1+json": {
+                "example": {
+                  "billingStatementRequestId": "billing_statement_request_id",
+                  "code": "INTERNAL_SERVER_ERROR",
+                  "details": "Internal failure. Please retry after sometime"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BillingStatementErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error, caused due to some internal error."
+          }
+        },
+        "summary": "API to request billing statement generation for an Advertising account.",
+        "tags": [
+          "Billing Statements"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BillingStatementErrorResponse": {
+        "properties": {
+          "billingStatementRequestId": {
+            "description": "Billing statement request identifier.",
+            "type": "string"
+          },
+          "code": {
+            "description": "The code describing the error reason.",
+            "type": "string"
+          },
+          "details": {
+            "description": "A human-readable description of the response.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "CountryCode": {
+        "enum": [
+          "AE",
+          "AU",
+          "BE",
+          "BR",
+          "CA",
+          "CL",
+          "CO",
+          "DE",
+          "EG",
+          "ES",
+          "FR",
+          "IE",
+          "IN",
+          "IT",
+          "JP",
+          "MX",
+          "NG",
+          "NL",
+          "PL",
+          "SA",
+          "SE",
+          "SG",
+          "TR",
+          "UK",
+          "US",
+          "ZA"
+        ],
+        "type": "string"
+      },
+      "CreateBillingStatementRequest": {
+        "properties": {
+          "countryCodes": {
+            "description": "List of countries for which billing statements are to be fetched. If no country codes are passed in the request, the statement will be generated for all the advertising countries by default.",
+            "items": {
+              "$ref": "#/components/schemas/CountryCode",
+              "type": "string"
+            },
+            "maxItems": 30,
+            "minItems": 0,
+            "type": "array"
+          },
+          "endDate": {
+            "description": "End date of the invoice summary period for a report in the format YYYY-MM-DD.",
+            "example": "2022-09-10",
+            "format": "date",
+            "pattern": "/([0-9]{4})-(?:[0-9]{2})-([0-9]{2})/",
+            "type": "string"
+          },
+          "format": {
+            "default": "CSV",
+            "description": "Format of the file, such as, for billing statements, etc.",
+            "enum": [
+              "CSV"
+            ],
+            "type": "string",
+            "x-amazon-advertising-package": "AdvertisingBillingApiService"
+          },
+          "locale": {
+            "description": "Preferred locale can be chosen among the list of valid language codes. Check the table below for supported language code. <br/><br/><table border=1><caption> **Supported Locales Table** </caption><tr>    <th>Locale code</th>    <th>Language</th></tr><tr>    <td>en_US</td>    <td>English</td></tr><tr>    <td>ja_JP</td>    <td>Japanese</td></tr><tr>    <td>ar_SA</td>    <td>Arabic</td></tr><tr>    <td>de_DE</td>    <td>German</td></tr><tr>    <td>fr_FR</td>    <td>French</td></tr><tr>    <td>it_IT</td>    <td>Italian</td></tr><tr>    <td>es_MX</td>    <td>Spanish</td></tr><tr>    <td>nl_NL</td>    <td>Dutch</td></tr><tr>    <td>sv_SE</td>    <td>Swedish</td></tr><tr>    <td>pl_PL</td>    <td>Polish</td></tr><tr>    <td>tr_TR</td>    <td>Turkish</td></tr> <tr>    <td>pt_BR</td>    <td>Portuguese</td></tr> </table>",
+            "type": "string",
+            "x-amazon-advertising-package": "AdvertisingBillingApiService"
+          },
+          "startDate": {
+            "description": "Start date of the invoice summary period for a report in the format YYYY-MM-DD.",
+            "example": "2022-09-10",
+            "format": "date",
+            "pattern": "/([0-9]{4})-(?:[0-9]{2})-([0-9]{2})/",
+            "type": "string"
+          }
+        },
+        "required": [
+          "endDate",
+          "locale",
+          "startDate"
+        ],
+        "type": "object"
+      },
+      "CreateBillingStatementResponse": {
+        "properties": {
+          "billingStatementRequestId": {
+            "description": "Billing statement request identifier.",
+            "type": "string"
+          },
+          "details": {
+            "description": "A human-readable description of the response.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "description": "APIs that enable integrators to manage different aspects of billing for their account like Addresses, Taxes, Payments, Invoices etc..",
+    "title": "Advertising Billing",
+    "version": "3.0"
+  },
+  "servers": [
+    {
+      "description": "Production server for NA",
+      "url": "https://advertising-api.amazon.com"
+    },
+    {
+      "description": "Production server for EU",
+      "url": "https://advertising-api-eu.amazon.com"
+    },
+    {
+      "description": "Production server for FE",
+      "url": "https://advertising-api-fe.amazon.com"
+    }
+  ],
+  "paths": {
+    "/billingStatements/{billingStatementRequestId}": {
+      "get": {
+        "description": "API to fetch the latest status of Billing Statements creation request and billing statement download link if available.\n\n**Authorized resource type**:\nGlobal Ad Account ID, Profile ID\n\n**Parameter name**:\nAmazon-Ads-AccountId\n\n**Parameter in**:\nheader\n\n**Requires one of these permissions**:\n[\"nemo_transactions_view\",\"nemo_transactions_edit\",\"ManagerAccount_Dev\",\"MasterAccount_Viewer\",\"MasterAccount_Manager\",\"billing_edit\",\"billing_view\"]\n\n**Authorized resource type**:\nGlobal Manager Account ID, Profile ID\n\n**Parameter name**:\nAmazon-Advertising-API-Manager-Account\n\n**Parameter in**:\nheader\n\n**Requires one of these permissions**:\n[\"nemo_transactions_view\",\"nemo_transactions_edit\",\"ManagerAccount_Dev\",\"MasterAccount_Viewer\",\"MasterAccount_Manager\",\"billing_edit\",\"billing_view\"]\n\n**Authorized resource type**:\nDSP Rodeo Entity ID, DSP Advertiser Account ID\n\n**Parameter name**:\nAmazon-Ads-AccountId\n\n**Parameter in**:\nheader\n\n**Requires one of these permissions**:\n[]",
+        "operationId": "GetBillingStatement",
+        "parameters": [
+          {
+            "description": "The identifier of a client associated with a \"Login with Amazon\" account.",
+            "in": "header",
+            "name": "Amazon-Advertising-API-ClientId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The identifier of a profile associated with the advertiser account. Use `GET` method on Profiles resource to list profiles associated with the access token passed in the HTTP Authorization header and choose profile id `profileId` from the response to pass it as input.",
+            "in": "header",
+            "name": "Amazon-Advertising-API-Scope",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The identifier of a profile associated with the advertiser account.",
+            "in": "header",
+            "name": "Amazon-Ads-AccountId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Billing Statement Request Id.",
+            "in": "path",
+            "name": "billingStatementRequestId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The identifier of a manager account.",
+            "in": "header",
+            "name": "Amazon-Advertising-API-Manager-Account",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/vnd.createbillingstatementsrequest.v1+json": {
+                "example": {
+                  "details": "Billing Statement request generated successfully.",
+                  "reportStatus": "SUCCESS",
+                  "s3DownloadLink": "dummy_s3_preSigned_url"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/GetBillingStatementResponse"
+                }
+              }
+            },
+            "description": "Successful Operation."
+          },
+          "401": {
+            "content": {
+              "application/vnd.createbillingstatementsrequest.v1+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingStatementErrorResponse"
+                }
+              }
+            },
+            "description": "**Unauthorized** - The request failed because the user is not authenticated or is not allowed to invoke the operation."
+          },
+          "403": {
+            "content": {
+              "application/vnd.createbillingstatementsrequest.v1+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingStatementErrorResponse"
+                }
+              }
+            },
+            "description": "**Forbidden** - The request failed because the caller is not authorized to the requested account."
+          },
+          "404": {
+            "content": {
+              "application/vnd.createbillingstatementsrequest.v1+json": {
+                "example": {
+                  "billingStatementRequestId": "billing_statement_request_id",
+                  "code": "NOT_FOUND",
+                  "details": "No billing statement request found with given billingStatementRequestId"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BillingStatementErrorResponse"
+                }
+              }
+            },
+            "description": "Billing Statement not found for the given billingStatementRequestId."
+          }
+        },
+        "summary": "API to fetch the latest status of Billing Statements creation request and billing statement download link if available.",
+        "tags": [
+          "Billing Statements"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BillingStatementErrorResponse": {
+        "properties": {
+          "billingStatementRequestId": {
+            "description": "Billing statement request identifier.",
+            "type": "string"
+          },
+          "code": {
+            "description": "The code describing the error reason.",
+            "type": "string"
+          },
+          "details": {
+            "description": "A human-readable description of the response.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "GetBillingStatementResponse": {
+        "properties": {
+          "details": {
+            "description": "The human-readable description of the response.",
+            "type": "string"
+          },
+          "reportStatus": {
+            "description": "The request status of the billing statement.",
+            "enum": [
+              "FAILED",
+              "IN_PROGRESS",
+              "SUCCESS"
+            ],
+            "type": "string"
+          },
+          "s3DownloadLink": {
+            "description": "Download link of the billing statement file. Only when reportStatus is SUCCESS.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  }
+}
