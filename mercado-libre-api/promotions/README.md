@@ -1,0 +1,42 @@
+---
+title: 美客多 促销 API
+description: "美客多 促销 operation 文档。"
+---
+
+# API List
+
+- [Manage promotions · 删除 /marketplace/seller-promotions/items/massive/{item_id}](operations/delete-marketplace-seller-promotions-items-massive-item-id.json) (DELETE /marketplace/seller-promotions/items/massive/{item_id})
+- [删除商品](operations/delete-marketplace-seller-promotions-items-item-id.json) (DELETE /marketplace/seller-promotions/items/{item_id})
+- [查询商品促销](operations/get-marketplace-seller-promotions-items-item-id.json) (GET /marketplace/seller-promotions/items/{item_id})
+- [为商品提供折扣](operations/post-marketplace-seller-promotions-items-item-id.json) (POST /marketplace/seller-promotions/items/{item_id})
+- [编辑活动中的 Deal](operations/put-marketplace-seller-promotions-items-item-id.json) (PUT /marketplace/seller-promotions/items/{item_id})
+- [按候选与卖家 ID 查询促销候选](operations/get-marketplace-seller-promotions-promotions-candidate-candidate-id-user-id.json) (GET /marketplace/seller-promotions/promotions/candidate/{candidate_id}/{user_id})
+- [按候选 ID 查询促销候选](operations/get-marketplace-seller-promotions-promotions-candidates-candidate-id.json) (GET /marketplace/seller-promotions/promotions/candidates/{candidate_id})
+- [查看优惠](operations/get-marketplace-seller-promotions-promotions-offer-offer-id-user-id.json) (GET /marketplace/seller-promotions/promotions/offer/{offer_id}/{user_id})
+- [获取平台促销活动详情](operations/get-marketplace-seller-promotions-promotions-promotion-id.json) (GET /marketplace/seller-promotions/promotions/{promotion_id})
+- [查询平台促销活动商品](operations/get-marketplace-seller-promotions-promotions-promotion-id-items.json) (GET /marketplace/seller-promotions/promotions/{promotion_id}/items)
+- [删除活动](operations/delete-marketplace-seller-promotions-seller-campaign-promotion-id.json) (DELETE /marketplace/seller-promotions/seller-campaign/{promotion_id})
+- [更新活动](operations/put-marketplace-seller-promotions-seller-campaign-promotion-id.json) (PUT /marketplace/seller-promotions/seller-campaign/{promotion_id})
+- [创建活动](operations/post-marketplace-seller-promotions-seller-campaign-user-id.json) (POST /marketplace/seller-promotions/seller-campaign/{user_id})
+- [查询卖家促销](operations/get-marketplace-seller-promotions-users-user-id.json) (GET /marketplace/seller-promotions/users/{user_id})
+- [Manage promotions · 查询 /marketplace/seller-promotions/users/{user_id}/pricing-model](operations/get-marketplace-seller-promotions-users-user-id-pricing-model.json) (GET /marketplace/seller-promotions/users/{user_id}/pricing-model)
+- [查询促销活动商品](operations/get-seller-promotions-promotion-id-items.json) (GET /seller-promotions/{promotion_id}/items)
+- [查询卖家可参与的促销](operations/get-seller-promotions-users-user-id.json) (GET /seller-promotions/users/{user_id})
+- [查询商品可参与的促销](operations/get-seller-promotions-items-item-id.json) (GET /seller-promotions/items/{item_id})
+- [查询促销活动商品](operations/get-seller-promotions-promotions-promotion-id-items.json) (GET /seller-promotions/promotions/{promotion_id}/items)
+- [将商品加入促销](operations/post-seller-promotions-items-item-id.json) (POST /seller-promotions/items/{item_id})
+- [从促销中移除商品](operations/delete-seller-promotions-items-item-id.json) (DELETE /seller-promotions/items/{item_id})
+- [查询促销候选资格](operations/get-seller-promotions-candidates-candidate-id.json) (GET /seller-promotions/candidates/{candidate_id})
+- [提交促销排除商品](operations/post-seller-promotions-exclusion-list-item.json) (POST /seller-promotions/exclusion-list/item)
+- [查询卖家促销排除清单](operations/get-seller-promotions-exclusion-list-seller.json) (GET /seller-promotions/exclusion-list/seller)
+- [提交卖家促销排除清单](operations/post-seller-promotions-exclusion-list-seller.json) (POST /seller-promotions/exclusion-list/seller)
+- [查询商品促销排除状态](operations/get-seller-promotions-exclusion-list-seller-item-id.json) (GET /seller-promotions/exclusion-list/seller/{item_id})
+- [更新商品促销设置](operations/put-seller-promotions-items-item-id.json) (PUT /seller-promotions/items/{item_id})
+- [查询商品促销报价](operations/get-seller-promotions-offers-offers-id.json) (GET /seller-promotions/offers/{offers_id})
+- [提交卖家促销活动](operations/post-seller-promotions-promotions.json) (POST /seller-promotions/promotions)
+- [删除卖家促销活动](operations/delete-seller-promotions-promotions-promotion-id.json) (DELETE /seller-promotions/promotions/{promotion_id})
+- [查询卖家促销活动详情](operations/get-seller-promotions-promotions-promotion-id.json) (GET /seller-promotions/promotions/{promotion_id})
+- [更新卖家促销活动](operations/put-seller-promotions-promotions-promotion-id.json) (PUT /seller-promotions/promotions/{promotion_id})
+- [查询分期付款活动](operations/get-special-installments-campaigns.json) (GET /special_installments/campaigns)
+- [提交类目分期活动资格](operations/post-special-installments-campaign-tag-id-categories-category-id-enabled.json) (POST /special_installments/{campaign_tag_id}/categories/{category_id}/enabled)
+- [查询卖家分期活动资格](operations/get-special-installments-campaign-tag-id-sellers-seller-id.json) (GET /special_installments/{campaign_tag_id}/sellers/{seller_id})

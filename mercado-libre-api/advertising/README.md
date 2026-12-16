@@ -1,0 +1,43 @@
+---
+title: 美客多 广告 API
+description: "美客多 广告 operation 文档。"
+---
+
+# API List
+
+- [查询广告主](operations/get-advertising-advertisers.json) (GET /advertising/advertisers)
+- [查询展示广告系列](operations/get-advertising-advertisers-advertiser-id-display-campaigns.json) (GET /advertising/advertisers/{advertiser_id}/display/campaigns)
+- [查询展示广告投放项](operations/get-advertising-advertisers-advertiser-id-display-campaigns-campaign-id-line-items.json) (GET /advertising/advertisers/{advertiser_id}/display/campaigns/{campaign_id}/line_items)
+- [查询展示广告素材](operations/get-advertising-advertisers-advertiser-id-display-campaigns-campaign-id-line-items-line-item-id-creatives.json) (GET /advertising/advertisers/{advertiser_id}/display/campaigns/{campaign_id}/line_items/{line_item_id}/creatives)
+- [活动指标](operations/get-advertising-advertisers-advertiser-id-display-campaigns-campaign-id-metrics.json) (GET /advertising/advertisers/{advertiser_id}/display/campaigns/{campaign_id}/metrics)
+- [查询展示广告指标](operations/get-advertising-advertisers-advertiser-id-display-metrics.json) (GET /advertising/advertisers/{advertiser_id}/display/metrics)
+- [创建广告系列](operations/post-marketplace-advertising-advertiser-site-id-advertisers-advertiser-id-product-ads-campaigns.json) (POST /marketplace/advertising/{advertiser_site_id}/advertisers/{advertiser_id}/product_ads/campaigns)
+- [搜索广告系列](operations/get-marketplace-advertising-advertiser-site-id-advertisers-advertiser-id-product-ads-campaigns-search.json) (GET /marketplace/advertising/{advertiser_site_id}/advertisers/{advertiser_id}/product_ads/campaigns/search)
+- [获取商品广告系列详情](operations/get-marketplace-advertising-advertiser-site-id-product-ads-campaigns-campaign-id.json) (GET /marketplace/advertising/{advertiser_site_id}/product_ads/campaigns/{campaign_id})
+- [修改广告系列](operations/put-marketplace-advertising-advertiser-site-id-product-ads-campaigns-campaign-id.json) (PUT /marketplace/advertising/{advertiser_site_id}/product_ads/campaigns/{campaign_id})
+- [批量更新商品广告组](operations/put-marketplace-advertising-site-advertisers-adv-product-ads-ad-groups.json) (PUT /marketplace/advertising/{site}/advertisers/{adv}/product_ads/ad_groups)
+- [搜索商品广告组](operations/get-marketplace-advertising-site-advertisers-adv-product-ads-ad-groups-search.json) (GET /marketplace/advertising/{site}/advertisers/{adv}/product_ads/ad_groups/search)
+- [搜索广告组模式的商品广告](operations/get-marketplace-advertising-site-advertisers-adv-product-ads-ads-search.json) (GET /marketplace/advertising/{site}/advertisers/{adv}/product_ads/ads/search)
+- [获取商品广告组详情](operations/get-marketplace-advertising-site-product-ads-ad-groups-ad-group-id.json) (GET /marketplace/advertising/{site}/product_ads/ad_groups/{ad_group_id})
+- [更新指定商品广告组](operations/put-marketplace-advertising-site-product-ads-ad-groups-ad-group-id.json) (PUT /marketplace/advertising/{site}/product_ads/ad_groups/{ad_group_id})
+- [查询广告组中的商品广告](operations/get-marketplace-advertising-site-product-ads-ad-groups-ad-group-id-ads.json) (GET /marketplace/advertising/{site}/product_ads/ad_groups/{ad_group_id}/ads)
+- [批量删除商品广告组](operations/delete-marketplace-advertising-site-product-ads-campaigns-campaign-id-ad-groups.json) (DELETE /marketplace/advertising/{site}/product_ads/campaigns/{campaign_id}/ad_groups)
+- [查询商品广告组指标](operations/get-marketplace-advertising-site-product-ads-campaigns-campaign-id-ad-groups-metrics.json) (GET /marketplace/advertising/{site}/product_ads/campaigns/{campaign_id}/ad_groups/metrics)
+- [删除指定商品广告组](operations/delete-marketplace-advertising-site-product-ads-campaigns-campaign-id-ad-groups-ad-group-id.json) (DELETE /marketplace/advertising/{site}/product_ads/campaigns/{campaign_id}/ad_groups/{ad_group_id})
+- [搜索本土商品广告系列](operations/get-advertising-advertiser-site-id-advertisers-advertiser-id-product-ads-campaigns-search.json) (GET /advertising/{advertiser_site_id}/advertisers/{advertiser_id}/product_ads/campaigns/search)
+- [搜索本土商品广告组](operations/get-advertising-advertiser-site-id-advertisers-advertiser-id-product-ads-ad-groups-search.json) (GET /advertising/{advertiser_site_id}/advertisers/{advertiser_id}/product_ads/ad_groups/search)
+- [搜索本土商品广告](operations/get-advertising-advertiser-site-id-advertisers-advertiser-id-product-ads-ads-search.json) (GET /advertising/{advertiser_site_id}/advertisers/{advertiser_id}/product_ads/ads/search)
+- [查询本土商品广告组](operations/get-advertising-advertiser-site-id-product-ads-ad-groups-ad-group-id.json) (GET /advertising/{advertiser_site_id}/product_ads/ad_groups/{ad_group_id})
+- [查询本土商品广告系列](operations/get-advertising-advertiser-site-id-product-ads-campaigns-campaign-id.json) (GET /advertising/{advertiser_site_id}/product_ads/campaigns/{campaign_id})
+- [查询广告抵扣优惠](operations/get-advertising-advertisers-bonifications.json) (GET /advertising/advertisers/bonifications)
+- [查询品牌广告系列](operations/get-advertising-advertisers-advertiser-id-brand-ads-campaigns.json) (GET /advertising/advertisers/{advertiser_id}/brand_ads/campaigns)
+- [查询品牌广告总体表现](operations/get-advertising-advertisers-advertiser-id-brand-ads-campaigns-full-summary.json) (GET /advertising/advertisers/{advertiser_id}/brand_ads/campaigns/full_summary)
+- [查询品牌广告系列指标](operations/get-advertising-advertisers-advertiser-id-brand-ads-campaigns-metrics.json) (GET /advertising/advertisers/{advertiser_id}/brand_ads/campaigns/metrics)
+- [查询品牌广告系列详情](operations/get-advertising-advertisers-advertiser-id-brand-ads-campaigns-campaign-id.json) (GET /advertising/advertisers/{advertiser_id}/brand_ads/campaigns/{campaign_id})
+- [查询品牌广告推广商品](operations/get-advertising-advertisers-advertiser-id-brand-ads-campaigns-campaign-id-items.json) (GET /advertising/advertisers/{advertiser_id}/brand_ads/campaigns/{campaign_id}/items)
+- [查询品牌广告关键词](operations/get-advertising-advertisers-advertiser-id-brand-ads-campaigns-campaign-id-keywords.json) (GET /advertising/advertisers/{advertiser_id}/brand_ads/campaigns/{campaign_id}/keywords)
+- [查询品牌广告关键词指标](operations/get-advertising-advertisers-advertiser-id-brand-ads-campaigns-campaign-id-keywords-metrics.json) (GET /advertising/advertisers/{advertiser_id}/brand_ads/campaigns/{campaign_id}/keywords/metrics)
+- [查询指定品牌广告系列指标](operations/get-advertising-advertisers-advertiser-id-brand-ads-campaigns-campaign-id-metrics.json) (GET /advertising/advertisers/{advertiser_id}/brand_ads/campaigns/{campaign_id}/metrics)
+- [查询广告系列商品指标](operations/get-advertising-advertiser-site-id-advertisers-advertiser-id-product-ads-campaigns-campaign-id-ads-metrics.json) (GET /advertising/{advertiser_site_id}/advertisers/{advertiser_id}/product_ads/campaigns/{campaign_id}/ads/metrics)
+- [查询广告组商品](operations/get-advertising-advertiser-site-id-product-ads-ad-groups-ad-group-id-ads.json) (GET /advertising/{advertiser_site_id}/product_ads/ad_groups/{ad_group_id}/ads)
+- [查询广告系列分组指标](operations/get-advertising-advertiser-site-id-product-ads-campaigns-campaign-id-ad-groups-metrics.json) (GET /advertising/{advertiser_site_id}/product_ads/campaigns/{campaign_id}/ad_groups/metrics)

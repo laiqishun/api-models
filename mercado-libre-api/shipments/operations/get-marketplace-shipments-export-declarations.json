@@ -1,0 +1,83 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "查询出口报关凭证",
+    "version": "unversioned",
+    "description": "仅返回当前商家的已完成报关凭证；物流服务商完成报关并同步数据后才可查询。client.id 的代理支持和取值须在目标环境确认。"
+  },
+  "host": "api.mercadolibre.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/",
+  "paths": {
+    "/marketplace/shipments/export-declarations": {
+      "get": {
+        "tags": [
+          "shipments"
+        ],
+        "operationId": "get_marketplace_shipments_export_declarations",
+        "summary": "查询出口报关凭证",
+        "description": "仅返回当前商家的已完成报关凭证；物流服务商完成报关并同步数据后才可查询。client.id 的代理支持和取值须在目标环境确认。",
+        "parameters": [
+          {
+            "name": "client.id",
+            "in": "header",
+            "type": "string",
+            "required": true,
+            "description": "商家服务标识；使用提供方确认的标识，不以卖家 ID 或 appId 代替。"
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "type": "string",
+            "required": true,
+            "description": "起始出口日期（含），与 to 的区间不超过18个月。",
+            "format": "date"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "type": "string",
+            "required": true,
+            "description": "结束出口日期（含），不得早于 from。",
+            "format": "date"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "每页数量；offset + limit 不超过10000。",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "分页偏移。",
+            "minimum": 0,
+            "default": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "返回上游业务结果；完整字段和错误码见官方章节。",
+            "schema": {
+              "type": "object"
+            }
+          }
+        },
+        "x-mercado-libre": {
+          "officialReferences": [
+            "https://global-selling.mercadolibre.com/devsite/en_us/export-evidence"
+          ],
+          "contractSource": "reviewed-official-documentation"
+        }
+      }
+    }
+  }
+}
