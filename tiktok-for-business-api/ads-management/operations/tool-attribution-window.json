@@ -1,0 +1,405 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get available attribution windows and event count by different settings",
+    "version": "v1.3",
+    "description": "Use this endpoint to retrieve the available and default attribution window and event count settings based on your advertising settings."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/tool/attribution_window/": {
+      "get": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "tool_attribution_window",
+        "summary": "Get available attribution windows and event count by different settings.",
+        "description": "Use this endpoint to retrieve the available and default attribution window and event count settings based on your advertising settings.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "objective_type",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertising objective.\n\nEnum values:- `APP_PROMOTION`: App promotion.\n- `WEB_CONVERSIONS`: Sales.\n- `LEAD_GENERATION`: Lead generation."
+          },
+          {
+            "name": "app_promotion_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Required when `objective_type` is `APP_PROMOTION`.\n\nApp promotion type.\n\nEnum value:- `APP_INSTALL`: App install. Get new users to install your app.\n- `APP_RETARGETING`: App retargeting. Re-engage existing app users to take action in your app.\n- `MINIS`: TikTok Mini or Series. Promote your Series, mini series, or mini game by optimizing for organic and ads traffic.- To learn more about the campaign type where this setting is supported, see [Create Upgraded Smart+ Growth Max campaigns](https://business-api.tiktok.com/portal/docs/create-upgraded-smart-growth-max-campaigns/v1.3)."
+          },
+          {
+            "name": "campaign_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Campaign type.\n\nEnum values:- `REGULAR_CAMPAIGN`: Regular campaign.\n- `IOS14_CAMPAIGN`: iOS 14 Dedicated Campaign."
+          },
+          {
+            "name": "promotion_type",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Promotion type (Optimization location).\n\nYou can decide where you'd like to promote your products using this field.\n\nCurrently, we support `APP_ANDROID`, `APP_IOS`, `WEBSITE`, `MINI_APP`, `MINI_GAME`, `NATIVE_SERIES`, `LEAD_GENERATION`, `LEAD_GEN_CLICK_TO_TT_DIRECT_MESSAGE`, `LEAD_GEN_CLICK_TO_SOCIAL_MEDIA_APP_MESSAGE`,`LEAD_GEN_CLICK_TO_CALL`, and `LEAD_GENERATION_MULTI_DESTINATION`.- When `objective_type` is `APP_PROMOTION` and `app_promotion_type` is `APP_INSTALL` or `APP_RETARGETING`, set this field to `APP_ANDROID` or `APP_IOS`.\n- When `objective_type` is `APP_PROMOTION` and `app_promotion_type` is `MINIS`, set this field to `MINI_APP`, `MINI_GAME`, or `NATIVE_SERIES`.\n- When `objective_type` is `WEB_CONVERSIONS`, set this field to `WEBSITE`, `APP_ANDROID` or `APP_IOS`.\n\n- When `objective_type` is `LEAD_GENERATION`, set this field to any of the following values:- `LEAD_GENERATION`\n- `LEAD_GEN_CLICK_TO_TT_DIRECT_MESSAGE`\n- `LEAD_GEN_CLICK_TO_SOCIAL_MEDIA_APP_MESSAGE`\n- `LEAD_GEN_CLICK_TO_CALL`\n- `LEAD_GENERATION_MULTI_DESTINATION`"
+          },
+          {
+            "name": "promotion_target_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Valid when `objective_type` is `LEAD_GENERATION`.\n\nThe optimization location for Lead Generation objective.\n\nEnum values:- `INSTANT_PAGE`: Instant Form. To create a fast-loading in-app TikTok Instant Form to collect more leads.\n- `EXTERNAL_WEBSITE`: Website Form. To use a landing page that has the Website Form or the TikTok Instant Page that redirects to the website with the Website Form to collect more leads."
+          },
+          {
+            "name": "optimization_goal",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The measurable results you'd like to drive with your campaigns.\n\nEnum values: `INSTALL`, `IN_APP_EVENT`, `VALUE`, `CONVERT`.\n\nTo find the detailed description for each optimization goal, see [Enumeration - Optimization Goal](https://business-api.tiktok.com/portal/docs/enumerations-appendix/v1.3#anchor-2-24)."
+          },
+          {
+            "name": "optimization_event",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Valid when `optimization_goal` is `IN_APP_EVENT` or `VALUE`.\n\nConversion event.\n\nTo find out the supported events for your app, use [/app/optimization_event/](https://business-api.tiktok.com/portal/docs/get-app-conversion-events/v1.3)."
+          },
+          {
+            "name": "app_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Required when `promotion_type` is `APP_ANDROID` or `APP_IOS`.\n\nThe App ID of the App to promote.\n\nTo get a list of App IDs, use [/app/list/](https://business-api.tiktok.com/portal/docs/get-the-app-list/v1.3)."
+          },
+          {
+            "name": "self_attribution_enabled",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "description": "Valid when `promotion_type` is `APP_ANDROID` or `APP_IOS`.\n\nWhether self-attribution, rather than third-party attribution, has been enabled for the App.\n\nSupported values: `true`, `false`.\nDefault value: `false`.\n\nSet this field to the App's `self_attribution_enabled` value as returned from [/app/info/](https://business-api.tiktok.com/portal/docs/get-info-of-an-app/v1.3) or [/app/list/](https://business-api.tiktok.com/portal/docs/get-the-app-list/v1.3)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of the request, which uniquely identifies a request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "valid_attribution_windows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "click_attribution_window": {
+                            "type": "string",
+                            "description": "Available click-through window setting.\n\nThis attribution window is the time between when a person clicks your ad and then takes an action.\n\nUse this field to define the timeframe during which conversions can be attributed to the ad group.\n\nEnum values:- `OFF`: Off.\n- `ONE_DAY`: 1-day click.\n- `SEVEN_DAYS`: 7-day click.\n- `FOURTEEN_DAYS`: 14-day click.\n- `TWENTY_EIGHT_DAYS`: 28-day click.\n- `THIRTY_DAYS`: 30-day click.- This value is only valid when `promotion_type` is `MINI_GAME`.\n\n- `THIRTY_TWO_DAYS`: 32-day click.- This value is only valid when `promotion_type` is `MINI_APP` and `optimization_event` is `ACTIVE_PAY`.\n\n- `ONE_HUNDRED_EIGHTY_DAYS`: 180-day click.- This value is only valid when `promotion_type` is `MINI_APP` and `optimization_event` is `ACTIVE_PAY`."
+                          },
+                          "view_attribution_window": {
+                            "type": "string",
+                            "description": "Available view-through window setting.\n\nThis attribution window is the time between when a person views your ad and then takes an action.\n\nUse this field to define the timeframe during which conversions can be attributed to the ad group.\n\nEnum values:- `OFF`: Off.\n- `ONE_DAY`: 1-day view.\n- `SEVEN_DAYS`: 7-day view."
+                          },
+                          "engaged_view_attribution_window": {
+                            "type": "string",
+                            "description": "Available engaged view-through window setting.\n\nThis attribution window is the time after someone watches at least 6 seconds of your video ad that a conversion is counted.\n\nUse this field to define the timeframe during which conversions can be attributed to the ad group.\n\nEnum values:- `OFF`: Off.\n- `ONE_DAY`: 1-day engaged view.\n- `SEVEN_DAYS`: 7-day engaged view.\n- `FOURTEEN_DAYS`: 14-day engaged view.- This value is only valid in [Upgraded Smart+ Ads with Website and App Optimization](https://business-api.tiktok.com/portal/docs/create-upgraded-smart-ads-with-website-and-app-optimization/v1.3).\n\n- `TWENTY_EIGHT_DAYS`: 28-day engaged view.- This value is only valid in [Upgraded Smart+ Ads with Website and App Optimization](https://business-api.tiktok.com/portal/docs/create-upgraded-smart-ads-with-website-and-app-optimization/v1.3)."
+                          }
+                        }
+                      },
+                      "description": "Details about available click-through window, engaged view-through window, and view-through window options for your settings in the request.\n\nEach object represents a specific combination of attribution window settings that you can pass to the parameters `click_attribution_window`, `engaged_view_attribution_window`, and `view_attribution_window` in [/smart_plus/adgroup/create/](https://business-api.tiktok.com/portal/docs/ad-groups/v1.3)."
+                    },
+                    "valid_attribution_event_counts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Available event count settings.\n\nThe way that people's actions are counted after only viewing or clicking an ad.\n\nEnum values:- `UNSET`: Unset.\n- `EVERY`: Every. To count multiple events from someone as separate conversions.\n- `ONCE`: Once. To count multiple events from someone as 1 conversion."
+                    },
+                    "default_attribution_settings": {
+                      "type": "object",
+                      "properties": {
+                        "click_attribution_window": {
+                          "type": "string",
+                          "description": "The default click-through window.\n\nEnum values:- `OFF`: Off.\n- `ONE_DAY`: 1-day click.\n- `SEVEN_DAYS`: 7-day click.\n- `FOURTEEN_DAYS`: 14-day click.\n- `TWENTY_EIGHT_DAYS`: 28-day click.\n- `THIRTY_DAYS`: 30-day click.- This value is only valid when `promotion_type` is `MINI_GAME`.\n\n- `THIRTY_TWO_DAYS`: 32-day click.- This value is only valid when `promotion_type` is `MINI_APP` and `optimization_event` is `ACTIVE_PAY`.\n\n- `ONE_HUNDRED_EIGHTY_DAYS`: 180-day click.- This value is only valid when `promotion_type` is `MINI_APP` and `optimization_event` is `ACTIVE_PAY`."
+                        },
+                        "view_attribution_window": {
+                          "type": "string",
+                          "description": "The default view-through window.\n\nEnum values:- `OFF`: Off.\n- `ONE_DAY`: 1-day view.\n- `SEVEN_DAYS`: 7-day view."
+                        },
+                        "engaged_view_attribution_window": {
+                          "type": "string",
+                          "description": "The default engaged view-through window.\n\nEnum values:- `OFF`: Off.\n- `ONE_DAY`: 1-day engaged view.\n- `SEVEN_DAYS`: 7-day engaged view.\n- `FOURTEEN_DAYS`: 14-day engaged view.- This value is only valid in [Upgraded Smart+ Ads with Website and App Optimization](https://business-api.tiktok.com/portal/docs/create-upgraded-smart-ads-with-website-and-app-optimization/v1.3).\n\n- `TWENTY_EIGHT_DAYS`: 28-day engaged view.- This value is only valid in [Upgraded Smart+ Ads with Website and App Optimization](https://business-api.tiktok.com/portal/docs/create-upgraded-smart-ads-with-website-and-app-optimization/v1.3)."
+                        }
+                      },
+                      "description": "Details about default click-through window, engaged view-through window, and view-through window settings for your settings in the request."
+                    },
+                    "default_attribution_event_counts": {
+                      "type": "string",
+                      "description": "Default event count.\n\nEnum values:- `UNSET`: Unset.\n- `EVERY`: Every. To count multiple events from someone as separate conversions.\n- `ONCE`: Once. To count multiple events from someone as 1 conversion."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/tool/attribution_window/",
+        "x-tiktok-business-permission": "Ads management > Ad group > Read ad groups",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs/get-available-attribution-windows-and-event-count-by-different-settings/v1.3",
+          "docKind": "content_slug",
+          "docKey": "get-available-attribution-windows-and-event-count-by-different-settings"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "objective_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertising objective.\n\nEnum values:- `APP_PROMOTION`: App promotion.\n- `WEB_CONVERSIONS`: Sales.\n- `LEAD_GENERATION`: Lead generation."
+          },
+          {
+            "depth": 0,
+            "name": "app_promotion_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `objective_type` is `APP_PROMOTION`.\n\nApp promotion type.\n\nEnum value:- `APP_INSTALL`: App install. Get new users to install your app.\n- `APP_RETARGETING`: App retargeting. Re-engage existing app users to take action in your app.\n- `MINIS`: TikTok Mini or Series. Promote your Series, mini series, or mini game by optimizing for organic and ads traffic.- To learn more about the campaign type where this setting is supported, see [Create Upgraded Smart+ Growth Max campaigns](https://business-api.tiktok.com/portal/docs/create-upgraded-smart-growth-max-campaigns/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "campaign_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign type.\n\nEnum values:- `REGULAR_CAMPAIGN`: Regular campaign.\n- `IOS14_CAMPAIGN`: iOS 14 Dedicated Campaign."
+          },
+          {
+            "depth": 0,
+            "name": "promotion_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Promotion type (Optimization location).\n\nYou can decide where you'd like to promote your products using this field.\n\nCurrently, we support `APP_ANDROID`, `APP_IOS`, `WEBSITE`, `MINI_APP`, `MINI_GAME`, `NATIVE_SERIES`, `LEAD_GENERATION`, `LEAD_GEN_CLICK_TO_TT_DIRECT_MESSAGE`, `LEAD_GEN_CLICK_TO_SOCIAL_MEDIA_APP_MESSAGE`,`LEAD_GEN_CLICK_TO_CALL`, and `LEAD_GENERATION_MULTI_DESTINATION`.- When `objective_type` is `APP_PROMOTION` and `app_promotion_type` is `APP_INSTALL` or `APP_RETARGETING`, set this field to `APP_ANDROID` or `APP_IOS`.\n- When `objective_type` is `APP_PROMOTION` and `app_promotion_type` is `MINIS`, set this field to `MINI_APP`, `MINI_GAME`, or `NATIVE_SERIES`.\n- When `objective_type` is `WEB_CONVERSIONS`, set this field to `WEBSITE`, `APP_ANDROID` or `APP_IOS`.\n\n- When `objective_type` is `LEAD_GENERATION`, set this field to any of the following values:- `LEAD_GENERATION`\n- `LEAD_GEN_CLICK_TO_TT_DIRECT_MESSAGE`\n- `LEAD_GEN_CLICK_TO_SOCIAL_MEDIA_APP_MESSAGE`\n- `LEAD_GEN_CLICK_TO_CALL`\n- `LEAD_GENERATION_MULTI_DESTINATION`"
+          },
+          {
+            "depth": 0,
+            "name": "promotion_target_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid when `objective_type` is `LEAD_GENERATION`.\n\nThe optimization location for Lead Generation objective.\n\nEnum values:- `INSTANT_PAGE`: Instant Form. To create a fast-loading in-app TikTok Instant Form to collect more leads.\n- `EXTERNAL_WEBSITE`: Website Form. To use a landing page that has the Website Form or the TikTok Instant Page that redirects to the website with the Website Form to collect more leads."
+          },
+          {
+            "depth": 0,
+            "name": "optimization_goal",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The measurable results you'd like to drive with your campaigns.\n\nEnum values: `INSTALL`, `IN_APP_EVENT`, `VALUE`, `CONVERT`.\n\nTo find the detailed description for each optimization goal, see [Enumeration - Optimization Goal](https://business-api.tiktok.com/portal/docs/enumerations-appendix/v1.3#anchor-2-24)."
+          },
+          {
+            "depth": 0,
+            "name": "optimization_event",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid when `optimization_goal` is `IN_APP_EVENT` or `VALUE`.\n\nConversion event.\n\nTo find out the supported events for your app, use [/app/optimization_event/](https://business-api.tiktok.com/portal/docs/get-app-conversion-events/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "app_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `promotion_type` is `APP_ANDROID` or `APP_IOS`.\n\nThe App ID of the App to promote.\n\nTo get a list of App IDs, use [/app/list/](https://business-api.tiktok.com/portal/docs/get-the-app-list/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "self_attribution_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid when `promotion_type` is `APP_ANDROID` or `APP_IOS`.\n\nWhether self-attribution, rather than third-party attribution, has been enabled for the App.\n\nSupported values: `true`, `false`.\nDefault value: `false`.\n\nSet this field to the App's `self_attribution_enabled` value as returned from [/app/info/](https://business-api.tiktok.com/portal/docs/get-info-of-an-app/v1.3) or [/app/list/](https://business-api.tiktok.com/portal/docs/get-the-app-list/v1.3)."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of the request, which uniquely identifies a request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "valid_attribution_windows",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Details about available click-through window, engaged view-through window, and view-through window options for your settings in the request.\n\nEach object represents a specific combination of attribution window settings that you can pass to the parameters `click_attribution_window`, `engaged_view_attribution_window`, and `view_attribution_window` in [/smart_plus/adgroup/create/](https://business-api.tiktok.com/portal/docs/ad-groups/v1.3)."
+          },
+          {
+            "depth": 2,
+            "name": "click_attribution_window",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Available click-through window setting.\n\nThis attribution window is the time between when a person clicks your ad and then takes an action.\n\nUse this field to define the timeframe during which conversions can be attributed to the ad group.\n\nEnum values:- `OFF`: Off.\n- `ONE_DAY`: 1-day click.\n- `SEVEN_DAYS`: 7-day click.\n- `FOURTEEN_DAYS`: 14-day click.\n- `TWENTY_EIGHT_DAYS`: 28-day click.\n- `THIRTY_DAYS`: 30-day click.- This value is only valid when `promotion_type` is `MINI_GAME`.\n\n- `THIRTY_TWO_DAYS`: 32-day click.- This value is only valid when `promotion_type` is `MINI_APP` and `optimization_event` is `ACTIVE_PAY`.\n\n- `ONE_HUNDRED_EIGHTY_DAYS`: 180-day click.- This value is only valid when `promotion_type` is `MINI_APP` and `optimization_event` is `ACTIVE_PAY`."
+          },
+          {
+            "depth": 2,
+            "name": "view_attribution_window",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Available view-through window setting.\n\nThis attribution window is the time between when a person views your ad and then takes an action.\n\nUse this field to define the timeframe during which conversions can be attributed to the ad group.\n\nEnum values:- `OFF`: Off.\n- `ONE_DAY`: 1-day view.\n- `SEVEN_DAYS`: 7-day view."
+          },
+          {
+            "depth": 2,
+            "name": "engaged_view_attribution_window",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Available engaged view-through window setting.\n\nThis attribution window is the time after someone watches at least 6 seconds of your video ad that a conversion is counted.\n\nUse this field to define the timeframe during which conversions can be attributed to the ad group.\n\nEnum values:- `OFF`: Off.\n- `ONE_DAY`: 1-day engaged view.\n- `SEVEN_DAYS`: 7-day engaged view.\n- `FOURTEEN_DAYS`: 14-day engaged view.- This value is only valid in [Upgraded Smart+ Ads with Website and App Optimization](https://business-api.tiktok.com/portal/docs/create-upgraded-smart-ads-with-website-and-app-optimization/v1.3).\n\n- `TWENTY_EIGHT_DAYS`: 28-day engaged view.- This value is only valid in [Upgraded Smart+ Ads with Website and App Optimization](https://business-api.tiktok.com/portal/docs/create-upgraded-smart-ads-with-website-and-app-optimization/v1.3)."
+          },
+          {
+            "depth": 1,
+            "name": "valid_attribution_event_counts",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Available event count settings.\n\nThe way that people's actions are counted after only viewing or clicking an ad.\n\nEnum values:- `UNSET`: Unset.\n- `EVERY`: Every. To count multiple events from someone as separate conversions.\n- `ONCE`: Once. To count multiple events from someone as 1 conversion."
+          },
+          {
+            "depth": 1,
+            "name": "default_attribution_settings",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Details about default click-through window, engaged view-through window, and view-through window settings for your settings in the request."
+          },
+          {
+            "depth": 2,
+            "name": "click_attribution_window",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The default click-through window.\n\nEnum values:- `OFF`: Off.\n- `ONE_DAY`: 1-day click.\n- `SEVEN_DAYS`: 7-day click.\n- `FOURTEEN_DAYS`: 14-day click.\n- `TWENTY_EIGHT_DAYS`: 28-day click.\n- `THIRTY_DAYS`: 30-day click.- This value is only valid when `promotion_type` is `MINI_GAME`.\n\n- `THIRTY_TWO_DAYS`: 32-day click.- This value is only valid when `promotion_type` is `MINI_APP` and `optimization_event` is `ACTIVE_PAY`.\n\n- `ONE_HUNDRED_EIGHTY_DAYS`: 180-day click.- This value is only valid when `promotion_type` is `MINI_APP` and `optimization_event` is `ACTIVE_PAY`."
+          },
+          {
+            "depth": 2,
+            "name": "view_attribution_window",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The default view-through window.\n\nEnum values:- `OFF`: Off.\n- `ONE_DAY`: 1-day view.\n- `SEVEN_DAYS`: 7-day view."
+          },
+          {
+            "depth": 2,
+            "name": "engaged_view_attribution_window",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The default engaged view-through window.\n\nEnum values:- `OFF`: Off.\n- `ONE_DAY`: 1-day engaged view.\n- `SEVEN_DAYS`: 7-day engaged view.\n- `FOURTEEN_DAYS`: 14-day engaged view.- This value is only valid in [Upgraded Smart+ Ads with Website and App Optimization](https://business-api.tiktok.com/portal/docs/create-upgraded-smart-ads-with-website-and-app-optimization/v1.3).\n\n- `TWENTY_EIGHT_DAYS`: 28-day engaged view.- This value is only valid in [Upgraded Smart+ Ads with Website and App Optimization](https://business-api.tiktok.com/portal/docs/create-upgraded-smart-ads-with-website-and-app-optimization/v1.3)."
+          },
+          {
+            "depth": 1,
+            "name": "default_attribution_event_counts",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Default event count.\n\nEnum values:- `UNSET`: Unset.\n- `EVERY`: Every. To count multiple events from someone as separate conversions.\n- `ONCE`: Once. To count multiple events from someone as 1 conversion."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

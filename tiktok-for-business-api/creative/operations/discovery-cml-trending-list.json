@@ -1,0 +1,445 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get popular tracks from the Commercial Music Library",
+    "version": "v1.3",
+    "description": "Use this endpoint to retrieve a list of up to 100 popular tracks that are pre-cleared for use in organic content and ad creation from the Commercial Music Library."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/discovery/cml/trending_list/": {
+      "get": {
+        "tags": [
+          "creative"
+        ],
+        "operationId": "discovery_cml_trending_list",
+        "summary": "Get popular tracks from the Commercial Music Library.",
+        "description": "Use this endpoint to retrieve a list of up to 100 popular tracks that are pre-cleared for use in organic content and ad creation from the Commercial Music Library.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Access token authorized by TikTok creators.\n\nTo obtain an access token, use [/tt_user/oauth2/token/](https://business-api.tiktok.com/portal/docs?id=1738084387220481#item-link-Get%20a%20TikTok%20account%20access%20token)."
+          },
+          {
+            "name": "business_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Application specific unique identifier for the TikTok account.\n\nPass the value of the `open_id` field returned in the response of [/tt_user/oauth2/token/](https://business-api.tiktok.com/portal/docs?id=1738084387220481#item-link-Get%20a%20TikTok%20account%20access%20token) to this field."
+          },
+          {
+            "name": "genre",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The specific genre to filter the results by.\n\nDefault value: `ALL`. \n\nFor enum values, see <a href=\"#item-link-List of values for genre\">List of values for `genre`</a>."
+          },
+          {
+            "name": "country_code",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The code of the location to filter the results by.\n\nDefault value: `US`. \n\nSee [Location code](https://business-api.tiktok.com/portal/docs?id=1737585867307010) for the supported values."
+          },
+          {
+            "name": "date_range",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The timeframe in which the tracks have been popular.\n\nEnum values:- `1DAY`: last one day.\n- `7DAY`: last seven days.\n- `30DAY`: last 30 days.\n- `90DAY`: last 90 days.\nDefault value: `7DAY`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "commercial_music_id": {
+                            "type": "string",
+                            "description": "The ID of the track.\n\nExample: `1234567890`."
+                          },
+                          "commercial_music_name": {
+                            "type": "string",
+                            "description": "The name of the track."
+                          },
+                          "duration": {
+                            "type": "integer",
+                            "format": "int32",
+                            "description": "The duration of the track in seconds.\n\nNote: For a track that is only a part (clips) of the full piece of music and not the entire piece, the duration might be recorded as 0."
+                          },
+                          "thumbnail_url": {
+                            "type": "string",
+                            "description": "The URL of the thumbnail image associated with the track."
+                          },
+                          "artist": {
+                            "type": "string",
+                            "description": "The name of the artist who performed the track."
+                          },
+                          "preview_url": {
+                            "type": "string",
+                            "description": "The URL for a preview of the track.\n\nThe URL won't expire."
+                          },
+                          "genres": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "A list of genres associated with the track."
+                          },
+                          "rank_position": {
+                            "type": "string",
+                            "description": "Current rank position of the track in the selected region (`country_code`).\n\nExample: `100`."
+                          },
+                          "trending_history": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "date": {
+                                  "type": "string",
+                                  "description": "Date, in the format of `YYYY-MM-DD`.\n\nExample: `2024-01-01`."
+                                },
+                                "rank_position_daily": {
+                                  "type": "string",
+                                  "description": "The rank position of the track in the selected region (`country_code`) on the date.\n\nExample: `73`.\n\nNote: If the track does not perform well compared to the last time period, the track will not be considered a popular track and the value of this field will be `NULL`."
+                                }
+                              }
+                            },
+                            "description": "The historical ranking data for the track, spanning up to the past 30 days."
+                          },
+                          "full_duration_song_clip": {
+                            "type": "object",
+                            "properties": {
+                              "preview_url": {
+                                "type": "string",
+                                "description": "The track preview URL.\nThe URL won't expire.\n\nNote: This is the same as the `preview_url` parameter  outside `full_duration_song_clip`."
+                              },
+                              "duration": {
+                                "type": "integer",
+                                "format": "int32",
+                                "description": "The track duration in seconds.\n\nNote: This value is the same as the existing duration value."
+                              },
+                              "song_clip_id": {
+                                "type": "string",
+                                "description": "The track ID.\n\nNote: This value can be passed to the `music_sound_id` in [/business/video/publish/](https://business-api.tiktok.com/portal/docs?id=1762228496095234)."
+                              }
+                            },
+                            "description": "Information related to the track, including the full duration of the track."
+                          },
+                          "trending_song_clip": {
+                            "type": "object",
+                            "properties": {
+                              "preview_url": {
+                                "type": "string",
+                                "description": "The track preview URL.\nThe URL won't expire.\n\nNote: This is the same as the `preview_url` parameter  outside `trending_song_clip`."
+                              },
+                              "duration": {
+                                "type": "integer",
+                                "format": "int32",
+                                "description": "The track duration in seconds.\n\nNote: This value is the same as the existing duration value."
+                              },
+                              "song_clip_id": {
+                                "type": "string",
+                                "description": "The track ID.\n\nNote: This value can be passed to the `music_sound_id` in [/business/video/publish/](https://business-api.tiktok.com/portal/docs?id=1762228496095234)."
+                              }
+                            },
+                            "description": "Information related to the most popular track in the last 30 days."
+                          }
+                        }
+                      },
+                      "description": "The list of the trending tracks."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/discovery/cml/trending_list/",
+        "x-tiktok-business-permission": "Creative Management > Discovery",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1825119063013505",
+          "docKind": "doc_id",
+          "docKey": "1825119063013505"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Access token authorized by TikTok creators.\n\nTo obtain an access token, use [/tt_user/oauth2/token/](https://business-api.tiktok.com/portal/docs?id=1738084387220481#item-link-Get%20a%20TikTok%20account%20access%20token)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "business_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Application specific unique identifier for the TikTok account.\n\nPass the value of the `open_id` field returned in the response of [/tt_user/oauth2/token/](https://business-api.tiktok.com/portal/docs?id=1738084387220481#item-link-Get%20a%20TikTok%20account%20access%20token) to this field."
+          },
+          {
+            "depth": 0,
+            "name": "genre",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The specific genre to filter the results by.\n\nDefault value: `ALL`. \n\nFor enum values, see <a href=\"#item-link-List of values for genre\">List of values for `genre`</a>."
+          },
+          {
+            "depth": 0,
+            "name": "country_code",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The code of the location to filter the results by.\n\nDefault value: `US`. \n\nSee [Location code](https://business-api.tiktok.com/portal/docs?id=1737585867307010) for the supported values."
+          },
+          {
+            "depth": 0,
+            "name": "date_range",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The timeframe in which the tracks have been popular.\n\nEnum values:- `1DAY`: last one day.\n- `7DAY`: last seven days.\n- `30DAY`: last 30 days.\n- `90DAY`: last 90 days.\nDefault value: `7DAY`."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of the trending tracks."
+          },
+          {
+            "depth": 2,
+            "name": "commercial_music_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the track.\n\nExample: `1234567890`."
+          },
+          {
+            "depth": 2,
+            "name": "commercial_music_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the track."
+          },
+          {
+            "depth": 2,
+            "name": "duration",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The duration of the track in seconds.\n\nNote: For a track that is only a part (clips) of the full piece of music and not the entire piece, the duration might be recorded as 0."
+          },
+          {
+            "depth": 2,
+            "name": "thumbnail_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The URL of the thumbnail image associated with the track."
+          },
+          {
+            "depth": 2,
+            "name": "artist",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the artist who performed the track."
+          },
+          {
+            "depth": 2,
+            "name": "preview_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The URL for a preview of the track.\n\nThe URL won't expire."
+          },
+          {
+            "depth": 2,
+            "name": "genres",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of genres associated with the track."
+          },
+          {
+            "depth": 2,
+            "name": "rank_position",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Current rank position of the track in the selected region (`country_code`).\n\nExample: `100`."
+          },
+          {
+            "depth": 2,
+            "name": "trending_history",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The historical ranking data for the track, spanning up to the past 30 days."
+          },
+          {
+            "depth": 3,
+            "name": "date",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Date, in the format of `YYYY-MM-DD`.\n\nExample: `2024-01-01`."
+          },
+          {
+            "depth": 3,
+            "name": "rank_position_daily",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The rank position of the track in the selected region (`country_code`) on the date.\n\nExample: `73`.\n\nNote: If the track does not perform well compared to the last time period, the track will not be considered a popular track and the value of this field will be `NULL`."
+          },
+          {
+            "depth": 2,
+            "name": "full_duration_song_clip",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Information related to the track, including the full duration of the track."
+          },
+          {
+            "depth": 3,
+            "name": "preview_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The track preview URL.\nThe URL won't expire.\n\nNote: This is the same as the `preview_url` parameter  outside `full_duration_song_clip`."
+          },
+          {
+            "depth": 3,
+            "name": "duration",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The track duration in seconds.\n\nNote: This value is the same as the existing duration value."
+          },
+          {
+            "depth": 3,
+            "name": "song_clip_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The track ID.\n\nNote: This value can be passed to the `music_sound_id` in [/business/video/publish/](https://business-api.tiktok.com/portal/docs?id=1762228496095234)."
+          },
+          {
+            "depth": 2,
+            "name": "trending_song_clip",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Information related to the most popular track in the last 30 days."
+          },
+          {
+            "depth": 3,
+            "name": "preview_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The track preview URL.\nThe URL won't expire.\n\nNote: This is the same as the `preview_url` parameter  outside `trending_song_clip`."
+          },
+          {
+            "depth": 3,
+            "name": "duration",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The track duration in seconds.\n\nNote: This value is the same as the existing duration value."
+          },
+          {
+            "depth": 3,
+            "name": "song_clip_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The track ID.\n\nNote: This value can be passed to the `music_sound_id` in [/business/video/publish/](https://business-api.tiktok.com/portal/docs?id=1762228496095234)."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "creative",
+  "x-tiktok-business-version": "v1.3"
+}

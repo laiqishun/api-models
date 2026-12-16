@@ -1,0 +1,355 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Create Pixel Events",
+    "version": "v1.3",
+    "description": "Use this endpoint to create Pixel Events. Pixel events help you measure customer actions that happen on your website. Use **Events Manager** to add events relevant to your business and learn more about your website visitor's experience.\nAfter creating a pixel, you can choose either an industry or custom template to define your [events](https://ads.tiktok.com/help/article?aid=573722398920296903).  An event is an action a user does on your site, like adding an item to a shopping cart. User actions can come from a TikTok ad (paid), or can come organically (unpaid)."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/pixel/event/create/": {
+      "post": {
+        "tags": [
+          "pixel"
+        ],
+        "operationId": "pixel_event_create",
+        "summary": "Choose either an industry or custom template to define your events.",
+        "description": "Use this endpoint to create Pixel Events. Pixel events help you measure customer actions that happen on your website. Use **Events Manager** to add events relevant to your business and learn more about your website visitor's experience.\nAfter creating a pixel, you can choose either an industry or custom template to define your [events](https://ads.tiktok.com/help/article?aid=573722398920296903).  An event is an action a user does on your site, like adding an item to a shopping cart. User actions can come from a TikTok ad (paid), or can come organically (unpaid).",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type\nAllowed format: `\"application/json\"`"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "advertiser_id": {
+                  "type": "string",
+                  "description": "Advertiser ID."
+                },
+                "pixel_events": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "currency_value": {
+                        "type": "string",
+                        "description": "Event conversion value, when combined with the `currency` field represents the business value of an event. \n\n For example, if `USD` is the specified `currency` and `currency_value` is `5.5`, it means that a conversion event generates 5.5 USD for the business."
+                      },
+                      "currency": {
+                        "type": "string",
+                        "description": "Conversion value representing the currency.\n\n Enum values: `INR` (Indian Rupee),` JPY` (Japanese Yen), `USD` (US Dollar). \nDefault value: `USD`."
+                      },
+                      "event_name": {
+                        "type": "string",
+                        "description": "Event name.\n\nThe name cannot exceed 40 characters (for all languages) and cannot contain emoji. \n\nDefault value: `\"\"`."
+                      },
+                      "event_type": {
+                        "type": "string",
+                        "description": "Pixel event type. \n\nFor supported event types, see the \"Event name for ad creation (`optimization_event`)\" column in the \"[Supported Pixel events - Pixel events](https://ads.tiktok.com/marketing_api/docs?id=1739585696931842)\" section."
+                      },
+                      "event_code": {
+                        "type": "string",
+                        "description": "Event code."
+                      },
+                      "event_id": {
+                        "type": "string",
+                        "description": "Event ID."
+                      },
+                      "statistic_type": {
+                        "type": "string",
+                        "description": "Event statistics type. \n\n Enum values: `EVERY_TIME` (every time),` ONCE` (only once). \nDefault value: `EVERY_TIME`.\n\nIf a user generates two conversions through the same ad, select `EVERY_TIME` to get a statistic value of 2, and select` ONCE` to get a statistic value of 1."
+                      },
+                      "rules": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "trigger": {
+                              "type": "string",
+                              "description": "Event trigger type.\n\n Enum values:  `TRIGGERTYPE_CLICK`,`TRIGGERTYPE_PAGEVIEW`."
+                            },
+                            "operator": {
+                              "type": "string",
+                              "description": "Operator.\n\n Enum values:  `OPERATORTYPE_CONTAINS`,`OPERATORTYPE_DOES_NOT_EQUAL`,`OPERATORTYPE_EQUALS`."
+                            },
+                            "value": {
+                              "type": "string",
+                              "description": "Variable value"
+                            },
+                            "variable": {
+                              "type": "string",
+                              "description": "Variable type. \n\n Enum values:  `ELEMENT`,`PAGE_HOSTNAME`,`PAGE_PATH`,`PAGE_URL`."
+                            }
+                          },
+                          "required": [
+                            "trigger",
+                            "operator",
+                            "value",
+                            "variable"
+                          ]
+                        },
+                        "description": "Event data connection rules.\n\n For the corresponding field rules and definitions, see the section \"<a href=\"#item-link-Event rule type\">Event rule type</a>\"."
+                      }
+                    },
+                    "required": [
+                      "event_type"
+                    ]
+                  },
+                  "description": "Pixel Event list."
+                },
+                "pixel_id": {
+                  "type": "string",
+                  "description": "Pixel ID."
+                }
+              },
+              "required": [
+                "advertiser_id",
+                "pixel_events",
+                "pixel_id"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Return code, see [Appendix-Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)"
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Return message, see [Appendix-Return Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {},
+                  "description": "Return data."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log id of a request, which uniquely identifies the request."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/pixel/event/create/",
+        "x-tiktok-business-permission": "Pixel Management > Create and Update Pixels",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1740858807646209",
+          "docKind": "doc_id",
+          "docKey": "1740858807646209"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type\nAllowed format: `\"application/json\"`"
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "pixel_events",
+            "type": "object[]",
+            "required": true,
+            "deprecated": false,
+            "description": "Pixel Event list."
+          },
+          {
+            "depth": 1,
+            "name": "currency_value",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Event conversion value, when combined with the `currency` field represents the business value of an event. \n\n For example, if `USD` is the specified `currency` and `currency_value` is `5.5`, it means that a conversion event generates 5.5 USD for the business."
+          },
+          {
+            "depth": 1,
+            "name": "currency",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Conversion value representing the currency.\n\n Enum values: `INR` (Indian Rupee),` JPY` (Japanese Yen), `USD` (US Dollar). \nDefault value: `USD`."
+          },
+          {
+            "depth": 1,
+            "name": "event_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Event name.\n\nThe name cannot exceed 40 characters (for all languages) and cannot contain emoji. \n\nDefault value: `\"\"`."
+          },
+          {
+            "depth": 1,
+            "name": "event_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Pixel event type. \n\nFor supported event types, see the \"Event name for ad creation (`optimization_event`)\" column in the \"[Supported Pixel events - Pixel events](https://ads.tiktok.com/marketing_api/docs?id=1739585696931842)\" section."
+          },
+          {
+            "depth": 1,
+            "name": "event_code",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Event code."
+          },
+          {
+            "depth": 1,
+            "name": "event_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Event ID."
+          },
+          {
+            "depth": 1,
+            "name": "statistic_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Event statistics type. \n\n Enum values: `EVERY_TIME` (every time),` ONCE` (only once). \nDefault value: `EVERY_TIME`.\n\nIf a user generates two conversions through the same ad, select `EVERY_TIME` to get a statistic value of 2, and select` ONCE` to get a statistic value of 1."
+          },
+          {
+            "depth": 1,
+            "name": "rules",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Event data connection rules.\n\n For the corresponding field rules and definitions, see the section \"<a href=\"#item-link-Event rule type\">Event rule type</a>\"."
+          },
+          {
+            "depth": 2,
+            "name": "trigger",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Event trigger type.\n\n Enum values:  `TRIGGERTYPE_CLICK`,`TRIGGERTYPE_PAGEVIEW`."
+          },
+          {
+            "depth": 2,
+            "name": "operator",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Operator.\n\n Enum values:  `OPERATORTYPE_CONTAINS`,`OPERATORTYPE_DOES_NOT_EQUAL`,`OPERATORTYPE_EQUALS`."
+          },
+          {
+            "depth": 2,
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Variable value"
+          },
+          {
+            "depth": 2,
+            "name": "variable",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Variable type. \n\n Enum values:  `ELEMENT`,`PAGE_HOSTNAME`,`PAGE_PATH`,`PAGE_URL`."
+          },
+          {
+            "depth": 0,
+            "name": "pixel_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Pixel ID."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Return code, see [Appendix-Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)"
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Return message, see [Appendix-Return Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)"
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Return data."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log id of a request, which uniquely identifies the request."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "pixel",
+  "x-tiktok-business-version": "v1.3"
+}

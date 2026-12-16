@@ -1,0 +1,539 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Check Value-Based Optimization eligibility",
+    "version": "v1.3",
+    "description": "Use this endpoint to check whether certain settings are eligible for Value-Based Optimization (VBO), and to get the available VBO bidding strategies for the specified settings.\nTo learn about how to enable VBO, refer to [Enable Value-Based Optimization](https://ads.tiktok.com/marketing_api/docs?id=1770019181843458).\n>**Note**\n> If you specify through the request an allowlist-only VBO feature, and you are not allowlisted for the feature, the response will indicate that your settings are ineligible for VBO (`vo_status` = `NOT_SUPPORT`)."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/tool/vbo_status/": {
+      "get": {
+        "tags": [
+          "tools"
+        ],
+        "operationId": "tool_vbo_status",
+        "summary": "Check Value-Based Optimization eligibility.",
+        "description": "Use this endpoint to check whether certain settings are eligible for Value-Based Optimization (VBO), and to get the available VBO bidding strategies for the specified settings.\nTo learn about how to enable VBO, refer to [Enable Value-Based Optimization](https://ads.tiktok.com/marketing_api/docs?id=1770019181843458).\n>**Note**\n> If you specify through the request an allowlist-only VBO feature, and you are not allowlisted for the feature, the response will indicate that your settings are ineligible for VBO (`vo_status` = `NOT_SUPPORT`).",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "objective_type",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertising objective.  \nSet this field to `APP_PROMOTION`, `WEB_CONVERSIONS`, or `PRODUCT_SALES`. \nWhen you set this field to any other objective, `vo_status` will be `NOT_SUPPORT` because these objectives are not supported for VBO.  \nFor enum values and descriptions, see [Objectives](https://ads.tiktok.com/marketing_api/docs?id=1737585562434561).  \nNote:  When `objective_type` is set to `PRODUCT_SALES` and `promotion_type` is set to `LIVE_SHOPPING` or `VIDEO_SHOPPING`, do not pass in `pixel_id` or `app_id`. Otherwise, pass in either `pixel_id` or `app_id`."
+          },
+          {
+            "name": "app_promotion_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Required when `objective_type` is `APP_PROMOTION`.   \n App promotion type.  \nEnum values:  - `APP_INSTALL`: Get new users to install your app. \n- `APP_RETARGETING`: Re-engage existing users to take action in your app.\n- `MINIS`: TikTok Minis. Get people to watch your series or play your games with TikTok Minis.- To learn more about the campaign type where this setting is supported, see [Create an Upgraded Smart+ Minis Campaign](https://business-api.tiktok.com/portal/docs?id=1853377811982657).\n\nNote: Only the enum value `APP_INSTALL` can be used in an iOS14 Dedicated Campaign."
+          },
+          {
+            "name": "campaign_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Do not pass `campaign_type` and `ios14_quota_type` at the same time. If both fields are passed, `ios14_quota_type` will be ignored. \n\nCampaign type. \n\nEnums values: - `REGULAR_CAMPAIGN`: non-iOS 14 Dedicated Campaign.\n-  `IOS14_CAMPAIGN`: iOS 14 Dedicated Campaign.\n\nThe value `IOS14_CAMPAIGN` can only be used when: - `objective_type` is `PRODUCT_SALES`. \n- `objective_type` is `APP_PROMOTION` and `app_promotion_type` is `APP_INSTALL`."
+          },
+          {
+            "name": "is_advanced_dedicated_campaign",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "description": "Whether the campaign is an Advanced Dedicated Campaign. Advanced Dedicated Campaigns leverage advanced delivery models that benefit from real-time signals. \n\nSupported values: `true`, `false`. \nDefault value: `false`. \n\nTo learn about how to create such campaigns, see [Create Advanced Dedicated Campaigns](https://business-api.tiktok.com/portal/docs?id=1797011827608577). \n\nNote: Once set, this field cannot be updated."
+          },
+          {
+            "name": "disable_skan_campaign",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "description": "Valid only when the following conditions are all met: - `objective_type` is `APP_PROMOTION`.\n- `app_promotion_type` is `APP_INSTALL`.\n- `campaign_type` is `IOS14_CAMPAIGN`.\n- `app_id` is set to the ID of an iOS app that is eligible for [Advanced Dedicated Campaigns](https://business-api.tiktok.com/portal/docs?id=1797011827608577). To confirm whether an app is eligible for Advanced Dedicated Campaigns, use [/app/list/](https://business-api.tiktok.com/portal/docs?id=1740859313270786) and check the returned `advanced_dedicated_campaign_allowed`.\n\nWhether to disable SKAN (SKAdNetwork) attribution, Apple's conversion attribution solution for iOS campaigns\n\nEnum values:- `true`: To disable SKAN attribution. The campaign will not be bound by [Dedicated Campaign quota limits](https://business-api.tiktok.com/portal/docs?id=1752256248260610) and you will be able to retrieve [Self Attribution Network (SAN) metrics](https://business-api.tiktok.com/portal/docs?id=1751443967255553#item-link-SAN%20metrics) for the campaign. However, you cannot retrieve [SKAN reporting metrics](https://business-api.tiktok.com/portal/docs?id=1751443967255553#item-link-SKAN%20metrics) for the campaign. Learn more about [SAN integration](https://ads.tiktok.com/help/article/about-self-attribution-transition). - For a Dedicated Campaign using an app that is eligible for Advanced Dedicated Campaigns, you need to enable SKAN attribution or Advanced Dedicated Campaign or both. You cannot disable SKAN attribution and Advanced Dedicated Campaign simultaneously.\n\n- `false`: To enable SKAN attribution. The campaign will be bound by [Dedicated Campaign quota limits](https://business-api.tiktok.com/portal/docs?id=1752256248260610) and you will be able to retrieve [SKAN metrics](https://business-api.tiktok.com/portal/docs?id=1751443967255553#item-link-SKAN%20metrics) for the campaign.- If you enable Advanced Dedicated Campaign by setting `is_advanced_dedicated_campaign` to `true` simultaneously, you'll be able to retrieve both [SAN](https://business-api.tiktok.com/portal/docs?id=1751443967255553#item-link-SAN%20metrics) and [SKAN reporting metrics](https://business-api.tiktok.com/portal/docs?id=1751443967255553#item-link-SKAN%20metrics) for the campaign. \n\nNote: - Disabling SKAN attribution for Dedicated Campaigns is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative.\n- If you are allowlisted for disabling SKAN attribution for Dedicated Campaigns, you cannot set `bid_type` to `BID_TYPE_CUSTOM` at the ad group level when the following conditions are all met:- At the campaign level: - `is_advanced_dedicated_campaign` is `false`.\n- `disable_skan_campaign` is `false`.\n\n- At the ad group level:- `optimization_goal` is `INSTALL` or `IN_APP_EVENT`.\n\n- Once set, this field cannot be updated.\n- Getting access to Advanced Dedicated Campaign requires the app to meet certain criteria. If your app is ineligible for Advanced Dedicated Campaign, reach out to your TikTok representative. Your TikTok representative will be able to provide troubleshooting support to help your app get access to Advanced Dedicated Campaign."
+          },
+          {
+            "name": "bid_align_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Valid only when the following conditions are all met: - `objective_type` is `APP_PROMOTION`.\n- `app_promotion_type` is `APP_INSTALL`.\n- `campaign_type` is `IOS14_CAMPAIGN`.\n- `app_id` is set to the ID of an iOS app that is eligible for [Advanced Dedicated Campaigns](https://business-api.tiktok.com/portal/docs?id=1797011827608577). To confirm whether an app is eligible for Advanced Dedicated Campaigns, use [/app/list/](https://business-api.tiktok.com/portal/docs?id=1740859313270786) and check the returned `advanced_dedicated_campaign_allowed`.\n\nThe attribution type for the Dedicated Campaign. The type determines which attribution network the target CPA or ROAS at the ad group level is based on.\n\nEnum value:- `SAN`: Self Attributing Network(SAN).\n- `SKAN`: SKAdNetwork (SKAN).\n\n- When `is_advanced_dedicated_campaign` is `true` and you are not allowlisted for disabling SKAN attribution for Dedicated Campaigns, set this field to `SKAN`.\n- When `is_advanced_dedicated_campaign` is `true`, you are allowlisted for disabling SKAN attribution for Dedicated Campaigns, and `disable_skan_campaign` is `false`, set this field to `SAN`.\n- When `is_advanced_dedicated_campaign` is `true` and `disable_skan_campaign` is `true`, set this field to `SAN`.\n- When `is_advanced_dedicated_campaign` is `false` and `disable_skan_campaign` is `false`, set this field to `SKAN`."
+          },
+          {
+            "name": "promotion_type",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Promotion type and you can decide where you'd like to promote your products using this field. \nFor enum values, see [Enumeration - Promotion Type](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138#item-link-Promotion%20Type).  \nNote:   When `objective_type` is set to `PRODUCT_SALES` and `promotion_type` is set to `LIVE_SHOPPING` or `VIDEO_SHOPPING`, do not pass in `pixel_id` or `app_id`. Otherwise, pass in either `pixel_id` or `app_id`."
+          },
+          {
+            "name": "placements",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The apps where you want to deliver your ads.   \nNote:  -  Currently, we support `PLACEMENT_TIKTOK`, `PLACEMENT_PANGLE` and `PLACEMENT_GLOBAL_APP_BUNDLE`.  \n-  For Product Sales campaigns (`objective_type` = `PRODUCT_SALES`), only TikTok placement (`PLACEMENT_TIKTOK`) is supported. (JSON-encoded)"
+          },
+          {
+            "name": "ios14_quota_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Do not pass `campaign_type` and `ios14_quota_type` at the same time. If both fields are passed, `ios14_quota_type` will be ignored. \nWe recommend using `campaign_type` alone when you specify an iOS 14 Dedicated Campaign. \n - `campaign_type` as `REGULAR_CAMPAIGN` or `ios14_quota_type` as `UNOCCUPIED` both indicate a non-iOS 14 Dedicated Campaign.\n- `campaign_type` as `IOS14_CAMPAIGN` or `ios14_quota_type` as `OCCUPIED` both indicate an iOS 14 Dedicated Campaign. \n\n Whether the campaign will be counted towards the iOS 14 Dedicated Campaign quota.  \nEnum values:   - `OCCUPIED`: The campaign is an iOS 14 Dedicated Campaign. \n- `UNOCCUPIED`: The campaign is not an iOS 14 Dedicated Campaign."
+          },
+          {
+            "name": "campaign_app_profile_page_state",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Whether to use App Profile Page at the campaign level to optimize delivery.  \nEnum values: `ON`, `OFF`.\n You can use the field only when `objective_type` is `APP_PROMOTION` and your campaign is an iOS14 Dedicated Campaign (`ios14_quota_type` =`OCCUPIED`). Otherwise, an error will occur."
+          },
+          {
+            "name": "pixel_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Not supported when `objective_type` is set to `PRODUCT_SALES` and `promotion_type` is set to `LIVE_SHOPPING` or `VIDEO_SHOPPING` or when `app_promotion_type` is `MINIS`.   \nOtherwise, pass in either `pixel_id` or `app_id`. \n\nPixel ID. \nWhen you pass in this field, you need to specify `optimization_event` at the same time. \nTo get Pixel IDs, use the [/pixel/list/](https://ads.tiktok.com/marketing_api/docs?id=1740858697598978) endpoint."
+          },
+          {
+            "name": "app_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Not supported when `objective_type` is set to `PRODUCT_SALES` and `promotion_type` is set to `LIVE_SHOPPING` or `VIDEO_SHOPPING` or when `app_promotion_type` is `MINIS`.   \nOtherwise, pass in either `pixel_id` or `app_id`.   \n\n The Application ID of the promoted app. \nTo get App IDs, use the [/app/list/](https://ads.tiktok.com/marketing_api/docs?id=1740859313270786) endpoint."
+          },
+          {
+            "name": "optimization_event",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Required when `pixel_id` is passed.  \nIgnored when `app_id` is passed.  \n Conversion event for the ad group. \n See [Conversion events](https://ads.tiktok.com/marketing_api/docs?id=1739361474981889) for more."
+          },
+          {
+            "name": "store_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Valid only when `objective_type` is `PRODUCT_SALES`.  \nID of the TikTok Shop.\nNote: To get the TikTok Shop ID, you can use [/bc/asset/get/](https://ads.tiktok.com/marketing_api/docs?id=1739432717798401):  -  When in the response `asset_type` is `TIKTOK_SHOP`, the returned `asset_id` is the TikTok Shop ID."
+          },
+          {
+            "name": "is_smart_performance_campaign<br>",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "description": "Whether the campaign is a Smart+ Campaign or not.   \nEnum values: `true`, `false`."
+          },
+          {
+            "name": "campaign_automation_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Campaign automation type.\n\nEnum values:- `MANUAL`: Manual Campaigns.\n- `SMART_PLUS`: Smart+ Campaigns.\n- `UPGRADED_SMART_PLUS`: Upgraded Smart+ Campaigns, a new automated campaign type. To learn more about Upgraded Smart+ Campaigns, see [Upgraded Smart+ Campaign](https://business-api.tiktok.com/portal/docs?id=1853452461203458)."
+          },
+          {
+            "name": "budget_optimize_on",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "description": "Whether to enable Campaign Budget Optimization (CBO).   \n Enum values: `true`, `false`.\n For details about CBO, see [Campaign Budget Optimization](https://ads.tiktok.com/marketing_api/docs?id=1739381757818881)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "vo_status": {
+                      "type": "string",
+                      "description": "The status of VBO for Web or VBO IAP for App for the settings in the request.  \nEnum values: - `QUALIFIED`: Eligible. \n- `NO_EVENT`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated any event. \n- `NO_VALUE`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated any value. \n- `INSUFFICIENT_EVENTS`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated enough events. \n- `NOT_SUPPORT`: Not eligible for any of the following reasons: -  The settings are not supported. \n-  The settings are supported, but you are not allowlisted to use the allowlist-only feature specified through the settings."
+                    },
+                    "vo_min": {
+                      "type": "string",
+                      "description": "The status of the Cost Cap bidding strategy for the settings in the request when VBO for Web or VBO IAP for App is enabled.  \n Enum values:  -  `QUALIFIED`: Eligible. \n- `NO_EVENT`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated any event.  \n- `NO_VALUE`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated any value. \n- `INSUFFICIENT_EVENTS`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated enough events.\n- `NOT_SUPPORT`: Not eligible for any of the following reasons: -  The settings are not supported. \n-  The settings are supported, but you are not allowlisted to use the allowlist-only feature specified through the settings. \n\n \nNote: The Cost Cap bidding strategy is no longer supported for VBO. Therefore, the value of this field is always `NOT_SUPPORT`."
+                    },
+                    "vo_min_roas": {
+                      "type": "string",
+                      "description": "The status of the bidding strategy Minimum ROAS for the settings in the request when VBO  for Web or VBO IAP for App is enabled.  \nEnum values:  -  `QUALIFIED`: Eligible. \n-  `NO_EVENT`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated any event. \n- `NO_VALUE`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated any value. \n- `INSUFFICIENT_EVENTS`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated enough events. \n- `NOT_SUPPORT`: Not eligible for any of the following reasons: -  The settings are not supported. \n-  The settings are supported, but you are not allowlisted to use the allowlist-only feature specified through the settings."
+                    },
+                    "vo_highest_value": {
+                      "type": "string",
+                      "description": "The status of the bidding strategy Highest Value for the settings in the request when VBO for Web or VBO IAP for App is enabled.  \nEnum values:   - `QUALIFIED`: Eligible. \n-  `NO_EVENT`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated any event.  \n-  `NO_VALUE`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated any value.  \n- `INSUFFICIENT_EVENTS`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated enough events. \n- `NOT_SUPPORT`: Not eligible for any of the following reasons: -  The settings are not supported.\n-  The settings are supported, but you are not allowlisted to use the allowlist-only feature specified through the settings."
+                    },
+                    "vo_iaa_min_roas": {
+                      "type": "string",
+                      "description": "The status of the Day 7 bidding strategy Minimum ROAS (Day 7 ROAS) for the settings in the request when VBO IAA for App is enabled. \n\nEnum values: - `QUALIFIED`: Eligible.\n-  `NO_EVENT`: Not eligible because the App (`app_id`) has not accumulated any event.\n- `NO_VALUE`: Not eligible because the App (`app_id`) has not accumulated any events with a conversion value greater than 0.\n-  `INSUFFICIENT_EVENTS`: Not eligible because the App (`app_id`) has not accumulated enough events with a conversion value greater than 0. \n- `NOT_SUPPORT`: Not eligible for any of the following reasons: -  The settings are not supported.\n-  The settings are supported, but the App (`app_id`) has not met the unlocking criteria for the feature."
+                    },
+                    "vo_iaa_highest_value": {
+                      "type": "string",
+                      "description": "The status of the Day 7 bidding strategy Highest Value (Day 7 Highest Value) for the settings in the request when VBO IAA for App is enabled. \n\n Enum values: - `QUALIFIED`: Eligible.\n- `NO_EVENT`: Not eligible because the App (`app_id`) has not accumulated any event.\n- `NO_VALUE`: Not eligible because the App (`app_id`) has not accumulated any events with a conversion value greater than 0. \n- `INSUFFICIENT_EVENTS`: Not eligible because the App (`app_id`) has not accumulated enough events with a conversion value greater than 0.\n- `NOT_SUPPORT`: Not eligible for any of the following reasons: -  The settings are not supported.\n-  The settings are supported, but the App (`app_id`) has not met the unlocking criteria for the feature."
+                    },
+                    "vo_iaa_min_roas_zero_day": {
+                      "type": "string",
+                      "description": "The status of the Day 0 bidding strategy Minimum ROAS (Day 0 ROAS) for the settings in the request when VBO IAA for App is enabled. \n\nEnum values: - `QUALIFIED`: Eligible.\n-  `NO_EVENT`: Not eligible because the App (`app_id`) has not accumulated any event.\n- `NO_VALUE`: Not eligible because the App (`app_id`) has not accumulated any events with a conversion value greater than 0.\n-  `INSUFFICIENT_EVENTS`: Not eligible because the App (`app_id`) has not accumulated enough events with a conversion value greater than 0. \n- `NOT_SUPPORT`: Not eligible for any of the following reasons: -  The settings are not supported.\n-  The settings are supported, but the advertiser (`advertiser_id`) has not been allowlisted for day 0 bidding of VBO IAA."
+                    },
+                    "vo_iaa_highest_value_zero_day": {
+                      "type": "string",
+                      "description": "The status of the Day 0 bidding strategy Highest Value (Day 0 Highest Value) for the settings in the request when VBO IAA for App is enabled. \n\n Enum values: - `QUALIFIED`: Eligible.\n- `NO_EVENT`: Not eligible because the App (`app_id`) has not accumulated any event.\n- `NO_VALUE`: Not eligible because the App (`app_id`) has not accumulated any events with a conversion value greater than 0. \n- `INSUFFICIENT_EVENTS`: Not eligible because the App (`app_id`) has not accumulated enough events with a conversion value greater than 0.\n- `NOT_SUPPORT`: Not eligible for any of the following reasons: -  The settings are not supported.\n-   The settings are supported, but the advertiser (`advertiser_id`) has not been allowlisted for day 0 bidding of VBO IAA."
+                    },
+                    "roas_status_day7": {
+                      "type": "string",
+                      "description": "The status of the Day 7 bidding strategy Minimum ROAS (Day 7 ROAS) for the settings in the request when VBO IAP for App is enabled.\n\n Enum values: - `QUALIFIED`: Eligible.\n-  `NO_EVENT`: Not eligible because the App (`app_id`) has not accumulated any event. \n- `NO_VALUE`: Not eligible because the App (`app_id`) has not accumulated any events with a conversion value greater than 0.\n-  `INSUFFICIENT_EVENTS`: Not eligible because the App (`app_id`) has not accumulated enough events with a conversion value greater than 0.\n- `NOT_SUPPORT`: Not eligible for any of the following reasons:-  The settings are not supported.\n- The settings are supported, but the App (`app_id`) has not been allowlisted for day 7 bidding of VBO IAP."
+                    },
+                    "highest_value_status_day7": {
+                      "type": "string",
+                      "description": "The status of the Day 7 bidding strategy Highest Value (Day 7 Highest Value) for the settings in the request when VBO IAP for App is enabled.\n\n Enum values: - `QUALIFIED`: Eligible.\n-  `NO_EVENT`: Not eligible because the App (`app_id`) has not accumulated any event. \n- `NO_VALUE`: Not eligible because the App (`app_id`) has not accumulated any events with a conversion value greater than 0.\n-  `INSUFFICIENT_EVENTS`: Not eligible because the App (`app_id`) has not accumulated enough events with a conversion value greater than 0.\n- `NOT_SUPPORT`: Not eligible for any of the following reasons:- The settings are not supported.\n- The settings are supported, but the App (`app_id`) has not been allowlisted for day 7 bidding of VBO IAP."
+                    },
+                    "roas_status_day0": {
+                      "type": "string",
+                      "description": "The status of the Day 0 bidding strategy Minimum ROAS (Day 7 ROAS) for the settings in the request when VBO IAP for App is enabled.\n\n Enum values: - `QUALIFIED`: Eligible.\n-  `NO_EVENT`: Not eligible because the App (`app_id`) has not accumulated any event. \n- `NO_VALUE`: Not eligible because the App (`app_id`) has not accumulated any events with a conversion value greater than 0.\n-  `INSUFFICIENT_EVENTS`: Not eligible because the App (`app_id`) has not accumulated enough events with a conversion value greater than 0.\n- `NOT_SUPPORT`: Not eligible for any of the following reasons:- The settings are not supported.\n- The settings are supported, but the App (`app_id`) has not been allowlisted for day 0 bidding of VBO IAP."
+                    },
+                    "highest_value_status_day0": {
+                      "type": "string",
+                      "description": "The status of the Day 0 bidding strategy Highest Value (Day 7 Highest Value) for the settings in the request when VBO IAP for App is enabled.\n\n Enum values: - `QUALIFIED`: Eligible.\n-  `NO_EVENT`: Not eligible because the App (`app_id`) has not accumulated any event. \n- `NO_VALUE`: Not eligible because the App (`app_id`) has not accumulated any events with a conversion value greater than 0.\n-  `INSUFFICIENT_EVENTS`: Not eligible because the App (`app_id`) has not accumulated enough events with a conversion value greater than 0.\n- `NOT_SUPPORT`: Not eligible for any of the following reasons:- The settings are not supported.\n- The settings are supported, but the App (`app_id`) has not been allowlisted for day 0 bidding of VBO IAP."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/tool/vbo_status/",
+        "x-tiktok-business-permission": "No permission needed.",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1770016073586753",
+          "docKind": "doc_id",
+          "docKey": "1770016073586753"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "objective_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertising objective.  \nSet this field to `APP_PROMOTION`, `WEB_CONVERSIONS`, or `PRODUCT_SALES`. \nWhen you set this field to any other objective, `vo_status` will be `NOT_SUPPORT` because these objectives are not supported for VBO.  \nFor enum values and descriptions, see [Objectives](https://ads.tiktok.com/marketing_api/docs?id=1737585562434561).  \nNote:  When `objective_type` is set to `PRODUCT_SALES` and `promotion_type` is set to `LIVE_SHOPPING` or `VIDEO_SHOPPING`, do not pass in `pixel_id` or `app_id`. Otherwise, pass in either `pixel_id` or `app_id`."
+          },
+          {
+            "depth": 0,
+            "name": "app_promotion_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `objective_type` is `APP_PROMOTION`.   \n App promotion type.  \nEnum values:  - `APP_INSTALL`: Get new users to install your app. \n- `APP_RETARGETING`: Re-engage existing users to take action in your app.\n- `MINIS`: TikTok Minis. Get people to watch your series or play your games with TikTok Minis.- To learn more about the campaign type where this setting is supported, see [Create an Upgraded Smart+ Minis Campaign](https://business-api.tiktok.com/portal/docs?id=1853377811982657).\n\nNote: Only the enum value `APP_INSTALL` can be used in an iOS14 Dedicated Campaign."
+          },
+          {
+            "depth": 0,
+            "name": "campaign_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Do not pass `campaign_type` and `ios14_quota_type` at the same time. If both fields are passed, `ios14_quota_type` will be ignored. \n\nCampaign type. \n\nEnums values: - `REGULAR_CAMPAIGN`: non-iOS 14 Dedicated Campaign.\n-  `IOS14_CAMPAIGN`: iOS 14 Dedicated Campaign.\n\nThe value `IOS14_CAMPAIGN` can only be used when: - `objective_type` is `PRODUCT_SALES`. \n- `objective_type` is `APP_PROMOTION` and `app_promotion_type` is `APP_INSTALL`."
+          },
+          {
+            "depth": 0,
+            "name": "is_advanced_dedicated_campaign",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the campaign is an Advanced Dedicated Campaign. Advanced Dedicated Campaigns leverage advanced delivery models that benefit from real-time signals. \n\nSupported values: `true`, `false`. \nDefault value: `false`. \n\nTo learn about how to create such campaigns, see [Create Advanced Dedicated Campaigns](https://business-api.tiktok.com/portal/docs?id=1797011827608577). \n\nNote: Once set, this field cannot be updated."
+          },
+          {
+            "depth": 0,
+            "name": "disable_skan_campaign",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when the following conditions are all met: - `objective_type` is `APP_PROMOTION`.\n- `app_promotion_type` is `APP_INSTALL`.\n- `campaign_type` is `IOS14_CAMPAIGN`.\n- `app_id` is set to the ID of an iOS app that is eligible for [Advanced Dedicated Campaigns](https://business-api.tiktok.com/portal/docs?id=1797011827608577). To confirm whether an app is eligible for Advanced Dedicated Campaigns, use [/app/list/](https://business-api.tiktok.com/portal/docs?id=1740859313270786) and check the returned `advanced_dedicated_campaign_allowed`.\n\nWhether to disable SKAN (SKAdNetwork) attribution, Apple's conversion attribution solution for iOS campaigns\n\nEnum values:- `true`: To disable SKAN attribution. The campaign will not be bound by [Dedicated Campaign quota limits](https://business-api.tiktok.com/portal/docs?id=1752256248260610) and you will be able to retrieve [Self Attribution Network (SAN) metrics](https://business-api.tiktok.com/portal/docs?id=1751443967255553#item-link-SAN%20metrics) for the campaign. However, you cannot retrieve [SKAN reporting metrics](https://business-api.tiktok.com/portal/docs?id=1751443967255553#item-link-SKAN%20metrics) for the campaign. Learn more about [SAN integration](https://ads.tiktok.com/help/article/about-self-attribution-transition). - For a Dedicated Campaign using an app that is eligible for Advanced Dedicated Campaigns, you need to enable SKAN attribution or Advanced Dedicated Campaign or both. You cannot disable SKAN attribution and Advanced Dedicated Campaign simultaneously.\n\n- `false`: To enable SKAN attribution. The campaign will be bound by [Dedicated Campaign quota limits](https://business-api.tiktok.com/portal/docs?id=1752256248260610) and you will be able to retrieve [SKAN metrics](https://business-api.tiktok.com/portal/docs?id=1751443967255553#item-link-SKAN%20metrics) for the campaign.- If you enable Advanced Dedicated Campaign by setting `is_advanced_dedicated_campaign` to `true` simultaneously, you'll be able to retrieve both [SAN](https://business-api.tiktok.com/portal/docs?id=1751443967255553#item-link-SAN%20metrics) and [SKAN reporting metrics](https://business-api.tiktok.com/portal/docs?id=1751443967255553#item-link-SKAN%20metrics) for the campaign. \n\nNote: - Disabling SKAN attribution for Dedicated Campaigns is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative.\n- If you are allowlisted for disabling SKAN attribution for Dedicated Campaigns, you cannot set `bid_type` to `BID_TYPE_CUSTOM` at the ad group level when the following conditions are all met:- At the campaign level: - `is_advanced_dedicated_campaign` is `false`.\n- `disable_skan_campaign` is `false`.\n\n- At the ad group level:- `optimization_goal` is `INSTALL` or `IN_APP_EVENT`.\n\n- Once set, this field cannot be updated.\n- Getting access to Advanced Dedicated Campaign requires the app to meet certain criteria. If your app is ineligible for Advanced Dedicated Campaign, reach out to your TikTok representative. Your TikTok representative will be able to provide troubleshooting support to help your app get access to Advanced Dedicated Campaign."
+          },
+          {
+            "depth": 0,
+            "name": "bid_align_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when the following conditions are all met: - `objective_type` is `APP_PROMOTION`.\n- `app_promotion_type` is `APP_INSTALL`.\n- `campaign_type` is `IOS14_CAMPAIGN`.\n- `app_id` is set to the ID of an iOS app that is eligible for [Advanced Dedicated Campaigns](https://business-api.tiktok.com/portal/docs?id=1797011827608577). To confirm whether an app is eligible for Advanced Dedicated Campaigns, use [/app/list/](https://business-api.tiktok.com/portal/docs?id=1740859313270786) and check the returned `advanced_dedicated_campaign_allowed`.\n\nThe attribution type for the Dedicated Campaign. The type determines which attribution network the target CPA or ROAS at the ad group level is based on.\n\nEnum value:- `SAN`: Self Attributing Network(SAN).\n- `SKAN`: SKAdNetwork (SKAN).\n\n- When `is_advanced_dedicated_campaign` is `true` and you are not allowlisted for disabling SKAN attribution for Dedicated Campaigns, set this field to `SKAN`.\n- When `is_advanced_dedicated_campaign` is `true`, you are allowlisted for disabling SKAN attribution for Dedicated Campaigns, and `disable_skan_campaign` is `false`, set this field to `SAN`.\n- When `is_advanced_dedicated_campaign` is `true` and `disable_skan_campaign` is `true`, set this field to `SAN`.\n- When `is_advanced_dedicated_campaign` is `false` and `disable_skan_campaign` is `false`, set this field to `SKAN`."
+          },
+          {
+            "depth": 0,
+            "name": "promotion_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Promotion type and you can decide where you'd like to promote your products using this field. \nFor enum values, see [Enumeration - Promotion Type](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138#item-link-Promotion%20Type).  \nNote:   When `objective_type` is set to `PRODUCT_SALES` and `promotion_type` is set to `LIVE_SHOPPING` or `VIDEO_SHOPPING`, do not pass in `pixel_id` or `app_id`. Otherwise, pass in either `pixel_id` or `app_id`."
+          },
+          {
+            "depth": 0,
+            "name": "placements",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "The apps where you want to deliver your ads.   \nNote:  -  Currently, we support `PLACEMENT_TIKTOK`, `PLACEMENT_PANGLE` and `PLACEMENT_GLOBAL_APP_BUNDLE`.  \n-  For Product Sales campaigns (`objective_type` = `PRODUCT_SALES`), only TikTok placement (`PLACEMENT_TIKTOK`) is supported."
+          },
+          {
+            "depth": 0,
+            "name": "ios14_quota_type",
+            "type": "string",
+            "required": false,
+            "deprecated": true,
+            "description": "Do not pass `campaign_type` and `ios14_quota_type` at the same time. If both fields are passed, `ios14_quota_type` will be ignored. \nWe recommend using `campaign_type` alone when you specify an iOS 14 Dedicated Campaign. \n - `campaign_type` as `REGULAR_CAMPAIGN` or `ios14_quota_type` as `UNOCCUPIED` both indicate a non-iOS 14 Dedicated Campaign.\n- `campaign_type` as `IOS14_CAMPAIGN` or `ios14_quota_type` as `OCCUPIED` both indicate an iOS 14 Dedicated Campaign. \n\n Whether the campaign will be counted towards the iOS 14 Dedicated Campaign quota.  \nEnum values:   - `OCCUPIED`: The campaign is an iOS 14 Dedicated Campaign. \n- `UNOCCUPIED`: The campaign is not an iOS 14 Dedicated Campaign."
+          },
+          {
+            "depth": 0,
+            "name": "campaign_app_profile_page_state",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to use App Profile Page at the campaign level to optimize delivery.  \nEnum values: `ON`, `OFF`.\n You can use the field only when `objective_type` is `APP_PROMOTION` and your campaign is an iOS14 Dedicated Campaign (`ios14_quota_type` =`OCCUPIED`). Otherwise, an error will occur."
+          },
+          {
+            "depth": 0,
+            "name": "pixel_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Not supported when `objective_type` is set to `PRODUCT_SALES` and `promotion_type` is set to `LIVE_SHOPPING` or `VIDEO_SHOPPING` or when `app_promotion_type` is `MINIS`.   \nOtherwise, pass in either `pixel_id` or `app_id`. \n\nPixel ID. \nWhen you pass in this field, you need to specify `optimization_event` at the same time. \nTo get Pixel IDs, use the [/pixel/list/](https://ads.tiktok.com/marketing_api/docs?id=1740858697598978) endpoint."
+          },
+          {
+            "depth": 0,
+            "name": "app_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Not supported when `objective_type` is set to `PRODUCT_SALES` and `promotion_type` is set to `LIVE_SHOPPING` or `VIDEO_SHOPPING` or when `app_promotion_type` is `MINIS`.   \nOtherwise, pass in either `pixel_id` or `app_id`.   \n\n The Application ID of the promoted app. \nTo get App IDs, use the [/app/list/](https://ads.tiktok.com/marketing_api/docs?id=1740859313270786) endpoint."
+          },
+          {
+            "depth": 0,
+            "name": "optimization_event",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `pixel_id` is passed.  \nIgnored when `app_id` is passed.  \n Conversion event for the ad group. \n See [Conversion events](https://ads.tiktok.com/marketing_api/docs?id=1739361474981889) for more."
+          },
+          {
+            "depth": 0,
+            "name": "store_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when `objective_type` is `PRODUCT_SALES`.  \nID of the TikTok Shop.\nNote: To get the TikTok Shop ID, you can use [/bc/asset/get/](https://ads.tiktok.com/marketing_api/docs?id=1739432717798401):  -  When in the response `asset_type` is `TIKTOK_SHOP`, the returned `asset_id` is the TikTok Shop ID."
+          },
+          {
+            "depth": 0,
+            "name": "is_smart_performance_campaign<br>",
+            "type": "boolean",
+            "required": false,
+            "deprecated": true,
+            "description": "Whether the campaign is a Smart+ Campaign or not.   \nEnum values: `true`, `false`."
+          },
+          {
+            "depth": 0,
+            "name": "campaign_automation_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign automation type.\n\nEnum values:- `MANUAL`: Manual Campaigns.\n- `SMART_PLUS`: Smart+ Campaigns.\n- `UPGRADED_SMART_PLUS`: Upgraded Smart+ Campaigns, a new automated campaign type. To learn more about Upgraded Smart+ Campaigns, see [Upgraded Smart+ Campaign](https://business-api.tiktok.com/portal/docs?id=1853452461203458)."
+          },
+          {
+            "depth": 0,
+            "name": "budget_optimize_on",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to enable Campaign Budget Optimization (CBO).   \n Enum values: `true`, `false`.\n For details about CBO, see [Campaign Budget Optimization](https://ads.tiktok.com/marketing_api/docs?id=1739381757818881)."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "vo_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of VBO for Web or VBO IAP for App for the settings in the request.  \nEnum values: - `QUALIFIED`: Eligible. \n- `NO_EVENT`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated any event. \n- `NO_VALUE`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated any value. \n- `INSUFFICIENT_EVENTS`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated enough events. \n- `NOT_SUPPORT`: Not eligible for any of the following reasons: -  The settings are not supported. \n-  The settings are supported, but you are not allowlisted to use the allowlist-only feature specified through the settings."
+          },
+          {
+            "depth": 1,
+            "name": "vo_min",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the Cost Cap bidding strategy for the settings in the request when VBO for Web or VBO IAP for App is enabled.  \n Enum values:  -  `QUALIFIED`: Eligible. \n- `NO_EVENT`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated any event.  \n- `NO_VALUE`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated any value. \n- `INSUFFICIENT_EVENTS`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated enough events.\n- `NOT_SUPPORT`: Not eligible for any of the following reasons: -  The settings are not supported. \n-  The settings are supported, but you are not allowlisted to use the allowlist-only feature specified through the settings. \n\n \nNote: The Cost Cap bidding strategy is no longer supported for VBO. Therefore, the value of this field is always `NOT_SUPPORT`."
+          },
+          {
+            "depth": 1,
+            "name": "vo_min_roas",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the bidding strategy Minimum ROAS for the settings in the request when VBO  for Web or VBO IAP for App is enabled.  \nEnum values:  -  `QUALIFIED`: Eligible. \n-  `NO_EVENT`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated any event. \n- `NO_VALUE`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated any value. \n- `INSUFFICIENT_EVENTS`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated enough events. \n- `NOT_SUPPORT`: Not eligible for any of the following reasons: -  The settings are not supported. \n-  The settings are supported, but you are not allowlisted to use the allowlist-only feature specified through the settings."
+          },
+          {
+            "depth": 1,
+            "name": "vo_highest_value",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the bidding strategy Highest Value for the settings in the request when VBO for Web or VBO IAP for App is enabled.  \nEnum values:   - `QUALIFIED`: Eligible. \n-  `NO_EVENT`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated any event.  \n-  `NO_VALUE`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated any value.  \n- `INSUFFICIENT_EVENTS`: Not eligible because the pixel (`pixel_id`) or App (`app_id`) has not accumulated enough events. \n- `NOT_SUPPORT`: Not eligible for any of the following reasons: -  The settings are not supported.\n-  The settings are supported, but you are not allowlisted to use the allowlist-only feature specified through the settings."
+          },
+          {
+            "depth": 1,
+            "name": "vo_iaa_min_roas",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the Day 7 bidding strategy Minimum ROAS (Day 7 ROAS) for the settings in the request when VBO IAA for App is enabled. \n\nEnum values: - `QUALIFIED`: Eligible.\n-  `NO_EVENT`: Not eligible because the App (`app_id`) has not accumulated any event.\n- `NO_VALUE`: Not eligible because the App (`app_id`) has not accumulated any events with a conversion value greater than 0.\n-  `INSUFFICIENT_EVENTS`: Not eligible because the App (`app_id`) has not accumulated enough events with a conversion value greater than 0. \n- `NOT_SUPPORT`: Not eligible for any of the following reasons: -  The settings are not supported.\n-  The settings are supported, but the App (`app_id`) has not met the unlocking criteria for the feature."
+          },
+          {
+            "depth": 1,
+            "name": "vo_iaa_highest_value",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the Day 7 bidding strategy Highest Value (Day 7 Highest Value) for the settings in the request when VBO IAA for App is enabled. \n\n Enum values: - `QUALIFIED`: Eligible.\n- `NO_EVENT`: Not eligible because the App (`app_id`) has not accumulated any event.\n- `NO_VALUE`: Not eligible because the App (`app_id`) has not accumulated any events with a conversion value greater than 0. \n- `INSUFFICIENT_EVENTS`: Not eligible because the App (`app_id`) has not accumulated enough events with a conversion value greater than 0.\n- `NOT_SUPPORT`: Not eligible for any of the following reasons: -  The settings are not supported.\n-  The settings are supported, but the App (`app_id`) has not met the unlocking criteria for the feature."
+          },
+          {
+            "depth": 1,
+            "name": "vo_iaa_min_roas_zero_day",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the Day 0 bidding strategy Minimum ROAS (Day 0 ROAS) for the settings in the request when VBO IAA for App is enabled. \n\nEnum values: - `QUALIFIED`: Eligible.\n-  `NO_EVENT`: Not eligible because the App (`app_id`) has not accumulated any event.\n- `NO_VALUE`: Not eligible because the App (`app_id`) has not accumulated any events with a conversion value greater than 0.\n-  `INSUFFICIENT_EVENTS`: Not eligible because the App (`app_id`) has not accumulated enough events with a conversion value greater than 0. \n- `NOT_SUPPORT`: Not eligible for any of the following reasons: -  The settings are not supported.\n-  The settings are supported, but the advertiser (`advertiser_id`) has not been allowlisted for day 0 bidding of VBO IAA."
+          },
+          {
+            "depth": 1,
+            "name": "vo_iaa_highest_value_zero_day",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the Day 0 bidding strategy Highest Value (Day 0 Highest Value) for the settings in the request when VBO IAA for App is enabled. \n\n Enum values: - `QUALIFIED`: Eligible.\n- `NO_EVENT`: Not eligible because the App (`app_id`) has not accumulated any event.\n- `NO_VALUE`: Not eligible because the App (`app_id`) has not accumulated any events with a conversion value greater than 0. \n- `INSUFFICIENT_EVENTS`: Not eligible because the App (`app_id`) has not accumulated enough events with a conversion value greater than 0.\n- `NOT_SUPPORT`: Not eligible for any of the following reasons: -  The settings are not supported.\n-   The settings are supported, but the advertiser (`advertiser_id`) has not been allowlisted for day 0 bidding of VBO IAA."
+          },
+          {
+            "depth": 1,
+            "name": "roas_status_day7",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the Day 7 bidding strategy Minimum ROAS (Day 7 ROAS) for the settings in the request when VBO IAP for App is enabled.\n\n Enum values: - `QUALIFIED`: Eligible.\n-  `NO_EVENT`: Not eligible because the App (`app_id`) has not accumulated any event. \n- `NO_VALUE`: Not eligible because the App (`app_id`) has not accumulated any events with a conversion value greater than 0.\n-  `INSUFFICIENT_EVENTS`: Not eligible because the App (`app_id`) has not accumulated enough events with a conversion value greater than 0.\n- `NOT_SUPPORT`: Not eligible for any of the following reasons:-  The settings are not supported.\n- The settings are supported, but the App (`app_id`) has not been allowlisted for day 7 bidding of VBO IAP."
+          },
+          {
+            "depth": 1,
+            "name": "highest_value_status_day7",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the Day 7 bidding strategy Highest Value (Day 7 Highest Value) for the settings in the request when VBO IAP for App is enabled.\n\n Enum values: - `QUALIFIED`: Eligible.\n-  `NO_EVENT`: Not eligible because the App (`app_id`) has not accumulated any event. \n- `NO_VALUE`: Not eligible because the App (`app_id`) has not accumulated any events with a conversion value greater than 0.\n-  `INSUFFICIENT_EVENTS`: Not eligible because the App (`app_id`) has not accumulated enough events with a conversion value greater than 0.\n- `NOT_SUPPORT`: Not eligible for any of the following reasons:- The settings are not supported.\n- The settings are supported, but the App (`app_id`) has not been allowlisted for day 7 bidding of VBO IAP."
+          },
+          {
+            "depth": 1,
+            "name": "roas_status_day0",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the Day 0 bidding strategy Minimum ROAS (Day 7 ROAS) for the settings in the request when VBO IAP for App is enabled.\n\n Enum values: - `QUALIFIED`: Eligible.\n-  `NO_EVENT`: Not eligible because the App (`app_id`) has not accumulated any event. \n- `NO_VALUE`: Not eligible because the App (`app_id`) has not accumulated any events with a conversion value greater than 0.\n-  `INSUFFICIENT_EVENTS`: Not eligible because the App (`app_id`) has not accumulated enough events with a conversion value greater than 0.\n- `NOT_SUPPORT`: Not eligible for any of the following reasons:- The settings are not supported.\n- The settings are supported, but the App (`app_id`) has not been allowlisted for day 0 bidding of VBO IAP."
+          },
+          {
+            "depth": 1,
+            "name": "highest_value_status_day0",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the Day 0 bidding strategy Highest Value (Day 7 Highest Value) for the settings in the request when VBO IAP for App is enabled.\n\n Enum values: - `QUALIFIED`: Eligible.\n-  `NO_EVENT`: Not eligible because the App (`app_id`) has not accumulated any event. \n- `NO_VALUE`: Not eligible because the App (`app_id`) has not accumulated any events with a conversion value greater than 0.\n-  `INSUFFICIENT_EVENTS`: Not eligible because the App (`app_id`) has not accumulated enough events with a conversion value greater than 0.\n- `NOT_SUPPORT`: Not eligible for any of the following reasons:- The settings are not supported.\n- The settings are supported, but the App (`app_id`) has not been allowlisted for day 0 bidding of VBO IAP."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "tools",
+  "x-tiktok-business-version": "v1.3"
+}

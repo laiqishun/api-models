@@ -1,0 +1,724 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get diagnoses for ad groups",
+    "version": "v1.3",
+    "description": "Use this endpoint to get diagnoses, including possible issues and suggestions for corrections or improvements, for your active ad groups.\nAd groups with no suggestions will not be returned."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/tool/diagnosis/get/": {
+      "get": {
+        "tags": [
+          "diagnosis"
+        ],
+        "operationId": "tool_diagnosis_get",
+        "summary": "Get diagnosis, including possible issues and suggestions for correction or improvements, for your active ad groups.",
+        "description": "Use this endpoint to get diagnoses, including possible issues and suggestions for corrections or improvements, for your active ad groups.\nAd groups with no suggestions will not be returned.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "filtering",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Filtering conditions. (JSON-encoded)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of error codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "Unique ID of the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "adgroup_id": {
+                            "type": "string",
+                            "description": "Ad group ID."
+                          },
+                          "adgroup_name": {
+                            "type": "string",
+                            "description": "Ad group name."
+                          },
+                          "diagnosis": {
+                            "type": "object",
+                            "properties": {
+                              "diagnosis_time": {
+                                "type": "string",
+                                "description": "The date and time (UTC + 0 time) when the diagnosis was requested, in the format of \"YYYY-MM-DD HH:MM:SS\".\nExample: \"2024-01-01 00:00:01\"."
+                              },
+                              "suggestions": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "creative": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "suggestion_time": {
+                                            "type": "string",
+                                            "description": "The date and time (UTC + 0 time) when the issue was detected and the suggestion was generated, in the format of \"YYYY-MM-DD HH:MM:SS\".\nExample: \"2024-01-01 00:00:01\"."
+                                          },
+                                          "vid": {
+                                            "type": "string",
+                                            "description": "Video ID.\nExample: v07033g50000c1irpg9l3c4i8hcdp7hg."
+                                          },
+                                          "ad_id": {
+                                            "type": "string",
+                                            "description": "Ad ID.\nExample: 1700286510378002."
+                                          },
+                                          "issue_suggestion": {
+                                            "type": "string",
+                                            "description": "The suggestion for the issue.\nEnum values: - `NOBGM`: The video lacks background music. You need to add background music to the video. You can use [/creative/quick_optimization/create/](https://business-api.tiktok.com/portal/docs?id=1739355078757377) to create a Quick Optimization task for the video.\n- `VIDEO_LENGTH`: The video duration is too short. Edit your video to increase its duration. You can use [/creative/quick_optimization/create/](https://business-api.tiktok.com/portal/docs?id=1739355078757377) to create a Quick Optimization task for the video.\n- `VIDEO_RESOLUTION`: The video resolution is too low. Replace the video with a higher resolution version."
+                                          },
+                                          "suggestion_id": {
+                                            "type": "string",
+                                            "description": "Suggestion ID."
+                                          }
+                                        }
+                                      },
+                                      "description": "Suggestions for creatives  in the ad group.\nIf no issues are detected for the creatives in the ad group, the value of this field will be an empty list (`[]`)."
+                                    },
+                                    "bid_and_budget": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "suggestion_time": {
+                                            "type": "string",
+                                            "description": "The date and time (UTC + 0 time) when the issue was detected and the suggestion was generated, in the format of \"YYYY-MM-DD HH:MM:SS\".\nExample: \"2024-01-01 00:00:01\"."
+                                          },
+                                          "suggestion_id": {
+                                            "type": "string",
+                                            "description": "Suggestion ID."
+                                          },
+                                          "issue_suggestion": {
+                                            "type": "string",
+                                            "description": "The suggestion for the issue.\n Enum values: - `SUGGEST_BID`: A new suggested bid will be provided\n- `SUGGEST_BUDGET`: A suggested budget will be provided.\n- `NOBID_SWITCH`: Switch to the Maximum Delivery bidding strategy.\n-  `BUDGET_EDR`: The Budget EDR (EDR) recommendations will be provided. To learn about EDR, see [Estimated Delivery Results](https://business-api.tiktok.com/portal/docs?id=1746463274713089).\n-  `BID_EDR`: The Bid EDR recommendations will be provided."
+                                          },
+                                          "bid": {
+                                            "type": "number",
+                                            "description": "Returned if `issue_suggestion` is `SUGGEST_BID`.\nCurrent bid value."
+                                          },
+                                          "budget": {
+                                            "type": "number",
+                                            "description": "Returned if `issue_suggestion` is `SUGGEST_BID`, `SUGGEST_BUDGET`, or `NOBID_SWITCH`.\nCurrent budget."
+                                          },
+                                          "suggest_bid": {
+                                            "type": "number",
+                                            "description": "Returned if `issue_suggestion` is `SUGGEST_BID`.\nSuggested bid value."
+                                          },
+                                          "suggest_budget": {
+                                            "type": "number",
+                                            "description": "Returned if `issue_suggestion` is `SUGGEST_BUDGET` or `NOBID_SWITCH`.\nSuggested budget value."
+                                          },
+                                          "cost_floor": {
+                                            "type": "number",
+                                            "description": "Returned if `issue_suggestion` is `SUGGEST_BID`. \nEstimated minimum cost."
+                                          },
+                                          "bid_edr_info": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "recommended_bid": {
+                                                  "type": "number",
+                                                  "description": "Recommended bid. \nAdopt one suitable bid using [/adgroup/update/](https://ads.tiktok.com/marketing_api/docs?id=1739586761631745) and pass the adopted bid price to `conversion_bid_price` within the same day (advertiser account time zone)."
+                                                },
+                                                "bid_increase_ratio": {
+                                                  "type": "number",
+                                                  "description": "Estimated bid increase ratio."
+                                                },
+                                                "estimated_cost": {
+                                                  "type": "number",
+                                                  "description": "Estimated cost."
+                                                },
+                                                "cost_uplift": {
+                                                  "type": "number",
+                                                  "description": "Estimated cost uplift."
+                                                },
+                                                "cost_uplift_ratio": {
+                                                  "type": "number",
+                                                  "description": "Estimated cost uplift ratio."
+                                                }
+                                              }
+                                            },
+                                            "description": "If `issue_suggestion` is not `BID_EDR`, the value of this field will be an empty list (`[]`).\nBid EDR recommendations for the ad group. \n9 sets of data for recommended bid raise ratios from -10% to 30% with a step of 5% and corresponding estimated results."
+                                          },
+                                          "budget_edr_info": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "recommended_budget": {
+                                                  "type": "number",
+                                                  "description": "Recommended budget. \nAdopt one suitable budget using [/adgroup/budget/update/](https://business-api.tiktok.com/portal/docs?id=1739591133130817) within the same day (advertiser account time zone)."
+                                                },
+                                                "budget_increase_ratio": {
+                                                  "type": "number",
+                                                  "description": "Estimated budget increase ratio."
+                                                },
+                                                "estimated_conversion": {
+                                                  "type": "number",
+                                                  "description": "Estimated conversion."
+                                                },
+                                                "conversion_uplift": {
+                                                  "type": "number",
+                                                  "description": "Estimated conversion uplift."
+                                                },
+                                                "conversion_uplift_ratio": {
+                                                  "type": "number",
+                                                  "description": "Estimated conversion uplift ratio."
+                                                },
+                                                "cpa": {
+                                                  "type": "number",
+                                                  "description": "Estimated CPA."
+                                                },
+                                                "cpa_uplift": {
+                                                  "type": "number",
+                                                  "description": "Estimated CPA uplift."
+                                                },
+                                                "cpa_uplift_ratio": {
+                                                  "type": "number",
+                                                  "description": "Estimated CPA uplift ratio."
+                                                },
+                                                "impression": {
+                                                  "type": "number",
+                                                  "description": "Estimated impression."
+                                                }
+                                              }
+                                            },
+                                            "description": "If `issue_suggestion` is not `BUDGET_EDR`, the value of this field will be an empty list (`[]`). \nBudget EDR recommendations for the ad group. \n15 sets of data for recommended budget raise ratios from -20% to 50% with a step of 5%, and corresponding estimated results."
+                                          }
+                                        }
+                                      },
+                                      "description": "Suggestions for the ad group regarding bidding and budget.\nIf no issues are detected for the bidding and budget of the ad group, the value of this field will be an empty list (`[]`)."
+                                    },
+                                    "event_track": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "suggestion_time": {
+                                            "type": "string",
+                                            "description": "The date and time (UTC + 0 time) when the issue was detected and the suggestion was generated, in the format of \"YYYY-MM-DD HH:MM:SS\".\nExample: \"2024-01-01 00:00:01\"."
+                                          },
+                                          "suggestion_id": {
+                                            "type": "string",
+                                            "description": "Suggestion ID."
+                                          },
+                                          "issue_suggestion": {
+                                            "type": "string",
+                                            "description": "The suggestion for the issue.\nEnum values: - `PIXEL`: This pixel had no activity in the last 7 days. Test your pixel settings."
+                                          },
+                                          "pixel_id": {
+                                            "type": "string",
+                                            "description": "Pixel ID."
+                                          },
+                                          "pixel_code": {
+                                            "type": "string",
+                                            "description": "Pixel code."
+                                          }
+                                        }
+                                      },
+                                      "description": "Suggestions for the ad group regarding event tracking.\nIf no issues are detected for the event tracking of the ad group, the value of this field will be an empty list (`[]`)."
+                                    }
+                                  }
+                                },
+                                "description": "Suggestions for the ad group."
+                              }
+                            },
+                            "description": "Diagnosis for the ad group ."
+                          }
+                        }
+                      },
+                      "description": "List of ad groups with the corresponding diagnoses."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/tool/diagnosis/get/",
+        "x-tiktok-business-permission": "Ad Diagnosis > Get and Adopt Diagnosis Suggestion",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1738674986981378",
+          "docKind": "doc_id",
+          "docKey": "1738674986981378"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "filtering",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Filtering conditions."
+          },
+          {
+            "depth": 1,
+            "name": "adgroup_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "IDs of the ad groups that you want to get diagnosis for. \nMax size: 20."
+          },
+          {
+            "depth": 1,
+            "name": "issue_category",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The issue category or categories. \n\nAllowed values：-  `CREATIVE`: creative-related issues.\n- `BID_AND_BUDGET`: issues related to bids and budgets. \n-  `EVENT_TRACK`: issues related to event tracking. \n\n-  If multiple values are specified for this field, diagnoses belonging to any of the specified issue categories will be returned. \n-  If this field is not specified, diagnoses belonging to all issue categories will be returned."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of error codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Unique ID of the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "results",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of ad groups with the corresponding diagnoses."
+          },
+          {
+            "depth": 2,
+            "name": "adgroup_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad group ID."
+          },
+          {
+            "depth": 2,
+            "name": "adgroup_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad group name."
+          },
+          {
+            "depth": 2,
+            "name": "diagnosis",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Diagnosis for the ad group ."
+          },
+          {
+            "depth": 3,
+            "name": "diagnosis_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The date and time (UTC + 0 time) when the diagnosis was requested, in the format of \"YYYY-MM-DD HH:MM:SS\".\nExample: \"2024-01-01 00:00:01\"."
+          },
+          {
+            "depth": 3,
+            "name": "suggestions",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Suggestions for the ad group."
+          },
+          {
+            "depth": 4,
+            "name": "creative",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Suggestions for creatives  in the ad group.\nIf no issues are detected for the creatives in the ad group, the value of this field will be an empty list (`[]`)."
+          },
+          {
+            "depth": 5,
+            "name": "suggestion_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The date and time (UTC + 0 time) when the issue was detected and the suggestion was generated, in the format of \"YYYY-MM-DD HH:MM:SS\".\nExample: \"2024-01-01 00:00:01\"."
+          },
+          {
+            "depth": 5,
+            "name": "vid",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video ID.\nExample: v07033g50000c1irpg9l3c4i8hcdp7hg."
+          },
+          {
+            "depth": 5,
+            "name": "ad_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad ID.\nExample: 1700286510378002."
+          },
+          {
+            "depth": 5,
+            "name": "issue_suggestion",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The suggestion for the issue.\nEnum values: - `NOBGM`: The video lacks background music. You need to add background music to the video. You can use [/creative/quick_optimization/create/](https://business-api.tiktok.com/portal/docs?id=1739355078757377) to create a Quick Optimization task for the video.\n- `VIDEO_LENGTH`: The video duration is too short. Edit your video to increase its duration. You can use [/creative/quick_optimization/create/](https://business-api.tiktok.com/portal/docs?id=1739355078757377) to create a Quick Optimization task for the video.\n- `VIDEO_RESOLUTION`: The video resolution is too low. Replace the video with a higher resolution version."
+          },
+          {
+            "depth": 5,
+            "name": "suggestion_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Suggestion ID."
+          },
+          {
+            "depth": 4,
+            "name": "bid_and_budget",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Suggestions for the ad group regarding bidding and budget.\nIf no issues are detected for the bidding and budget of the ad group, the value of this field will be an empty list (`[]`)."
+          },
+          {
+            "depth": 5,
+            "name": "suggestion_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The date and time (UTC + 0 time) when the issue was detected and the suggestion was generated, in the format of \"YYYY-MM-DD HH:MM:SS\".\nExample: \"2024-01-01 00:00:01\"."
+          },
+          {
+            "depth": 5,
+            "name": "suggestion_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Suggestion ID."
+          },
+          {
+            "depth": 5,
+            "name": "issue_suggestion",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The suggestion for the issue.\n Enum values: - `SUGGEST_BID`: A new suggested bid will be provided\n- `SUGGEST_BUDGET`: A suggested budget will be provided.\n- `NOBID_SWITCH`: Switch to the Maximum Delivery bidding strategy.\n-  `BUDGET_EDR`: The Budget EDR (EDR) recommendations will be provided. To learn about EDR, see [Estimated Delivery Results](https://business-api.tiktok.com/portal/docs?id=1746463274713089).\n-  `BID_EDR`: The Bid EDR recommendations will be provided."
+          },
+          {
+            "depth": 5,
+            "name": "bid",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned if `issue_suggestion` is `SUGGEST_BID`.\nCurrent bid value."
+          },
+          {
+            "depth": 5,
+            "name": "budget",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned if `issue_suggestion` is `SUGGEST_BID`, `SUGGEST_BUDGET`, or `NOBID_SWITCH`.\nCurrent budget."
+          },
+          {
+            "depth": 5,
+            "name": "suggest_bid",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned if `issue_suggestion` is `SUGGEST_BID`.\nSuggested bid value."
+          },
+          {
+            "depth": 5,
+            "name": "suggest_budget",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned if `issue_suggestion` is `SUGGEST_BUDGET` or `NOBID_SWITCH`.\nSuggested budget value."
+          },
+          {
+            "depth": 5,
+            "name": "cost_floor",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned if `issue_suggestion` is `SUGGEST_BID`. \nEstimated minimum cost."
+          },
+          {
+            "depth": 5,
+            "name": "bid_edr_info",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "If `issue_suggestion` is not `BID_EDR`, the value of this field will be an empty list (`[]`).\nBid EDR recommendations for the ad group. \n9 sets of data for recommended bid raise ratios from -10% to 30% with a step of 5% and corresponding estimated results."
+          },
+          {
+            "depth": 6,
+            "name": "recommended_bid",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Recommended bid. \nAdopt one suitable bid using [/adgroup/update/](https://ads.tiktok.com/marketing_api/docs?id=1739586761631745) and pass the adopted bid price to `conversion_bid_price` within the same day (advertiser account time zone)."
+          },
+          {
+            "depth": 6,
+            "name": "bid_increase_ratio",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Estimated bid increase ratio."
+          },
+          {
+            "depth": 6,
+            "name": "estimated_cost",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Estimated cost."
+          },
+          {
+            "depth": 6,
+            "name": "cost_uplift",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Estimated cost uplift."
+          },
+          {
+            "depth": 6,
+            "name": "cost_uplift_ratio",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Estimated cost uplift ratio."
+          },
+          {
+            "depth": 5,
+            "name": "budget_edr_info",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "If `issue_suggestion` is not `BUDGET_EDR`, the value of this field will be an empty list (`[]`). \nBudget EDR recommendations for the ad group. \n15 sets of data for recommended budget raise ratios from -20% to 50% with a step of 5%, and corresponding estimated results."
+          },
+          {
+            "depth": 6,
+            "name": "recommended_budget",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Recommended budget. \nAdopt one suitable budget using [/adgroup/budget/update/](https://business-api.tiktok.com/portal/docs?id=1739591133130817) within the same day (advertiser account time zone)."
+          },
+          {
+            "depth": 6,
+            "name": "budget_increase_ratio",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Estimated budget increase ratio."
+          },
+          {
+            "depth": 6,
+            "name": "estimated_conversion",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Estimated conversion."
+          },
+          {
+            "depth": 6,
+            "name": "conversion_uplift",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Estimated conversion uplift."
+          },
+          {
+            "depth": 6,
+            "name": "conversion_uplift_ratio",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Estimated conversion uplift ratio."
+          },
+          {
+            "depth": 6,
+            "name": "cpa",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Estimated CPA."
+          },
+          {
+            "depth": 6,
+            "name": "cpa_uplift",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Estimated CPA uplift."
+          },
+          {
+            "depth": 6,
+            "name": "cpa_uplift_ratio",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Estimated CPA uplift ratio."
+          },
+          {
+            "depth": 6,
+            "name": "impression",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Estimated impression."
+          },
+          {
+            "depth": 4,
+            "name": "event_track",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Suggestions for the ad group regarding event tracking.\nIf no issues are detected for the event tracking of the ad group, the value of this field will be an empty list (`[]`)."
+          },
+          {
+            "depth": 5,
+            "name": "suggestion_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The date and time (UTC + 0 time) when the issue was detected and the suggestion was generated, in the format of \"YYYY-MM-DD HH:MM:SS\".\nExample: \"2024-01-01 00:00:01\"."
+          },
+          {
+            "depth": 5,
+            "name": "suggestion_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Suggestion ID."
+          },
+          {
+            "depth": 5,
+            "name": "issue_suggestion",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The suggestion for the issue.\nEnum values: - `PIXEL`: This pixel had no activity in the last 7 days. Test your pixel settings."
+          },
+          {
+            "depth": 5,
+            "name": "pixel_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Pixel ID."
+          },
+          {
+            "depth": 5,
+            "name": "pixel_code",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Pixel code."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "diagnosis",
+  "x-tiktok-business-version": "v1.3"
+}

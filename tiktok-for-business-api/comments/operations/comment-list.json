@@ -1,0 +1,702 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get comments",
+    "version": "v1.3",
+    "description": "Use this endpoint to get the comments under the video ads of an ad account.\nYou need to specify a search value and the time range for the comments you want to get. This endpoint returns comments for both paid impression ads and Spark Ads."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/comment/list/": {
+      "get": {
+        "tags": [
+          "comments"
+        ],
+        "operationId": "comment_list",
+        "summary": "Get comments for your ads.",
+        "description": "Use this endpoint to get the comments under the video ads of an ad account.\nYou need to specify a search value and the time range for the comments you want to get. This endpoint returns comments for both paid impression ads and Spark Ads.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "comment_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Comment type. \n\nEnum values: `ALL`, `COMMENT`, `REPLY`.\n\nDefault value: `[\"ALL\"]` (JSON-encoded)"
+          },
+          {
+            "name": "search_field",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Field to search by. \n\nEnum value: - `ADGROUP_ID`: To filter by an ad group ID."
+          },
+          {
+            "name": "search_value",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Value to search. \n\nWhen `search_field` is `ADGROUP_ID`, specify an ad group ID via this field.- To obtain the list of ad groups within your ad account, use [/adgroup/get/](https://business-api.tiktok.com/portal/docs?id=1739314558673922).\n\nExample: `1234567891234567`."
+          },
+          {
+            "name": "sort_field",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Field to sort by. \n\nEnum values: `CREATE_TIME`, `LIKES`, `REPLIES`. \n\nDefault value: `CREATE_TIME`."
+          },
+          {
+            "name": "sort_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Sorting order. \n\nEnum values: `ASC`, `DESC`. \n\nDefault value: `DESC`."
+          },
+          {
+            "name": "start_time",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Start date of the time range that you want to get comments, in the format of `YYYY-MM-DD`."
+          },
+          {
+            "name": "end_time",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "End date of the time range that you want to get comments, in the format of `YYYY-MM-DD`."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Page size.\n\n Value range: 1-100. \n\nDefault value: `10`."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Current page number. \n\nValue range: ≥ 1. \n\nDefault value: 1."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "description": "The return message. For Details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "code": {
+                  "type": "number",
+                  "description": "The return code. For details, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "comments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "comment_id": {
+                            "type": "string",
+                            "description": "Comment ID."
+                          },
+                          "app": {
+                            "type": "string",
+                            "description": "App ID."
+                          },
+                          "content": {
+                            "type": "string",
+                            "description": "Comment content."
+                          },
+                          "likes": {
+                            "type": "number",
+                            "description": "Number of likes."
+                          },
+                          "replies": {
+                            "type": "number",
+                            "description": "Number of replies."
+                          },
+                          "comment_type": {
+                            "type": "string",
+                            "description": "Comment type. It can be `COMMENT`, which is an original comment, or `REPLY`, which is a reply to an original comment."
+                          },
+                          "original_comment_id": {
+                            "type": "string",
+                            "description": "ID of the original comment. A value will be returned only when `comment_type` is `REPLY`."
+                          },
+                          "comment_status": {
+                            "type": "string",
+                            "description": "Comment status. Enum values: `HIDDEN`, `PUBLIC`."
+                          },
+                          "hit_blockedword": {
+                            "type": "boolean",
+                            "description": "Whether the comment contains blocked words."
+                          },
+                          "ad_text": {
+                            "type": "string",
+                            "description": "Ad title."
+                          },
+                          "create_time": {
+                            "type": "string",
+                            "description": "The time when the comment is created."
+                          },
+                          "campaign_id": {
+                            "type": "string",
+                            "description": "ID of the campaign that contains the ad that the comment is added to."
+                          },
+                          "campaign_name": {
+                            "type": "string",
+                            "description": "Name of the campaign that contains the ad that the comment is added to."
+                          },
+                          "adgroup_id": {
+                            "type": "string",
+                            "description": "ID of the ad group that contains the ad that the comment is added to."
+                          },
+                          "adgroup_name": {
+                            "type": "string",
+                            "description": "Name of the ad group that contains the ad that the comment is added to."
+                          },
+                          "ad_id": {
+                            "type": "string",
+                            "description": "ID of the ad that the comment is added to."
+                          },
+                          "ad_name": {
+                            "type": "string",
+                            "description": "Name of the ad that the comment is added to."
+                          },
+                          "tiktok_item_id": {
+                            "type": "string",
+                            "description": "TikTok video ID."
+                          },
+                          "identity_id": {
+                            "type": "string",
+                            "description": "Identity ID."
+                          },
+                          "identity_type": {
+                            "type": "string",
+                            "description": "Identity type. `CUSTOMIZED_USER` (Customized User), `TT_USER` (TikTok Business Account User). For details about identities, see [Identities](https://ads.tiktok.com/marketing_api/docs?id=1738958351620097)."
+                          },
+                          "is_pinned": {
+                            "type": "boolean",
+                            "description": "Whether the comment is pinned."
+                          },
+                          "can_delete": {
+                            "type": "boolean",
+                            "description": "Whether the comment can be deleted."
+                          },
+                          "is_auth_ttba": {
+                            "type": "boolean",
+                            "description": "Whether the user is linked to a TikTok Business Account."
+                          },
+                          "is_auth_comment_manage_scope": {
+                            "type": "boolean",
+                            "description": "Whether the user has the comment management permission."
+                          },
+                          "video_play_url": {
+                            "type": "string",
+                            "description": "Video play URL."
+                          },
+                          "video_cover_url": {
+                            "type": "string",
+                            "description": "Video cover URL."
+                          },
+                          "user_avatar_url": {
+                            "type": "string",
+                            "description": "URL to the users' avatar."
+                          },
+                          "user_name": {
+                            "type": "string",
+                            "description": "Unique user name."
+                          },
+                          "user_id": {
+                            "type": "string",
+                            "description": "The ID of the TikTok user who made the comment. \n \nExample: `\"6123456789123456789\"`."
+                          }
+                        }
+                      },
+                      "description": "List of comments."
+                    },
+                    "page_info": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "number",
+                          "description": "Current page number."
+                        },
+                        "page_size": {
+                          "type": "number",
+                          "description": "Page size."
+                        },
+                        "total_number": {
+                          "type": "number",
+                          "description": "Total number of results."
+                        },
+                        "total_page": {
+                          "type": "number",
+                          "description": "Total number of pages."
+                        }
+                      },
+                      "description": "Page information."
+                    }
+                  },
+                  "description": "The returned data."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "Unique ID of the request."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/comment/list/",
+        "x-tiktok-business-permission": "Ad Comments > Ad Comment Management > Read Comments",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1738086301876225",
+          "docKind": "doc_id",
+          "docKey": "1738086301876225"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "comment_type",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Comment type. \n\nEnum values: `ALL`, `COMMENT`, `REPLY`.\n\nDefault value: `[\"ALL\"]`"
+          },
+          {
+            "depth": 0,
+            "name": "search_field",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Field to search by. \n\nEnum value: - `ADGROUP_ID`: To filter by an ad group ID."
+          },
+          {
+            "depth": 0,
+            "name": "search_value",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Value to search. \n\nWhen `search_field` is `ADGROUP_ID`, specify an ad group ID via this field.- To obtain the list of ad groups within your ad account, use [/adgroup/get/](https://business-api.tiktok.com/portal/docs?id=1739314558673922).\n\nExample: `1234567891234567`."
+          },
+          {
+            "depth": 0,
+            "name": "sort_field",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Field to sort by. \n\nEnum values: `CREATE_TIME`, `LIKES`, `REPLIES`. \n\nDefault value: `CREATE_TIME`."
+          },
+          {
+            "depth": 0,
+            "name": "sort_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Sorting order. \n\nEnum values: `ASC`, `DESC`. \n\nDefault value: `DESC`."
+          },
+          {
+            "depth": 0,
+            "name": "start_time",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Start date of the time range that you want to get comments, in the format of `YYYY-MM-DD`."
+          },
+          {
+            "depth": 0,
+            "name": "end_time",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "End date of the time range that you want to get comments, in the format of `YYYY-MM-DD`."
+          },
+          {
+            "depth": 0,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size.\n\n Value range: 1-100. \n\nDefault value: `10`."
+          },
+          {
+            "depth": 0,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number. \n\nValue range: ≥ 1. \n\nDefault value: 1."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The return message. For Details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The return code. For details, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The returned data."
+          },
+          {
+            "depth": 1,
+            "name": "comments",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of comments."
+          },
+          {
+            "depth": 2,
+            "name": "comment_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Comment ID."
+          },
+          {
+            "depth": 2,
+            "name": "app",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "App ID."
+          },
+          {
+            "depth": 2,
+            "name": "content",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Comment content."
+          },
+          {
+            "depth": 2,
+            "name": "likes",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Number of likes."
+          },
+          {
+            "depth": 2,
+            "name": "replies",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Number of replies."
+          },
+          {
+            "depth": 2,
+            "name": "comment_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Comment type. It can be `COMMENT`, which is an original comment, or `REPLY`, which is a reply to an original comment."
+          },
+          {
+            "depth": 2,
+            "name": "original_comment_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "ID of the original comment. A value will be returned only when `comment_type` is `REPLY`."
+          },
+          {
+            "depth": 2,
+            "name": "comment_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Comment status. Enum values: `HIDDEN`, `PUBLIC`."
+          },
+          {
+            "depth": 2,
+            "name": "hit_blockedword",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the comment contains blocked words."
+          },
+          {
+            "depth": 2,
+            "name": "ad_text",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad title."
+          },
+          {
+            "depth": 2,
+            "name": "create_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The time when the comment is created."
+          },
+          {
+            "depth": 2,
+            "name": "campaign_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "ID of the campaign that contains the ad that the comment is added to."
+          },
+          {
+            "depth": 2,
+            "name": "campaign_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Name of the campaign that contains the ad that the comment is added to."
+          },
+          {
+            "depth": 2,
+            "name": "adgroup_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "ID of the ad group that contains the ad that the comment is added to."
+          },
+          {
+            "depth": 2,
+            "name": "adgroup_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Name of the ad group that contains the ad that the comment is added to."
+          },
+          {
+            "depth": 2,
+            "name": "ad_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "ID of the ad that the comment is added to."
+          },
+          {
+            "depth": 2,
+            "name": "ad_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Name of the ad that the comment is added to."
+          },
+          {
+            "depth": 2,
+            "name": "tiktok_item_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "TikTok video ID."
+          },
+          {
+            "depth": 2,
+            "name": "identity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity ID."
+          },
+          {
+            "depth": 2,
+            "name": "identity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity type. `CUSTOMIZED_USER` (Customized User), `TT_USER` (TikTok Business Account User). For details about identities, see [Identities](https://ads.tiktok.com/marketing_api/docs?id=1738958351620097)."
+          },
+          {
+            "depth": 2,
+            "name": "is_pinned",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the comment is pinned."
+          },
+          {
+            "depth": 2,
+            "name": "can_delete",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the comment can be deleted."
+          },
+          {
+            "depth": 2,
+            "name": "is_auth_ttba",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the user is linked to a TikTok Business Account."
+          },
+          {
+            "depth": 2,
+            "name": "is_auth_comment_manage_scope",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the user has the comment management permission."
+          },
+          {
+            "depth": 2,
+            "name": "video_play_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video play URL."
+          },
+          {
+            "depth": 2,
+            "name": "video_cover_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video cover URL."
+          },
+          {
+            "depth": 2,
+            "name": "user_avatar_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "URL to the users' avatar."
+          },
+          {
+            "depth": 2,
+            "name": "user_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Unique user name."
+          },
+          {
+            "depth": 2,
+            "name": "user_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the TikTok user who made the comment. \n \nExample: `\"6123456789123456789\"`."
+          },
+          {
+            "depth": 1,
+            "name": "page_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Page information."
+          },
+          {
+            "depth": 2,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number."
+          },
+          {
+            "depth": 2,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size."
+          },
+          {
+            "depth": 2,
+            "name": "total_number",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of results."
+          },
+          {
+            "depth": 2,
+            "name": "total_page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of pages."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Unique ID of the request."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "comments",
+  "x-tiktok-business-version": "v1.3"
+}

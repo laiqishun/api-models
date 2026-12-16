@@ -1,0 +1,530 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Search for videos",
+    "version": "v1.3",
+    "description": "Use this endpoint to search for video creatives that can be used in ads in the Asset Library of an ad account.\nThe response will only include the 10,000 most recently modified videos.\n## Comparing v1.2 and v1.3\nThe following table outlines the differences between v1.2 and v1.3 endpoints."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/file/video/ad/search/": {
+      "get": {
+        "tags": [
+          "creative"
+        ],
+        "operationId": "file_video_ad_search",
+        "summary": "Search for a video.",
+        "description": "Use this endpoint to search for video creatives that can be used in ads in the Asset Library of an ad account.\nThe response will only include the 10,000 most recently modified videos.\n## Comparing v1.2 and v1.3\nThe following table outlines the differences between v1.2 and v1.3 endpoints.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "filtering",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Filters on the data. This parameter is an array of filter objects. (JSON-encoded)"
+          },
+          {
+            "name": "sort_field",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The sorting criteria for the video list.\n\nEnum values:- `CREATE_TIME`: To sort the results by video creation time in descending order, returning the most recently created videos at the top of the list.\n- `MODIFY_TIME`: To sort the results by the time the video was last updated in descending order, returning the most recently updated videos at the top of the list. \nDefault value: `CREATE_TIME`."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Current page number.  \n\nDefault value: 1. Value range: ≥ 1."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Page size.  \n\nDefault value: 20. Value range: 1-100."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Return code, see [Appendix-Return code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Return Message, see [Appendix-Return Information](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "video_id": {
+                            "type": "string",
+                            "description": "Video ID, which can be used to create ads.\n\nNote: If the filter field `video_ids` is not passed, and multiple video IDs have been generated for the same video due to multiple uploads, only one valid video ID will be returned for the video."
+                          },
+                          "video_cover_url": {
+                            "type": "string",
+                            "description": "Temporary URL for video cover, valid for six hours and needs to be re-acquired after expiration. \nThe expiration time is included in the URL after the `x-expires` parameter, in the format of an Epoch/Unix timestamp in seconds. \nExample: `http://p16-sign-sg.tiktokcdn.com/v0201/b99a388e3709470be5c~tplv-noop.image?x-expires=1671742348&x-signature=FziJhvED9NDTDmPofv3I%3D`."
+                          },
+                          "format": {
+                            "type": "string",
+                            "description": "video Format"
+                          },
+                          "preview_url": {
+                            "type": "string",
+                            "description": "Video preview link, valid for six hours and needs to be re-acquired after expiration. \nTo find out the expiration time of the preview link, see `preview_url_expire_time`."
+                          },
+                          "preview_url_expire_time": {
+                            "type": "string",
+                            "description": "The expiration time of the video preview link, in the format of `YYYY-MM-DD HH:MM:SS`(UTC+0)."
+                          },
+                          "duration": {
+                            "type": "number",
+                            "description": "Video duration, in seconds."
+                          },
+                          "height": {
+                            "type": "number",
+                            "description": "Video height."
+                          },
+                          "width": {
+                            "type": "number",
+                            "description": "Video width."
+                          },
+                          "bit_rate": {
+                            "type": "number",
+                            "description": "Bit rate, in bps"
+                          },
+                          "signature": {
+                            "type": "string",
+                            "description": "MD5 of the video file."
+                          },
+                          "size": {
+                            "type": "number",
+                            "description": "Video size."
+                          },
+                          "material_id": {
+                            "type": "string",
+                            "description": "Material ID."
+                          },
+                          "allowed_placements": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Available placements. Due to music copyright, some materials generated by creative tools can only be shown on TikTok. It won't pass when they are created on other placements. For enum values, see [Enumerations-Ad Management-Placement](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                          },
+                          "allow_download": {
+                            "type": "boolean",
+                            "description": "Whether the video is downloadable. Due to the music copyright, some materials generated by creative tools are only allowed to preview. It is prohibited to download and disseminate them."
+                          },
+                          "file_name": {
+                            "type": "string",
+                            "description": "Video name."
+                          },
+                          "create_time": {
+                            "type": "string",
+                            "description": "Creation time. UTC time. Format: 2020-06-10T07:39:14Z."
+                          },
+                          "modify_time": {
+                            "type": "string",
+                            "description": "Modification time. UTC time. Format: 2020-06-10T07:39:14Z"
+                          },
+                          "displayable": {
+                            "type": "boolean",
+                            "description": "Whether it can be displayed on the platform."
+                          }
+                        }
+                      },
+                      "description": "A list of video information."
+                    },
+                    "page_info": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "number",
+                          "description": "Current page number."
+                        },
+                        "page_size": {
+                          "type": "number",
+                          "description": "Page size."
+                        },
+                        "total_number": {
+                          "type": "number",
+                          "description": "Total number of results."
+                        },
+                        "total_page": {
+                          "type": "number",
+                          "description": "Total pages of results."
+                        }
+                      },
+                      "description": "Pagination information."
+                    }
+                  },
+                  "description": "Returned data."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log id of a request, which uniquely identifies the request."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/file/video/ad/search/",
+        "x-tiktok-business-permission": "Creative Management > Video Management > Read Video Library",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1740050472224769",
+          "docKind": "doc_id",
+          "docKey": "1740050472224769"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "filtering",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Filters on the data. This parameter is an array of filter objects."
+          },
+          {
+            "depth": 1,
+            "name": "video_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of video IDs. \n\nMax size: 100. \n\nNote: - If the video cannot be used in ads, the video ID will be ignored.\n- If this filter field is not passed, and multiple video IDs have been generated for the same video due to multiple uploads, only one valid video ID will be returned for the video."
+          },
+          {
+            "depth": 1,
+            "name": "material_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of material IDs.\n\n Max size: 20."
+          },
+          {
+            "depth": 1,
+            "name": "video_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video name. You can perform a fuzzy search by entering the video name."
+          },
+          {
+            "depth": 1,
+            "name": "video_material_sources",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of video material sources. You can search for videos based on their material sources. \nEnum values: - `UPLOADED_TO_TIKTOK_ADS_MANAGER`: Uploaded to TikTok Ads Manager. \n-  `UPLOADED_TO_CATALOG`: Uploaded to Catalog. \n-  `CREATIVE_TOOL_SMART_VIDEO`: Creative Tool - Smart Video. \n-  `CREATIVE_TOOL_QUICK_OPTIMIZATION`: Creative Tool - Quick Optimization. \n-  `CREATIVE_TOOL_VIDEO_TEMPLATE`: Creative Tool - Video Template.\n- `CREATIVE_TOOL_SMART_VIDEO_SOUNDTRACK`: Creative Tool - Smart Video Soundtrack. \n- `CREATIVE_TOOL_TIKTOK_VIDEO_EDITOR`: Creative Tool - TikTok Video Editor. \n- `TIKTOK_CREATIVE_EXCHANGE`: TikTok Creative Exchange.\n- `CATALOG_VIDEO_TEMPLATE`: Catalog Video Template. \n- `DYNAMIC_VIDEO_EDITOR`: Dynamic Video Editor. \n- `CREATIVE_CHALLENGE`: Creative challenge. \n- `AUTOMATED_CREATIVE_OPTIMIZATION`: Automated Creative Optimization. \n- `OTHER`: Other. \n-  `QUICK_GENERATION`: Quick Generation.\n- `CREATIVE_CENTER_VIDEO_UPLOAD`: Creative Center - Video upload.\n-  `CREATIVE_CENTER_TIKTOK_VIDEO_EDITOR`：Creative Center - TikTok video editor.\n-  `CREATIVE_CENTER_VIDEO_TEMPLATE`：Creative Center - Video template.\n- `DYNAMIC_SCENE`：Dynamic Scene.\n- `SMART_OPTIMIZATION_TOOL`: Smart Optimization Tool."
+          },
+          {
+            "depth": 0,
+            "name": "sort_field",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The sorting criteria for the video list.\n\nEnum values:- `CREATE_TIME`: To sort the results by video creation time in descending order, returning the most recently created videos at the top of the list.\n- `MODIFY_TIME`: To sort the results by the time the video was last updated in descending order, returning the most recently updated videos at the top of the list. \nDefault value: `CREATE_TIME`."
+          },
+          {
+            "depth": 0,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number.  \n\nDefault value: 1. Value range: ≥ 1."
+          },
+          {
+            "depth": 0,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size.  \n\nDefault value: 20. Value range: 1-100."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Return code, see [Appendix-Return code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Return Message, see [Appendix-Return Information](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of video information."
+          },
+          {
+            "depth": 2,
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video ID, which can be used to create ads.\n\nNote: If the filter field `video_ids` is not passed, and multiple video IDs have been generated for the same video due to multiple uploads, only one valid video ID will be returned for the video."
+          },
+          {
+            "depth": 2,
+            "name": "video_cover_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Temporary URL for video cover, valid for six hours and needs to be re-acquired after expiration. \nThe expiration time is included in the URL after the `x-expires` parameter, in the format of an Epoch/Unix timestamp in seconds. \nExample: `http://p16-sign-sg.tiktokcdn.com/v0201/b99a388e3709470be5c~tplv-noop.image?x-expires=1671742348&x-signature=FziJhvED9NDTDmPofv3I%3D`."
+          },
+          {
+            "depth": 2,
+            "name": "format",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "video Format"
+          },
+          {
+            "depth": 2,
+            "name": "preview_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video preview link, valid for six hours and needs to be re-acquired after expiration. \nTo find out the expiration time of the preview link, see `preview_url_expire_time`."
+          },
+          {
+            "depth": 2,
+            "name": "preview_url_expire_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The expiration time of the video preview link, in the format of `YYYY-MM-DD HH:MM:SS`(UTC+0)."
+          },
+          {
+            "depth": 2,
+            "name": "duration",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "Video duration, in seconds."
+          },
+          {
+            "depth": 2,
+            "name": "height",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Video height."
+          },
+          {
+            "depth": 2,
+            "name": "width",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Video width."
+          },
+          {
+            "depth": 2,
+            "name": "bit_rate",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "Bit rate, in bps"
+          },
+          {
+            "depth": 2,
+            "name": "signature",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "MD5 of the video file."
+          },
+          {
+            "depth": 2,
+            "name": "size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Video size."
+          },
+          {
+            "depth": 2,
+            "name": "material_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Material ID."
+          },
+          {
+            "depth": 2,
+            "name": "allowed_placements",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Available placements. Due to music copyright, some materials generated by creative tools can only be shown on TikTok. It won't pass when they are created on other placements. For enum values, see [Enumerations-Ad Management-Placement](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 2,
+            "name": "allow_download",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the video is downloadable. Due to the music copyright, some materials generated by creative tools are only allowed to preview. It is prohibited to download and disseminate them."
+          },
+          {
+            "depth": 2,
+            "name": "file_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video name."
+          },
+          {
+            "depth": 2,
+            "name": "create_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Creation time. UTC time. Format: 2020-06-10T07:39:14Z."
+          },
+          {
+            "depth": 2,
+            "name": "modify_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Modification time. UTC time. Format: 2020-06-10T07:39:14Z"
+          },
+          {
+            "depth": 2,
+            "name": "displayable",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether it can be displayed on the platform."
+          },
+          {
+            "depth": 1,
+            "name": "page_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Pagination information."
+          },
+          {
+            "depth": 2,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number."
+          },
+          {
+            "depth": 2,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size."
+          },
+          {
+            "depth": 2,
+            "name": "total_number",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of results."
+          },
+          {
+            "depth": 2,
+            "name": "total_page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total pages of results."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log id of a request, which uniquely identifies the request."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "creative",
+  "x-tiktok-business-version": "v1.3"
+}

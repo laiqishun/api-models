@@ -1,0 +1,545 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get details of Saved Audiences",
+    "version": "v1.3",
+    "description": "Use this endpoint to get the details of Saved Audiences associated with an ad account."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/dmp/saved_audience/list/": {
+      "get": {
+        "tags": [
+          "audience"
+        ],
+        "operationId": "dmp_saved_audience_list",
+        "summary": "Get the details of Saved Audiences.",
+        "description": "Use this endpoint to get the details of Saved Audiences associated with an ad account.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "saved_audience_ids",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "IDs of Saved Audiences. \n\nMax size: 100. \n\nTo create Saved Audiences and obtain the Saved Audience IDs, use [/dmp/saved_audience/create/](https://business-api.tiktok.com/portal/docs?id=1780154541898754). (JSON-encoded)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Return code. For the complete list of response codes and descriptions, see [Return codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Return codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "saved_audiences": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "saved_audience_id": {
+                            "type": "string",
+                            "description": "Saved Audience ID."
+                          },
+                          "saved_audience_name": {
+                            "type": "string",
+                            "description": "Saved Audience name."
+                          },
+                          "location_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "IDs of the locations that you want to target."
+                          },
+                          "gender": {
+                            "type": "string",
+                            "description": "Your targeted gender. \nEnum values: `GENDER_FEMALE`,`GENDER_MALE`,`GENDER_UNLIMITED`"
+                          },
+                          "age_groups": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Your targeted age groups.\nFor enum values, see [Enumeration - Targeting Age Group](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                          },
+                          "languages": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Codes of the languages that you want to target."
+                          },
+                          "audience_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "List of audience IDs."
+                          },
+                          "excluded_audience_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "List of audience IDs to be excluded."
+                          },
+                          "interest_category_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Interest classification."
+                          },
+                          "interest_keyword_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "IDs of interest keywords to target audience."
+                          },
+                          "actions": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "action_category_ids": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "IDs of the action categories (behaviors) or hashtags that you want to target."
+                                },
+                                "action_scene": {
+                                  "type": "string",
+                                  "description": "Where you can collect information about user actions. \nEnum values: `VIDEO_RELATED`, `CREATOR_RELATED`, `HASHTAG_RELATED`."
+                                },
+                                "action_period": {
+                                  "type": "number",
+                                  "description": "The time period to include actions from. \nEnum values: `0`, `7`, `15`. If `action_scene` is `CREATOR_RELATED` or `HASHTAG_RELATED`, `0` will be used regardless of the value you pass in. `0` means that there is no definite timeframe to select actions from."
+                                },
+                                "video_user_actions": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "Video-related Actions.- If `action_scene` is `VIDEO_RELATED`, the allowed values are: `WATCHED_TO_END`, `LIKED`, `COMMENTED`, `SHARED`.\n- If `action_scene` is `CREATOR_RELATED`, the allowed values are: `FOLLOWING`, `VIEW_HOMEPAGE`.\n- If `action_scene` is `HASHTAG_RELATED`, the allowed value is `VIEW_HASHTAG`."
+                                }
+                              }
+                            },
+                            "description": "A list of action category objects."
+                          },
+                          "operating_systems": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Device operating systems. \nEnum values: `ANDROID`, `IOS`. Only one value is allowed."
+                          },
+                          "min_android_version": {
+                            "type": "string",
+                            "description": "Minimum device Android version. \nFor enum values, see [Enumeration - Minimum Android Version](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                          },
+                          "min_ios_version": {
+                            "type": "string",
+                            "description": "Minimum iOS version. \nFor enum values, see [Enumeration - Minimum iOS Version](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                          },
+                          "device_model_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "IDs of the device models."
+                          },
+                          "network_types": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Device connection types.\nDefault: `unlimited`. For enum values, see [Enumeration - Connection Type](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                          },
+                          "carrier_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Carriers."
+                          },
+                          "device_price_ranges": {
+                            "type": "array",
+                            "items": {
+                              "type": "number"
+                            },
+                            "description": "Targeting device price range. \n10000 means 1000+. The numbers must be in multiples of 50.\n \nImportant:The upper limit you set will be added by 50 and the resulting new number will be used as the actual upper limit for device targeting. The actual upper limit is shown in the ad group settings in TikTok Ads Manager. If you set and get the price range of [0, 250], it actually means [0, 300]."
+                          }
+                        }
+                      },
+                      "description": "A list of Saved Audiences."
+                    },
+                    "page_info": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "number",
+                          "description": "Current page number."
+                        },
+                        "page_size": {
+                          "type": "number",
+                          "description": "Paging Size."
+                        },
+                        "total_number": {
+                          "type": "number",
+                          "description": "Total number of results."
+                        },
+                        "total_page": {
+                          "type": "number",
+                          "description": "Total pages."
+                        }
+                      },
+                      "description": "Page information."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/dmp/saved_audience/list/",
+        "x-tiktok-business-permission": "Audience Management > Read Custom Audiences",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1780154619404290",
+          "docKind": "doc_id",
+          "docKey": "1780154619404290"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "saved_audience_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "IDs of Saved Audiences. \n\nMax size: 100. \n\nTo create Saved Audiences and obtain the Saved Audience IDs, use [/dmp/saved_audience/create/](https://business-api.tiktok.com/portal/docs?id=1780154541898754)."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Return code. For the complete list of response codes and descriptions, see [Return codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Return codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "saved_audiences",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of Saved Audiences."
+          },
+          {
+            "depth": 2,
+            "name": "saved_audience_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Saved Audience ID."
+          },
+          {
+            "depth": 2,
+            "name": "saved_audience_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Saved Audience name."
+          },
+          {
+            "depth": 2,
+            "name": "location_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "IDs of the locations that you want to target."
+          },
+          {
+            "depth": 2,
+            "name": "gender",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Your targeted gender. \nEnum values: `GENDER_FEMALE`,`GENDER_MALE`,`GENDER_UNLIMITED`"
+          },
+          {
+            "depth": 2,
+            "name": "age_groups",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Your targeted age groups.\nFor enum values, see [Enumeration - Targeting Age Group](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 2,
+            "name": "languages",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Codes of the languages that you want to target."
+          },
+          {
+            "depth": 2,
+            "name": "audience_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of audience IDs."
+          },
+          {
+            "depth": 2,
+            "name": "excluded_audience_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of audience IDs to be excluded."
+          },
+          {
+            "depth": 2,
+            "name": "interest_category_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Interest classification."
+          },
+          {
+            "depth": 2,
+            "name": "interest_keyword_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "IDs of interest keywords to target audience."
+          },
+          {
+            "depth": 2,
+            "name": "actions",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of action category objects."
+          },
+          {
+            "depth": 3,
+            "name": "action_category_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "IDs of the action categories (behaviors) or hashtags that you want to target."
+          },
+          {
+            "depth": 3,
+            "name": "action_scene",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Where you can collect information about user actions. \nEnum values: `VIDEO_RELATED`, `CREATOR_RELATED`, `HASHTAG_RELATED`."
+          },
+          {
+            "depth": 3,
+            "name": "action_period",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The time period to include actions from. \nEnum values: `0`, `7`, `15`. If `action_scene` is `CREATOR_RELATED` or `HASHTAG_RELATED`, `0` will be used regardless of the value you pass in. `0` means that there is no definite timeframe to select actions from."
+          },
+          {
+            "depth": 3,
+            "name": "video_user_actions",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Video-related Actions.- If `action_scene` is `VIDEO_RELATED`, the allowed values are: `WATCHED_TO_END`, `LIKED`, `COMMENTED`, `SHARED`.\n- If `action_scene` is `CREATOR_RELATED`, the allowed values are: `FOLLOWING`, `VIEW_HOMEPAGE`.\n- If `action_scene` is `HASHTAG_RELATED`, the allowed value is `VIEW_HASHTAG`."
+          },
+          {
+            "depth": 2,
+            "name": "operating_systems",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Device operating systems. \nEnum values: `ANDROID`, `IOS`. Only one value is allowed."
+          },
+          {
+            "depth": 2,
+            "name": "min_android_version",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Minimum device Android version. \nFor enum values, see [Enumeration - Minimum Android Version](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 2,
+            "name": "min_ios_version",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Minimum iOS version. \nFor enum values, see [Enumeration - Minimum iOS Version](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 2,
+            "name": "device_model_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "IDs of the device models."
+          },
+          {
+            "depth": 2,
+            "name": "network_types",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Device connection types.\nDefault: `unlimited`. For enum values, see [Enumeration - Connection Type](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 2,
+            "name": "carrier_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Carriers."
+          },
+          {
+            "depth": 2,
+            "name": "device_price_ranges",
+            "type": "number[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Targeting device price range. \n10000 means 1000+. The numbers must be in multiples of 50.\n \nImportant:The upper limit you set will be added by 50 and the resulting new number will be used as the actual upper limit for device targeting. The actual upper limit is shown in the ad group settings in TikTok Ads Manager. If you set and get the price range of [0, 250], it actually means [0, 300]."
+          },
+          {
+            "depth": 1,
+            "name": "page_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Page information."
+          },
+          {
+            "depth": 2,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number."
+          },
+          {
+            "depth": 2,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Paging Size."
+          },
+          {
+            "depth": 2,
+            "name": "total_number",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of results."
+          },
+          {
+            "depth": 2,
+            "name": "total_page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total pages."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "audience",
+  "x-tiktok-business-version": "v1.3"
+}

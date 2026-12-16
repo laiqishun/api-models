@@ -1,0 +1,929 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get portfolios or end cards within an ad account",
+    "version": "v1.3",
+    "description": "Use this endpoint to retrieve portfolios or end cards created within an ad account. You can filter the results based on the types or IDs of creative portfolios or end cards.\n>**Note**\n> This endpoint supports retrieving end cards and the following types of portfolios created within an ad account: - Display Card portfolio\n- Hotel Card portfolio\n- Flight Card portfolio\n- Destination Card portfolio\n- Website info card portfolio\n- Download Card portfolio\n- Inventory Card portfolio\n- Product Card portfolio\n- Product Tiles portfolio\n- Countdown Sticker portfolio\n- Gift Code Sticker portfolio\n- Pop-up Showcase portfolio\n- Gesture portfolio\n- Superlike portfolio"
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/creative/portfolio/list/": {
+      "get": {
+        "tags": [
+          "creative"
+        ],
+        "operationId": "creative_portfolio_list",
+        "summary": "Get portfolios and end cards within an ad account.",
+        "description": "Use this endpoint to retrieve portfolios or end cards created within an ad account. You can filter the results based on the types or IDs of creative portfolios or end cards.\n>**Note**\n> This endpoint supports retrieving end cards and the following types of portfolios created within an ad account: - Display Card portfolio\n- Hotel Card portfolio\n- Flight Card portfolio\n- Destination Card portfolio\n- Website info card portfolio\n- Download Card portfolio\n- Inventory Card portfolio\n- Product Card portfolio\n- Product Tiles portfolio\n- Countdown Sticker portfolio\n- Gift Code Sticker portfolio\n- Pop-up Showcase portfolio\n- Gesture portfolio\n- Superlike portfolio",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "filtering",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Filtering conditions.\n If not specified, you can retrieve all end cards and types of creative portfolios excluding CTA portfolios under the specified advertiser account. (JSON-encoded)"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "description": "Current page number. \n Default value: 1. \n Value range: ≥ 1."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "description": "Page size.\n Default value: 20.\n  Value range: [1, 100]."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "creative_portfolios": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "creative_portfolio_id": {
+                            "type": "string",
+                            "description": "ID of the creative portfolio or end card."
+                          },
+                          "creative_portfolio_type": {
+                            "type": "string",
+                            "description": "Type of the creative portfolio or end card. \n  Enum values: - `CARD`: Display Card portfolio. \n- `HOTEL_CARD` : Hotel Card portfolio.\n- `FLIGHT_CARD` : Flight Card portfolio.\n- `DESTINATION_CARD`: Destination Card portfolio.\n- `WEB_INFO_CARD`: Website info card portfolio. \n- `DOWNLOAD_CARD`: Download Card portfolio.\n- `INVENTORY_CARD`: Inventory Card.\n- `PRODUCT_CARD`: Product Card portfolio.\n- `PRODUCT_TILE`: Product Tiles portfolio.\n- `COUNTDOWN_STICKER`: portfolio of a Countdown Sticker with no reminder.\n-  `REMINDER_COUNTDOWN_STICKER`: portfolio of a Countdown Sticker with reminder for a non-LIVE event.\n- `LIVE_REMINDER_COUNTDOWN_STICKER`: portfolio of a Countdown Sticker with reminder for a LIVE event. \n- `GIFTCODE_STICKER`: Gift Code Sticker portfolio.\n- `PREMIUM_BADGE`: Pop-up Showcase portfolio (premium badge portfolio).\n- `GESTURE`: Gesture portfolio.\n- `SUPER_LIKE`: Superlike. A Superlike engages the audience with a surprise visual element after they like a video ad. With Superlke, heart-shaped and customized icons float across the screen when the audience likes or double-taps on the ads.\n- `END_CARD`: End card."
+                          },
+                          "creative_portfolio_preview_url": {
+                            "type": "string",
+                            "description": "Preview link for the creative portfolio or end card. The link won't expire. \n\nNote: - When `creative_portfolio_type` is `SUPER_LIKE`, the value of this field will be the default image of a heart-shaped icon in Superlikes. \n- The preview links of Product Tiles and Inventory Card portfolios are not available. Therefore, when `creative_portfolio_type` is `PRODUCT_TILE` or `INVENTORY_CARD`, the value of this field will be an empty string (`\"\"`).\n- When `creative_portfolio_type` is `END_CARD`, this is the end card preview image: the image itself for the image end card, or a thumbnail for the HTML end card."
+                          },
+                          "card_type": {
+                            "type": "string",
+                            "description": "Returned only when `creative_portfolio_type` is `CARD`.\n\nCard type. \n\nEnum value: `IMAGE` (Display Card)."
+                          },
+                          "primary_text": {
+                            "type": "string",
+                            "description": "Returned when `creative_portfolio_type` is `HOTEL_CARD`, `FLIGHT_CARD`, or `DESTINATION_CARD`.\n\nPrimary text.\n\nWhen `creative_portfolio_type` is `HOTEL_CARD` or `FLIGHT_CARD`, the allowed values are:- `NONE`: None.\n- `DEALS`: The label \"Deals\".\n- `CUSTOM_LABEL`: The first custom label specified for the hotel or flight product. \n\nWhen `creative_portfolio_type` is `DESTINATION_CARD`, the allowed values are:- `CUSTOM_LABEL`: Custom label.\n- `DEALS`: Discounts. Discounts will be displayed as a percentage based on the original price and sale price in your catalog. However, if you didn't upload any sales price info, the deals tag will be shown instead. \n- `NONE`: None."
+                          },
+                          "secondary_text": {
+                            "type": "string",
+                            "description": "Returned when `creative_portfolio_type` is `HOTEL_CARD`, `FLIGHT_CARD`, or `DESTINATION_CARD`.\n\nSecondary text.\n\nWhen `creative_portfolio_type` is `HOTEL_CARD` , the allowed values are:- `NONE`: None.\n- `RATING`: The rating information, including max score, actual score, and number of reviewers, specified for the hotel product.\n- `CUSTOM_LABEL`: The second custom label specified for the hotel product. \n\nWhen `creative_portfolio_type` is `FLIGHT_CARD` , the allowed values are:- `NONE`: None.\n- `CUSTOM_LABEL`: The second custom label specified for the flight product. \n\nWhen `creative_portfolio_type` is `DESTINATION_CARD` , the allowed values are:- `CUSTOM_LABEL`: Custom label.\n- `NONE`: None."
+                          },
+                          "card_show_price": {
+                            "type": "boolean",
+                            "description": "Returned when `creative_portfolio_type` is  `PRODUCT_CARD`, `HOTEL_CARD` or `FLIGHT_CARD`.\n\nWhether to show the price of the catalog product in the card.\n\nEnum values: `true`, `false`."
+                          },
+                          "image_optimization_enabled": {
+                            "type": "boolean",
+                            "description": "Returned only when `creative_portfolio_type` is `HOTEL_CARD`, `FLIGHT_CARD`, or `DESTINATION_CARD`.\n\nWhether to use AI to optimize the hero image (converting a non-square image to a square image).\n\nSupported values: `true`, `false`."
+                          },
+                          "display_price_enabled": {
+                            "type": "boolean",
+                            "description": "Returned only when `creative_portfolio_type` is `DESTINATION_CARD`.\n\nWhether to display price info.\n\nSupported values: `true`, `false`."
+                          },
+                          "gesture_type": {
+                            "type": "string",
+                            "description": "Returned when `creative_portfolio_type` is `GESTURE`.\n\nGesture type.\n\nEnum values:  - `CLICK`: Click Gesture.\n- `STRAIGHT_SLIDE`: Straight Slide Gesture.\n- `CURVED_SLIDE`: Curved Slide Gesture."
+                          },
+                          "image_id": {
+                            "type": "string",
+                            "description": "- Returned only when `creative_portfolio_type` is `CARD`, `WEB_INFO_CARD`, `INVENTORY_CARD`, `SUPER_LIKE`.\n- When `creative_portfolio_type` is `END_CARD`, either `image_id` or `html_uri` is returned.\n\nImage ID."
+                          },
+                          "html_uri": {
+                            "type": "string",
+                            "description": "When `creative_portfolio_type` is `END_CARD`, either `image_id` or `html_uri` is returned.\n\nThe URI of the HTML end card file."
+                          },
+                          "pop_up_window_image_id": {
+                            "type": "string",
+                            "description": "Returned in any of the following scenarios: - `creative_portfolio_type` is `GESTURE`.\n- `creative_portfolio_type` is `SUPER_LIKE` and a `pop_up_window_image_id` is specified during portfolio creation..\n\nThe gesture pop-up card in the Gesture or the ID of the pop-up window image in the Superlike.\n\n  - When `creative_portfolio_type` is `GESTURE`, this field represents the gesture pop-up card that will appear after the viewer follows the gesture.\n- When `creative_portfolio_type` is `SUPER_LIKE`, this field represents the pop-up window that will appear after the Superlike finishes floating across the screen and will take the audience to the ad landing page when they click on it."
+                          },
+                          "title": {
+                            "type": "string",
+                            "description": "Returned only when `creative_portfolio_type` is `WEB_INFO_CARD`.\n\nThe title of the card."
+                          },
+                          "selling_points": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Returned only when `creative_portfolio_type` is `WEB_INFO_CARD`.\n\nThe reasons why your products are worth buying."
+                          },
+                          "content_url": {
+                            "type": "string",
+                            "description": "Returned only when `creative_portfolio_type` is `WEB_INFO_CARD`.\n\nThe website URL of your landing page. \n\nNote:- Specifying the `content_url` in a website info card via API is currently not supported. You can only retrieve the `content_url` of website info cards created via the TikTok Ads Manager.\n- For website info cards created via API, the value of this field will be an empty string (`\"\"`)."
+                          },
+                          "thumbnail_id": {
+                            "type": "string",
+                            "description": "Returned only in any of the following scenarios:- When `creative_portfolio_type` is `DOWNLOAD_CARD`, `PRODUCT_CARD`, `PRODUCT_TILE`, or `PREMIUM_BADGE`.\n- When `creative_portfolio_type` is `END_CARD` and `html_uri` is set.\n\n Thumbnail ID."
+                          },
+                          "call_to_action_text": {
+                            "type": "string",
+                            "description": "Returned when `creative_portfolio_type` is `GESTURE` or `PREMIUM_BADGE`.\n\nInteractive guide text for the Gesture or Pop-out Showcase."
+                          },
+                          "badge_show_time": {
+                            "type": "integer",
+                            "format": "int32",
+                            "description": "Returned when `creative_portfolio_type` is `GESTURE` or `PREMIUM_BADGE`.\n\nThe time when the Gesture icon within the Gesture or the Premium Badge within the Pop-out Showcase will appear in your video, in seconds."
+                          },
+                          "badge_position": {
+                            "type": "object",
+                            "properties": {
+                              "position_x": {
+                                "type": "number",
+                                "description": "Relative X-axis value of the top-left corner of the Gesture icon within a Gesture or the Premium Badge within a Pop-out Showcase."
+                              },
+                              "position_y": {
+                                "type": "number",
+                                "description": "Relative Y-axis value of the top-left corner of the Gesture icon within a Gesture or the Premium Badge within a Pop-out Showcase."
+                              },
+                              "angle": {
+                                "type": "number",
+                                "description": "Returned when `badge_position` is specified and any of the following conditions is met: - `creative_portfolio_type` is `GESTURE` and `gesture_type` is `STRAIGHT_SLIDE` or `CURVED_SLIDE`.\n- `creative_portfolio_type` is `PREMIUM_BADGE`.\n\nThe angle of the Straight Slide Gesture or Curved Slide Gesture icon within a Gesture or the Premium Badge within a Pop-out Showcase."
+                              }
+                            },
+                            "description": "Returned when `creative_portfolio_type` is `GESTURE` or `PREMIUM_BADGE`.\n\nInformation about the position of the Gesture icon within a Gesture or the Premium Badge within a Pop-out Showcase."
+                          },
+                          "badge_image_info": {
+                            "type": "object",
+                            "properties": {
+                              "image_id": {
+                                "type": "string",
+                                "description": "ID of the badge image in the Pop-out Showcase."
+                              }
+                            },
+                            "description": "Returned when `creative_portfolio_type` is `PREMIUM_BADGE`.\n\nInformation about the badge image in the Pop-out Showcase."
+                          },
+                          "slide_length": {
+                            "type": "number",
+                            "description": "Returned when `creative_portfolio_type` is `GESTURE` and `gesture_type` is `STRAIGHT_SLIDE`.\n\nThe length of the Straight Slide Gesture."
+                          },
+                          "slide_dimension": {
+                            "type": "object",
+                            "properties": {
+                              "dimension_width": {
+                                "type": "number",
+                                "description": "The width of the Curved Slide Gesture."
+                              },
+                              "dimension_height": {
+                                "type": "number",
+                                "description": "The height of the Curved Slide Gesture."
+                              }
+                            },
+                            "description": "Returned when `creative_portfolio_type` is `GESTURE` and `gesture_type` is `CURVED_SLIDE`.\n\nThe dimensions of the Curved Slide Gesture."
+                          },
+                          "interactive_music_id": {
+                            "type": "string",
+                            "description": "Returned when `creative_portfolio_type` is `GESTURE`.\n\nThe URL of the background music for the Gesture."
+                          },
+                          "layouts": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Returned when `creative_portfolio_type`= `DOWNLOAD_CARD`.\nThe layout type of the Download Card. \n\nEnum values: - `TYPE_1`: Type 1, showing app description in the Download Card. \n-  `TYPE_2` : Type 2, not showing app description in the Download Card. \n  When both `TYPE_1` and `TYPE_2` have been passed in this field, one Type 1 Download card and one Type 2 Download card will be created ."
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "Returned in any of the following scenarios:- `creative_portfolio_type` is `DOWNLOAD_CARD` and the value of `layouts` includes `TYPE_1`. \n- `creative_portfolio_type` is `INVENTORY_CARD`.\n\nDescription of the app that you want to promote in the Download Card."
+                          },
+                          "tags": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Returned when `creative_portfolio_type` is `DOWNLOAD_CARD`. \n\nTags for the Download Card. \n\nEnum values: -  `CATEGORIES`：Showing the category of the app you want to promote in the Download Card. \n- `FILESIZE`：Showing the file size of the app you want to promote in the Download Card. \n- `RATING`：Showing the rating of the app you want to promote in the Download Card. \n- `RANKING`：Showing the ranking of the app you want to promote in the Download Card. \n-  `COMMENT_VOLUME`：Showing the number of comments for the app you want to promote in the Download Card."
+                          },
+                          "category_label": {
+                            "type": "string",
+                            "description": "Returned when `creative_portfolio_type` is `DOWNLOAD_CARD` and `category_label` is specified during card creation.  \n\nCategory name of the app you want to promote in the Download Card."
+                          },
+                          "app_id": {
+                            "type": "string",
+                            "description": "Returned when `creative_portfolio_type` is `DOWNLOAD_CARD`. \n\n ID of the app that you want to promote in the Download Card. It's the App ID from Events Manager."
+                          },
+                          "sticker_param": {
+                            "type": "object",
+                            "properties": {
+                              "sticker_type": {
+                                "type": "string",
+                                "description": "Sticker type. \n\nEnum values: - `COUNTDOWN`: A Countdown Sticker with no reminder.\n- `REMINDER_COUNTDOWN`: A Countdown Sticker with reminder for a non-LIVE event.\n- `LIVE_REMINDER_COUNTDOWN`: A Countdown Sticker with reminder for a LIVE event. \n- `GIFTCODE`: A Gift Code Sticker that aims to gain new customers and engage existing customers by providing virtual gifts or coupon redemption codes."
+                              },
+                              "title": {
+                                "type": "string",
+                                "description": "Sticker title. \n- For a Countdown Sticker, the maximum length is 54, in UTF-8 bytes, and the hashtag symbol (#) is not supported.\n- For a Gift Code Sticker, the maximum length is 20 in UTF-8 bytes."
+                              },
+                              "giftcode": {
+                                "type": "string",
+                                "description": "Gift code. \nThis field is only applicable for Gift Code Stickers. The maximum length is 10 in UTF-8 bytes (10 letters and numbers). \n\nNote:  This field is returned only when `creative_portfolio_type` is `GIFTCODE_STICKER`."
+                              },
+                              "cutoff_time": {
+                                "type": "string",
+                                "description": "Countdown deadline (when `sticker_type` is `COUNTDOWN` or `REMINDER_COUNTDOWN`) or LIVE start time (when `sticker_type` is `LIVE_REMINDER_COUNTDOWN`) for the Countdown Sticker, in the format of \"2022-10-30 00:00:00\" (UTC+0 Time). \nNote:-  The time your pass in via this field is regarded as UTC+0 time by default and you cannot modify the default time zone.\n- This field is returned only when `creative_portfolio_type` is `COUNTDOWN_STICKER`, `REMINDER_COUNTDOWN_STICKER`, or `LIVE_REMINDER_COUNTDOWN_STICKER`."
+                              },
+                              "color": {
+                                "type": "string",
+                                "description": "Background color of the sticker. \n- For a Countdown Sticker, the supported enum values are `ORANGE`(orange), `BLACK`(black), `RED`(red), and`BLUE`(blue).\n- For a Giftcode Sticker created through the API, only `BLACK` and `BLUE` will be returned. However, `ORANGE` and `RED` may be returned for a Gift Code Sticker created on TTAM when orange and red were supported for Gift Code Stickers."
+                              },
+                              "display_angle": {
+                                "type": "integer",
+                                "format": "int32",
+                                "description": "Sticker display angle.  \n \nValue range: `[-180, +180]`. `+90` means to rotate the sticker clockwise by 90 degrees. \n \nNote: This field is not returned for a Gift Code Sticker created through the API. However, it may be returned for a Gift Code Sticker created on TTAM when the `display_angle` setting was supported for Gift Code Stickers."
+                              },
+                              "predefined_placement": {
+                                "type": "string",
+                                "description": "- If the portfolio is a Gift Code Sticker and the predefined placement of the sticker corresponds to an enum value in [Predefined placements](https://business-api.tiktok.com/portal/docs?id=1739091950439426#item-link-Predefined%20placements), this field returns  x-axis and y-axis coordinates. \n- If the portfolio is a Countdown Sticker and the predefined placement of the sticker corresponds to an enum value in [Predefined placements](https://business-api.tiktok.com/portal/docs?id=1739091950439426#item-link-Predefined%20placements), this field returns  x-axis and y-axis coordinates, and size. \n\nFor example:\nIf the x-axis coordinate, y-axis coordinate and size of the Countdown Sticker are 196, 148, and 0.8, respectively, which corresponds to the enum value `196x148x0.8` in [Predefined placements](https://business-api.tiktok.com/portal/docs?id=1739091950439426#item-link-Predefined%20placements), this field will be returned as `196x148x0.8`.\n\nNote: If the sticker does not correspond to any enum value in [Predefined placements](https://business-api.tiktok.com/portal/docs?id=1739091950439426#item-link-Predefined%20placements),  this field returns `null`."
+                              },
+                              "position_x": {
+                                "type": "integer",
+                                "format": "int32",
+                                "description": "The x-axis coordinate relative to the top-left corner of the screen."
+                              },
+                              "position_y": {
+                                "type": "integer",
+                                "format": "int32",
+                                "description": "The y-axis coordinate relative to the top-left corner of the screen."
+                              },
+                              "size": {
+                                "type": "string",
+                                "description": "Sticker size by percentage. Enum values: `0.6`(60%), `0.7`(70%), `0.8`(80%), `0.9`(90%), `1`(100%), `1.1`(110%). \n \nNote: This field is not returned for a Gift Code Sticker created through the API. However, it may be returned for a Gift Code Sticker created on TTAM when the `size` setting was supported for Gift Code Stickers."
+                              },
+                              "opacity": {
+                                "type": "string",
+                                "description": "Sticker opacity. Enum values: `0.7`, `0.8`, `0.9`, `1`. The lower the value, the more transparent the sticker will be. \n\nNote: This field is not returned for a Gift Code Sticker created through the API. However, it may be returned for a Gift Code Sticker created on TTAM when the `opacity` setting was supported for Gift Code Stickers."
+                              },
+                              "reminder_time": {
+                                "type": "string",
+                                "description": "The time set for the reminder. \n\nThis field returns a non-null value when `creative_portfolio_type` is `REMINDER_COUNTDOWN_STICKER` or `LIVE_REMINDER_COUNTDOWN_STICKER`.\n\nFor non-LIVE stickers (when `sticker_type`= `REMINDER_COUNTDOWN`), the enum values are:- `ONE_MINUTE_EARLIER`: send the reminder one minute before the non-LIVE event.\n- `ONE_HOUR_EARLIER `: send the reminder one hour before the non-LIVE event.\n- `ONE_DAY_EARLIER`: send the reminder one day before the non-LIVE event.\n\nFor LIVE stickers (when `sticker_type`= `LIVE_REMINDER_COUNTDOWN`), the enum values are:-  `ONE_MINUTE_AFTER`: send the reminder one minute after the LIVE event starts.\n- `FIVE_MINUTES_AFTER`: send the reminder five minutes after the LIVE event starts.\n- `TEN_MINUTES_AFTER`: send the reminder ten minutes after the LIVE event starts."
+                              },
+                              "landing_page_url": {
+                                "type": "string",
+                                "description": "The landing page URL you will be redirected to when you click the reminder after the countdown for an non-LIVE event ends. \n\nThis field returns a non-null value when `creative_portfolio_type` is `REMINDER_COUNTDOWN_STICKER`."
+                              },
+                              "live_tiktok_user_id": {
+                                "type": "string",
+                                "description": "TikTok user ID of the LIVE event host. After specifying this field, you will be redirected to the host's LIVE room when you click the reminder for a LIVE event. \n\nThis field returns a non-null value when `creative_portfolio_type` is `LIVE_REMINDER_COUNTDOWN_STICKER`."
+                              }
+                            },
+                            "description": "Returned only when `creative_portfolio_type` is `COUNTDOWN_STICKER`, `REMINDER_COUNTDOWN_STICKER`, `LIVE_REMINDER_COUNTDOWN_STICKER`, or `GIFTCODE_STICKER`.\n\nDetails of the Countdown Sticker or Gift Code Sticker you want to create. You can see an example of Countdown Sticker in [Countdown Sticker](https://ads.tiktok.com/help/article?aid=10007423) and an example of Gift Code Sticker in [Gift Code Sticker](https://ads.tiktok.com/help/article/tiktok-interactive-add-on-gift-code-sticker?lang=zh). \n\nNote: You can only create one Countdown Sticker or Gift Code Sticker at a time."
+                          },
+                          "card_tags": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Returned only when `creative_portfolio_type` is `PRODUCT_CARD`. \n\nThe product tags that are shown on the Product Card. \n\nEnum values: `BRAND` (Brand Name), `DESC` (Description)."
+                          },
+                          "card_image_index": {
+                            "type": "integer",
+                            "format": "int32",
+                            "description": "Returned only when `creative_portfolio_type` is `PRODUCT_CARD` or `PRODUCT_TILE`. \n\nUsed to specify the image used in the Product Card or Product Tiles. \n\n The number set via this field is used as index to query the Image URLs you have passed through `additional_image_urls` in [/catalog/product/upload/](https://ads.tiktok.com/marketing_api/docs?id=1740497429681153). \n\n For instance, `card_image_index` = 1 means that you will use the image via the second image URL in `additional_image_urls`."
+                          }
+                        }
+                      },
+                      "description": "Information about the creative portfolios and end cards within the specified ad account."
+                    },
+                    "page_info": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "number",
+                          "description": "Current page number."
+                        },
+                        "page_size": {
+                          "type": "number",
+                          "description": "Paging size."
+                        },
+                        "total_number": {
+                          "type": "number",
+                          "description": "Total number of results."
+                        },
+                        "total_page": {
+                          "type": "number",
+                          "description": "Total pages of results."
+                        }
+                      },
+                      "description": "Pagination information."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/creative/portfolio/list/",
+        "x-tiktok-business-permission": "Creative Management >  Creative Recommendation > CTA Recommendation",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1766324010279938",
+          "docKind": "doc_id",
+          "docKey": "1766324010279938"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "filtering",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Filtering conditions.\n If not specified, you can retrieve all end cards and types of creative portfolios excluding CTA portfolios under the specified advertiser account."
+          },
+          {
+            "depth": 1,
+            "name": "creative_portfolio_types",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The types of creative portfolios or end cards that you want to filter the results by. \n  Enum values: - `CARD`: Display Card portfolio. \n- `HOTEL_CARD` : Hotel Card portfolio.\n- `FLIGHT_CARD` : Flight Card portfolio.\n- `DESTINATION_CARD`: Destination Card portfolio.\n- `WEB_INFO_CARD`: Website info card portfolio. \n- `DOWNLOAD_CARD`: Download Card portfolio.\n- `INVENTORY_CARD`: Inventory Card.\n- `PRODUCT_CARD`: Product Card portfolio.\n- `PRODUCT_TILE`: Product Tiles portfolio.\n- `COUNTDOWN_STICKER`: portfolio of a Countdown Sticker with no reminder.\n-  `REMINDER_COUNTDOWN_STICKER`: portfolio of a Countdown Sticker with reminder for a non-LIVE event.\n- `LIVE_REMINDER_COUNTDOWN_STICKER`: portfolio of a Countdown Sticker with reminder for a LIVE event. \n- `GIFTCODE_STICKER`: Gift Code Sticker portfolio.\n- `PREMIUM_BADGE`: Pop-up Showcase portfolio (premium badge portfolio).\n- `GESTURE`: Gesture portfolio.\n- `SUPER_LIKE`: Superlike portfolio.\n- `END_CARD`: End card."
+          },
+          {
+            "depth": 1,
+            "name": "creative_portfolio_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of creative portfolio or end card IDs that you want to filter the results by. \n\nMax size: 100.\n\nTo create a creative portfolio or end card and obtain a ID, use [/creative/portfolio/create/](https://business-api.tiktok.com/portal/docs?id=1739091950439426). \n\nNote: - CTA portfolio ID and type filtering are not supported.\n-  You cannot use `creative_portfolio_types` to filter Product Card portfolios and Product Tiles portfolios. To filter these two types of portfolios, specify the portfolio IDs in `creative_portfolio_ids`."
+          },
+          {
+            "depth": 0,
+            "name": "page",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number. \n Default value: 1. \n Value range: ≥ 1."
+          },
+          {
+            "depth": 0,
+            "name": "page_size",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size.\n Default value: 20.\n  Value range: [1, 100]."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "creative_portfolios",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the creative portfolios and end cards within the specified ad account."
+          },
+          {
+            "depth": 2,
+            "name": "creative_portfolio_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "ID of the creative portfolio or end card."
+          },
+          {
+            "depth": 2,
+            "name": "creative_portfolio_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Type of the creative portfolio or end card. \n  Enum values: - `CARD`: Display Card portfolio. \n- `HOTEL_CARD` : Hotel Card portfolio.\n- `FLIGHT_CARD` : Flight Card portfolio.\n- `DESTINATION_CARD`: Destination Card portfolio.\n- `WEB_INFO_CARD`: Website info card portfolio. \n- `DOWNLOAD_CARD`: Download Card portfolio.\n- `INVENTORY_CARD`: Inventory Card.\n- `PRODUCT_CARD`: Product Card portfolio.\n- `PRODUCT_TILE`: Product Tiles portfolio.\n- `COUNTDOWN_STICKER`: portfolio of a Countdown Sticker with no reminder.\n-  `REMINDER_COUNTDOWN_STICKER`: portfolio of a Countdown Sticker with reminder for a non-LIVE event.\n- `LIVE_REMINDER_COUNTDOWN_STICKER`: portfolio of a Countdown Sticker with reminder for a LIVE event. \n- `GIFTCODE_STICKER`: Gift Code Sticker portfolio.\n- `PREMIUM_BADGE`: Pop-up Showcase portfolio (premium badge portfolio).\n- `GESTURE`: Gesture portfolio.\n- `SUPER_LIKE`: Superlike. A Superlike engages the audience with a surprise visual element after they like a video ad. With Superlke, heart-shaped and customized icons float across the screen when the audience likes or double-taps on the ads.\n- `END_CARD`: End card."
+          },
+          {
+            "depth": 2,
+            "name": "creative_portfolio_preview_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Preview link for the creative portfolio or end card. The link won't expire. \n\nNote: - When `creative_portfolio_type` is `SUPER_LIKE`, the value of this field will be the default image of a heart-shaped icon in Superlikes. \n- The preview links of Product Tiles and Inventory Card portfolios are not available. Therefore, when `creative_portfolio_type` is `PRODUCT_TILE` or `INVENTORY_CARD`, the value of this field will be an empty string (`\"\"`).\n- When `creative_portfolio_type` is `END_CARD`, this is the end card preview image: the image itself for the image end card, or a thumbnail for the HTML end card."
+          },
+          {
+            "depth": 2,
+            "name": "card_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `creative_portfolio_type` is `CARD`.\n\nCard type. \n\nEnum value: `IMAGE` (Display Card)."
+          },
+          {
+            "depth": 2,
+            "name": "primary_text",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `creative_portfolio_type` is `HOTEL_CARD`, `FLIGHT_CARD`, or `DESTINATION_CARD`.\n\nPrimary text.\n\nWhen `creative_portfolio_type` is `HOTEL_CARD` or `FLIGHT_CARD`, the allowed values are:- `NONE`: None.\n- `DEALS`: The label \"Deals\".\n- `CUSTOM_LABEL`: The first custom label specified for the hotel or flight product. \n\nWhen `creative_portfolio_type` is `DESTINATION_CARD`, the allowed values are:- `CUSTOM_LABEL`: Custom label.\n- `DEALS`: Discounts. Discounts will be displayed as a percentage based on the original price and sale price in your catalog. However, if you didn't upload any sales price info, the deals tag will be shown instead. \n- `NONE`: None."
+          },
+          {
+            "depth": 2,
+            "name": "secondary_text",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `creative_portfolio_type` is `HOTEL_CARD`, `FLIGHT_CARD`, or `DESTINATION_CARD`.\n\nSecondary text.\n\nWhen `creative_portfolio_type` is `HOTEL_CARD` , the allowed values are:- `NONE`: None.\n- `RATING`: The rating information, including max score, actual score, and number of reviewers, specified for the hotel product.\n- `CUSTOM_LABEL`: The second custom label specified for the hotel product. \n\nWhen `creative_portfolio_type` is `FLIGHT_CARD` , the allowed values are:- `NONE`: None.\n- `CUSTOM_LABEL`: The second custom label specified for the flight product. \n\nWhen `creative_portfolio_type` is `DESTINATION_CARD` , the allowed values are:- `CUSTOM_LABEL`: Custom label.\n- `NONE`: None."
+          },
+          {
+            "depth": 2,
+            "name": "card_show_price",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `creative_portfolio_type` is  `PRODUCT_CARD`, `HOTEL_CARD` or `FLIGHT_CARD`.\n\nWhether to show the price of the catalog product in the card.\n\nEnum values: `true`, `false`."
+          },
+          {
+            "depth": 2,
+            "name": "image_optimization_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `creative_portfolio_type` is `HOTEL_CARD`, `FLIGHT_CARD`, or `DESTINATION_CARD`.\n\nWhether to use AI to optimize the hero image (converting a non-square image to a square image).\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 2,
+            "name": "display_price_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `creative_portfolio_type` is `DESTINATION_CARD`.\n\nWhether to display price info.\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 2,
+            "name": "gesture_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `creative_portfolio_type` is `GESTURE`.\n\nGesture type.\n\nEnum values:  - `CLICK`: Click Gesture.\n- `STRAIGHT_SLIDE`: Straight Slide Gesture.\n- `CURVED_SLIDE`: Curved Slide Gesture."
+          },
+          {
+            "depth": 2,
+            "name": "image_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "- Returned only when `creative_portfolio_type` is `CARD`, `WEB_INFO_CARD`, `INVENTORY_CARD`, `SUPER_LIKE`.\n- When `creative_portfolio_type` is `END_CARD`, either `image_id` or `html_uri` is returned.\n\nImage ID."
+          },
+          {
+            "depth": 2,
+            "name": "html_uri",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "When `creative_portfolio_type` is `END_CARD`, either `image_id` or `html_uri` is returned.\n\nThe URI of the HTML end card file."
+          },
+          {
+            "depth": 2,
+            "name": "pop_up_window_image_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned in any of the following scenarios: - `creative_portfolio_type` is `GESTURE`.\n- `creative_portfolio_type` is `SUPER_LIKE` and a `pop_up_window_image_id` is specified during portfolio creation..\n\nThe gesture pop-up card in the Gesture or the ID of the pop-up window image in the Superlike.\n\n  - When `creative_portfolio_type` is `GESTURE`, this field represents the gesture pop-up card that will appear after the viewer follows the gesture.\n- When `creative_portfolio_type` is `SUPER_LIKE`, this field represents the pop-up window that will appear after the Superlike finishes floating across the screen and will take the audience to the ad landing page when they click on it."
+          },
+          {
+            "depth": 2,
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `creative_portfolio_type` is `WEB_INFO_CARD`.\n\nThe title of the card."
+          },
+          {
+            "depth": 2,
+            "name": "selling_points",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `creative_portfolio_type` is `WEB_INFO_CARD`.\n\nThe reasons why your products are worth buying."
+          },
+          {
+            "depth": 2,
+            "name": "content_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `creative_portfolio_type` is `WEB_INFO_CARD`.\n\nThe website URL of your landing page. \n\nNote:- Specifying the `content_url` in a website info card via API is currently not supported. You can only retrieve the `content_url` of website info cards created via the TikTok Ads Manager.\n- For website info cards created via API, the value of this field will be an empty string (`\"\"`)."
+          },
+          {
+            "depth": 2,
+            "name": "thumbnail_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only in any of the following scenarios:- When `creative_portfolio_type` is `DOWNLOAD_CARD`, `PRODUCT_CARD`, `PRODUCT_TILE`, or `PREMIUM_BADGE`.\n- When `creative_portfolio_type` is `END_CARD` and `html_uri` is set.\n\n Thumbnail ID."
+          },
+          {
+            "depth": 2,
+            "name": "call_to_action_text",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `creative_portfolio_type` is `GESTURE` or `PREMIUM_BADGE`.\n\nInteractive guide text for the Gesture or Pop-out Showcase."
+          },
+          {
+            "depth": 2,
+            "name": "badge_show_time",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `creative_portfolio_type` is `GESTURE` or `PREMIUM_BADGE`.\n\nThe time when the Gesture icon within the Gesture or the Premium Badge within the Pop-out Showcase will appear in your video, in seconds."
+          },
+          {
+            "depth": 2,
+            "name": "badge_position",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `creative_portfolio_type` is `GESTURE` or `PREMIUM_BADGE`.\n\nInformation about the position of the Gesture icon within a Gesture or the Premium Badge within a Pop-out Showcase."
+          },
+          {
+            "depth": 3,
+            "name": "position_x",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "Relative X-axis value of the top-left corner of the Gesture icon within a Gesture or the Premium Badge within a Pop-out Showcase."
+          },
+          {
+            "depth": 3,
+            "name": "position_y",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "Relative Y-axis value of the top-left corner of the Gesture icon within a Gesture or the Premium Badge within a Pop-out Showcase."
+          },
+          {
+            "depth": 3,
+            "name": "angle",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `badge_position` is specified and any of the following conditions is met: - `creative_portfolio_type` is `GESTURE` and `gesture_type` is `STRAIGHT_SLIDE` or `CURVED_SLIDE`.\n- `creative_portfolio_type` is `PREMIUM_BADGE`.\n\nThe angle of the Straight Slide Gesture or Curved Slide Gesture icon within a Gesture or the Premium Badge within a Pop-out Showcase."
+          },
+          {
+            "depth": 2,
+            "name": "badge_image_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `creative_portfolio_type` is `PREMIUM_BADGE`.\n\nInformation about the badge image in the Pop-out Showcase."
+          },
+          {
+            "depth": 3,
+            "name": "image_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "ID of the badge image in the Pop-out Showcase."
+          },
+          {
+            "depth": 2,
+            "name": "slide_length",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `creative_portfolio_type` is `GESTURE` and `gesture_type` is `STRAIGHT_SLIDE`.\n\nThe length of the Straight Slide Gesture."
+          },
+          {
+            "depth": 2,
+            "name": "slide_dimension",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `creative_portfolio_type` is `GESTURE` and `gesture_type` is `CURVED_SLIDE`.\n\nThe dimensions of the Curved Slide Gesture."
+          },
+          {
+            "depth": 3,
+            "name": "dimension_width",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The width of the Curved Slide Gesture."
+          },
+          {
+            "depth": 3,
+            "name": "dimension_height",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The height of the Curved Slide Gesture."
+          },
+          {
+            "depth": 2,
+            "name": "interactive_music_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `creative_portfolio_type` is `GESTURE`.\n\nThe URL of the background music for the Gesture."
+          },
+          {
+            "depth": 2,
+            "name": "layouts",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `creative_portfolio_type`= `DOWNLOAD_CARD`.\nThe layout type of the Download Card. \n\nEnum values: - `TYPE_1`: Type 1, showing app description in the Download Card. \n-  `TYPE_2` : Type 2, not showing app description in the Download Card. \n  When both `TYPE_1` and `TYPE_2` have been passed in this field, one Type 1 Download card and one Type 2 Download card will be created ."
+          },
+          {
+            "depth": 2,
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned in any of the following scenarios:- `creative_portfolio_type` is `DOWNLOAD_CARD` and the value of `layouts` includes `TYPE_1`. \n- `creative_portfolio_type` is `INVENTORY_CARD`.\n\nDescription of the app that you want to promote in the Download Card."
+          },
+          {
+            "depth": 2,
+            "name": "tags",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `creative_portfolio_type` is `DOWNLOAD_CARD`. \n\nTags for the Download Card. \n\nEnum values: -  `CATEGORIES`：Showing the category of the app you want to promote in the Download Card. \n- `FILESIZE`：Showing the file size of the app you want to promote in the Download Card. \n- `RATING`：Showing the rating of the app you want to promote in the Download Card. \n- `RANKING`：Showing the ranking of the app you want to promote in the Download Card. \n-  `COMMENT_VOLUME`：Showing the number of comments for the app you want to promote in the Download Card."
+          },
+          {
+            "depth": 2,
+            "name": "category_label",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `creative_portfolio_type` is `DOWNLOAD_CARD` and `category_label` is specified during card creation.  \n\nCategory name of the app you want to promote in the Download Card."
+          },
+          {
+            "depth": 2,
+            "name": "app_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `creative_portfolio_type` is `DOWNLOAD_CARD`. \n\n ID of the app that you want to promote in the Download Card. It's the App ID from Events Manager."
+          },
+          {
+            "depth": 2,
+            "name": "sticker_param",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `creative_portfolio_type` is `COUNTDOWN_STICKER`, `REMINDER_COUNTDOWN_STICKER`, `LIVE_REMINDER_COUNTDOWN_STICKER`, or `GIFTCODE_STICKER`.\n\nDetails of the Countdown Sticker or Gift Code Sticker you want to create. You can see an example of Countdown Sticker in [Countdown Sticker](https://ads.tiktok.com/help/article?aid=10007423) and an example of Gift Code Sticker in [Gift Code Sticker](https://ads.tiktok.com/help/article/tiktok-interactive-add-on-gift-code-sticker?lang=zh). \n\nNote: You can only create one Countdown Sticker or Gift Code Sticker at a time."
+          },
+          {
+            "depth": 3,
+            "name": "sticker_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Sticker type. \n\nEnum values: - `COUNTDOWN`: A Countdown Sticker with no reminder.\n- `REMINDER_COUNTDOWN`: A Countdown Sticker with reminder for a non-LIVE event.\n- `LIVE_REMINDER_COUNTDOWN`: A Countdown Sticker with reminder for a LIVE event. \n- `GIFTCODE`: A Gift Code Sticker that aims to gain new customers and engage existing customers by providing virtual gifts or coupon redemption codes."
+          },
+          {
+            "depth": 3,
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Sticker title. \n- For a Countdown Sticker, the maximum length is 54, in UTF-8 bytes, and the hashtag symbol (#) is not supported.\n- For a Gift Code Sticker, the maximum length is 20 in UTF-8 bytes."
+          },
+          {
+            "depth": 3,
+            "name": "giftcode",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Gift code. \nThis field is only applicable for Gift Code Stickers. The maximum length is 10 in UTF-8 bytes (10 letters and numbers). \n\nNote:  This field is returned only when `creative_portfolio_type` is `GIFTCODE_STICKER`."
+          },
+          {
+            "depth": 3,
+            "name": "cutoff_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Countdown deadline (when `sticker_type` is `COUNTDOWN` or `REMINDER_COUNTDOWN`) or LIVE start time (when `sticker_type` is `LIVE_REMINDER_COUNTDOWN`) for the Countdown Sticker, in the format of \"2022-10-30 00:00:00\" (UTC+0 Time). \nNote:-  The time your pass in via this field is regarded as UTC+0 time by default and you cannot modify the default time zone.\n- This field is returned only when `creative_portfolio_type` is `COUNTDOWN_STICKER`, `REMINDER_COUNTDOWN_STICKER`, or `LIVE_REMINDER_COUNTDOWN_STICKER`."
+          },
+          {
+            "depth": 3,
+            "name": "color",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Background color of the sticker. \n- For a Countdown Sticker, the supported enum values are `ORANGE`(orange), `BLACK`(black), `RED`(red), and`BLUE`(blue).\n- For a Giftcode Sticker created through the API, only `BLACK` and `BLUE` will be returned. However, `ORANGE` and `RED` may be returned for a Gift Code Sticker created on TTAM when orange and red were supported for Gift Code Stickers."
+          },
+          {
+            "depth": 3,
+            "name": "display_angle",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Sticker display angle.  \n \nValue range: `[-180, +180]`. `+90` means to rotate the sticker clockwise by 90 degrees. \n \nNote: This field is not returned for a Gift Code Sticker created through the API. However, it may be returned for a Gift Code Sticker created on TTAM when the `display_angle` setting was supported for Gift Code Stickers."
+          },
+          {
+            "depth": 3,
+            "name": "predefined_placement",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "- If the portfolio is a Gift Code Sticker and the predefined placement of the sticker corresponds to an enum value in [Predefined placements](https://business-api.tiktok.com/portal/docs?id=1739091950439426#item-link-Predefined%20placements), this field returns  x-axis and y-axis coordinates. \n- If the portfolio is a Countdown Sticker and the predefined placement of the sticker corresponds to an enum value in [Predefined placements](https://business-api.tiktok.com/portal/docs?id=1739091950439426#item-link-Predefined%20placements), this field returns  x-axis and y-axis coordinates, and size. \n\nFor example:\nIf the x-axis coordinate, y-axis coordinate and size of the Countdown Sticker are 196, 148, and 0.8, respectively, which corresponds to the enum value `196x148x0.8` in [Predefined placements](https://business-api.tiktok.com/portal/docs?id=1739091950439426#item-link-Predefined%20placements), this field will be returned as `196x148x0.8`.\n\nNote: If the sticker does not correspond to any enum value in [Predefined placements](https://business-api.tiktok.com/portal/docs?id=1739091950439426#item-link-Predefined%20placements),  this field returns `null`."
+          },
+          {
+            "depth": 3,
+            "name": "position_x",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The x-axis coordinate relative to the top-left corner of the screen."
+          },
+          {
+            "depth": 3,
+            "name": "position_y",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The y-axis coordinate relative to the top-left corner of the screen."
+          },
+          {
+            "depth": 3,
+            "name": "size",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Sticker size by percentage. Enum values: `0.6`(60%), `0.7`(70%), `0.8`(80%), `0.9`(90%), `1`(100%), `1.1`(110%). \n \nNote: This field is not returned for a Gift Code Sticker created through the API. However, it may be returned for a Gift Code Sticker created on TTAM when the `size` setting was supported for Gift Code Stickers."
+          },
+          {
+            "depth": 3,
+            "name": "opacity",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Sticker opacity. Enum values: `0.7`, `0.8`, `0.9`, `1`. The lower the value, the more transparent the sticker will be. \n\nNote: This field is not returned for a Gift Code Sticker created through the API. However, it may be returned for a Gift Code Sticker created on TTAM when the `opacity` setting was supported for Gift Code Stickers."
+          },
+          {
+            "depth": 3,
+            "name": "reminder_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The time set for the reminder. \n\nThis field returns a non-null value when `creative_portfolio_type` is `REMINDER_COUNTDOWN_STICKER` or `LIVE_REMINDER_COUNTDOWN_STICKER`.\n\nFor non-LIVE stickers (when `sticker_type`= `REMINDER_COUNTDOWN`), the enum values are:- `ONE_MINUTE_EARLIER`: send the reminder one minute before the non-LIVE event.\n- `ONE_HOUR_EARLIER `: send the reminder one hour before the non-LIVE event.\n- `ONE_DAY_EARLIER`: send the reminder one day before the non-LIVE event.\n\nFor LIVE stickers (when `sticker_type`= `LIVE_REMINDER_COUNTDOWN`), the enum values are:-  `ONE_MINUTE_AFTER`: send the reminder one minute after the LIVE event starts.\n- `FIVE_MINUTES_AFTER`: send the reminder five minutes after the LIVE event starts.\n- `TEN_MINUTES_AFTER`: send the reminder ten minutes after the LIVE event starts."
+          },
+          {
+            "depth": 3,
+            "name": "landing_page_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The landing page URL you will be redirected to when you click the reminder after the countdown for an non-LIVE event ends. \n\nThis field returns a non-null value when `creative_portfolio_type` is `REMINDER_COUNTDOWN_STICKER`."
+          },
+          {
+            "depth": 3,
+            "name": "live_tiktok_user_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "TikTok user ID of the LIVE event host. After specifying this field, you will be redirected to the host's LIVE room when you click the reminder for a LIVE event. \n\nThis field returns a non-null value when `creative_portfolio_type` is `LIVE_REMINDER_COUNTDOWN_STICKER`."
+          },
+          {
+            "depth": 2,
+            "name": "card_tags",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `creative_portfolio_type` is `PRODUCT_CARD`. \n\nThe product tags that are shown on the Product Card. \n\nEnum values: `BRAND` (Brand Name), `DESC` (Description)."
+          },
+          {
+            "depth": 2,
+            "name": "card_image_index",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `creative_portfolio_type` is `PRODUCT_CARD` or `PRODUCT_TILE`. \n\nUsed to specify the image used in the Product Card or Product Tiles. \n\n The number set via this field is used as index to query the Image URLs you have passed through `additional_image_urls` in [/catalog/product/upload/](https://ads.tiktok.com/marketing_api/docs?id=1740497429681153). \n\n For instance, `card_image_index` = 1 means that you will use the image via the second image URL in `additional_image_urls`."
+          },
+          {
+            "depth": 1,
+            "name": "page_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Pagination information."
+          },
+          {
+            "depth": 2,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number."
+          },
+          {
+            "depth": 2,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Paging size."
+          },
+          {
+            "depth": 2,
+            "name": "total_number",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of results."
+          },
+          {
+            "depth": 2,
+            "name": "total_page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total pages of results."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "creative",
+  "x-tiktok-business-version": "v1.3"
+}

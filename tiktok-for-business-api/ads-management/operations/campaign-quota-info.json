@@ -1,0 +1,757 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get the quota for a SKAN Dedicated Campaign per ad network",
+    "version": "v1.3",
+    "description": "Use this endpoint to get the quota for SKAN Dedicated Campaigns per ad network, the ad group quota under a campaign, and the ad quota for an ad group within a SKAN 4.0 Dedicated Campaign.\nAn iOS app can have up to 15 or 25 (allowlist-only) active SKAN Dedicated Campaigns per ad network and up to five active ad groups within each SKAN Dedicated Campaign.\nTo learn more about the SKAN Dedicated Campaign quota rules and ad networks, see [Dedicated Campaign quota limits](https://business-api.tiktok.com/portal/docs?id=1752256248260610)."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/campaign/quota/info/": {
+      "get": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "campaign_quota_info",
+        "summary": "Get the quota for an iOS 14 Dedicated Campaign per ad network.",
+        "description": "Use this endpoint to get the quota for SKAN Dedicated Campaigns per ad network, the ad group quota under a campaign, and the ad quota for an ad group within a SKAN 4.0 Dedicated Campaign.\nAn iOS app can have up to 15 or 25 (allowlist-only) active SKAN Dedicated Campaigns per ad network and up to five active ad groups within each SKAN Dedicated Campaign.\nTo learn more about the SKAN Dedicated Campaign quota rules and ad networks, see [Dedicated Campaign quota limits](https://business-api.tiktok.com/portal/docs?id=1752256248260610).",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID"
+          },
+          {
+            "name": "app_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The Application ID of the promoted app. You can get `app_id` by using the [/app/list/](https://ads.tiktok.com/marketing_api/docs?id=1740859313270786) endpoint."
+          },
+          {
+            "name": "campaign_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "ID of a SKAN Dedicated Campaign.  \nSpecify this field if you want to get ad group quota (`adgroup_quota_info`) for a certain campaign. \n \nNote: If the ID is not the ID of a SKAN Dedicated Campaign, an error will occur. To determine whether a Dedicated Campaign is a SKAN Dedicated Campaign, use [/campaign/get/](https://business-api.tiktok.com/portal/docs?id=1739315828649986) and check whether the returned `disable_skan_campaign` is `false`."
+          },
+          {
+            "name": "adgroup_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "ID of an ad group within a SKAN 4.0 Dedicated Campaign. Specify this field if you want to get ad quota (`ad_quota_info`) for a certain group. \n\nNote: If the ID is not the ID of an ad group within a SKAN 4.0 Dedicated Campaign, the value of the returned `ad_quota_info` will be null."
+          },
+          {
+            "name": "has_advertiser_quota",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "description": "Whether to return quota info via different advertiser IDs under the promoted app. \n Set it to `true` if you want to get campaign quota via different advertiser IDs. \nDefault value: `false`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "The response code. Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "split_test_quota": {
+                      "type": "object",
+                      "properties": {
+                        "max_test_number": {
+                          "type": "number",
+                          "description": "Maximum test group number in one split-test. \nThe value of this field will be `2`."
+                        },
+                        "available_test_group": {
+                          "type": "number",
+                          "description": "The number of split-test groups that you can launch now in this app."
+                        },
+                        "used_test_group": {
+                          "type": "number",
+                          "description": "The number of split-test groups that have been launched."
+                        },
+                        "releasing_test_group": {
+                          "type": "number",
+                          "description": "The number of split-test groups that are to be released."
+                        },
+                        "used_quota": {
+                          "type": "number",
+                          "description": "The number of quota that has been launched."
+                        },
+                        "releasing_quota": {
+                          "type": "number",
+                          "description": "The number of quota that is to be released."
+                        }
+                      },
+                      "description": "Split test quota information."
+                    },
+                    "campaign_quota_info": {
+                      "type": "object",
+                      "properties": {
+                        "tiktok_campaign_quota_info": {
+                          "type": "object",
+                          "properties": {
+                            "total_campaign_quota_info": {
+                              "type": "object",
+                              "properties": {
+                                "total_campaign_quota": {
+                                  "type": "number",
+                                  "description": "The total quota of active Dedicated Campaigns. \nThe value of this field will be `15` or `25`.\n\nNote: Expanding the quota of active Dedicated Campaigns to 25 per ad network for an iOS app is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+                                },
+                                "used_campaign_quota": {
+                                  "type": "number",
+                                  "description": "The number of Dedicated Campaigns that have been launched."
+                                },
+                                "releasing_campaign_quota": {
+                                  "type": "number",
+                                  "description": "The number of Dedicated Campaigns that are to be released."
+                                },
+                                "available_campaign_quota": {
+                                  "type": "number",
+                                  "description": "The number of Dedicated Campaigns that you can launch now."
+                                },
+                                "used_campaign_ids": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "The IDs of the Dedicated Campaigns that have been launched."
+                                },
+                                "releasing_campaign_ids": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "The IDs of the Dedicated Campaigns that are to be released."
+                                }
+                              },
+                              "description": "Campaign quota under an app ID."
+                            },
+                            "campaign_quota_by_adv": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "used_campaign_quota": {
+                                    "type": "number",
+                                    "description": "The number of Dedicated Campaigns that have been launched."
+                                  },
+                                  "releasing_campaign_quota": {
+                                    "type": "number",
+                                    "description": "The number of Dedicated Campaigns that are to be released."
+                                  },
+                                  "advertiser_id": {
+                                    "type": "string",
+                                    "description": "Advertiser ID."
+                                  }
+                                }
+                              },
+                              "description": "Campaign quota under each advertiser ID."
+                            }
+                          },
+                          "description": "Campaign quota under the TikTok network. The placements under TikTok network are `PLACEMENT_TIKTOK`and `PLACEMENT_GLOBAL_APP_BUNDLE`."
+                        },
+                        "pangle_campaign_quota_info": {
+                          "type": "object",
+                          "properties": {
+                            "total_campaign_quota_info": {
+                              "type": "object",
+                              "properties": {
+                                "total_campaign_quota": {
+                                  "type": "number",
+                                  "description": "The total quota of active Dedicated Campaigns.\nThe value of this field will be `15` or `25`.\n\nNote: Expanding the quota of active Dedicated Campaigns to 25 per ad network for an iOS app is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+                                },
+                                "used_campaign_quota": {
+                                  "type": "number",
+                                  "description": "The number of Dedicated Campaigns that have been launched."
+                                },
+                                "releasing_campaign_quota": {
+                                  "type": "number",
+                                  "description": "The number of Dedicated Campaigns that are to be released."
+                                },
+                                "available_campaign_quota": {
+                                  "type": "number",
+                                  "description": "The number of Dedicated Campaigns that you can launch now."
+                                },
+                                "used_campaign_ids": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "The IDs of the Dedicated Campaigns that have been launched."
+                                },
+                                "releasing_campaign_ids": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "The IDs of Dedicated Campaigns that are to be released."
+                                }
+                              },
+                              "description": "Campaign quota under an app ID."
+                            },
+                            "campaign_quota_by_adv": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "used_campaign_quota": {
+                                    "type": "number",
+                                    "description": "The number of Dedicated Campaigns that have been launched."
+                                  },
+                                  "releasing_campaign_quota": {
+                                    "type": "number",
+                                    "description": "The number of Dedicated Campaigns that are to be released."
+                                  },
+                                  "advertiser_id": {
+                                    "type": "string",
+                                    "description": "Advertiser ID."
+                                  }
+                                }
+                              },
+                              "description": "Campaign quota under each advertiser ID."
+                            }
+                          },
+                          "description": "Campaign quota under the Pangle network. The placement available for Pangle network is `PLACEMENT_PANGLE`."
+                        }
+                      },
+                      "description": "Campaign quota."
+                    },
+                    "adgroup_quota_info": {
+                      "type": "object",
+                      "properties": {
+                        "total_adgroup_quota": {
+                          "type": "number",
+                          "description": "The quota of active ad groups. \nThe value of this field will be `5`."
+                        },
+                        "used_adgroup_quota": {
+                          "type": "number",
+                          "description": "The number of ad groups that have been launched."
+                        },
+                        "available_adgroup_quota": {
+                          "type": "number",
+                          "description": "The number of ad groups that you can launch now."
+                        },
+                        "placements": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The allowed placements for ad groups. You cannot create ad groups with placements that are not listed here."
+                        },
+                        "campaign_id": {
+                          "type": "string",
+                          "description": "Campaign ID."
+                        }
+                      },
+                      "description": "Ad group quota under a Dedicated Campaign."
+                    },
+                    "ad_quota_info": {
+                      "type": "object",
+                      "properties": {
+                        "total_ad_quota": {
+                          "type": "number",
+                          "description": "The quota of active ads. \nFor ad groups within regular SKAN 4.0 Dedicated Campaigns (SKAN 4.0 Dedicated Campaigns where Smart+ Campaign, Automated Creative Optimization, and Smart Creative settings are not enabled), the value of this field will be `9`."
+                        },
+                        "used_ad_quota": {
+                          "type": "number",
+                          "description": "The number of ads that have been launched."
+                        },
+                        "available_ad_quota": {
+                          "type": "number",
+                          "description": "The number of ads that you can launch now."
+                        },
+                        "adgroup_id": {
+                          "type": "string",
+                          "description": "Ad group ID."
+                        }
+                      },
+                      "description": "Ad quota under an ad group within a SKAN 4.0 Dedicated Campaign.  \n\nNote: - If the specified ad group (`adgroup_id`) is not within a SKAN 4.0 Dedicated Campaign, the value of this field will be null.\n- If you provide a SKAN 4.0 App ID (`app_id`) without specifying `campaign_id` and `adgroup_id` in the request, this field will represent the default ad quota for a regular SKAN 4.0 Dedicated Campaign (a SKAN 4.0 Dedicated Campaign where Smart+ Campaign, Automated Creative Optimization, and Smart Creative settings are not enabled). Example: `\"ad_quota_info\": {\"available_ad_quota\": 9, \"total_ad_quota\": 9,\"adgroup_id\": \"0\",\"used_ad_quota\": 0}`."
+                    }
+                  },
+                  "description": "The returned data."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/campaign/quota/info/",
+        "x-tiktok-business-permission": "Ads Management > Campaign > Read Campaigns",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1752256376677378",
+          "docKind": "doc_id",
+          "docKey": "1752256376677378"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID"
+          },
+          {
+            "depth": 0,
+            "name": "app_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The Application ID of the promoted app. You can get `app_id` by using the [/app/list/](https://ads.tiktok.com/marketing_api/docs?id=1740859313270786) endpoint."
+          },
+          {
+            "depth": 0,
+            "name": "campaign_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "ID of a SKAN Dedicated Campaign.  \nSpecify this field if you want to get ad group quota (`adgroup_quota_info`) for a certain campaign. \n \nNote: If the ID is not the ID of a SKAN Dedicated Campaign, an error will occur. To determine whether a Dedicated Campaign is a SKAN Dedicated Campaign, use [/campaign/get/](https://business-api.tiktok.com/portal/docs?id=1739315828649986) and check whether the returned `disable_skan_campaign` is `false`."
+          },
+          {
+            "depth": 0,
+            "name": "adgroup_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "ID of an ad group within a SKAN 4.0 Dedicated Campaign. Specify this field if you want to get ad quota (`ad_quota_info`) for a certain group. \n\nNote: If the ID is not the ID of an ad group within a SKAN 4.0 Dedicated Campaign, the value of the returned `ad_quota_info` will be null."
+          },
+          {
+            "depth": 0,
+            "name": "has_advertiser_quota",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to return quota info via different advertiser IDs under the promoted app. \n Set it to `true` if you want to get campaign quota via different advertiser IDs. \nDefault value: `false`."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The response code. Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The returned data."
+          },
+          {
+            "depth": 1,
+            "name": "split_test_quota",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Split test quota information."
+          },
+          {
+            "depth": 2,
+            "name": "max_test_number",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Maximum test group number in one split-test. \nThe value of this field will be `2`."
+          },
+          {
+            "depth": 2,
+            "name": "available_test_group",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of split-test groups that you can launch now in this app."
+          },
+          {
+            "depth": 2,
+            "name": "used_test_group",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of split-test groups that have been launched."
+          },
+          {
+            "depth": 2,
+            "name": "releasing_test_group",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of split-test groups that are to be released."
+          },
+          {
+            "depth": 2,
+            "name": "used_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of quota that has been launched."
+          },
+          {
+            "depth": 2,
+            "name": "releasing_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of quota that is to be released."
+          },
+          {
+            "depth": 1,
+            "name": "campaign_quota_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign quota."
+          },
+          {
+            "depth": 2,
+            "name": "tiktok_campaign_quota_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign quota under the TikTok network. The placements under TikTok network are `PLACEMENT_TIKTOK`and `PLACEMENT_GLOBAL_APP_BUNDLE`."
+          },
+          {
+            "depth": 3,
+            "name": "total_campaign_quota_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign quota under an app ID."
+          },
+          {
+            "depth": 4,
+            "name": "total_campaign_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The total quota of active Dedicated Campaigns. \nThe value of this field will be `15` or `25`.\n\nNote: Expanding the quota of active Dedicated Campaigns to 25 per ad network for an iOS app is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 4,
+            "name": "used_campaign_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of Dedicated Campaigns that have been launched."
+          },
+          {
+            "depth": 4,
+            "name": "releasing_campaign_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of Dedicated Campaigns that are to be released."
+          },
+          {
+            "depth": 4,
+            "name": "available_campaign_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of Dedicated Campaigns that you can launch now."
+          },
+          {
+            "depth": 4,
+            "name": "used_campaign_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The IDs of the Dedicated Campaigns that have been launched."
+          },
+          {
+            "depth": 4,
+            "name": "releasing_campaign_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The IDs of the Dedicated Campaigns that are to be released."
+          },
+          {
+            "depth": 3,
+            "name": "campaign_quota_by_adv",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign quota under each advertiser ID."
+          },
+          {
+            "depth": 4,
+            "name": "used_campaign_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of Dedicated Campaigns that have been launched."
+          },
+          {
+            "depth": 4,
+            "name": "releasing_campaign_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of Dedicated Campaigns that are to be released."
+          },
+          {
+            "depth": 4,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 2,
+            "name": "pangle_campaign_quota_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign quota under the Pangle network. The placement available for Pangle network is `PLACEMENT_PANGLE`."
+          },
+          {
+            "depth": 3,
+            "name": "total_campaign_quota_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign quota under an app ID."
+          },
+          {
+            "depth": 4,
+            "name": "total_campaign_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The total quota of active Dedicated Campaigns.\nThe value of this field will be `15` or `25`.\n\nNote: Expanding the quota of active Dedicated Campaigns to 25 per ad network for an iOS app is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 4,
+            "name": "used_campaign_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of Dedicated Campaigns that have been launched."
+          },
+          {
+            "depth": 4,
+            "name": "releasing_campaign_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of Dedicated Campaigns that are to be released."
+          },
+          {
+            "depth": 4,
+            "name": "available_campaign_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of Dedicated Campaigns that you can launch now."
+          },
+          {
+            "depth": 4,
+            "name": "used_campaign_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The IDs of the Dedicated Campaigns that have been launched."
+          },
+          {
+            "depth": 4,
+            "name": "releasing_campaign_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The IDs of Dedicated Campaigns that are to be released."
+          },
+          {
+            "depth": 3,
+            "name": "campaign_quota_by_adv",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign quota under each advertiser ID."
+          },
+          {
+            "depth": 4,
+            "name": "used_campaign_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of Dedicated Campaigns that have been launched."
+          },
+          {
+            "depth": 4,
+            "name": "releasing_campaign_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of Dedicated Campaigns that are to be released."
+          },
+          {
+            "depth": 4,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 1,
+            "name": "adgroup_quota_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad group quota under a Dedicated Campaign."
+          },
+          {
+            "depth": 2,
+            "name": "total_adgroup_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The quota of active ad groups. \nThe value of this field will be `5`."
+          },
+          {
+            "depth": 2,
+            "name": "used_adgroup_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of ad groups that have been launched."
+          },
+          {
+            "depth": 2,
+            "name": "available_adgroup_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of ad groups that you can launch now."
+          },
+          {
+            "depth": 2,
+            "name": "placements",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The allowed placements for ad groups. You cannot create ad groups with placements that are not listed here."
+          },
+          {
+            "depth": 2,
+            "name": "campaign_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign ID."
+          },
+          {
+            "depth": 1,
+            "name": "ad_quota_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad quota under an ad group within a SKAN 4.0 Dedicated Campaign.  \n\nNote: - If the specified ad group (`adgroup_id`) is not within a SKAN 4.0 Dedicated Campaign, the value of this field will be null.\n- If you provide a SKAN 4.0 App ID (`app_id`) without specifying `campaign_id` and `adgroup_id` in the request, this field will represent the default ad quota for a regular SKAN 4.0 Dedicated Campaign (a SKAN 4.0 Dedicated Campaign where Smart+ Campaign, Automated Creative Optimization, and Smart Creative settings are not enabled). Example: `\"ad_quota_info\": {\"available_ad_quota\": 9, \"total_ad_quota\": 9,\"adgroup_id\": \"0\",\"used_ad_quota\": 0}`."
+          },
+          {
+            "depth": 2,
+            "name": "total_ad_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The quota of active ads. \nFor ad groups within regular SKAN 4.0 Dedicated Campaigns (SKAN 4.0 Dedicated Campaigns where Smart+ Campaign, Automated Creative Optimization, and Smart Creative settings are not enabled), the value of this field will be `9`."
+          },
+          {
+            "depth": 2,
+            "name": "used_ad_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of ads that have been launched."
+          },
+          {
+            "depth": 2,
+            "name": "available_ad_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of ads that you can launch now."
+          },
+          {
+            "depth": 2,
+            "name": "adgroup_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad group ID."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

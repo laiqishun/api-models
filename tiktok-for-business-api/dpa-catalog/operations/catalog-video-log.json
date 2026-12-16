@@ -1,0 +1,630 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get the catalog video handling log",
+    "version": "v1.3",
+    "description": "Use this endpoint to check if the catalog videos are uploaded successfully, and what to do if the upload fails."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/catalog/video/log/": {
+      "get": {
+        "tags": [
+          "dpa-catalog"
+        ],
+        "operationId": "catalog_video_log",
+        "summary": "Get the catalog video handling log.",
+        "description": "Use this endpoint to check if the catalog videos are uploaded successfully, and what to do if the upload fails.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "bc_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Business Center ID.\n\nTo obtain the list of Business Centers that you have access to, use [/bc/get/](https://business-api.tiktok.com/portal/docs?id=1737115687501826)."
+          },
+          {
+            "name": "catalog_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Catalog ID. \n\nTo obtain the list of E-commerce catalogs within a Business Center, use [/catalog/get/](https://business-api.tiktok.com/portal/docs?id=1740315452868610) and retrieve `catalog_id` values with `catalog_type` as `ECOM` and `is_multi_country` as `false`. \n\nYou need to have Catalog Management or Ad Promotion permission for the catalog. To obtain the catalogs for which you have Catalog Management or Ad Promotion permission, use [/bc/asset/get/](https://business-api.tiktok.com/portal/docs?id=1739432717798401). Set `asset_type` to `CATALOG` to retrieve `asset_id` values with `catalog_role` as `ADMIN` or `AD_PROMOTE`."
+          },
+          {
+            "name": "feed_log_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Catalog video handling log ID.  \n\n To upload catalog videos and obtain the log ID, use [/catalog/video/file/](https://business-api.tiktok.com/portal/docs?id=1803655037415489)."
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Supported languages. \n\nEnum values:- `en`: English\n- `zh-CN`: Chinese\n- `ja-JP`: Japanese\n- `de`: German\n- `es`: Spanish\n- `fr`: French\n- `hi-IN`: Hindi (India)\n- `id`: Indonesian\n- `it`: Italian\n- `ko`: Korean\n- `ms`: Malay\n-  `ru`: Russian\n- `th`: Thai\n- `tr`: Turkish\n- `vi`: Vietnamese\n\nDefault value: `en`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "video_feed_log": {
+                      "type": "object",
+                      "properties": {
+                        "catalog_id": {
+                          "type": "string",
+                          "description": "Catalog ID."
+                        },
+                        "feed_id": {
+                          "type": "string",
+                          "description": "Feed ID."
+                        },
+                        "add_count": {
+                          "type": "number",
+                          "description": "Total number of new videos."
+                        },
+                        "update_count": {
+                          "type": "number",
+                          "description": "Total number of videos modified.\n\nNote: The value of this field will always be 0."
+                        },
+                        "delete_count": {
+                          "type": "number",
+                          "description": "Total number of videos deleted."
+                        },
+                        "error_count": {
+                          "type": "number",
+                          "description": "Number of errors."
+                        },
+                        "warn_count": {
+                          "type": "number",
+                          "description": "Number of warnings."
+                        },
+                        "process_status": {
+                          "type": "string",
+                          "description": "Processing status. \n\nEnum values:`PROCESSING`, `SUCCESS`,`FAILED`, `WAITING`."
+                        },
+                        "start_time": {
+                          "type": "string",
+                          "description": "Start time of the video handling task, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0). \n\n Example: 2024-01-01 00:00:00."
+                        },
+                        "end_time": {
+                          "type": "string",
+                          "description": "End time of the video handling task, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0). \n\nExample: 2024-01-01 00:00:00."
+                        }
+                      },
+                      "description": "Video handling results."
+                    },
+                    "feed_log_data": {
+                      "type": "object",
+                      "properties": {
+                        "download_path": {
+                          "type": "object",
+                          "properties": {},
+                          "description": "File download address with all error and warning messages. The key is language, and the value is file address."
+                        },
+                        "error_affected_videos": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "affected_video_count": {
+                                "type": "number",
+                                "description": "Number of videos affected."
+                              },
+                              "affected_video_item_list": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "index": {
+                                      "type": "number",
+                                      "description": "Index that identifies the position of the video among the videos you uploaded. \n\nFor example, an index of `2` represents the first video you uploaded through [/catalog/video/file/](https://business-api.tiktok.com/portal/docs?id=1803655037415489), listed in the second row of the CSV file after the header row."
+                                    },
+                                    "video_name": {
+                                      "type": "string",
+                                      "description": "The name of the video."
+                                    },
+                                    "video_link": {
+                                      "type": "string",
+                                      "description": "The URL of the video file. \n\nExample: https://www.tiktok.com/tiktok_t_shirt.mp4"
+                                    },
+                                    "sku_id_list": {
+                                      "type": "string",
+                                      "description": "The SKU ID list of E-commerce catalog products to associate the video (`video_link`) with. \n\nExample: `\"SKU_ID_1, SKU_ID_2\"`."
+                                    },
+                                    "description": {
+                                      "type": "string",
+                                      "description": "A short description of the video."
+                                    },
+                                    "category": {
+                                      "type": "string",
+                                      "description": "The product category for the video. \n\nExample: Apparel & Accessories> Clothing> Shirts."
+                                    }
+                                  }
+                                },
+                                "description": "List of affected videos, showing only the first five items."
+                              },
+                              "issue": {
+                                "type": "string",
+                                "description": "Issue details."
+                              },
+                              "suggestion": {
+                                "type": "string",
+                                "description": "Suggestions for solving the issue."
+                              }
+                            }
+                          },
+                          "description": "Error message."
+                        },
+                        "warn_affected_videos": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "affected_video_count": {
+                                "type": "number",
+                                "description": "Number of products affected."
+                              },
+                              "affected_video_item_list": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "index": {
+                                      "type": "number",
+                                      "description": "Index that identifies the position of the video among the videos you uploaded. \n\nFor example, an index of `2` represents the first video you uploaded through [/catalog/video/file/](https://business-api.tiktok.com/portal/docs?id=1803655037415489), listed in the second row of the CSV file after the header row."
+                                    },
+                                    "video_name": {
+                                      "type": "string",
+                                      "description": "The name of the video."
+                                    },
+                                    "video_link": {
+                                      "type": "string",
+                                      "description": "The URL of the video file. \n\nExample: https://www.tiktok.com/tiktok_t_shirt.mp4"
+                                    },
+                                    "sku_id_list": {
+                                      "type": "string",
+                                      "description": "The SKU ID list of E-commerce catalog products to associate the video (`video_link`) with. \n\nExample: `\"SKU_ID_1, SKU_ID_2\"`."
+                                    },
+                                    "description": {
+                                      "type": "string",
+                                      "description": "A short description of the video."
+                                    },
+                                    "category": {
+                                      "type": "string",
+                                      "description": "The product category for the video. \n\nExample: Apparel & Accessories> Clothing> Shirts."
+                                    }
+                                  }
+                                },
+                                "description": "List of affected items, showing only the first five items."
+                              },
+                              "issue": {
+                                "type": "string",
+                                "description": "Issue details."
+                              },
+                              "suggestion": {
+                                "type": "string",
+                                "description": "Suggestions for solving the issue."
+                              }
+                            }
+                          },
+                          "description": "Warning message."
+                        }
+                      },
+                      "description": "Detailed processing information."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/catalog/video/log/",
+        "x-tiktok-business-permission": "DPA Catalog Management > Catalog Video Management > Get Catalog Video",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1803655061642242",
+          "docKind": "doc_id",
+          "docKey": "1803655061642242"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "bc_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Business Center ID.\n\nTo obtain the list of Business Centers that you have access to, use [/bc/get/](https://business-api.tiktok.com/portal/docs?id=1737115687501826)."
+          },
+          {
+            "depth": 0,
+            "name": "catalog_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Catalog ID. \n\nTo obtain the list of E-commerce catalogs within a Business Center, use [/catalog/get/](https://business-api.tiktok.com/portal/docs?id=1740315452868610) and retrieve `catalog_id` values with `catalog_type` as `ECOM` and `is_multi_country` as `false`. \n\nYou need to have Catalog Management or Ad Promotion permission for the catalog. To obtain the catalogs for which you have Catalog Management or Ad Promotion permission, use [/bc/asset/get/](https://business-api.tiktok.com/portal/docs?id=1739432717798401). Set `asset_type` to `CATALOG` to retrieve `asset_id` values with `catalog_role` as `ADMIN` or `AD_PROMOTE`."
+          },
+          {
+            "depth": 0,
+            "name": "feed_log_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Catalog video handling log ID.  \n\n To upload catalog videos and obtain the log ID, use [/catalog/video/file/](https://business-api.tiktok.com/portal/docs?id=1803655037415489)."
+          },
+          {
+            "depth": 0,
+            "name": "language",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Supported languages. \n\nEnum values:- `en`: English\n- `zh-CN`: Chinese\n- `ja-JP`: Japanese\n- `de`: German\n- `es`: Spanish\n- `fr`: French\n- `hi-IN`: Hindi (India)\n- `id`: Indonesian\n- `it`: Italian\n- `ko`: Korean\n- `ms`: Malay\n-  `ru`: Russian\n- `th`: Thai\n- `tr`: Turkish\n- `vi`: Vietnamese\n\nDefault value: `en`."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "video_feed_log",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Video handling results."
+          },
+          {
+            "depth": 2,
+            "name": "catalog_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Catalog ID."
+          },
+          {
+            "depth": 2,
+            "name": "feed_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Feed ID."
+          },
+          {
+            "depth": 2,
+            "name": "add_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of new videos."
+          },
+          {
+            "depth": 2,
+            "name": "update_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of videos modified.\n\nNote: The value of this field will always be 0."
+          },
+          {
+            "depth": 2,
+            "name": "delete_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of videos deleted."
+          },
+          {
+            "depth": 2,
+            "name": "error_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Number of errors."
+          },
+          {
+            "depth": 2,
+            "name": "warn_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Number of warnings."
+          },
+          {
+            "depth": 2,
+            "name": "process_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Processing status. \n\nEnum values:`PROCESSING`, `SUCCESS`,`FAILED`, `WAITING`."
+          },
+          {
+            "depth": 2,
+            "name": "start_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Start time of the video handling task, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0). \n\n Example: 2024-01-01 00:00:00."
+          },
+          {
+            "depth": 2,
+            "name": "end_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "End time of the video handling task, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0). \n\nExample: 2024-01-01 00:00:00."
+          },
+          {
+            "depth": 1,
+            "name": "feed_log_data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Detailed processing information."
+          },
+          {
+            "depth": 2,
+            "name": "download_path",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "File download address with all error and warning messages. The key is language, and the value is file address."
+          },
+          {
+            "depth": 2,
+            "name": "error_affected_videos",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Error message."
+          },
+          {
+            "depth": 3,
+            "name": "affected_video_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Number of videos affected."
+          },
+          {
+            "depth": 3,
+            "name": "affected_video_item_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of affected videos, showing only the first five items."
+          },
+          {
+            "depth": 4,
+            "name": "index",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Index that identifies the position of the video among the videos you uploaded. \n\nFor example, an index of `2` represents the first video you uploaded through [/catalog/video/file/](https://business-api.tiktok.com/portal/docs?id=1803655037415489), listed in the second row of the CSV file after the header row."
+          },
+          {
+            "depth": 4,
+            "name": "video_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the video."
+          },
+          {
+            "depth": 4,
+            "name": "video_link",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The URL of the video file. \n\nExample: https://www.tiktok.com/tiktok_t_shirt.mp4"
+          },
+          {
+            "depth": 4,
+            "name": "sku_id_list",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The SKU ID list of E-commerce catalog products to associate the video (`video_link`) with. \n\nExample: `\"SKU_ID_1, SKU_ID_2\"`."
+          },
+          {
+            "depth": 4,
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "A short description of the video."
+          },
+          {
+            "depth": 4,
+            "name": "category",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The product category for the video. \n\nExample: Apparel & Accessories> Clothing> Shirts."
+          },
+          {
+            "depth": 3,
+            "name": "issue",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Issue details."
+          },
+          {
+            "depth": 3,
+            "name": "suggestion",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Suggestions for solving the issue."
+          },
+          {
+            "depth": 2,
+            "name": "warn_affected_videos",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Warning message."
+          },
+          {
+            "depth": 3,
+            "name": "affected_video_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Number of products affected."
+          },
+          {
+            "depth": 3,
+            "name": "affected_video_item_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of affected items, showing only the first five items."
+          },
+          {
+            "depth": 4,
+            "name": "index",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Index that identifies the position of the video among the videos you uploaded. \n\nFor example, an index of `2` represents the first video you uploaded through [/catalog/video/file/](https://business-api.tiktok.com/portal/docs?id=1803655037415489), listed in the second row of the CSV file after the header row."
+          },
+          {
+            "depth": 4,
+            "name": "video_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the video."
+          },
+          {
+            "depth": 4,
+            "name": "video_link",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The URL of the video file. \n\nExample: https://www.tiktok.com/tiktok_t_shirt.mp4"
+          },
+          {
+            "depth": 4,
+            "name": "sku_id_list",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The SKU ID list of E-commerce catalog products to associate the video (`video_link`) with. \n\nExample: `\"SKU_ID_1, SKU_ID_2\"`."
+          },
+          {
+            "depth": 4,
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "A short description of the video."
+          },
+          {
+            "depth": 4,
+            "name": "category",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The product category for the video. \n\nExample: Apparel & Accessories> Clothing> Shirts."
+          },
+          {
+            "depth": 3,
+            "name": "issue",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Issue details."
+          },
+          {
+            "depth": 3,
+            "name": "suggestion",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Suggestions for solving the issue."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "dpa-catalog",
+  "x-tiktok-business-version": "v1.3"
+}

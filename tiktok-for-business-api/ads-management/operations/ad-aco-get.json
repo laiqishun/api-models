@@ -1,0 +1,890 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get Smart Creative materials",
+    "version": "v1.3",
+    "description": "Use this endpoint to get creative materials for Smart Creative ads, including call-to-actions, texts, ad names, images, or video materials. This is a totally new endpoint in v1.3.\nThe response of endpoints [/ad/aco/create/](https://ads.tiktok.com/marketing_api/docs?id=1739473063234626) and [/ad/aco/update/](https://ads.tiktok.com/marketing_api/docs?id=1739473077112833) are mock results which return the request parameters you've passed in, because the data processing is not finished instantly.  To obtain the actual accurate result, wait for 2 or 3 seconds after your call to the endpoint `/ad/aco/create/`or `/ad/aco/update/`and then use the endpoint `/ad/aco/get/`."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/ad/aco/get/": {
+      "get": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "ad_aco_get",
+        "summary": "Get Smart Creative materials.",
+        "description": "Use this endpoint to get creative materials for Smart Creative ads, including call-to-actions, texts, ad names, images, or video materials. This is a totally new endpoint in v1.3.\nThe response of endpoints [/ad/aco/create/](https://ads.tiktok.com/marketing_api/docs?id=1739473063234626) and [/ad/aco/update/](https://ads.tiktok.com/marketing_api/docs?id=1739473077112833) are mock results which return the request parameters you've passed in, because the data processing is not finished instantly.  To obtain the actual accurate result, wait for 2 or 3 seconds after your call to the endpoint `/ad/aco/create/`or `/ad/aco/update/`and then use the endpoint `/ad/aco/get/`.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "adgroup_ids",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "A list of ad group IDs. Quantity: 1-100. (JSON-encoded)"
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "exclude_field_types_in_response",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The type of fields that you want to remove from the response.\nAllowed enum values: - `NULL_FIELD`: Fields with null values. (JSON-encoded)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "advertiser_id": {
+                            "type": "string",
+                            "description": "Advertiser ID."
+                          },
+                          "adgroup_id": {
+                            "type": "string",
+                            "description": "Ad group ID."
+                          },
+                          "media_info_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "material_id": {
+                                  "type": "string",
+                                  "description": "Material ID."
+                                },
+                                "material_operation_status": {
+                                  "type": "string",
+                                  "description": "The status of the material. Enum values: `ENABLE` (the material can be used), `DISABLE`(the material cannot be used)."
+                                },
+                                "media_info": {
+                                  "type": "object",
+                                  "properties": {
+                                    "image_info": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "web_uri": {
+                                            "type": "string",
+                                            "description": "Image ID."
+                                          },
+                                          "file_name": {
+                                            "type": "string",
+                                            "description": "The image name you specified to form the ad name when creating Smart Creative ads via [/ad/aco/create/](https://business-api.tiktok.com/portal/docs?id=1739473063234626).\n\nIf you didn't pass `file_name` within the `image_info` object array when creating Smart Creative ads, the value of this field will be an empty string."
+                                          }
+                                        }
+                                      },
+                                      "description": "Image information. - If the material is a video, the `image_info` will provide details about the video cover image.\n- If the material is an image, the `image_info` will provide details about the image material."
+                                    },
+                                    "video_info": {
+                                      "type": "object",
+                                      "properties": {
+                                        "video_id": {
+                                          "type": "string",
+                                          "description": "Video ID."
+                                        },
+                                        "file_name": {
+                                          "type": "string",
+                                          "description": "The video name you specified to form the ad name when creating Smart Creative ads via [/ad/aco/create/](https://business-api.tiktok.com/portal/docs?id=1739473063234626).\n\nIf you didn't pass `file_name` within the `video_info` object when creating Smart Creative ads, the value of this field will be an empty string."
+                                        }
+                                      },
+                                      "description": "Returned only when the material is a video.\n\nVideo information."
+                                    },
+                                    "aigc_disclosure_type": {
+                                      "type": "string",
+                                      "description": "Whether to turn on the AIGC (Artificial Intelligence Generated Content) self-disclosure toggle to indicate the ad contains AI-generated content. After the toggle is turned on, your ad will carry an \"Advertiser labeled as Al-generated\" label when viewed in full. \n\n Enum values: - `SELF_DISCLOSURE`: To turn on the toggle to declare that the ad contains AI-generated content. \n- `NOT_DECLARED`: To not declare that the ad contains AI-generated content."
+                                    },
+                                    "tiktok_item_id": {
+                                      "type": "string",
+                                      "description": "The ID of the TikTok post to be used as an ad (Spark Ad)."
+                                    },
+                                    "material_name": {
+                                      "type": "string",
+                                      "description": "Name of the material (image or video). \n\nThe `material_name` is used to determine the name displayed for a material in TikTok Ads Manager: -  If the material is an image, its name in TikTok Ads Manager is the same as the value of `material_name`. \n-  If the material is a video, its name in TikTok Ads Manager is the value of either `file_name` (when the value of `file_name` is not empty) or `material_name` (when the value of `file_name` is empty)."
+                                    },
+                                    "identity_id": {
+                                      "type": "string",
+                                      "description": "Identity ID."
+                                    },
+                                    "identity_type": {
+                                      "type": "string",
+                                      "description": "Identity type.  Enum values:  `AUTH_CODE`, `TT_USER`. For details about identities, see [Identities](https://ads.tiktok.com/marketing_api/docs?id=1738958351620097)."
+                                    }
+                                  },
+                                  "description": "Media Information."
+                                }
+                              }
+                            },
+                            "description": "List of media information."
+                          },
+                          "title_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "title": {
+                                  "type": "string",
+                                  "description": "Ad title (ad text)."
+                                },
+                                "material_id": {
+                                  "type": "string",
+                                  "description": "Material ID."
+                                },
+                                "material_operation_status": {
+                                  "type": "string",
+                                  "description": "The status of the material. Enum values: `ENABLE` (the material can be used), `DISABLE`(the material cannot be used)."
+                                }
+                              }
+                            },
+                            "description": "List of ad titles (also called ad texts). Ad titles are shown to your audience as part of your ad creative, to deliver the message you intend to communicate to them."
+                          },
+                          "call_to_action_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "call_to_action": {
+                                  "type": "string",
+                                  "description": "Call-to-action text. For enum values, see [Enumeration - Call-to-action](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                                }
+                              }
+                            },
+                            "description": "Call-to-action list."
+                          },
+                          "deeplink_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "deeplink": {
+                                  "type": "string",
+                                  "description": "The specific location where you want your audience to go if they have your app installed."
+                                },
+                                "deeplink_type": {
+                                  "type": "string",
+                                  "description": "The deeplink type. Allowed values differs based on campaign objectives. Allowed values: `NORMAL` (supported in Traffic, Conversion), `DEFERRED_DEEPLINK` (supported in App Install). The default value is `NORMAL`. For an ad that will be included in an iOS 14 campaign, this field cannot be set to `DEFERRED_DEEPLINK`."
+                                }
+                              }
+                            },
+                            "description": "List of deeplinks."
+                          },
+                          "display_name_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "app_name": {
+                                  "type": "string",
+                                  "description": "App name."
+                                },
+                                "landing_page_name": {
+                                  "type": "string",
+                                  "description": "Landing page name."
+                                }
+                              }
+                            },
+                            "description": "Display names."
+                          },
+                          "avatar_icon_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "avatar_icon": {
+                                  "type": "object",
+                                  "properties": {
+                                    "web_uri": {
+                                      "type": "string",
+                                      "description": "Avatar image ID."
+                                    }
+                                  },
+                                  "description": "Avatar image information."
+                                }
+                              }
+                            },
+                            "description": "Avatar image information list."
+                          },
+                          "page_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "page_id": {
+                                  "type": "string",
+                                  "description": "Page ID."
+                                }
+                              }
+                            },
+                            "description": "Page ID list."
+                          },
+                          "card_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "card_id": {
+                                  "type": "string",
+                                  "description": "Display Card ID, Gift Code Sticker ID, Countdown Sticker ID, or Download Card ID."
+                                },
+                                "landing_page_url": {
+                                  "type": "string",
+                                  "description": "Landing page URL."
+                                }
+                              }
+                            },
+                            "description": "Card ID list. Length range: [0,1]."
+                          },
+                          "landing_page_urls": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Landing page URL list."
+                          },
+                          "common_material": {
+                            "type": "object",
+                            "properties": {
+                              "ad_name": {
+                                "type": "string",
+                                "description": "Ad name."
+                              },
+                              "call_to_action_id": {
+                                "type": "string",
+                                "description": "The ID of the CTA portfolio that you want to use in your ads."
+                              },
+                              "creative_authorized": {
+                                "type": "boolean",
+                                "description": "Whether you grant displaying some of your ads in our TikTok for Business Creative Center. Only valid for non-US advertisers, the default value is `false`.\nNote: `creative_authorized` can only be used for video ads."
+                              },
+                              "playable_url": {
+                                "type": "string",
+                                "description": "Playable material url."
+                              },
+                              "fallback_type": {
+                                "type": "string",
+                                "description": "Fallback Type. If the audience do not have the app installed, you can have them fall back to install the app, or to view a specific web page.  Allowed values: `APP_INSTALL `, `WEBSITE`, `UNSET`. \nNote: Not applicable for Deferred Deeplink."
+                              },
+                              "tracking_info": {
+                                "type": "object",
+                                "properties": {
+                                  "impression_tracking_urls": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    },
+                                    "description": "Default Impression Tracking URL."
+                                  },
+                                  "click_tracking_urls": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    },
+                                    "description": "Click Tracking URL."
+                                  },
+                                  "tracking_pixel_id": {
+                                    "type": "string",
+                                    "description": "The pixel ID that you'd like to track. You can use this field to track offsite events."
+                                  },
+                                  "tracking_app_id": {
+                                    "type": "string",
+                                    "description": "The ID of the application that is being tracked. \nNote: This field is currently an allowlist-only feature for the advertising objectives `APP_PROMOTION`, `PRODUCT_SALES`, and `ENGAGEMENT`. If you would like to access it for these three objectives, please contact your TikTok representative."
+                                  },
+                                  "tracking_offline_event_set_ids": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    },
+                                    "description": "A list of Offline Event set IDs that are tracked. \nSee [here](https://ads.tiktok.com/marketing_api/docs?id=1758051319816193) to learn more about how to create and manage Offline Event sets.\nNote: Offline Events Tracking is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+                                  }
+                                },
+                                "description": "Tracking information."
+                              },
+                              "identity_id": {
+                                "type": "string",
+                                "description": "Identity ID when you are not using Spark Ads (`tiktok_item_id`)."
+                              },
+                              "identity_type": {
+                                "type": "string",
+                                "description": "Identity type when you are not using Spark Ads (`tiktok_item_id`). The only supported value is `CUSTOMIZED_USER`."
+                              },
+                              "is_smart_creative": {
+                                "type": "boolean",
+                                "description": "Whether Smart Creative is enabled for the ad group."
+                              }
+                            },
+                            "description": "Common material."
+                          }
+                        }
+                      },
+                      "description": "Data list."
+                    }
+                  },
+                  "description": "Returned data."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log id of a request, which uniquely identifies the request."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/ad/aco/get/",
+        "x-tiktok-business-permission": "Ads Management > Ad > Read Ads",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1739473020978177",
+          "docKind": "doc_id",
+          "docKey": "1739473020978177"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "adgroup_ids",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "A list of ad group IDs. Quantity: 1-100."
+          },
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "exclude_field_types_in_response",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The type of fields that you want to remove from the response.\nAllowed enum values: - `NULL_FIELD`: Fields with null values."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Data list."
+          },
+          {
+            "depth": 2,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 2,
+            "name": "adgroup_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad group ID."
+          },
+          {
+            "depth": 2,
+            "name": "media_info_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of media information."
+          },
+          {
+            "depth": 3,
+            "name": "material_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Material ID."
+          },
+          {
+            "depth": 3,
+            "name": "material_operation_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the material. Enum values: `ENABLE` (the material can be used), `DISABLE`(the material cannot be used)."
+          },
+          {
+            "depth": 3,
+            "name": "media_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Media Information."
+          },
+          {
+            "depth": 4,
+            "name": "image_info",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Image information. - If the material is a video, the `image_info` will provide details about the video cover image.\n- If the material is an image, the `image_info` will provide details about the image material."
+          },
+          {
+            "depth": 5,
+            "name": "web_uri",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Image ID."
+          },
+          {
+            "depth": 5,
+            "name": "file_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The image name you specified to form the ad name when creating Smart Creative ads via [/ad/aco/create/](https://business-api.tiktok.com/portal/docs?id=1739473063234626).\n\nIf you didn't pass `file_name` within the `image_info` object array when creating Smart Creative ads, the value of this field will be an empty string."
+          },
+          {
+            "depth": 4,
+            "name": "video_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when the material is a video.\n\nVideo information."
+          },
+          {
+            "depth": 5,
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video ID."
+          },
+          {
+            "depth": 5,
+            "name": "file_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The video name you specified to form the ad name when creating Smart Creative ads via [/ad/aco/create/](https://business-api.tiktok.com/portal/docs?id=1739473063234626).\n\nIf you didn't pass `file_name` within the `video_info` object when creating Smart Creative ads, the value of this field will be an empty string."
+          },
+          {
+            "depth": 4,
+            "name": "aigc_disclosure_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to turn on the AIGC (Artificial Intelligence Generated Content) self-disclosure toggle to indicate the ad contains AI-generated content. After the toggle is turned on, your ad will carry an \"Advertiser labeled as Al-generated\" label when viewed in full. \n\n Enum values: - `SELF_DISCLOSURE`: To turn on the toggle to declare that the ad contains AI-generated content. \n- `NOT_DECLARED`: To not declare that the ad contains AI-generated content."
+          },
+          {
+            "depth": 4,
+            "name": "tiktok_item_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the TikTok post to be used as an ad (Spark Ad)."
+          },
+          {
+            "depth": 4,
+            "name": "material_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Name of the material (image or video). \n\nThe `material_name` is used to determine the name displayed for a material in TikTok Ads Manager: -  If the material is an image, its name in TikTok Ads Manager is the same as the value of `material_name`. \n-  If the material is a video, its name in TikTok Ads Manager is the value of either `file_name` (when the value of `file_name` is not empty) or `material_name` (when the value of `file_name` is empty)."
+          },
+          {
+            "depth": 4,
+            "name": "identity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity ID."
+          },
+          {
+            "depth": 4,
+            "name": "identity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity type.  Enum values:  `AUTH_CODE`, `TT_USER`. For details about identities, see [Identities](https://ads.tiktok.com/marketing_api/docs?id=1738958351620097)."
+          },
+          {
+            "depth": 2,
+            "name": "title_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of ad titles (also called ad texts). Ad titles are shown to your audience as part of your ad creative, to deliver the message you intend to communicate to them."
+          },
+          {
+            "depth": 3,
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad title (ad text)."
+          },
+          {
+            "depth": 3,
+            "name": "material_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Material ID."
+          },
+          {
+            "depth": 3,
+            "name": "material_operation_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the material. Enum values: `ENABLE` (the material can be used), `DISABLE`(the material cannot be used)."
+          },
+          {
+            "depth": 2,
+            "name": "call_to_action_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Call-to-action list."
+          },
+          {
+            "depth": 3,
+            "name": "call_to_action",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Call-to-action text. For enum values, see [Enumeration - Call-to-action](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 2,
+            "name": "deeplink_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of deeplinks."
+          },
+          {
+            "depth": 3,
+            "name": "deeplink",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The specific location where you want your audience to go if they have your app installed."
+          },
+          {
+            "depth": 3,
+            "name": "deeplink_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The deeplink type. Allowed values differs based on campaign objectives. Allowed values: `NORMAL` (supported in Traffic, Conversion), `DEFERRED_DEEPLINK` (supported in App Install). The default value is `NORMAL`. For an ad that will be included in an iOS 14 campaign, this field cannot be set to `DEFERRED_DEEPLINK`."
+          },
+          {
+            "depth": 2,
+            "name": "display_name_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Display names."
+          },
+          {
+            "depth": 3,
+            "name": "app_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "App name."
+          },
+          {
+            "depth": 3,
+            "name": "landing_page_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Landing page name."
+          },
+          {
+            "depth": 2,
+            "name": "avatar_icon_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Avatar image information list."
+          },
+          {
+            "depth": 3,
+            "name": "avatar_icon",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Avatar image information."
+          },
+          {
+            "depth": 4,
+            "name": "web_uri",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Avatar image ID."
+          },
+          {
+            "depth": 2,
+            "name": "page_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Page ID list."
+          },
+          {
+            "depth": 3,
+            "name": "page_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Page ID."
+          },
+          {
+            "depth": 2,
+            "name": "card_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Card ID list. Length range: [0,1]."
+          },
+          {
+            "depth": 3,
+            "name": "card_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Display Card ID, Gift Code Sticker ID, Countdown Sticker ID, or Download Card ID."
+          },
+          {
+            "depth": 2,
+            "name": "landing_page_urls",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Landing page URL list."
+          },
+          {
+            "depth": 3,
+            "name": "landing_page_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Landing page URL."
+          },
+          {
+            "depth": 2,
+            "name": "common_material",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Common material."
+          },
+          {
+            "depth": 3,
+            "name": "ad_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad name."
+          },
+          {
+            "depth": 3,
+            "name": "call_to_action_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the CTA portfolio that you want to use in your ads."
+          },
+          {
+            "depth": 3,
+            "name": "creative_authorized",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether you grant displaying some of your ads in our TikTok for Business Creative Center. Only valid for non-US advertisers, the default value is `false`.\nNote: `creative_authorized` can only be used for video ads."
+          },
+          {
+            "depth": 3,
+            "name": "playable_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Playable material url."
+          },
+          {
+            "depth": 3,
+            "name": "fallback_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Fallback Type. If the audience do not have the app installed, you can have them fall back to install the app, or to view a specific web page.  Allowed values: `APP_INSTALL `, `WEBSITE`, `UNSET`. \nNote: Not applicable for Deferred Deeplink."
+          },
+          {
+            "depth": 3,
+            "name": "tracking_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Tracking information."
+          },
+          {
+            "depth": 4,
+            "name": "impression_tracking_urls",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Default Impression Tracking URL."
+          },
+          {
+            "depth": 4,
+            "name": "click_tracking_urls",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Click Tracking URL."
+          },
+          {
+            "depth": 4,
+            "name": "tracking_pixel_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The pixel ID that you'd like to track. You can use this field to track offsite events."
+          },
+          {
+            "depth": 4,
+            "name": "tracking_app_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the application that is being tracked. \nNote: This field is currently an allowlist-only feature for the advertising objectives `APP_PROMOTION`, `PRODUCT_SALES`, and `ENGAGEMENT`. If you would like to access it for these three objectives, please contact your TikTok representative."
+          },
+          {
+            "depth": 4,
+            "name": "tracking_offline_event_set_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of Offline Event set IDs that are tracked. \nSee [here](https://ads.tiktok.com/marketing_api/docs?id=1758051319816193) to learn more about how to create and manage Offline Event sets.\nNote: Offline Events Tracking is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 3,
+            "name": "identity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity ID when you are not using Spark Ads (`tiktok_item_id`)."
+          },
+          {
+            "depth": 3,
+            "name": "identity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity type when you are not using Spark Ads (`tiktok_item_id`). The only supported value is `CUSTOMIZED_USER`."
+          },
+          {
+            "depth": 3,
+            "name": "is_smart_creative",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether Smart Creative is enabled for the ad group."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log id of a request, which uniquely identifies the request."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

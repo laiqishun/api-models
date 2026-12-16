@@ -1,0 +1,601 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get the Page ID",
+    "version": "v1.3",
+    "description": "Use this endpoint to get the Page ID. After a page is created, you can get the page ID and then use the page ID in your ads."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/page/get/": {
+      "get": {
+        "tags": [
+          "creative"
+        ],
+        "operationId": "page_get",
+        "summary": "Get the page ID.",
+        "description": "Use this endpoint to get the Page ID. After a page is created, you can get the page ID and then use the page ID in your ads.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Either `advertiser_id` or `library_id` has to be set. \n\n To get pages under an ad account, you must specify the advertiser ID."
+          },
+          {
+            "name": "library_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Either `advertiser_id` or `library_id` has to be set. \n\nTo get pages under a Business Center, you must specify the ID of the form library that contains the page and leads. You can migrate pages and leads from an ad account to a Business Center."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Current number of pages.\n\n Default value: 1. Value range: ≥ 1."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Page size.\n\n Default value: 10. Value range: 1-100."
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Page status.\n\nEnum values: `EDITED` (draft), `PUBLISHED` (ready)."
+          },
+          {
+            "name": "title",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The page name for filtering results.\n\nThis filter supports exact matches."
+          },
+          {
+            "name": "update_time_range",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Filter for pages updated in the specified time range. (JSON-encoded)"
+          },
+          {
+            "name": "business_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Page type. \n\nEnum values: `LEAD_GEN`(Instant Form), `STORE_FRONT`(Storefront Page), `APP_PROFILE_PAGE` (App Profile Page),`TIKTOK_INSTANT_PAGE` (Custom Page or Custom TikTok Instant Page), `SHOP_ADS_PLP` (Shop Ads Product List Page), `SHOP_ADS_PDP` (Shop Ads Product Detail Page), `POP_UP_FORM`(Direct Message Page). \nDefault value: `LEAD_GEN`."
+          },
+          {
+            "name": "business_types",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Page types. \n\nEnum values: `LEAD_GEN`(Instant Form), `STORE_FRONT`(Storefront Page), `APP_PROFILE_PAGE` (App Profile Page),`TIKTOK_INSTANT_PAGE` (Custom Page or Custom TikTok Instant Page), `SHOP_ADS_PLP` (Shop Ads Product List Page), `SHOP_ADS_PDP` (Shop Ads Product Detail Page), `POP_UP_FORM`(Direct Message Page). \nNote: If it is passed concurrently with `business_type`, the value of `business_type` will be ignored. (JSON-encoded)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Return code, see [Appendix-Return codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Return Message, see [Appendix-Return codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "page_id": {
+                            "type": "string",
+                            "description": "Page ID."
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "Page status.\n\nEnum values: `EDITED` (draft), `PUBLISHED` (ready)."
+                          },
+                          "title": {
+                            "type": "string",
+                            "description": "Title."
+                          },
+                          "preview_url": {
+                            "type": "string",
+                            "description": "Preview link of the page. The link is generated after the page is ready, and will be empty when the page is only a draft."
+                          },
+                          "template_id": {
+                            "type": "string",
+                            "description": "The ID for the page's template. It indicates the specific template type associated with this page."
+                          },
+                          "template_name": {
+                            "type": "string",
+                            "description": "The name of the template type that the page uses."
+                          },
+                          "supported_objectives": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Returned only when the following conditions are both met:- The page is associated with a `template_id`.\n- The corresponding template is compatible with certain objectives.\nA list of campaign objectives compatible with this page template.\n\nEnum values: `APP_PROMOTION`, `WEB_CONVERSIONS`, `LEAD_GENERATION`, `TRAFFIC`, `REACH`, `VIDEO_VIEWS`, `ENGAGEMENT`, `PRODUCT_SALES`, `RF_REACH`, `BRAND_CONSIDERATION`, `SHOP` (GMV Max Campaign using the Sales objective with sales destination as TikTok Shop).\n\nFor a detailed explanation of enum values except `SHOP`, see [Enumeration-Advertising Objective](https://business-api.tiktok.com/portal/docs/enumerations-appendix/v1.3#anchor-2-5).\n\nNote:- Even with a supported objective, you can only use the page if it is compatible with all other campaign settings."
+                          },
+                          "thumbnail": {
+                            "type": "string",
+                            "description": "Page preview thumbnail image."
+                          },
+                          "create_time": {
+                            "type": "string",
+                            "description": "The creation time of the page in the format of `YYYY-MM-DD HH:MM:SS` (UTC time). \n\nExample: `2024-01-01 00:00:00`."
+                          },
+                          "update_time": {
+                            "type": "string",
+                            "description": "The time the page was last updated in the format of `YYYY-MM-DD HH:MM:SS` (UTC time). \n\nExample: `2024-01-01 00:00:00`."
+                          },
+                          "publish_time": {
+                            "type": "string",
+                            "description": "The publishing time of the page in the format of `YYYY-MM-DD HH:MM:SS` (UTC time). \n\nExample: `2024-01-01 00:00:00`."
+                          },
+                          "app_id": {
+                            "type": "string",
+                            "description": "Returned for all App Profile Pages and TikTok Instant Pages where an App is specified. \n\nThe ID of the App that is specified in the page.\n\nTo filter App Profile Pages, set `business_type` to `APP_PROFILE_PAGE` or set `business_types` to `[\"APP_PROFILE_PAGE\"]` in the request."
+                          },
+                          "has_cpp": {
+                            "type": "boolean",
+                            "description": "Returned only for TikTok Instant Pages.\n\nWhether the TikTok Instant Page contains [Custom Product Page](https://business-api.tiktok.com/portal/docs?id=1798658439859202).\n\nEnum values: `true`, `false`. \n\n To filter TikTok Instant Pages, set `business_type` to `TIKTOK_INSTANT_PAGE` or set `business_types` to `[\"TIKTOK_INSTANT_PAGE\"]` in the request."
+                          },
+                          "destination_urls": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Returned when your `business_type` is`LEAD_GEN`(Instant Form), `APP_PROFILE_PAGE` (App Profile Page), or `TIKTOK_INSTANT_PAGE` (Custom Page or Custom TikTok Instant Page).\n\nDestination URLs."
+                          },
+                          "messaging_app_type": {
+                            "type": "string",
+                            "description": "The type of instant messaging app associated with the TikTok Instant Page. \n\nEnum values: - `MESSENGER`: Messenger. \n- `WHATSAPP`: WhatsApp. \n- `IM_URL`: No instant messaging app is associated with the TikTok Instant Page."
+                          },
+                          "messaging_app_account_id": {
+                            "type": "string",
+                            "description": "The ID of the instant messaging app account associated with the TikTok Instant Page. \n\n- When `messaging_app_type` is `MESSENGER`, this field represents the Facebook Page ID.\n- When `messaging_app_type` is `WHATSAPP`, this field represents the WhatsApp phone number.\n- When `messaging_app_type` is `IM_URL`, this field will be an empty string (`\"\"`)."
+                          },
+                          "transfer_status": {
+                            "type": "string",
+                            "description": "Whether the page has been transferred to Business Center. \n\nEnum values: `UNSET`, `TRANSFERRED`"
+                          },
+                          "user_id": {
+                            "type": "string",
+                            "description": "ID of the user who created the page."
+                          },
+                          "is_associated": {
+                            "type": "boolean",
+                            "description": "Whether Storefront Page has been associated with some ad (Storefront Page cannot be reused, and each page can only be associated with one ad)."
+                          },
+                          "duplicate_id": {
+                            "type": "string",
+                            "description": "Duplicate source page ID."
+                          }
+                        }
+                      },
+                      "description": "Page list."
+                    },
+                    "page_info": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "number",
+                          "description": "Current page."
+                        },
+                        "page_size": {
+                          "type": "number",
+                          "description": "Page size."
+                        },
+                        "total_number": {
+                          "type": "number",
+                          "description": "Total number of results."
+                        },
+                        "total_page": {
+                          "type": "number",
+                          "description": "Total number of pages."
+                        }
+                      },
+                      "description": "Pagination information."
+                    }
+                  },
+                  "description": "Return data."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "Log id of the request, uniquely identifying a request."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/page/get/",
+        "x-tiktok-business-permission": "Creative Management > Instant Page Management > Instant Page Management",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1820826387779586",
+          "docKind": "doc_id",
+          "docKey": "1820826387779586"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Either `advertiser_id` or `library_id` has to be set. \n\n To get pages under an ad account, you must specify the advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "library_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Either `advertiser_id` or `library_id` has to be set. \n\nTo get pages under a Business Center, you must specify the ID of the form library that contains the page and leads. You can migrate pages and leads from an ad account to a Business Center."
+          },
+          {
+            "depth": 0,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current number of pages.\n\n Default value: 1. Value range: ≥ 1."
+          },
+          {
+            "depth": 0,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size.\n\n Default value: 10. Value range: 1-100."
+          },
+          {
+            "depth": 0,
+            "name": "status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Page status.\n\nEnum values: `EDITED` (draft), `PUBLISHED` (ready)."
+          },
+          {
+            "depth": 0,
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The page name for filtering results.\n\nThis filter supports exact matches."
+          },
+          {
+            "depth": 0,
+            "name": "update_time_range",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Filter for pages updated in the specified time range."
+          },
+          {
+            "depth": 1,
+            "name": "start",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `update_time_range` is passed.\n\n Start time in the format of `YYYY-MM-DD HH:MM:SS` (UTC time). \n\nExample: `2024-01-01 00:00:00`."
+          },
+          {
+            "depth": 1,
+            "name": "end",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `update_time_range` is passed.\n\nEnd time in the format of `YYYY-MM-DD HH:MM:SS` (UTC time). \n\nExample: `2024-01-01 00:00:00`."
+          },
+          {
+            "depth": 0,
+            "name": "business_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Page type. \n\nEnum values: `LEAD_GEN`(Instant Form), `STORE_FRONT`(Storefront Page), `APP_PROFILE_PAGE` (App Profile Page),`TIKTOK_INSTANT_PAGE` (Custom Page or Custom TikTok Instant Page), `SHOP_ADS_PLP` (Shop Ads Product List Page), `SHOP_ADS_PDP` (Shop Ads Product Detail Page), `POP_UP_FORM`(Direct Message Page). \nDefault value: `LEAD_GEN`."
+          },
+          {
+            "depth": 0,
+            "name": "business_types",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Page types. \n\nEnum values: `LEAD_GEN`(Instant Form), `STORE_FRONT`(Storefront Page), `APP_PROFILE_PAGE` (App Profile Page),`TIKTOK_INSTANT_PAGE` (Custom Page or Custom TikTok Instant Page), `SHOP_ADS_PLP` (Shop Ads Product List Page), `SHOP_ADS_PDP` (Shop Ads Product Detail Page), `POP_UP_FORM`(Direct Message Page). \nNote: If it is passed concurrently with `business_type`, the value of `business_type` will be ignored."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Return code, see [Appendix-Return codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Return Message, see [Appendix-Return codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Return data."
+          },
+          {
+            "depth": 1,
+            "name": "list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Page list."
+          },
+          {
+            "depth": 2,
+            "name": "page_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Page ID."
+          },
+          {
+            "depth": 2,
+            "name": "status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Page status.\n\nEnum values: `EDITED` (draft), `PUBLISHED` (ready)."
+          },
+          {
+            "depth": 2,
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Title."
+          },
+          {
+            "depth": 2,
+            "name": "preview_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Preview link of the page. The link is generated after the page is ready, and will be empty when the page is only a draft."
+          },
+          {
+            "depth": 2,
+            "name": "template_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID for the page's template. It indicates the specific template type associated with this page."
+          },
+          {
+            "depth": 2,
+            "name": "template_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the template type that the page uses."
+          },
+          {
+            "depth": 2,
+            "name": "supported_objectives",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when the following conditions are both met:- The page is associated with a `template_id`.\n- The corresponding template is compatible with certain objectives.\nA list of campaign objectives compatible with this page template.\n\nEnum values: `APP_PROMOTION`, `WEB_CONVERSIONS`, `LEAD_GENERATION`, `TRAFFIC`, `REACH`, `VIDEO_VIEWS`, `ENGAGEMENT`, `PRODUCT_SALES`, `RF_REACH`, `BRAND_CONSIDERATION`, `SHOP` (GMV Max Campaign using the Sales objective with sales destination as TikTok Shop).\n\nFor a detailed explanation of enum values except `SHOP`, see [Enumeration-Advertising Objective](https://business-api.tiktok.com/portal/docs/enumerations-appendix/v1.3#anchor-2-5).\n\nNote:- Even with a supported objective, you can only use the page if it is compatible with all other campaign settings."
+          },
+          {
+            "depth": 2,
+            "name": "thumbnail",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Page preview thumbnail image."
+          },
+          {
+            "depth": 2,
+            "name": "create_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The creation time of the page in the format of `YYYY-MM-DD HH:MM:SS` (UTC time). \n\nExample: `2024-01-01 00:00:00`."
+          },
+          {
+            "depth": 2,
+            "name": "update_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The time the page was last updated in the format of `YYYY-MM-DD HH:MM:SS` (UTC time). \n\nExample: `2024-01-01 00:00:00`."
+          },
+          {
+            "depth": 2,
+            "name": "publish_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The publishing time of the page in the format of `YYYY-MM-DD HH:MM:SS` (UTC time). \n\nExample: `2024-01-01 00:00:00`."
+          },
+          {
+            "depth": 2,
+            "name": "app_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned for all App Profile Pages and TikTok Instant Pages where an App is specified. \n\nThe ID of the App that is specified in the page.\n\nTo filter App Profile Pages, set `business_type` to `APP_PROFILE_PAGE` or set `business_types` to `[\"APP_PROFILE_PAGE\"]` in the request."
+          },
+          {
+            "depth": 2,
+            "name": "has_cpp",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for TikTok Instant Pages.\n\nWhether the TikTok Instant Page contains [Custom Product Page](https://business-api.tiktok.com/portal/docs?id=1798658439859202).\n\nEnum values: `true`, `false`. \n\n To filter TikTok Instant Pages, set `business_type` to `TIKTOK_INSTANT_PAGE` or set `business_types` to `[\"TIKTOK_INSTANT_PAGE\"]` in the request."
+          },
+          {
+            "depth": 2,
+            "name": "destination_urls",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when your `business_type` is`LEAD_GEN`(Instant Form), `APP_PROFILE_PAGE` (App Profile Page), or `TIKTOK_INSTANT_PAGE` (Custom Page or Custom TikTok Instant Page).\n\nDestination URLs."
+          },
+          {
+            "depth": 2,
+            "name": "messaging_app_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The type of instant messaging app associated with the TikTok Instant Page. \n\nEnum values: - `MESSENGER`: Messenger. \n- `WHATSAPP`: WhatsApp. \n- `IM_URL`: No instant messaging app is associated with the TikTok Instant Page."
+          },
+          {
+            "depth": 2,
+            "name": "messaging_app_account_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the instant messaging app account associated with the TikTok Instant Page. \n\n- When `messaging_app_type` is `MESSENGER`, this field represents the Facebook Page ID.\n- When `messaging_app_type` is `WHATSAPP`, this field represents the WhatsApp phone number.\n- When `messaging_app_type` is `IM_URL`, this field will be an empty string (`\"\"`)."
+          },
+          {
+            "depth": 2,
+            "name": "transfer_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the page has been transferred to Business Center. \n\nEnum values: `UNSET`, `TRANSFERRED`"
+          },
+          {
+            "depth": 2,
+            "name": "user_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "ID of the user who created the page."
+          },
+          {
+            "depth": 2,
+            "name": "is_associated",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether Storefront Page has been associated with some ad (Storefront Page cannot be reused, and each page can only be associated with one ad)."
+          },
+          {
+            "depth": 2,
+            "name": "duplicate_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Duplicate source page ID."
+          },
+          {
+            "depth": 1,
+            "name": "page_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Pagination information."
+          },
+          {
+            "depth": 2,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page."
+          },
+          {
+            "depth": 2,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size."
+          },
+          {
+            "depth": 2,
+            "name": "total_number",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of results."
+          },
+          {
+            "depth": 2,
+            "name": "total_page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of pages."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Log id of the request, uniquely identifying a request."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "creative",
+  "x-tiktok-business-version": "v1.3"
+}

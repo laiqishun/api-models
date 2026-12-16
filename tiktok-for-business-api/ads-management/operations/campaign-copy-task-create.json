@@ -1,0 +1,1376 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Create an asynchronous copy task for a Manual Campaign",
+    "version": "v1.3",
+    "description": "Use this endpoint to create an asynchronous copy task for a Manual Campaign.\nYou can only copy one campaign at a time. To learn about the detailed steps, see [Copy a Manual Campaign](https://business-api.tiktok.com/portal/docs?id=1788434533212162). After you create the task, use [/campaign/copy/task/check/](https://business-api.tiktok.com/portal/docs?id=1788434463507458) to check the results.\nTo copy an Upgraded Smart+ Campaign, use [/smart_plus/campaign/copy/task/create/](https://business-api.tiktok.com/portal/docs/create-an-asynchronous-copy-task-for-an-upgraded-smart-campaign/v1.3) instead.\n\nNotices:\n- Starting January 1, 2027, Legacy Manual Flow Creation and Copy APIs will no longer support creating or copying non-Search Legacy Manual Flow campaigns, or creating ad groups, standard ads, or Smart Creative ads under those campaigns, for the following objectives: Sales (`PRODUCT_SALES` or `WEB_CONVERSIONS`), App Promotion (`APP_PROMOTION`), and Lead Generation (`LEAD_GENERATION`). Requests to the impacted APIs for these scenarios will return an error, and the requested campaign, ad group, ad, or"
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/campaign/copy/task/create/": {
+      "post": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "campaign_copy_task_create",
+        "summary": "Create an asynchronous copy task for a Manual Campaign.",
+        "description": "Use this endpoint to create an asynchronous copy task for a Manual Campaign.\nYou can only copy one campaign at a time. To learn about the detailed steps, see [Copy a Manual Campaign](https://business-api.tiktok.com/portal/docs?id=1788434533212162). After you create the task, use [/campaign/copy/task/check/](https://business-api.tiktok.com/portal/docs?id=1788434463507458) to check the results.\nTo copy an Upgraded Smart+ Campaign, use [/smart_plus/campaign/copy/task/create/](https://business-api.tiktok.com/portal/docs/create-an-asynchronous-copy-task-for-an-upgraded-smart-campaign/v1.3) instead.\n\nNotices:\n- Starting January 1, 2027, Legacy Manual Flow Creation and Copy APIs will no longer support creating or copying non-Search Legacy Manual Flow campaigns, or creating ad groups, standard ads, or Smart Creative ads under those campaigns, for the following objectives: Sales (`PRODUCT_SALES` or `WEB_CONVERSIONS`), App Promotion (`APP_PROMOTION`), and Lead Generation (`LEAD_GENERATION`). Requests to the impacted APIs for these scenarios will return an error, and the requested campaign, ad group, ad, or",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type.\nAllowed value: `application/json`."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "advertiser_id": {
+                  "type": "string",
+                  "description": "Advertiser ID."
+                },
+                "campaign_id": {
+                  "type": "string",
+                  "description": "The ID of the campaign that you want to copy.  \n\nNote: - You cannot copy existing GMV Max Campaigns with customized TikTok posts. To check whether the campaign contains customized TikTok posts, use [/campaign/gmv_max/info/](https://business-api.tiktok.com/portal/docs?id=1822000968821762) and check whether the returned `custom_anchor_video_list` is `[]`.\n- You cannot copy iOS Dedicated Campaigns with Apps that have not activated the SAN module on your MMP. To ensure that TikTok SAN integration is enabled for your App, see [How to transition to SAN for existing apps](https://ads.tiktok.com/help/article/transition-to-san-for-existing-apps) and [How to integrate to SAN for new apps](https://ads.tiktok.com/help/article/integrate-to-san-for-new-apps).  \n- Starting September 30, 2024, you will no longer be able to copy campaigns that contain [Playable Ads](https://business-api.tiktok.com/portal/docs?id=1737730803189826) delivered to TikTok placement.\n- Only campaigns with the supported advertising objectives (`REACH`, `TRAFFIC`, `VIDEO_VIEWS`, `ENGAGEMENT`, `APP_PROMOTION`, `LEAD_GENERATION`, `WEB_CONVERSIONS`) can be copied. -  Ad groups belonging to an `ENGAGEMENT` campaign and with a `promotion_type` of `LIVE_SHOPPING` cannot be copied.\n-  Ad groups belonging to an `ENGAGEMENT` campaign and with an `optimization_goal` of `PAGE_VISIT` cannot be copied.\n\n-  Smart+ Campaigns and Upgraded Smart+ Campaigns are not supported. If you want to copy an Upgraded Smart+ Campaign, use [/smart_plus/campaign/copy/task/create/](https://business-api.tiktok.com/portal/docs/create-an-asynchronous-copy-task-for-an-upgraded-smart-campaign/v1.3) instead.\n-  The campaign to be copied must have at least one undeleted ad group with at least one undeleted ad.\n-  The campaign to be copied should not exceed a limit of 20 undeleted ad groups, with a maximum of 50 undeleted ads per ad group.\n-  You cannot copy Automated Creative Optimization (ACO) ad groups in the campaign, but you can copy Smart Creative ad groups.\n-  If you copy a campaign that contains ad groups bound to a split test, only the ad groups will be copied. Split test groups associated with those ad groups will not be created."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "Request ID that supports idempotency to prevent you from sending the same request twice. \nIf you retry requests with the same request ID multiple times within the 10-second cache time, then only one request will succeed. If a duplicate request with the expired request ID is received after the cache time, the server will treat it as a new request and process it accordingly. \n\nIt is different from the `request_id` returned in the response parameters, which is used to uniquely identify an HTTP request. \n\nThe value should be a string representation of a 64-bit integer. \n\nExample: `\"123456789\"`."
+                },
+                "operation_status": {
+                  "type": "string",
+                  "description": "The status of the new campaign when created. \n\n Enum values: -  `ENABLE`: The campaign is enabled when created. \n- `DISABLE`: The campaign is disabled when created.\n \nDefault value: `DISABLE`. \n\nIf you want to update the status of the campaign after creation, use [/campaign/status/update/](https://business-api.tiktok.com/portal/docs?id=1739320994354178)."
+                },
+                "virtual_objective_type": {
+                  "type": "string",
+                  "description": "The new objective type.\n\nEnum value: `SALES`.\n\nUse this field to create a campaign with the Sales objective, the combined objective for Website Conversions and Product Sales objectives. Learn more about [the Sales objective](https://business-api.tiktok.com/portal/docs?id=1834189283112962)."
+                },
+                "sales_destination": {
+                  "type": "string",
+                  "description": "Required and valid only when `virtual_objective_type` is specified.\n\nSales destination, the destination where you want to drive your sales.\n\nEnum values: - `TIKTOK_SHOP`: TikTok Shop. Drive sales on your TikTok Shop.\n- `WEBSITE`: Website. Drive sales on your website.\n- `APP`: App. Drive sales on your app (product catalog required)."
+                },
+                "campaign_name": {
+                  "type": "string",
+                  "description": "The name for the new campaign. \n\nLength limit: 512 characters. Emojis are not supported. \nEach word in Chinese or Japanese counts as two characters, while each letter in English counts as one character. \n\nIf not specified, this field will default to `\"COPIED_{{name_of_the_original_campaign}}\"`. For instance, if the original campaign is named `\"FIRST_CAMPAIGN\"` and this field is not specified, the name of the new campaign will be `\"COPIED_FIRST_CAMPAIGN\"`."
+                },
+                "is_advanced_dedicated_campaign": {
+                  "type": "boolean",
+                  "description": "Whether to enable the Advanced Dedicated Campaign setting for the new campaign. Advanced Dedicated Campaigns leverage advanced delivery models that benefit from real-time signals. \n\nTo learn about how to create such campaigns, see [Create Advanced Dedicated Campaigns](https://business-api.tiktok.com/portal/docs?id=1797011827608577). \n\nEnum values: `true`, `false`. \nIf this field is not passed, the new campaign will inherit the same Advanced Dedicated Campaign setting as the original campaign.\n\nNote: Once set, this field cannot be updated."
+                },
+                "budget": {
+                  "type": "number",
+                  "description": "The budget for the new campaign. \n\nIf not specified, this field will default to the budget of the original campaign. \n\nTo learn about the minimum budget and how to set budget modes, see [Budget](https://business-api.tiktok.com/portal/docs?id=1739381246298114). To obtain the daily budget value range for a currency, see [Currency-Daily budget value range](https://business-api.tiktok.com/portal/docs?id=1737585839634433)."
+                },
+                "rta_id": {
+                  "type": "string",
+                  "description": "Realtime API (RTA) ID, the RTA strategy identifier. \n\nTo obtain the list of RTA IDs associated with your ad account, contact your TikTok representative. \nTo learn about the prerequisites for and the steps of enabling RTA for your ads, see [Realtime API](https://business-api.tiktok.com/portal/docs?id=1805437148769281). \n\nNote: Enabling RTA for your ads is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative. You will need to complete the onboarding process to be able to receive and respond to RTA requests sent to your system first."
+                },
+                "po_number": {
+                  "type": "string",
+                  "description": "PO (purchase order) number.\nPO numbers are useful for invoice tracking and reconciliation.\n\n[Learn more about PO numbers on monthly invoices](https://ads.tiktok.com/help/article/update-po-number-on-monthly-invoices)."
+                },
+                "schedule_type": {
+                  "type": "string",
+                  "description": "-  Specify this field only when you want to set the same schedule for all ad groups in the new campaign. \n-  If you want to set schedules separately for each ad group in the new campaign, you can pass the `schedule_type` within the object array `adgroup_list` instead. \n  \n Schedule type for all new ad groups. \n \n Enum values: - `SCHEDULE_START_END`: Set start time and end time to run ad groups. You need to pass both `schedule_start_time` and `schedule_end_time` at the same time.\n- `SCHEDULE_FROM_NOW`: Set start time to run ad groups continuously. You need to pass `schedule_start_time` and the end time will be automatically set to 10 years later than the start time."
+                },
+                "schedule_start_time": {
+                  "type": "string",
+                  "description": "Required when `schedule_type` is passed. \n \nSchedule start time (UTC+0) for all new ad groups, in the format of `\"YYYY-MM-DD HH:MM:SS\"`. \n\nThe start time can be up to 12 hours earlier than the current time, but cannot be later than `\"2028-01-01 00:00:00\"`."
+                },
+                "schedule_end_time": {
+                  "type": "string",
+                  "description": "-  Required when `schedule_type` is `SCHEDULE_START_END`. \n-  Not supported when `schedule_type` is `SCHEDULE_FROM_NOW`. \n \n Schedule end time (UTC+0) for all new ad groups, in the format of `\"YYYY-MM-DD HH:MM:SS\"`.\n\n The end time cannot be later than `\"2038-01-01 00:00:00\"`."
+                },
+                "deep_copy_mode": {
+                  "type": "string",
+                  "description": "The copying mode, which determines how ad groups and ads are created in the new campaign. \n\nEnum values: - `DEFAULT`: Default copy mode. This mode copies all undeleted ad groups and ads from the original campaign to the new campaign. The field `adgroup_list` will be ignored.\n-  `CUSTOM`: Custom copy mode. This mode only copies the specified undeleted ad groups and ads from the original campaign to the new campaign. -  In this mode, you need to provide the field `adgroup_list` simultaneously. The maximum number of ads that can be copied is 50 ads per ad group, with a maximum of 20 ad groups. \n\nDefault value: `DEFAULT`."
+                },
+                "adgroup_list": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "adgroup_id": {
+                        "type": "string",
+                        "description": "Required when `adgroup_list` is passed. \n\nThe ID of the ad group that you want to copy. The ad group should belong to the original campaign (`campaign_id`). \n\n-  If the ad group is a non-ACO non-Smart Creative ad group, you need to specify `ad_list` within the `adgroup_id` object array. \n-  If the ad group is a Smart Creative ad group, you don't need to specify `ad_list` within the `adgroup_id` object array, but you have the option to pass `smart_creative_info` to customize the ad creatives used to generate Smart Creative ads in the new ad group. \n\nNote: - Starting July 19th, 2025, you will no longer be able to create or copy ad groups using the TikTok Lite subplacement (`TIKTOK_LITE`). To ensure a smooth and uninterrupted ad creation experience, we recommend that you avoid creating new ad groups with this subplacement or copying campaigns that contain such ad groups.\n- Starting November 30th, 2024, you will no longer be able to create or copy ad groups with the optimization goal \"Install with in-app event\" on TikTok placement or Automatic Placement. This change affects ad groups with the following configuration: - At the campaign level: `objective_type` is `APP_PROMOTION`\n- At the ad group level:- `optimization_goal` is `INSTALL` and a valid `secondary_optimization_event` value is specified \n- `placement_type` is `PLACEMENT_TYPE_NORMAL` with `placements` as `[\"PLACEMENT_TIKTOK\"]`, or `placement_type` is `PLACEMENT_TYPE_AUTOMATIC` \n \n- Existing \"Install with in-app event\" ad groups on TikTok placement will not be affected. Additionally, Pangle placement and Global App Bundle placement (where `placement_type` is `PLACEMENT_TYPE_NORMAL` and `placements` includes only `PLACEMENT_PANGLE` or `PLACEMENT_GLOBAL_APP_BUNDLE` or both) will not be impacted. Please be aware of this change and make appropriate adjustments to your integration if necessary.\n\n- You cannot copy ad groups with Apps that have not activated the SAN module on your MMP. To ensure that TikTok SAN integration is enabled for your App, see [How to transition to SAN for existing apps](https://ads.tiktok.com/help/article/transition-to-san-for-existing-apps) and [How to integrate to SAN for new apps](https://ads.tiktok.com/help/article/integrate-to-san-for-new-apps)."
+                      },
+                      "operation_status": {
+                        "type": "string",
+                        "description": "The status of the new ad group when created. \n\n Enum values: -  `ENABLE`: The ad group is enabled when created.\n- `DISABLE`: The ad group is disabled when created.\n \nDefault value: `ENABLE`. \n\nIf you want to update the status of the ad group after creation, use [/adgroup/status/update/](https://business-api.tiktok.com/portal/docs?id=1739591716326402)."
+                      },
+                      "adgroup_name": {
+                        "type": "string",
+                        "description": "The name for the new ad group. \n\n Length limit: 512 characters. Emojis are not supported. \nEach word in Chinese or Japanese counts as two characters, while each letter in English counts as one character. \n\n If not specified, this field will default to the name of the original ad group."
+                      },
+                      "automated_keywords_enabled": {
+                        "type": "boolean",
+                        "description": "Valid only when at the campaign level `is_search_campaign` is `true`.\n\nWhether to enable automated keywords and let the system automatically generate keywords after you add ads. This expands high-quality traffic to improve performance. View high-performing automated keywords in reporting.\n\nSupported values: `true`, `false`.\nDefault value: `false`.\n\nNote: - Automated keywords in Search Ads Campaigns are currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+                      },
+                      "location_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "IDs of the locations that the new ad group targets. \n\nMax size: 3,000. If you provide both `location_ids` and `zipcode_ids`, the combined total of location IDs, zip code IDs, and postal code IDs cannot exceed 3,000 per ad group.\n\nTo get the available locations and corresponding IDs based on your placement and objective, use [/tool/region/](https://business-api.tiktok.com/portal/docs?id=1737189539571713) or [/tool/targeting/search/](https://business-api.tiktok.com/portal/docs?id=1761236883355649). \nTo get the list of location IDs, see [Location IDs](https://business-api.tiktok.com/portal/docs?id=1739311040498689). \n \nNote: -  Overlapping targeted locations are not supported. For instance, you cannot target the U.S. and the state of California at the same time.\n- If you target locations in the US via `location_ids` or `zipcode_ids` during ad group creation, you can subsequently update those IDs to other US locations but you cannot remove all US locations to target only non-US countries.\n- If you copy an existing ad group with `TIKTOK_LITE` specified in the `tiktok_subplacements` value, you cannot exclude Japan and South Korea from the targeted locations (`location_ids`) of the new ad group.\n- Starting November 21st, 2026, all ad accounts targeting Singapore are required to complete business verification. If the advertiser’s business verification is incomplete or fails, the ad group creation, modification, and copy requests that target Singapore will be blocked. - To confirm whether an ad account is verified, use [/account/verification/status/](https://business-api.tiktok.com/portal/docs/check-the-verification-status-of-your-account/v1.3) and pass `advertiser_id`.\n- To verify an ad account, see [Verify your Business Center account or ad account on TikTok](https://business-api.tiktok.com/portal/docs/verify-your-business-center-account-or-ad-account-on-tiktok/v1.3)."
+                      },
+                      "zipcode_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Zip code IDs or postal code IDs that the new ad group targets. \n\nMax size: 3,000. If you provide both `location_ids` and `zipcode_ids`, the combined total of location IDs, zip code IDs, and postal code IDs cannot exceed 3,000 per ad group.\n\nYou can get the available zip code IDs or postal code IDs based on your placement, objective and keyword via `geo_id` (when `geo_type` = `ZIP_CODE`) returned from the [/tool/targeting/search/](https://business-api.tiktok.com/portal/docs?id=1761236883355649) endpoint. \n\nNote: -  Zip code targeting is currently only supported for the US and postal code targeting is currently only supported for Canada, Brazil, Indonesia, Thailand, and Vietnam.\n- Targeting postal code areas in Brazil, Indonesia, Thailand, and Vietnam is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative.\n- You cannot use zip code targeting in campaigns that have enabled special ad categories (`special_industries`).\n-  You cannot use zip code targeting or postal code targeting in campaigns with the `objective_type` as `RF_REACH`.\n- You can only use zip code targeting or postal code targeting on TikTok placement. Therefore, the `placements` value needs to include `PLACEMENT_TIKTOK`.\n-  Overlapping targeted locations are not supported. For instance, you cannot target the US and the state of California at the same time.\n- If you target locations in the US via `location_ids` or `zipcode_ids` during ad group creation, you can subsequently update those IDs to other US locations but you cannot remove all US locations to target only non-US countries. \n-  To get information about the zip code IDs or postal code IDs, you can only use [/tool/targeting/info/](https://business-api.tiktok.com/portal/docs?id=1761237001980929)."
+                      },
+                      "audience_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "The list of audience IDs that the new ad group targets. \n\nTo get audience IDs, use [/dmp/custom_audience/list/](https://business-api.tiktok.com/portal/docs?id=1739940506015746)."
+                      },
+                      "excluded_audience_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "The list of audience IDs to be excluded for the new ad group. \n\n To get audience IDs, use [/dmp/custom_audience/list/](https://business-api.tiktok.com/portal/docs?id=1739940506015746)."
+                      },
+                      "age_groups": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Age groups that the new ad group targets. \n\nFor enum values, see [Enumeration - Age Group](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138#item-link-Age%20Group). \n\nIn certain scenarios, creation of ad groups that target the age group 13-17 (`AGE_13_17`) in the US, Latin America, the European Economic Area, the UK, Switzerland, or Canada will not be allowed. See [New age restrictions for ads on TikTok](https://business-api.tiktok.com/portal/docs?id=1788755983247362) to learn more. \nIf you use targeting options that are not supported for the age group 13-17 in the US, Latin America, the European Economic Area, the UK, Switzerland, or Canada and leave the `age_groups` field unspecified or set it as `[]`, the field will default to `[\"AGE_18_24\", \"AGE_25_34\", \"AGE_35_44\", \"AGE_45_54\", \"AGE_55_100\"]`. \n\nNote: If the ad group targets the age group 13-17 (`AGE_13_17`) in the US, Latin America, the European Economic Area, the UK, Switzerland, or Canada and you typically leave the `age_groups` field unspecified or set it as `[]`, we recommend that you explicitly specify the exact age groups that you want to target, such as `AGE_18_24`, in the field."
+                      },
+                      "budget": {
+                        "type": "number",
+                        "description": "The budget for the new ad group. \n\nTo learn about the minimum budget and how to set budget modes, see [Budget](https://business-api.tiktok.com/portal/docs?id=1739381246298114). To obtain the daily budget value range for a currency, see [Currency-Daily budget value range](https://business-api.tiktok.com/portal/docs?id=1737585839634433)."
+                      },
+                      "schedule_type": {
+                        "type": "string",
+                        "description": "Required when you want to customize the schedule settings of the new ad group. \n\nSchedule type for the new ad group. \n \n Enum values: - `SCHEDULE_START_END`: Set start time and end time to run ad groups. You need to pass both `schedule_start_time` and `schedule_end_time` at the same time.\n- `SCHEDULE_FROM_NOW`: Set start time to run ad groups continuously. You need to pass `schedule_start_time` and the end time will be automatically set to 10 years later than the start time."
+                      },
+                      "schedule_start_time": {
+                        "type": "string",
+                        "description": "Required when `schedule_type` within the `adgroup_list` object array is passed. \n \nSchedule start time (UTC+0) for the new ad group, in the format of `\"YYYY-MM-DD HH:MM:SS\"`. \n\nThe start time can be up to 12 hours earlier than the current time, but cannot be later than `\"2028-01-01 00:00:00\"`."
+                      },
+                      "schedule_end_time": {
+                        "type": "string",
+                        "description": "-  Required when `schedule_type` within the `adgroup_list` object array is `SCHEDULE_START_END`. \n-  Not supported when `schedule_type` within the `adgroup_list` object array is `SCHEDULE_FROM_NOW`. \n \n Schedule end time (UTC+0) for the new ad group, in the format of `\"YYYY-MM-DD HH:MM:SS\"`.\n\n The end time cannot be later than `\"2038-01-01 00:00:00\"`."
+                      },
+                      "ad_list": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "ad_id": {
+                              "type": "string",
+                              "description": "Required} when `ad_list` is passed. \n\nThe ID of the ad that you want to copy. The ad should belong to the original ad group (`adgroup_id`)."
+                            },
+                            "operation_status": {
+                              "type": "string",
+                              "description": "The status of the new ad when created. \n\nEnum values: -  `ENABLE`: The ad is enabled when created.\n- `DISABLE`: The ad is disabled when created.\n\nDefault value: `ENABLE`. \n\nIf you want to update the status of the ad after creation, use [/ad/status/update/](https://business-api.tiktok.com/portal/docs?id=1739953422970882)."
+                            },
+                            "ad_name": {
+                              "type": "string",
+                              "description": "The name for the new ad. \n\nLength limit: 512 characters. Emojis are not supported. \nEach word in Chinese or Japanese counts as two characters, while each letter in English counts as one character. \n\nIf not specified, this field will default to `\"COPIED_{{{ {name_of_the_original_ad}}_{ {ID_of_the_original_ad}}\"`. For instance, if the original ad is named `\"FIRST_AD\"` with the ad ID 1234567891234567, and this field is not specified, the name of the new ad will be `\"COPIED_FIRST_AD_1234567891234567\"`."
+                            },
+                            "identity_type": {
+                              "type": "string",
+                              "description": "Identity type. \n\nEnum values: `CUSTOMIZED_USER`, `AUTH_CODE`, `TT_USER`, `BC_AUTH_TT`. \nFor details about identities, see [Identities](https://business-api.tiktok.com/portal/docs?id=1738958351620097)."
+                            },
+                            "identity_id": {
+                              "type": "string",
+                              "description": "Identity ID. \n\nIf you are not using Spark Ads, `identity_id` and `identity_type` (`CUSTOMIZED_USER`) can be used for better management of ads information."
+                            },
+                            "identity_authorized_bc_id": {
+                              "type": "string",
+                              "description": "Required when `identity_type` is `BC_AUTH_TT`. \n\nID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+                            },
+                            "ad_format": {
+                              "type": "string",
+                              "description": "The ad format. \n\nEnum values: - `SINGLE_VIDEO`: single video.\n- `SINGLE_IMAGE`: single image.\n-  `CAROUSEL_ADS`: Standard Carousel.\n\n-  If you want to copy the original ad into a TikTok Standard Carousel ad, this field is required and must be set to `CAROUSEL_ADS`. \n-  If you want to copy a TikTok Standard Carousel ad into a single video ad or a single image ad, this field is required as well."
+                            },
+                            "video_id": {
+                              "type": "string",
+                              "description": "Video ID. \n\n To obtain video IDs, use [/file/video/ad/search/](https://business-api.tiktok.com/portal/docs?id=1740050472224769).\n\n If you want to create Spark Ads, you can use `video_id` or `tiktok_item_id`. To learn more about Spark Ads, see [Create Spark Ads](https://business-api.tiktok.com/portal/docs?id=1739470744631298)."
+                            },
+                            "image_ids": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "description": "A list of image IDs (images used in an ad or as a video cover). \n\nTo obtain the image IDs, use [/file/image/ad/search/](https://business-api.tiktok.com/portal/docs?id=1740052016789506) or [/file/image/ad/upload/](https://business-api.tiktok.com/portal/docs?id=1739067433456642)."
+                            },
+                            "music_id": {
+                              "type": "string",
+                              "description": "The ID of the piece of music that you want to use in the TikTok Carousel Ad. \n\n To learn about how to get music that can be used in TikTok Carousel Ads, see [Create Carousel Ads](https://business-api.tiktok.com/portal/docs?id=1766217791987713)."
+                            },
+                            "tiktok_item_id": {
+                              "type": "string",
+                              "description": "The ID of the TikTok post to be used as a Spark Ad. \n\nTo learn more about Spark Ads, see [Create Spark Ads](https://business-api.tiktok.com/portal/docs?id=1739470744631298). \n\nPass in the `item_id` you get from the response of [/tt_video/info/](https://business-api.tiktok.com/portal/docs?id=1738376324021250) or [/identity/video/get/](https://business-api.tiktok.com/portal/docs?id=1740218475032577). \n\nNote: By using Spark Ads, you confirm that you have the rights to use the music in the videos for commercial purposes."
+                            },
+                            "ad_text": {
+                              "type": "string",
+                              "description": "An ad text. It is shown to your audience as part of your ad creative, to deliver the message you intend to communicate to them. \n\n If you don't know how to create effective ad texts, you can try the [Smart Text](https://business-api.tiktok.com/portal/docs?id=1739084248002626) feature, which generates ad text recommendations based on the industry and language. \n\n Length limit: 100 characters. Emojis are not supported. \nEach word in Chinese or Japanese counts as two characters, while each letter in English counts as one character."
+                            },
+                            "aigc_disclosure_type": {
+                              "type": "string",
+                              "description": "Whether to turn on the AIGC (Artificial Intelligence Generated Content) self-disclosure toggle to indicate the ad contains AI-generated content. After the toggle is turned on, your ad will carry an \"Advertiser labeled as Al-generated\" label when viewed in full. \n\n Enum values: - `SELF_DISCLOSURE`: To turn on the toggle to declare that the ad contains AI-generated content. \n- `NOT_DECLARED`: To not declare that the ad contains AI-generated content.\nDefault value: `NOT_DECLARED`.\n\nTo learn about the supported advertising objectives and ad formats for the toggle and the detailed steps for using the toggle, see [AIGC self-disclosure toggle](https://business-api.tiktok.com/portal/docs?id=1799186631031809)."
+                            },
+                            "creative_auto_enhancement_strategy_list": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "description": "The list of automatic enhancement strategies to apply to your ads.\nThe enhancements you specified will be automatically applied in real-time as your campaign is delivered.\n\nEnum values:- `VIDEO_QUALITY`: Video quality. Improve overall visual quality with increased resolution and clarity.\n- `MUSIC_REFRESH`: Music refresh. Stay on-trend by swapping in music currently popular on TikTok.\n- `IMAGE_QUALITY`: Image quality. Improve overall visual quality with increased resolution and clarity.\n- `IMAGE_RESIZE`: Resize. Resize your image to take advantage of full-screen capabilities.\n\nThe default value for this field is determined by your allowlist status for the \"automatic enhancements enabled by default\" feature:- If you are allowlisted for certain strategies to be enabled by default, this field will default to a list of those strategies.- For example, if you are allowlisted for all these strategies to be enabled by default, this field will default to `[\"MUSIC_REFRESH\",\"VIDEO_QUALITY\",\"IMAGE_QUALITY\",\"IMAGE_RESIZE\"]`. \n\n- If you are not allowlisted for any strategies to be enabled by default, this field will default to an empty list (`[]`).\n\nTo learn about the scenarios where you can enable this setting, see [Availability of Automatic Enhancements for Manual Ads](https://business-api.tiktok.com/portal/docs?id=1855450880142402#item-link-For%20Manual%20Ads).\n\nNote: Automatic enhancements are available to all advertisers. However, having them turned on by default is currently a separate allowlist-only feature for each enhancement. If you would like to access it, please contact your TikTok representative."
+                            },
+                            "tracking_pixel_id": {
+                              "type": "string",
+                              "description": "The pixel ID that you'd like to track. You can use this field to track offsite events. \n\nIt supports the following campaign objectives for Auction ads: `REACH`, `VIDEO_VIEWS`, `TRAFFIC`, `WEB_CONVERSIONS`, `LEAD_GENERATION`, `APP_PROMOTION`, and `ENGAGEMENT`.  -  For Auction objectives: If `pixel_id` is specified at the ad group level and you want to use pixel to track offsite events, then the pixel ID you pass in the `tracking_pixel_id` field must be the same ID that you specified in the `pixel_id` field for the ad group. Otherwise, you can pass in any pixel ID that you'd like to track in the `tracking_pixel_id` field."
+                            },
+                            "tracking_app_id": {
+                              "type": "string",
+                              "description": "The ID of the application that you want to track. You can use this field to track offsite app events. \n\nIt supports the following campaign objectives for Auction ads: `REACH`, `VIDEO_VIEWS`, `TRAFFIC`, `WEB_CONVERSIONS`, `LEAD_GENERATION`, `APP_PROMOTION`, and `ENGAGEMENT`.\n\n If `app_id` is specified at the ad group level and you want to track offsite app events, then the application ID you pass via this field must be the same ID that you specified at the ad group level. Otherwise, you can pass in any application ID that you'd like to track via this field. You can get application ID (`app_id`) via [/app/list/](https://business-api.tiktok.com/portal/docs?id=1740859313270786)."
+                            }
+                          }
+                        },
+                        "description": "-  When `deep_copy_mode` is set to `DEFAULT` or not passed, this field is ignored.\n-  When `deep_copy_mode` is set to `CUSTOM` and the original ad group (`adgroup_id`) is a non-ACO non-Smart Creative ad group, this field is required. -  If you don't want to customize the settings of the ads to be generated in the new ad group, only pass `ad_id` in this object array. \n-  If you want to customize the settings of the ads to be generated in the new ad group, pass `ad_id` and other parameters simultaneously in this object array. \n \n \n The settings for ads in the new non-ACO non-Smart Creative ad group. \n\nMax size: 50."
+                      },
+                      "smart_creative_info": {
+                        "type": "object",
+                        "properties": {
+                          "media_info_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "media_info": {
+                                  "type": "object",
+                                  "properties": {
+                                    "image_info": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "web_uri": {
+                                            "type": "string",
+                                            "description": "Required when `image_info` is passed. \n\n Image ID. \n\nYou can find the image ID in the response after you upload an image via the [/file/image/ad/upload/](https://business-api.tiktok.com/portal/docs?id=1739067433456642) endpoint."
+                                          },
+                                          "file_name": {
+                                            "type": "string",
+                                            "description": "Image name. \n\n Length limit: 100 characters. \n\n If image materials are used, this field is used to form the ad's name. To learn about the ad name generation rules, see [Ad name generation rules](https://business-api.tiktok.com/portal/docs?id=1739473063234626#item-link-Ad%20name%20generation%20rules)."
+                                          }
+                                        }
+                                      },
+                                      "description": "Image information. -  When you want to upload image materials (`video_info` is NOT included in the request), this field will be used as image materials. \n-  When you want to upload video materials (`video_info` is included in the request), this field will be used as the video cover. Only one picture can be submitted to each `image_info` object array."
+                                    },
+                                    "video_info": {
+                                      "type": "object",
+                                      "properties": {
+                                        "video_id": {
+                                          "type": "string",
+                                          "description": "Required when `video_info` is passed. \n\nVideo ID. \n\nYou can get the video ID after you upload a video using the [/file/video/ad/upload/](https://ads.tiktok.com/marketing_api/docs?id=1737587322856449) endpoint."
+                                        },
+                                        "file_name": {
+                                          "type": "string",
+                                          "description": "Video name. \n\nLength limit: 100 characters. \n\nIf video materials are used, this field is used to form the ad's name. To learn about the ad name generation rules, see [Ad name generation rules](https://business-api.tiktok.com/portal/docs?id=1739473063234626#item-link-Ad%20name%20generation%20rules)."
+                                        }
+                                      },
+                                      "description": "Video information."
+                                    },
+                                    "aigc_disclosure_type": {
+                                      "type": "string",
+                                      "description": "Whether to turn on the AIGC (Artificial Intelligence Generated Content) self-disclosure toggle to indicate the ad contains AI-generated content. After the toggle is turned on, your ad will carry an \"Advertiser labeled as Al-generated\" label when viewed in full. \n\n Enum values: - `SELF_DISCLOSURE`: To turn on the toggle to declare that the ad contains AI-generated content. \n- `NOT_DECLARED`: To not declare that the ad contains AI-generated content.\nDefault value: `NOT_DECLARED`.\n\nTo learn about the supported advertising objectives and ad formats for the toggle and the detailed steps for using the toggle, see [AIGC self-disclosure toggle](https://business-api.tiktok.com/portal/docs?id=1799186631031809)."
+                                    },
+                                    "tiktok_item_id": {
+                                      "type": "string",
+                                      "description": "The ID of the TikTok post to be used as a Spark Ad. \n\nPass in the `tiktok_item_id` you get from the response of the [/tt_video/info/](https://ads.tiktok.com/marketing_api/docs?id=1738376324021250) or [/identity/video/get/](https://ads.tiktok.com/marketing_api/docs?id=1740218475032577) endpoint. \n\nNote: -  By using Spark Ads, you confirm that you have the rights to use the music in the videos for commercial purposes. \n-  Once you pass in `tiktok_item_id`, you don't have to pass in the objects `image_info`, `video_info`, and `title_list`."
+                                    },
+                                    "identity_id": {
+                                      "type": "string",
+                                      "description": "Required when `tiktok_item_id` is passed. \n\n Identity ID."
+                                    },
+                                    "identity_type": {
+                                      "type": "string",
+                                      "description": "Required when `tiktok_item_id` is passed. \n\nIdentity type. \n\n Enum values: `AUTH_CODE`, `TT_USER`. \n\nFor details about identities, see [Identities](https://ads.tiktok.com/marketing_api/docs?id=1738958351620097)."
+                                    }
+                                  },
+                                  "description": "Required when `media_info_list` is passed. \n\nMaterial information."
+                                }
+                              }
+                            },
+                            "description": "Required when `smart_creative_info` is passed. \n\nList of media information. \n\nMax size: 30."
+                          },
+                          "title_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "title": {
+                                  "type": "string",
+                                  "description": "Required when `title_list` is passed. \n\nAd title (ad text). If you don't know how to create effective ad texts, you can try the [Smart Text](https://ads.tiktok.com/marketing_api/docs?id=1739084248002626) feature, which generates ad text recommendations based on the industry and language. \n\n An ad text must be 12-40 characters long and cannot contain emojis.\nEach word in Chinese or Japanese counts as two characters, while each letter in English counts as one character."
+                                }
+                              }
+                            },
+                            "description": "List of ad titles (also called ad texts). Ad titles are shown to your audience as part of your ad creative, to deliver the message you intend to communicate to them. \n\nMax size: 5."
+                          },
+                          "call_to_action_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "call_to_action": {
+                                  "type": "string",
+                                  "description": "Required when `call_to_action_list` is passed. \n\nCall-to-action text. \n\n For enum values, see [Enumeration - Call-to-action](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                                }
+                              }
+                            },
+                            "description": "Call-to-action list. \n\nMax size: 3. \n\nNote: For TikTok ads, either this field or `call_to_action_id` must be specified. If both are specified, this field will be ignored."
+                          },
+                          "deeplink_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "deeplink": {
+                                  "type": "string",
+                                  "description": "The specific location where you want your audience to go if they have your app installed."
+                                },
+                                "deeplink_type": {
+                                  "type": "string",
+                                  "description": "The deeplink type. \n\nEnum values: -  `NORMAL`: non-deferred deeplink.\n- `DEFERRED_DEEPLINK`: deferred deeplink. \n\nDefault value: `NORMAL`. \n\nTo learn about the supported scenarios for non-deferred deeplinks and deferred deeplinks, see the \"[Deeplink - Availability – Deeplink](https://business-api.tiktok.com/portal/docs?id=1779541971843073#item-link-Availability)\" section. \n\nNote: Deferred deeplinks are not supported in Dedicated Campaigns. Therefore, if the `campaign_type` of the campaign that the ad belongs to is `IOS14_CAMPAIGN`, you cannot set this field to `DEFERRED_DEEPLINK`."
+                                }
+                              }
+                            },
+                            "description": "List of deeplinks. \n\nMax size: 1."
+                          },
+                          "display_name_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "app_name": {
+                                  "type": "string",
+                                  "description": "App name that is displayed in the ad. \n\n If not specified, the name in the App Store will be used. \n\nLength limit: 40 characters."
+                                },
+                                "landing_page_name": {
+                                  "type": "string",
+                                  "description": "The display name of the landing page. \n\nLength limit: 40 characters."
+                                }
+                              }
+                            },
+                            "description": "List of display names. \n\nYou can include only one `app_name` or `landing_page_name` in each `display_name_list`."
+                          },
+                          "page_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "page_id": {
+                                  "type": "string",
+                                  "description": "Required when `page_list` is passed. \n\nPage ID. \n\n- To obtain pages within your ad account, use [/page/get/](https://business-api.tiktok.com/portal/docs?id=1820826387779586).\n- To create instant pages, use [Instant Page Editor SDK](https://business-api.tiktok.com/portal/docs?id=1740307202170881)."
+                                }
+                              }
+                            },
+                            "description": "List of page IDs. \n\nMax size: 3."
+                          },
+                          "card_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "card_id": {
+                                  "type": "string",
+                                  "description": "Pass the ID of one of the following creative portfolio types: -  Countdown Sticker.\n-  Gift Code Sticker.\n-  Display Card.\n-  Download Card.\n\nTo create a creative portfolio, use [/creative/portfolio/create/](https://business-api.tiktok.com/portal/docs?id=1739091950439426). -  To learn about how to get the ID of a Display Card, or Download Card portfolio, see [Cards](https://business-api.tiktok.com/portal/docs?id=1749019652141058).\n-  To learn about how to get the ID of a Countdown Sticker or Gift Code Sticker portfolio, see [Stickers](https://business-api.tiktok.com/portal/docs?id=1749019667506177)."
+                                }
+                              }
+                            },
+                            "description": "List of creative portfolio IDs. \n\n Max size: 1."
+                          },
+                          "landing_page_urls": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "landing_page_url": {
+                                  "type": "string",
+                                  "description": "Required when `landing_page_urls` is passed. \n\nLanding page URL."
+                                }
+                              }
+                            },
+                            "description": "Required when `fallback_type` is set to `WEBSITE`. \n\nList of landing page URLs. \n\nMax size: 1."
+                          },
+                          "common_material": {
+                            "type": "object",
+                            "properties": {
+                              "identity_id": {
+                                "type": "string",
+                                "description": "Identity ID."
+                              },
+                              "identity_type": {
+                                "type": "string",
+                                "description": "Identity type. \n\nEnum values: `CUSTOMIZED_USER`. \n\nFor details about identities, see [Identities](https://ads.tiktok.com/marketing_api/docs?id=1738958351620097)."
+                              },
+                              "ad_name": {
+                                "type": "string",
+                                "description": "Ad name. \n\nLength limit: 512 characters. Emojis are not supported. \nEach word in Chinese or Japanese counts as two characters, while each letter in English counts as one character. \n\nSet as `\"\"` (empty string) for it to be automatically generated. The format of auto-generated ad name is creative name + creation time (e.g. adcreative20210111190739). \n\nTo learn about how the ad name is generated, see the section \"[Ad name generation rules](https://business-api.tiktok.com/portal/docs?id=1739473063234626#item-link-Ad%20name%20generation%20rules)\". \n \nNote: If you don't specify an ad name here, you will not be able to change the name via [/ad/aco/update/](https://business-api.tiktok.com/portal/docs?id=1739473077112833)."
+                              },
+                              "call_to_action_id": {
+                                "type": "string",
+                                "description": "The ID of the CTA portfolio that you want to use in your ads. \n\nA CTA portfolio is a group of auto-optimized CTAs. For details about auto-optimized CTAs, see [CTA recommendations > Dynamic CTAs](https://ads.tiktok.com/marketing_api/docs?id=1740307296329730). \n\nNote: If both this field and `call_to_action_list` are specified, `call_to_action_list` will be ignored."
+                              },
+                              "creative_authorized": {
+                                "type": "string",
+                                "description": "Whether you grant displaying some of your ads in our TikTok for Business Creative Center. Only valid for non-US advertisers, and the default value is `false`. \n\nNote: `creative_authorized` can only be used for video ads."
+                              },
+                              "playable_url": {
+                                "type": "string",
+                                "description": "Playable material URL. \n\n The URL is only valid for Pangle placement. \n\n To get the URL, use [/playable/get/](https://ads.tiktok.com/marketing_api/docs?id=1737732758495234). \n\nNote that all ads in the same ad group share the same playable material."
+                              },
+                              "fallback_type": {
+                                "type": "string",
+                                "description": "Fallback Type. \n\n If the audience do not have the app installed, you can have them fall back to install the app, or to view a specific web page. \n\n Enum values: `APP_INSTALL`, `WEBSITE`. If the website is chosen, you need to specify the URL via `landing_page_urls` field.\n \nNote: Not applicable for Deferred Deeplinks."
+                              },
+                              "tracking_info": {
+                                "type": "object",
+                                "properties": {
+                                  "impression_tracking_urls": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    },
+                                    "description": "Default Impression Tracking URL. URL generated by your data partner to track impression events in your ads. Generally, you can find and copy the URL from their platform. \n\n-  If the partner ID for the App (`app_id` specified at the ad group level) that you want to track is `44` (TikTok Business SDK) or `49` (TikTok App API), you don't need to pass in this field. If you do, this field will be ignored. You can obtain the partner ID of an App through `partner_id` returned from [/app/list/](https://ads.tiktok.com/marketing_api/docs?id=1740859313270786) or [/app/info/](https://ads.tiktok.com/marketing_api/docs?id=1740859272887297).\n-  If self-attribution has been enabled for the App (`app_id` specified at the ad group level ) that you want to track and the partner ID for the App is not `44` (TikTok Business SDK) or `49` (TikTok App API), you don't need to pass in this field because this field will default to the Default Impression Tracking URL you have configured for the App, and updates to the URL are not supported. You can check whether self-attribution has been enabled for the App through `self_attribution_enabled` returned from [/app/list/](https://ads.tiktok.com/marketing_api/docs?id=1740859313270786) or [/app/info/](https://ads.tiktok.com/marketing_api/docs?id=1740859272887297).\n\nYou can pass in only one URL."
+                                  },
+                                  "click_tracking_urls": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    },
+                                    "description": "Click Tracking URL. URL generated by your data partner to track click events in your ads. Generally, you can find and copy the URL from their platform. \n\n-  If the partner ID for the App (`app_id` specified at the ad group level) that you want to track is `44` (TikTok Business SDK) or `49` (TikTok App API), you don't need to pass in this field. If you do, this field will be ignored. You can obtain the partner ID of an App through `partner_id` returned from [/app/list/](https://ads.tiktok.com/marketing_api/docs?id=1740859313270786) or [/app/info/](https://ads.tiktok.com/marketing_api/docs?id=1740859272887297).\n-  If self-attribution has been enabled for the App (`app_id` specified at the ad group level ) that you want to track and the partner ID for the App is not `44` (TikTok Business SDK) or `49` (TikTok App API), you don't need to pass in this field because this field will default to the Click Tracking URL you have configured for the App, and updates to the URL are not supported. You can check whether self-attribution has been enabled for the App through `self_attribution_enabled` returned from [/app/list/](https://ads.tiktok.com/marketing_api/docs?id=1740859313270786) or [/app/info/](https://ads.tiktok.com/marketing_api/docs?id=1740859272887297).\n\nYou can pass in only one URL.\n\nCurrently Pangle does not support DCM, Sizmek or Flashtalking."
+                                  },
+                                  "tracking_pixel_id": {
+                                    "type": "string",
+                                    "description": "The Pixel ID that you'd like to track. You can use this field to track offsite events. \n\n This field supports the following campaign objectives for Auction ads: `TRAFFIC`, `WEB_CONVERSIONS`, `LEAD_GENERATION`, and `APP_PROMOTION`.- For Auction objectives: \nIf `pixel_id` is specified at the ad group level and you want to use Pixel to track offsite events, then the pixel ID you pass in the `tracking_pixel_id` field must be the same ID that you specified in the `pixel_id` field for the ad group. Otherwise, you can pass in any Pixel ID that you'd like to track in the `tracking_pixel_id` field."
+                                  },
+                                  "tracking_app_id": {
+                                    "type": "string",
+                                    "description": "The ID of the App that you want to track. You can use this field to track offsite app events. \n\n the following campaign objectives for Auction ads: `TRAFFIC`, `WEB_CONVERSIONS`, `LEAD_GENERATION`, and `APP_PROMOTION`.\n\nIf `app_id` is specified at the ad group level and you want to track offsite app events, then the App ID you pass via this field must be the same ID that you specified at the ad group level. Otherwise, you can pass in any App ID that you'd like to track via this field.\n\nYou can get App IDs (`app_id`) via [/app/list/](https://ads.tiktok.com/marketing_api/docs?id=1740859313270786)."
+                                  },
+                                  "tracking_offline_event_set_ids": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    },
+                                    "description": "A list of Offline Event set IDs that you want to track. You can use this field to track and measure offline activity from people that see or interact with your ads. \n\nMax size: 50. \n\nSee [here](https://ads.tiktok.com/marketing_api/docs?id=1758051319816193) to learn more about how to create and manage Offline Event sets. \n\nNote: -  Offline Events Tracking is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative. \n-  If you are allowlisted for Offline Events Tracking, then existing auto-tracking Offline Event sets have to be tracked under a newly created ad: -  You can omit this parameter, then this field will automatically default to the IDs of all the existing auto-tracking Offline Event sets under the advertiser account, or \n-  You can manually pass in this parameter. You need to specify via this field at least all the existing auto-tracking Offline Event set IDs, and non-auto-tracking ones are optional. To get the IDs of current auto-tracking Offline Event sets, call [/offline/get/](https://ads.tiktok.com/marketing_api/docs?id=1765596808589313) to get all Offline Event set IDs and then select all the auto-tracking ones according to the returned `auto_tracking` parameter. \n\n-  This field supports the following campaign objectives: `TRAFFIC`, `LEAD_GENERATION`, `APP_PROMOTION`, and  `WEB_CONVERSIONS`."
+                                  }
+                                },
+                                "description": "Tracking information."
+                              }
+                            },
+                            "description": "Common material."
+                          }
+                        },
+                        "description": "-  When `deep_copy_mode` is set to `DEFAULT` or not passed, this field is ignored.\n-  When `deep_copy_mode` is set to `CUSTOM` and the original ad group (`adgroup_id`) is a Smart Creative ad group, this field is optional. -  If you want the ads in the new ad group to be generated based on the same ad creatives in the original ad group, do not pass this field. \n-  If you want to customize the ad creatives used to generate Smart Creative ads in the new ad group, pass this field. \n \n\n The ad creatives used to generate Smart Creative ads in the new Smart Creative ad group. \n\nNote: Smart Creative only supports `APP_PROMOTION`, `WEB_CONVERSIONS`, `TRAFFIC`, or `LEAD_GENERATION` as advertising objective (`objective_type`) at the campaign level."
+                      }
+                    }
+                  },
+                  "description": "-  When `deep_copy_mode` is set to `DEFAULT` or not passed, this field is ignored. \n-  When `deep_copy_mode` is set to `CUSTOM`, this field is required.\n \nThe customized settings for ad groups in the new campaign. \n\nMax size: 20."
+                }
+              },
+              "required": [
+                "advertiser_id",
+                "campaign_id",
+                "request_id"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of the request, which uniquely identifies a request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "task_id": {
+                      "type": "string",
+                      "description": "ID of the asynchronous campaign copy task.\n\nTo check the results of the task, use [/campaign/copy/task/check/](https://business-api.tiktok.com/portal/docs?id=1788434463507458). \n\n If errors occur (`adgroup_error_list` is not empty), task ID will not be generated, and the value of this field will be an empty string (`\"\"`)."
+                    },
+                    "adgroup_error_list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "adgroup_id": {
+                            "type": "string",
+                            "description": "The ID of the ad group that fails to be copied."
+                          },
+                          "error_message": {
+                            "type": "string",
+                            "description": "The error encountered during the process of copying the ad group (`adgroup_id`)."
+                          }
+                        }
+                      },
+                      "description": "The errors encountered during the process of copying specific ad groups.\n\n If no errors occur, the value of this field will be an empty list (`[]`)."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/campaign/copy/task/create/",
+        "x-tiktok-business-permission": "Ads Management > Campaign > Create and Update Campaigns",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1788434394151938",
+          "docKind": "doc_id",
+          "docKey": "1788434394151938"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type.\nAllowed value: `application/json`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "campaign_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The ID of the campaign that you want to copy.  \n\nNote: - You cannot copy existing GMV Max Campaigns with customized TikTok posts. To check whether the campaign contains customized TikTok posts, use [/campaign/gmv_max/info/](https://business-api.tiktok.com/portal/docs?id=1822000968821762) and check whether the returned `custom_anchor_video_list` is `[]`.\n- You cannot copy iOS Dedicated Campaigns with Apps that have not activated the SAN module on your MMP. To ensure that TikTok SAN integration is enabled for your App, see [How to transition to SAN for existing apps](https://ads.tiktok.com/help/article/transition-to-san-for-existing-apps) and [How to integrate to SAN for new apps](https://ads.tiktok.com/help/article/integrate-to-san-for-new-apps).  \n- Starting September 30, 2024, you will no longer be able to copy campaigns that contain [Playable Ads](https://business-api.tiktok.com/portal/docs?id=1737730803189826) delivered to TikTok placement.\n- Only campaigns with the supported advertising objectives (`REACH`, `TRAFFIC`, `VIDEO_VIEWS`, `ENGAGEMENT`, `APP_PROMOTION`, `LEAD_GENERATION`, `WEB_CONVERSIONS`) can be copied. -  Ad groups belonging to an `ENGAGEMENT` campaign and with a `promotion_type` of `LIVE_SHOPPING` cannot be copied.\n-  Ad groups belonging to an `ENGAGEMENT` campaign and with an `optimization_goal` of `PAGE_VISIT` cannot be copied.\n\n-  Smart+ Campaigns and Upgraded Smart+ Campaigns are not supported. If you want to copy an Upgraded Smart+ Campaign, use [/smart_plus/campaign/copy/task/create/](https://business-api.tiktok.com/portal/docs/create-an-asynchronous-copy-task-for-an-upgraded-smart-campaign/v1.3) instead.\n-  The campaign to be copied must have at least one undeleted ad group with at least one undeleted ad.\n-  The campaign to be copied should not exceed a limit of 20 undeleted ad groups, with a maximum of 50 undeleted ads per ad group.\n-  You cannot copy Automated Creative Optimization (ACO) ad groups in the campaign, but you can copy Smart Creative ad groups.\n-  If you copy a campaign that contains ad groups bound to a split test, only the ad groups will be copied. Split test groups associated with those ad groups will not be created."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request ID that supports idempotency to prevent you from sending the same request twice. \nIf you retry requests with the same request ID multiple times within the 10-second cache time, then only one request will succeed. If a duplicate request with the expired request ID is received after the cache time, the server will treat it as a new request and process it accordingly. \n\nIt is different from the `request_id` returned in the response parameters, which is used to uniquely identify an HTTP request. \n\nThe value should be a string representation of a 64-bit integer. \n\nExample: `\"123456789\"`."
+          },
+          {
+            "depth": 0,
+            "name": "operation_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the new campaign when created. \n\n Enum values: -  `ENABLE`: The campaign is enabled when created. \n- `DISABLE`: The campaign is disabled when created.\n \nDefault value: `DISABLE`. \n\nIf you want to update the status of the campaign after creation, use [/campaign/status/update/](https://business-api.tiktok.com/portal/docs?id=1739320994354178)."
+          },
+          {
+            "depth": 0,
+            "name": "virtual_objective_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The new objective type.\n\nEnum value: `SALES`.\n\nUse this field to create a campaign with the Sales objective, the combined objective for Website Conversions and Product Sales objectives. Learn more about [the Sales objective](https://business-api.tiktok.com/portal/docs?id=1834189283112962)."
+          },
+          {
+            "depth": 0,
+            "name": "sales_destination",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required and valid only when `virtual_objective_type` is specified.\n\nSales destination, the destination where you want to drive your sales.\n\nEnum values: - `TIKTOK_SHOP`: TikTok Shop. Drive sales on your TikTok Shop.\n- `WEBSITE`: Website. Drive sales on your website.\n- `APP`: App. Drive sales on your app (product catalog required)."
+          },
+          {
+            "depth": 0,
+            "name": "campaign_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name for the new campaign. \n\nLength limit: 512 characters. Emojis are not supported. \nEach word in Chinese or Japanese counts as two characters, while each letter in English counts as one character. \n\nIf not specified, this field will default to `\"COPIED_{{name_of_the_original_campaign}}\"`. For instance, if the original campaign is named `\"FIRST_CAMPAIGN\"` and this field is not specified, the name of the new campaign will be `\"COPIED_FIRST_CAMPAIGN\"`."
+          },
+          {
+            "depth": 0,
+            "name": "is_advanced_dedicated_campaign",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to enable the Advanced Dedicated Campaign setting for the new campaign. Advanced Dedicated Campaigns leverage advanced delivery models that benefit from real-time signals. \n\nTo learn about how to create such campaigns, see [Create Advanced Dedicated Campaigns](https://business-api.tiktok.com/portal/docs?id=1797011827608577). \n\nEnum values: `true`, `false`. \nIf this field is not passed, the new campaign will inherit the same Advanced Dedicated Campaign setting as the original campaign.\n\nNote: Once set, this field cannot be updated."
+          },
+          {
+            "depth": 0,
+            "name": "budget",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The budget for the new campaign. \n\nIf not specified, this field will default to the budget of the original campaign. \n\nTo learn about the minimum budget and how to set budget modes, see [Budget](https://business-api.tiktok.com/portal/docs?id=1739381246298114). To obtain the daily budget value range for a currency, see [Currency-Daily budget value range](https://business-api.tiktok.com/portal/docs?id=1737585839634433)."
+          },
+          {
+            "depth": 0,
+            "name": "rta_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Realtime API (RTA) ID, the RTA strategy identifier. \n\nTo obtain the list of RTA IDs associated with your ad account, contact your TikTok representative. \nTo learn about the prerequisites for and the steps of enabling RTA for your ads, see [Realtime API](https://business-api.tiktok.com/portal/docs?id=1805437148769281). \n\nNote: Enabling RTA for your ads is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative. You will need to complete the onboarding process to be able to receive and respond to RTA requests sent to your system first."
+          },
+          {
+            "depth": 0,
+            "name": "po_number",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "PO (purchase order) number.\nPO numbers are useful for invoice tracking and reconciliation.\n\n[Learn more about PO numbers on monthly invoices](https://ads.tiktok.com/help/article/update-po-number-on-monthly-invoices)."
+          },
+          {
+            "depth": 0,
+            "name": "schedule_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "-  Specify this field only when you want to set the same schedule for all ad groups in the new campaign. \n-  If you want to set schedules separately for each ad group in the new campaign, you can pass the `schedule_type` within the object array `adgroup_list` instead. \n  \n Schedule type for all new ad groups. \n \n Enum values: - `SCHEDULE_START_END`: Set start time and end time to run ad groups. You need to pass both `schedule_start_time` and `schedule_end_time` at the same time.\n- `SCHEDULE_FROM_NOW`: Set start time to run ad groups continuously. You need to pass `schedule_start_time` and the end time will be automatically set to 10 years later than the start time."
+          },
+          {
+            "depth": 0,
+            "name": "schedule_start_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `schedule_type` is passed. \n \nSchedule start time (UTC+0) for all new ad groups, in the format of `\"YYYY-MM-DD HH:MM:SS\"`. \n\nThe start time can be up to 12 hours earlier than the current time, but cannot be later than `\"2028-01-01 00:00:00\"`."
+          },
+          {
+            "depth": 0,
+            "name": "schedule_end_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "-  Required when `schedule_type` is `SCHEDULE_START_END`. \n-  Not supported when `schedule_type` is `SCHEDULE_FROM_NOW`. \n \n Schedule end time (UTC+0) for all new ad groups, in the format of `\"YYYY-MM-DD HH:MM:SS\"`.\n\n The end time cannot be later than `\"2038-01-01 00:00:00\"`."
+          },
+          {
+            "depth": 0,
+            "name": "deep_copy_mode",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The copying mode, which determines how ad groups and ads are created in the new campaign. \n\nEnum values: - `DEFAULT`: Default copy mode. This mode copies all undeleted ad groups and ads from the original campaign to the new campaign. The field `adgroup_list` will be ignored.\n-  `CUSTOM`: Custom copy mode. This mode only copies the specified undeleted ad groups and ads from the original campaign to the new campaign. -  In this mode, you need to provide the field `adgroup_list` simultaneously. The maximum number of ads that can be copied is 50 ads per ad group, with a maximum of 20 ad groups. \n\nDefault value: `DEFAULT`."
+          },
+          {
+            "depth": 0,
+            "name": "adgroup_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "-  When `deep_copy_mode` is set to `DEFAULT` or not passed, this field is ignored. \n-  When `deep_copy_mode` is set to `CUSTOM`, this field is required.\n \nThe customized settings for ad groups in the new campaign. \n\nMax size: 20."
+          },
+          {
+            "depth": 1,
+            "name": "adgroup_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `adgroup_list` is passed. \n\nThe ID of the ad group that you want to copy. The ad group should belong to the original campaign (`campaign_id`). \n\n-  If the ad group is a non-ACO non-Smart Creative ad group, you need to specify `ad_list` within the `adgroup_id` object array. \n-  If the ad group is a Smart Creative ad group, you don't need to specify `ad_list` within the `adgroup_id` object array, but you have the option to pass `smart_creative_info` to customize the ad creatives used to generate Smart Creative ads in the new ad group. \n\nNote: - Starting July 19th, 2025, you will no longer be able to create or copy ad groups using the TikTok Lite subplacement (`TIKTOK_LITE`). To ensure a smooth and uninterrupted ad creation experience, we recommend that you avoid creating new ad groups with this subplacement or copying campaigns that contain such ad groups.\n- Starting November 30th, 2024, you will no longer be able to create or copy ad groups with the optimization goal \"Install with in-app event\" on TikTok placement or Automatic Placement. This change affects ad groups with the following configuration: - At the campaign level: `objective_type` is `APP_PROMOTION`\n- At the ad group level:- `optimization_goal` is `INSTALL` and a valid `secondary_optimization_event` value is specified \n- `placement_type` is `PLACEMENT_TYPE_NORMAL` with `placements` as `[\"PLACEMENT_TIKTOK\"]`, or `placement_type` is `PLACEMENT_TYPE_AUTOMATIC` \n \n- Existing \"Install with in-app event\" ad groups on TikTok placement will not be affected. Additionally, Pangle placement and Global App Bundle placement (where `placement_type` is `PLACEMENT_TYPE_NORMAL` and `placements` includes only `PLACEMENT_PANGLE` or `PLACEMENT_GLOBAL_APP_BUNDLE` or both) will not be impacted. Please be aware of this change and make appropriate adjustments to your integration if necessary.\n\n- You cannot copy ad groups with Apps that have not activated the SAN module on your MMP. To ensure that TikTok SAN integration is enabled for your App, see [How to transition to SAN for existing apps](https://ads.tiktok.com/help/article/transition-to-san-for-existing-apps) and [How to integrate to SAN for new apps](https://ads.tiktok.com/help/article/integrate-to-san-for-new-apps)."
+          },
+          {
+            "depth": 1,
+            "name": "operation_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the new ad group when created. \n\n Enum values: -  `ENABLE`: The ad group is enabled when created.\n- `DISABLE`: The ad group is disabled when created.\n \nDefault value: `ENABLE`. \n\nIf you want to update the status of the ad group after creation, use [/adgroup/status/update/](https://business-api.tiktok.com/portal/docs?id=1739591716326402)."
+          },
+          {
+            "depth": 1,
+            "name": "adgroup_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name for the new ad group. \n\n Length limit: 512 characters. Emojis are not supported. \nEach word in Chinese or Japanese counts as two characters, while each letter in English counts as one character. \n\n If not specified, this field will default to the name of the original ad group."
+          },
+          {
+            "depth": 1,
+            "name": "automated_keywords_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when at the campaign level `is_search_campaign` is `true`.\n\nWhether to enable automated keywords and let the system automatically generate keywords after you add ads. This expands high-quality traffic to improve performance. View high-performing automated keywords in reporting.\n\nSupported values: `true`, `false`.\nDefault value: `false`.\n\nNote: - Automated keywords in Search Ads Campaigns are currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 1,
+            "name": "location_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "IDs of the locations that the new ad group targets. \n\nMax size: 3,000. If you provide both `location_ids` and `zipcode_ids`, the combined total of location IDs, zip code IDs, and postal code IDs cannot exceed 3,000 per ad group.\n\nTo get the available locations and corresponding IDs based on your placement and objective, use [/tool/region/](https://business-api.tiktok.com/portal/docs?id=1737189539571713) or [/tool/targeting/search/](https://business-api.tiktok.com/portal/docs?id=1761236883355649). \nTo get the list of location IDs, see [Location IDs](https://business-api.tiktok.com/portal/docs?id=1739311040498689). \n \nNote: -  Overlapping targeted locations are not supported. For instance, you cannot target the U.S. and the state of California at the same time.\n- If you target locations in the US via `location_ids` or `zipcode_ids` during ad group creation, you can subsequently update those IDs to other US locations but you cannot remove all US locations to target only non-US countries.\n- If you copy an existing ad group with `TIKTOK_LITE` specified in the `tiktok_subplacements` value, you cannot exclude Japan and South Korea from the targeted locations (`location_ids`) of the new ad group.\n- Starting November 21st, 2026, all ad accounts targeting Singapore are required to complete business verification. If the advertiser’s business verification is incomplete or fails, the ad group creation, modification, and copy requests that target Singapore will be blocked. - To confirm whether an ad account is verified, use [/account/verification/status/](https://business-api.tiktok.com/portal/docs/check-the-verification-status-of-your-account/v1.3) and pass `advertiser_id`.\n- To verify an ad account, see [Verify your Business Center account or ad account on TikTok](https://business-api.tiktok.com/portal/docs/verify-your-business-center-account-or-ad-account-on-tiktok/v1.3)."
+          },
+          {
+            "depth": 1,
+            "name": "zipcode_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Zip code IDs or postal code IDs that the new ad group targets. \n\nMax size: 3,000. If you provide both `location_ids` and `zipcode_ids`, the combined total of location IDs, zip code IDs, and postal code IDs cannot exceed 3,000 per ad group.\n\nYou can get the available zip code IDs or postal code IDs based on your placement, objective and keyword via `geo_id` (when `geo_type` = `ZIP_CODE`) returned from the [/tool/targeting/search/](https://business-api.tiktok.com/portal/docs?id=1761236883355649) endpoint. \n\nNote: -  Zip code targeting is currently only supported for the US and postal code targeting is currently only supported for Canada, Brazil, Indonesia, Thailand, and Vietnam.\n- Targeting postal code areas in Brazil, Indonesia, Thailand, and Vietnam is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative.\n- You cannot use zip code targeting in campaigns that have enabled special ad categories (`special_industries`).\n-  You cannot use zip code targeting or postal code targeting in campaigns with the `objective_type` as `RF_REACH`.\n- You can only use zip code targeting or postal code targeting on TikTok placement. Therefore, the `placements` value needs to include `PLACEMENT_TIKTOK`.\n-  Overlapping targeted locations are not supported. For instance, you cannot target the US and the state of California at the same time.\n- If you target locations in the US via `location_ids` or `zipcode_ids` during ad group creation, you can subsequently update those IDs to other US locations but you cannot remove all US locations to target only non-US countries. \n-  To get information about the zip code IDs or postal code IDs, you can only use [/tool/targeting/info/](https://business-api.tiktok.com/portal/docs?id=1761237001980929)."
+          },
+          {
+            "depth": 1,
+            "name": "audience_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of audience IDs that the new ad group targets. \n\nTo get audience IDs, use [/dmp/custom_audience/list/](https://business-api.tiktok.com/portal/docs?id=1739940506015746)."
+          },
+          {
+            "depth": 1,
+            "name": "excluded_audience_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of audience IDs to be excluded for the new ad group. \n\n To get audience IDs, use [/dmp/custom_audience/list/](https://business-api.tiktok.com/portal/docs?id=1739940506015746)."
+          },
+          {
+            "depth": 1,
+            "name": "age_groups",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Age groups that the new ad group targets. \n\nFor enum values, see [Enumeration - Age Group](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138#item-link-Age%20Group). \n\nIn certain scenarios, creation of ad groups that target the age group 13-17 (`AGE_13_17`) in the US, Latin America, the European Economic Area, the UK, Switzerland, or Canada will not be allowed. See [New age restrictions for ads on TikTok](https://business-api.tiktok.com/portal/docs?id=1788755983247362) to learn more. \nIf you use targeting options that are not supported for the age group 13-17 in the US, Latin America, the European Economic Area, the UK, Switzerland, or Canada and leave the `age_groups` field unspecified or set it as `[]`, the field will default to `[\"AGE_18_24\", \"AGE_25_34\", \"AGE_35_44\", \"AGE_45_54\", \"AGE_55_100\"]`. \n\nNote: If the ad group targets the age group 13-17 (`AGE_13_17`) in the US, Latin America, the European Economic Area, the UK, Switzerland, or Canada and you typically leave the `age_groups` field unspecified or set it as `[]`, we recommend that you explicitly specify the exact age groups that you want to target, such as `AGE_18_24`, in the field."
+          },
+          {
+            "depth": 1,
+            "name": "budget",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The budget for the new ad group. \n\nTo learn about the minimum budget and how to set budget modes, see [Budget](https://business-api.tiktok.com/portal/docs?id=1739381246298114). To obtain the daily budget value range for a currency, see [Currency-Daily budget value range](https://business-api.tiktok.com/portal/docs?id=1737585839634433)."
+          },
+          {
+            "depth": 1,
+            "name": "schedule_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when you want to customize the schedule settings of the new ad group. \n\nSchedule type for the new ad group. \n \n Enum values: - `SCHEDULE_START_END`: Set start time and end time to run ad groups. You need to pass both `schedule_start_time` and `schedule_end_time` at the same time.\n- `SCHEDULE_FROM_NOW`: Set start time to run ad groups continuously. You need to pass `schedule_start_time` and the end time will be automatically set to 10 years later than the start time."
+          },
+          {
+            "depth": 1,
+            "name": "schedule_start_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `schedule_type` within the `adgroup_list` object array is passed. \n \nSchedule start time (UTC+0) for the new ad group, in the format of `\"YYYY-MM-DD HH:MM:SS\"`. \n\nThe start time can be up to 12 hours earlier than the current time, but cannot be later than `\"2028-01-01 00:00:00\"`."
+          },
+          {
+            "depth": 1,
+            "name": "schedule_end_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "-  Required when `schedule_type` within the `adgroup_list` object array is `SCHEDULE_START_END`. \n-  Not supported when `schedule_type` within the `adgroup_list` object array is `SCHEDULE_FROM_NOW`. \n \n Schedule end time (UTC+0) for the new ad group, in the format of `\"YYYY-MM-DD HH:MM:SS\"`.\n\n The end time cannot be later than `\"2038-01-01 00:00:00\"`."
+          },
+          {
+            "depth": 1,
+            "name": "ad_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "-  When `deep_copy_mode` is set to `DEFAULT` or not passed, this field is ignored.\n-  When `deep_copy_mode` is set to `CUSTOM` and the original ad group (`adgroup_id`) is a non-ACO non-Smart Creative ad group, this field is required. -  If you don't want to customize the settings of the ads to be generated in the new ad group, only pass `ad_id` in this object array. \n-  If you want to customize the settings of the ads to be generated in the new ad group, pass `ad_id` and other parameters simultaneously in this object array. \n \n \n The settings for ads in the new non-ACO non-Smart Creative ad group. \n\nMax size: 50."
+          },
+          {
+            "depth": 2,
+            "name": "ad_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required} when `ad_list` is passed. \n\nThe ID of the ad that you want to copy. The ad should belong to the original ad group (`adgroup_id`)."
+          },
+          {
+            "depth": 2,
+            "name": "operation_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the new ad when created. \n\nEnum values: -  `ENABLE`: The ad is enabled when created.\n- `DISABLE`: The ad is disabled when created.\n\nDefault value: `ENABLE`. \n\nIf you want to update the status of the ad after creation, use [/ad/status/update/](https://business-api.tiktok.com/portal/docs?id=1739953422970882)."
+          },
+          {
+            "depth": 2,
+            "name": "ad_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name for the new ad. \n\nLength limit: 512 characters. Emojis are not supported. \nEach word in Chinese or Japanese counts as two characters, while each letter in English counts as one character. \n\nIf not specified, this field will default to `\"COPIED_{{{ {name_of_the_original_ad}}_{ {ID_of_the_original_ad}}\"`. For instance, if the original ad is named `\"FIRST_AD\"` with the ad ID 1234567891234567, and this field is not specified, the name of the new ad will be `\"COPIED_FIRST_AD_1234567891234567\"`."
+          },
+          {
+            "depth": 2,
+            "name": "identity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity type. \n\nEnum values: `CUSTOMIZED_USER`, `AUTH_CODE`, `TT_USER`, `BC_AUTH_TT`. \nFor details about identities, see [Identities](https://business-api.tiktok.com/portal/docs?id=1738958351620097)."
+          },
+          {
+            "depth": 2,
+            "name": "identity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity ID. \n\nIf you are not using Spark Ads, `identity_id` and `identity_type` (`CUSTOMIZED_USER`) can be used for better management of ads information."
+          },
+          {
+            "depth": 2,
+            "name": "identity_authorized_bc_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `identity_type` is `BC_AUTH_TT`. \n\nID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+          },
+          {
+            "depth": 2,
+            "name": "ad_format",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ad format. \n\nEnum values: - `SINGLE_VIDEO`: single video.\n- `SINGLE_IMAGE`: single image.\n-  `CAROUSEL_ADS`: Standard Carousel.\n\n-  If you want to copy the original ad into a TikTok Standard Carousel ad, this field is required and must be set to `CAROUSEL_ADS`. \n-  If you want to copy a TikTok Standard Carousel ad into a single video ad or a single image ad, this field is required as well."
+          },
+          {
+            "depth": 2,
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video ID. \n\n To obtain video IDs, use [/file/video/ad/search/](https://business-api.tiktok.com/portal/docs?id=1740050472224769).\n\n If you want to create Spark Ads, you can use `video_id` or `tiktok_item_id`. To learn more about Spark Ads, see [Create Spark Ads](https://business-api.tiktok.com/portal/docs?id=1739470744631298)."
+          },
+          {
+            "depth": 2,
+            "name": "image_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of image IDs (images used in an ad or as a video cover). \n\nTo obtain the image IDs, use [/file/image/ad/search/](https://business-api.tiktok.com/portal/docs?id=1740052016789506) or [/file/image/ad/upload/](https://business-api.tiktok.com/portal/docs?id=1739067433456642)."
+          },
+          {
+            "depth": 2,
+            "name": "music_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the piece of music that you want to use in the TikTok Carousel Ad. \n\n To learn about how to get music that can be used in TikTok Carousel Ads, see [Create Carousel Ads](https://business-api.tiktok.com/portal/docs?id=1766217791987713)."
+          },
+          {
+            "depth": 2,
+            "name": "tiktok_item_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the TikTok post to be used as a Spark Ad. \n\nTo learn more about Spark Ads, see [Create Spark Ads](https://business-api.tiktok.com/portal/docs?id=1739470744631298). \n\nPass in the `item_id` you get from the response of [/tt_video/info/](https://business-api.tiktok.com/portal/docs?id=1738376324021250) or [/identity/video/get/](https://business-api.tiktok.com/portal/docs?id=1740218475032577). \n\nNote: By using Spark Ads, you confirm that you have the rights to use the music in the videos for commercial purposes."
+          },
+          {
+            "depth": 2,
+            "name": "ad_text",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "An ad text. It is shown to your audience as part of your ad creative, to deliver the message you intend to communicate to them. \n\n If you don't know how to create effective ad texts, you can try the [Smart Text](https://business-api.tiktok.com/portal/docs?id=1739084248002626) feature, which generates ad text recommendations based on the industry and language. \n\n Length limit: 100 characters. Emojis are not supported. \nEach word in Chinese or Japanese counts as two characters, while each letter in English counts as one character."
+          },
+          {
+            "depth": 2,
+            "name": "aigc_disclosure_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to turn on the AIGC (Artificial Intelligence Generated Content) self-disclosure toggle to indicate the ad contains AI-generated content. After the toggle is turned on, your ad will carry an \"Advertiser labeled as Al-generated\" label when viewed in full. \n\n Enum values: - `SELF_DISCLOSURE`: To turn on the toggle to declare that the ad contains AI-generated content. \n- `NOT_DECLARED`: To not declare that the ad contains AI-generated content.\nDefault value: `NOT_DECLARED`.\n\nTo learn about the supported advertising objectives and ad formats for the toggle and the detailed steps for using the toggle, see [AIGC self-disclosure toggle](https://business-api.tiktok.com/portal/docs?id=1799186631031809)."
+          },
+          {
+            "depth": 2,
+            "name": "creative_auto_enhancement_strategy_list",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of automatic enhancement strategies to apply to your ads.\nThe enhancements you specified will be automatically applied in real-time as your campaign is delivered.\n\nEnum values:- `VIDEO_QUALITY`: Video quality. Improve overall visual quality with increased resolution and clarity.\n- `MUSIC_REFRESH`: Music refresh. Stay on-trend by swapping in music currently popular on TikTok.\n- `IMAGE_QUALITY`: Image quality. Improve overall visual quality with increased resolution and clarity.\n- `IMAGE_RESIZE`: Resize. Resize your image to take advantage of full-screen capabilities.\n\nThe default value for this field is determined by your allowlist status for the \"automatic enhancements enabled by default\" feature:- If you are allowlisted for certain strategies to be enabled by default, this field will default to a list of those strategies.- For example, if you are allowlisted for all these strategies to be enabled by default, this field will default to `[\"MUSIC_REFRESH\",\"VIDEO_QUALITY\",\"IMAGE_QUALITY\",\"IMAGE_RESIZE\"]`. \n\n- If you are not allowlisted for any strategies to be enabled by default, this field will default to an empty list (`[]`).\n\nTo learn about the scenarios where you can enable this setting, see [Availability of Automatic Enhancements for Manual Ads](https://business-api.tiktok.com/portal/docs?id=1855450880142402#item-link-For%20Manual%20Ads).\n\nNote: Automatic enhancements are available to all advertisers. However, having them turned on by default is currently a separate allowlist-only feature for each enhancement. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 2,
+            "name": "tracking_pixel_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The pixel ID that you'd like to track. You can use this field to track offsite events. \n\nIt supports the following campaign objectives for Auction ads: `REACH`, `VIDEO_VIEWS`, `TRAFFIC`, `WEB_CONVERSIONS`, `LEAD_GENERATION`, `APP_PROMOTION`, and `ENGAGEMENT`.  -  For Auction objectives: If `pixel_id` is specified at the ad group level and you want to use pixel to track offsite events, then the pixel ID you pass in the `tracking_pixel_id` field must be the same ID that you specified in the `pixel_id` field for the ad group. Otherwise, you can pass in any pixel ID that you'd like to track in the `tracking_pixel_id` field."
+          },
+          {
+            "depth": 2,
+            "name": "tracking_app_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the application that you want to track. You can use this field to track offsite app events. \n\nIt supports the following campaign objectives for Auction ads: `REACH`, `VIDEO_VIEWS`, `TRAFFIC`, `WEB_CONVERSIONS`, `LEAD_GENERATION`, `APP_PROMOTION`, and `ENGAGEMENT`.\n\n If `app_id` is specified at the ad group level and you want to track offsite app events, then the application ID you pass via this field must be the same ID that you specified at the ad group level. Otherwise, you can pass in any application ID that you'd like to track via this field. You can get application ID (`app_id`) via [/app/list/](https://business-api.tiktok.com/portal/docs?id=1740859313270786)."
+          },
+          {
+            "depth": 1,
+            "name": "smart_creative_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "-  When `deep_copy_mode` is set to `DEFAULT` or not passed, this field is ignored.\n-  When `deep_copy_mode` is set to `CUSTOM` and the original ad group (`adgroup_id`) is a Smart Creative ad group, this field is optional. -  If you want the ads in the new ad group to be generated based on the same ad creatives in the original ad group, do not pass this field. \n-  If you want to customize the ad creatives used to generate Smart Creative ads in the new ad group, pass this field. \n \n\n The ad creatives used to generate Smart Creative ads in the new Smart Creative ad group. \n\nNote: Smart Creative only supports `APP_PROMOTION`, `WEB_CONVERSIONS`, `TRAFFIC`, or `LEAD_GENERATION` as advertising objective (`objective_type`) at the campaign level."
+          },
+          {
+            "depth": 2,
+            "name": "media_info_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `smart_creative_info` is passed. \n\nList of media information. \n\nMax size: 30."
+          },
+          {
+            "depth": 3,
+            "name": "media_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `media_info_list` is passed. \n\nMaterial information."
+          },
+          {
+            "depth": 4,
+            "name": "image_info",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Image information. -  When you want to upload image materials (`video_info` is NOT included in the request), this field will be used as image materials. \n-  When you want to upload video materials (`video_info` is included in the request), this field will be used as the video cover. Only one picture can be submitted to each `image_info` object array."
+          },
+          {
+            "depth": 5,
+            "name": "web_uri",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `image_info` is passed. \n\n Image ID. \n\nYou can find the image ID in the response after you upload an image via the [/file/image/ad/upload/](https://business-api.tiktok.com/portal/docs?id=1739067433456642) endpoint."
+          },
+          {
+            "depth": 5,
+            "name": "file_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Image name. \n\n Length limit: 100 characters. \n\n If image materials are used, this field is used to form the ad's name. To learn about the ad name generation rules, see [Ad name generation rules](https://business-api.tiktok.com/portal/docs?id=1739473063234626#item-link-Ad%20name%20generation%20rules)."
+          },
+          {
+            "depth": 4,
+            "name": "video_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Video information."
+          },
+          {
+            "depth": 5,
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `video_info` is passed. \n\nVideo ID. \n\nYou can get the video ID after you upload a video using the [/file/video/ad/upload/](https://ads.tiktok.com/marketing_api/docs?id=1737587322856449) endpoint."
+          },
+          {
+            "depth": 5,
+            "name": "file_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video name. \n\nLength limit: 100 characters. \n\nIf video materials are used, this field is used to form the ad's name. To learn about the ad name generation rules, see [Ad name generation rules](https://business-api.tiktok.com/portal/docs?id=1739473063234626#item-link-Ad%20name%20generation%20rules)."
+          },
+          {
+            "depth": 4,
+            "name": "aigc_disclosure_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to turn on the AIGC (Artificial Intelligence Generated Content) self-disclosure toggle to indicate the ad contains AI-generated content. After the toggle is turned on, your ad will carry an \"Advertiser labeled as Al-generated\" label when viewed in full. \n\n Enum values: - `SELF_DISCLOSURE`: To turn on the toggle to declare that the ad contains AI-generated content. \n- `NOT_DECLARED`: To not declare that the ad contains AI-generated content.\nDefault value: `NOT_DECLARED`.\n\nTo learn about the supported advertising objectives and ad formats for the toggle and the detailed steps for using the toggle, see [AIGC self-disclosure toggle](https://business-api.tiktok.com/portal/docs?id=1799186631031809)."
+          },
+          {
+            "depth": 4,
+            "name": "tiktok_item_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the TikTok post to be used as a Spark Ad. \n\nPass in the `tiktok_item_id` you get from the response of the [/tt_video/info/](https://ads.tiktok.com/marketing_api/docs?id=1738376324021250) or [/identity/video/get/](https://ads.tiktok.com/marketing_api/docs?id=1740218475032577) endpoint. \n\nNote: -  By using Spark Ads, you confirm that you have the rights to use the music in the videos for commercial purposes. \n-  Once you pass in `tiktok_item_id`, you don't have to pass in the objects `image_info`, `video_info`, and `title_list`."
+          },
+          {
+            "depth": 4,
+            "name": "identity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `tiktok_item_id` is passed. \n\n Identity ID."
+          },
+          {
+            "depth": 4,
+            "name": "identity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `tiktok_item_id` is passed. \n\nIdentity type. \n\n Enum values: `AUTH_CODE`, `TT_USER`. \n\nFor details about identities, see [Identities](https://ads.tiktok.com/marketing_api/docs?id=1738958351620097)."
+          },
+          {
+            "depth": 2,
+            "name": "title_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of ad titles (also called ad texts). Ad titles are shown to your audience as part of your ad creative, to deliver the message you intend to communicate to them. \n\nMax size: 5."
+          },
+          {
+            "depth": 3,
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `title_list` is passed. \n\nAd title (ad text). If you don't know how to create effective ad texts, you can try the [Smart Text](https://ads.tiktok.com/marketing_api/docs?id=1739084248002626) feature, which generates ad text recommendations based on the industry and language. \n\n An ad text must be 12-40 characters long and cannot contain emojis.\nEach word in Chinese or Japanese counts as two characters, while each letter in English counts as one character."
+          },
+          {
+            "depth": 2,
+            "name": "call_to_action_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Call-to-action list. \n\nMax size: 3. \n\nNote: For TikTok ads, either this field or `call_to_action_id` must be specified. If both are specified, this field will be ignored."
+          },
+          {
+            "depth": 3,
+            "name": "call_to_action",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `call_to_action_list` is passed. \n\nCall-to-action text. \n\n For enum values, see [Enumeration - Call-to-action](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 2,
+            "name": "deeplink_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of deeplinks. \n\nMax size: 1."
+          },
+          {
+            "depth": 3,
+            "name": "deeplink",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The specific location where you want your audience to go if they have your app installed."
+          },
+          {
+            "depth": 3,
+            "name": "deeplink_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The deeplink type. \n\nEnum values: -  `NORMAL`: non-deferred deeplink.\n- `DEFERRED_DEEPLINK`: deferred deeplink. \n\nDefault value: `NORMAL`. \n\nTo learn about the supported scenarios for non-deferred deeplinks and deferred deeplinks, see the \"[Deeplink - Availability – Deeplink](https://business-api.tiktok.com/portal/docs?id=1779541971843073#item-link-Availability)\" section. \n\nNote: Deferred deeplinks are not supported in Dedicated Campaigns. Therefore, if the `campaign_type` of the campaign that the ad belongs to is `IOS14_CAMPAIGN`, you cannot set this field to `DEFERRED_DEEPLINK`."
+          },
+          {
+            "depth": 2,
+            "name": "display_name_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of display names. \n\nYou can include only one `app_name` or `landing_page_name` in each `display_name_list`."
+          },
+          {
+            "depth": 3,
+            "name": "app_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "App name that is displayed in the ad. \n\n If not specified, the name in the App Store will be used. \n\nLength limit: 40 characters."
+          },
+          {
+            "depth": 3,
+            "name": "landing_page_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The display name of the landing page. \n\nLength limit: 40 characters."
+          },
+          {
+            "depth": 2,
+            "name": "page_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of page IDs. \n\nMax size: 3."
+          },
+          {
+            "depth": 3,
+            "name": "page_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `page_list` is passed. \n\nPage ID. \n\n- To obtain pages within your ad account, use [/page/get/](https://business-api.tiktok.com/portal/docs?id=1820826387779586).\n- To create instant pages, use [Instant Page Editor SDK](https://business-api.tiktok.com/portal/docs?id=1740307202170881)."
+          },
+          {
+            "depth": 2,
+            "name": "card_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of creative portfolio IDs. \n\n Max size: 1."
+          },
+          {
+            "depth": 3,
+            "name": "card_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Pass the ID of one of the following creative portfolio types: -  Countdown Sticker.\n-  Gift Code Sticker.\n-  Display Card.\n-  Download Card.\n\nTo create a creative portfolio, use [/creative/portfolio/create/](https://business-api.tiktok.com/portal/docs?id=1739091950439426). -  To learn about how to get the ID of a Display Card, or Download Card portfolio, see [Cards](https://business-api.tiktok.com/portal/docs?id=1749019652141058).\n-  To learn about how to get the ID of a Countdown Sticker or Gift Code Sticker portfolio, see [Stickers](https://business-api.tiktok.com/portal/docs?id=1749019667506177)."
+          },
+          {
+            "depth": 2,
+            "name": "landing_page_urls",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `fallback_type` is set to `WEBSITE`. \n\nList of landing page URLs. \n\nMax size: 1."
+          },
+          {
+            "depth": 3,
+            "name": "landing_page_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `landing_page_urls` is passed. \n\nLanding page URL."
+          },
+          {
+            "depth": 2,
+            "name": "common_material",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Common material."
+          },
+          {
+            "depth": 3,
+            "name": "identity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity ID."
+          },
+          {
+            "depth": 3,
+            "name": "identity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity type. \n\nEnum values: `CUSTOMIZED_USER`. \n\nFor details about identities, see [Identities](https://ads.tiktok.com/marketing_api/docs?id=1738958351620097)."
+          },
+          {
+            "depth": 3,
+            "name": "ad_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad name. \n\nLength limit: 512 characters. Emojis are not supported. \nEach word in Chinese or Japanese counts as two characters, while each letter in English counts as one character. \n\nSet as `\"\"` (empty string) for it to be automatically generated. The format of auto-generated ad name is creative name + creation time (e.g. adcreative20210111190739). \n\nTo learn about how the ad name is generated, see the section \"[Ad name generation rules](https://business-api.tiktok.com/portal/docs?id=1739473063234626#item-link-Ad%20name%20generation%20rules)\". \n \nNote: If you don't specify an ad name here, you will not be able to change the name via [/ad/aco/update/](https://business-api.tiktok.com/portal/docs?id=1739473077112833)."
+          },
+          {
+            "depth": 3,
+            "name": "call_to_action_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the CTA portfolio that you want to use in your ads. \n\nA CTA portfolio is a group of auto-optimized CTAs. For details about auto-optimized CTAs, see [CTA recommendations > Dynamic CTAs](https://ads.tiktok.com/marketing_api/docs?id=1740307296329730). \n\nNote: If both this field and `call_to_action_list` are specified, `call_to_action_list` will be ignored."
+          },
+          {
+            "depth": 3,
+            "name": "creative_authorized",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether you grant displaying some of your ads in our TikTok for Business Creative Center. Only valid for non-US advertisers, and the default value is `false`. \n\nNote: `creative_authorized` can only be used for video ads."
+          },
+          {
+            "depth": 3,
+            "name": "playable_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Playable material URL. \n\n The URL is only valid for Pangle placement. \n\n To get the URL, use [/playable/get/](https://ads.tiktok.com/marketing_api/docs?id=1737732758495234). \n\nNote that all ads in the same ad group share the same playable material."
+          },
+          {
+            "depth": 3,
+            "name": "fallback_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Fallback Type. \n\n If the audience do not have the app installed, you can have them fall back to install the app, or to view a specific web page. \n\n Enum values: `APP_INSTALL`, `WEBSITE`. If the website is chosen, you need to specify the URL via `landing_page_urls` field.\n \nNote: Not applicable for Deferred Deeplinks."
+          },
+          {
+            "depth": 3,
+            "name": "tracking_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Tracking information."
+          },
+          {
+            "depth": 4,
+            "name": "impression_tracking_urls",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Default Impression Tracking URL. URL generated by your data partner to track impression events in your ads. Generally, you can find and copy the URL from their platform. \n\n-  If the partner ID for the App (`app_id` specified at the ad group level) that you want to track is `44` (TikTok Business SDK) or `49` (TikTok App API), you don't need to pass in this field. If you do, this field will be ignored. You can obtain the partner ID of an App through `partner_id` returned from [/app/list/](https://ads.tiktok.com/marketing_api/docs?id=1740859313270786) or [/app/info/](https://ads.tiktok.com/marketing_api/docs?id=1740859272887297).\n-  If self-attribution has been enabled for the App (`app_id` specified at the ad group level ) that you want to track and the partner ID for the App is not `44` (TikTok Business SDK) or `49` (TikTok App API), you don't need to pass in this field because this field will default to the Default Impression Tracking URL you have configured for the App, and updates to the URL are not supported. You can check whether self-attribution has been enabled for the App through `self_attribution_enabled` returned from [/app/list/](https://ads.tiktok.com/marketing_api/docs?id=1740859313270786) or [/app/info/](https://ads.tiktok.com/marketing_api/docs?id=1740859272887297).\n\nYou can pass in only one URL."
+          },
+          {
+            "depth": 4,
+            "name": "click_tracking_urls",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Click Tracking URL. URL generated by your data partner to track click events in your ads. Generally, you can find and copy the URL from their platform. \n\n-  If the partner ID for the App (`app_id` specified at the ad group level) that you want to track is `44` (TikTok Business SDK) or `49` (TikTok App API), you don't need to pass in this field. If you do, this field will be ignored. You can obtain the partner ID of an App through `partner_id` returned from [/app/list/](https://ads.tiktok.com/marketing_api/docs?id=1740859313270786) or [/app/info/](https://ads.tiktok.com/marketing_api/docs?id=1740859272887297).\n-  If self-attribution has been enabled for the App (`app_id` specified at the ad group level ) that you want to track and the partner ID for the App is not `44` (TikTok Business SDK) or `49` (TikTok App API), you don't need to pass in this field because this field will default to the Click Tracking URL you have configured for the App, and updates to the URL are not supported. You can check whether self-attribution has been enabled for the App through `self_attribution_enabled` returned from [/app/list/](https://ads.tiktok.com/marketing_api/docs?id=1740859313270786) or [/app/info/](https://ads.tiktok.com/marketing_api/docs?id=1740859272887297).\n\nYou can pass in only one URL.\n\nCurrently Pangle does not support DCM, Sizmek or Flashtalking."
+          },
+          {
+            "depth": 4,
+            "name": "tracking_pixel_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The Pixel ID that you'd like to track. You can use this field to track offsite events. \n\n This field supports the following campaign objectives for Auction ads: `TRAFFIC`, `WEB_CONVERSIONS`, `LEAD_GENERATION`, and `APP_PROMOTION`.- For Auction objectives: \nIf `pixel_id` is specified at the ad group level and you want to use Pixel to track offsite events, then the pixel ID you pass in the `tracking_pixel_id` field must be the same ID that you specified in the `pixel_id` field for the ad group. Otherwise, you can pass in any Pixel ID that you'd like to track in the `tracking_pixel_id` field."
+          },
+          {
+            "depth": 4,
+            "name": "tracking_app_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the App that you want to track. You can use this field to track offsite app events. \n\n the following campaign objectives for Auction ads: `TRAFFIC`, `WEB_CONVERSIONS`, `LEAD_GENERATION`, and `APP_PROMOTION`.\n\nIf `app_id` is specified at the ad group level and you want to track offsite app events, then the App ID you pass via this field must be the same ID that you specified at the ad group level. Otherwise, you can pass in any App ID that you'd like to track via this field.\n\nYou can get App IDs (`app_id`) via [/app/list/](https://ads.tiktok.com/marketing_api/docs?id=1740859313270786)."
+          },
+          {
+            "depth": 4,
+            "name": "tracking_offline_event_set_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of Offline Event set IDs that you want to track. You can use this field to track and measure offline activity from people that see or interact with your ads. \n\nMax size: 50. \n\nSee [here](https://ads.tiktok.com/marketing_api/docs?id=1758051319816193) to learn more about how to create and manage Offline Event sets. \n\nNote: -  Offline Events Tracking is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative. \n-  If you are allowlisted for Offline Events Tracking, then existing auto-tracking Offline Event sets have to be tracked under a newly created ad: -  You can omit this parameter, then this field will automatically default to the IDs of all the existing auto-tracking Offline Event sets under the advertiser account, or \n-  You can manually pass in this parameter. You need to specify via this field at least all the existing auto-tracking Offline Event set IDs, and non-auto-tracking ones are optional. To get the IDs of current auto-tracking Offline Event sets, call [/offline/get/](https://ads.tiktok.com/marketing_api/docs?id=1765596808589313) to get all Offline Event set IDs and then select all the auto-tracking ones according to the returned `auto_tracking` parameter. \n\n-  This field supports the following campaign objectives: `TRAFFIC`, `LEAD_GENERATION`, `APP_PROMOTION`, and  `WEB_CONVERSIONS`."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of the request, which uniquely identifies a request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "task_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "ID of the asynchronous campaign copy task.\n\nTo check the results of the task, use [/campaign/copy/task/check/](https://business-api.tiktok.com/portal/docs?id=1788434463507458). \n\n If errors occur (`adgroup_error_list` is not empty), task ID will not be generated, and the value of this field will be an empty string (`\"\"`)."
+          },
+          {
+            "depth": 1,
+            "name": "adgroup_error_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The errors encountered during the process of copying specific ad groups.\n\n If no errors occur, the value of this field will be an empty list (`[]`)."
+          },
+          {
+            "depth": 2,
+            "name": "adgroup_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the ad group that fails to be copied."
+          },
+          {
+            "depth": 2,
+            "name": "error_message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The error encountered during the process of copying the ad group (`adgroup_id`)."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        },
+        "x-tiktok-business-notices": [
+          "Starting January 1, 2027, Legacy Manual Flow Creation and Copy APIs will no longer support creating or copying non-Search Legacy Manual Flow campaigns, or creating ad groups, standard ads, or Smart Creative ads under those campaigns, for the following objectives: Sales (`PRODUCT_SALES` or `WEB_CONVERSIONS`), App Promotion (`APP_PROMOTION`), and Lead Generation (`LEAD_GENERATION`). Requests to the impacted APIs for these scenarios will return an error, and the requested campaign, ad group, ad, or"
+        ]
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

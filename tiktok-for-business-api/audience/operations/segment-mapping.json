@@ -1,0 +1,244 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Add/Delete audience segment mappings",
+    "version": "v1.3",
+    "description": "Use this endpoint to add mappings to audience segments, or delete existing mappings from audience segments. The mapping can be single ID mapping (one audience ID per user or device) or multiple ID mapping (multiple audience IDs per user or device ).\nPlease see [Customer File API vs Streaming API - Important Notes for Streaming API](https://ads.tiktok.com/marketing_api/docs?id=1739566528222210) to learn about the notes about Multiple Advertisers Associated with a Business Account, and [Guidelines for identifier normalization](https://business-api.tiktok.com/portal/docs?id=1850030360880129) to learn about how to normalize your identifiers."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/segment/mapping/": {
+      "post": {
+        "tags": [
+          "audience"
+        ],
+        "operationId": "segment_mapping",
+        "summary": "You can use this endpoint to add mappings to audience segments.",
+        "description": "Use this endpoint to add mappings to audience segments, or delete existing mappings from audience segments. The mapping can be single ID mapping (one audience ID per user or device) or multiple ID mapping (multiple audience IDs per user or device ).\nPlease see [Customer File API vs Streaming API - Important Notes for Streaming API](https://ads.tiktok.com/marketing_api/docs?id=1739566528222210) to learn about the notes about Multiple Advertisers Associated with a Business Account, and [Guidelines for identifier normalization](https://business-api.tiktok.com/portal/docs?id=1850030360880129) to learn about how to normalize your identifiers.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type. Allowed format: `application/json`."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "advertiser_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "A list of advertiser IDs to make segment mappings, or delete existing segment mappings. All advertiser IDs must belong to the same business account."
+                },
+                "action": {
+                  "type": "string",
+                  "description": "Type of action to be performed.\n\n Enum values:- `add`: To add UIDs to an audience or a group of audiences.\n- `delete`: To remove UIDs from an audience or a group of audiences.\n Default value: `add`.\n\nNote: UID refers to- hashed Device ID ( `id_type`= `IDFA_MD5`, `AAID_MD5`, `IDFA_SHA256`, or `AAID_SHA256`).\n- External user ID such as hashed email or hashed phone (`id_type`=`EMAIL_SHA256`,`PHONE_SHA256`)"
+                },
+                "id_schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "ID Types to be used for populating the audiences.\n\n Allowed values: - `IDFA_MD5`: MD5 hash of an iOS IDFA.\n- `AAID_MD5`: MD5 hash of an Android AAID/GAID.\n- `IDFA_SHA256`: SHA256 iOS IDFA.\n- `AAID_SHA256`: SHA256 Android AAID/GAID.\n- `EMAIL_SHA256`: SHA256 hash of email ID. Refer to [Guidelines for identifier normalization](https://business-api.tiktok.com/portal/docs?id=1850030360880129) to learn about how to normalize your identifiers.\n- `PHONE_SHA256`: SHA256 hash of a phone number in E.164 form, e.g. +1231234567.\n\nNote:- Duplicate ID Types are not allowed.\n- The ID Types can be provided in any order, and you can pass in the allowed values in lower case."
+                },
+                "batch_data": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "description": "`batch_data` contains one or more of the following items as an array in JSON format. The field is used to add or delete multiple ID mapping (multiple audience IDs per user or device )."
+                },
+                "id": {
+                  "type": "string",
+                  "description": "ID of a user or device."
+                },
+                "audience_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Array of `audience_id` to add or delete multiple ID mapping. Audience IDs must belong to at least one of the advertisers provided in the `advertiser_ids` field.\n\nNote: You can get `audience_id` via [/segment/audience/](https://ads.tiktok.com/marketing_api/docs?id=1739940583739393)."
+                }
+              },
+              "required": [
+                "advertiser_ids",
+                "id_schema",
+                "batch_data"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Return code. For the complete list of response codes and descriptions, see [Appendix-Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Return message. For details, see [Appendix-Return message](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {},
+                  "description": "Returned data."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log id of a request, which uniquely identifies the request."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/segment/mapping/",
+        "x-tiktok-business-permission": "Audience Management > Create and Update Custom Audiences",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1739940585975809",
+          "docKind": "doc_id",
+          "docKey": "1739940585975809"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type. Allowed format: `application/json`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_ids",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "A list of advertiser IDs to make segment mappings, or delete existing segment mappings. All advertiser IDs must belong to the same business account."
+          },
+          {
+            "depth": 0,
+            "name": "action",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Type of action to be performed.\n\n Enum values:- `add`: To add UIDs to an audience or a group of audiences.\n- `delete`: To remove UIDs from an audience or a group of audiences.\n Default value: `add`.\n\nNote: UID refers to- hashed Device ID ( `id_type`= `IDFA_MD5`, `AAID_MD5`, `IDFA_SHA256`, or `AAID_SHA256`).\n- External user ID such as hashed email or hashed phone (`id_type`=`EMAIL_SHA256`,`PHONE_SHA256`)"
+          },
+          {
+            "depth": 0,
+            "name": "id_schema",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "ID Types to be used for populating the audiences.\n\n Allowed values: - `IDFA_MD5`: MD5 hash of an iOS IDFA.\n- `AAID_MD5`: MD5 hash of an Android AAID/GAID.\n- `IDFA_SHA256`: SHA256 iOS IDFA.\n- `AAID_SHA256`: SHA256 Android AAID/GAID.\n- `EMAIL_SHA256`: SHA256 hash of email ID. Refer to [Guidelines for identifier normalization](https://business-api.tiktok.com/portal/docs?id=1850030360880129) to learn about how to normalize your identifiers.\n- `PHONE_SHA256`: SHA256 hash of a phone number in E.164 form, e.g. +1231234567.\n\nNote:- Duplicate ID Types are not allowed.\n- The ID Types can be provided in any order, and you can pass in the allowed values in lower case."
+          },
+          {
+            "depth": 0,
+            "name": "batch_data",
+            "type": "object[][]",
+            "required": true,
+            "deprecated": false,
+            "description": "`batch_data` contains one or more of the following items as an array in JSON format. The field is used to add or delete multiple ID mapping (multiple audience IDs per user or device )."
+          },
+          {
+            "depth": 1,
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "ID of a user or device."
+          },
+          {
+            "depth": 1,
+            "name": "audience_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Array of `audience_id` to add or delete multiple ID mapping. Audience IDs must belong to at least one of the advertisers provided in the `advertiser_ids` field.\n\nNote: You can get `audience_id` via [/segment/audience/](https://ads.tiktok.com/marketing_api/docs?id=1739940583739393)."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Return code. For the complete list of response codes and descriptions, see [Appendix-Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Return message. For details, see [Appendix-Return message](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log id of a request, which uniquely identifies the request."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "audience",
+  "x-tiktok-business-version": "v1.3"
+}

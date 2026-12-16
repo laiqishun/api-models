@@ -1,0 +1,401 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get Search Ads Campaign Health diagnoses",
+    "version": "v1.3",
+    "description": "Use this endpoint to retrieve health diagnoses for your ad groups or ads within a Search Ads Campaign. It provides insights on search volume, keyword relevance, as well as bid and budget recommendations."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/tool/diagnosis/search/health/": {
+      "get": {
+        "tags": [
+          "tools"
+        ],
+        "operationId": "tool_diagnosis_search_health",
+        "summary": "Get Search Ads Campaign Health diagnoses.",
+        "description": "Use this endpoint to retrieve health diagnoses for your ad groups or ads within a Search Ads Campaign. It provides insights on search volume, keyword relevance, as well as bid and budget recommendations.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "adgroup_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Ad group ID.\nSpecify this field if you want to get the diagnoses for an existing ad group.\n\nTo get the IDs of ad groups within a Search Ads Campaign, use [/adgroup/get/](https://business-api.tiktok.com/portal/docs?id=1739314558673922) with the filter field `campaign_ids` set to the ID of a Search Ads Campaign.\n\nNote: If both `adgroup id` and `ad_ids` are specified, `adgroup id` will be ignored."
+          },
+          {
+            "name": "ad_ids",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "A list of ad IDs. \nSpecify this field if you want to get the diagnoses for existing ads\n\nThe ad IDs must belong to the same ad group.\n\nMax size: 50.\n\nTo get the IDs of ads within a Search Ads Group, use [/ad/get/](https://business-api.tiktok.com/portal/docs?id=1735735588640770) with the filter field `adgroup_ids` set to the ID of a Search Ads Group within a Search Ads Campaign.\n\nNote: If both `adgroup id` and `ad_ids` are specified, `adgroup id` will be ignored. (JSON-encoded)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "search_health_status": {
+                      "type": "string",
+                      "description": "The overall search health status. This status provides an overview of how well your ad groups or ads are set up.\n\nEnum values:- `GOOD`: Good. You’re set up for better performance.\n- `NEED_IMPROVEMENT`: Need improvement. \n- `NO_DATA`: No data."
+                    },
+                    "search_volume": {
+                      "type": "object",
+                      "properties": {
+                        "diagnosis_result": {
+                          "type": "string",
+                          "description": "The result from search volume analysis.\n\nEnum values:- `HIGH`: high.\n- `MEDIUM`: medium.\n- `LOW`: low.\n- `INVALID`: invalid."
+                        },
+                        "total_monthly_searches": {
+                          "type": "number",
+                          "description": "The estimated number of searches that your keywords get each month. \n\nThis number is subject to change according to your match type setting. Broad matches can help maximize the search volume."
+                        }
+                      },
+                      "description": "Detailed metrics of search volume for your keywords."
+                    },
+                    "total_keyword_count": {
+                      "type": "number",
+                      "description": "The total number of search keywords."
+                    },
+                    "total_relevant_keyword_count": {
+                      "type": "number",
+                      "description": "The total number of search keywords found to be relevant to the ad group or ads."
+                    },
+                    "keyword_relevance": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "adgroup_id": {
+                            "type": "string",
+                            "description": "Ad group ID."
+                          },
+                          "ad_id": {
+                            "type": "string",
+                            "description": "Ad ID."
+                          },
+                          "keyword_relevance_status": {
+                            "type": "string",
+                            "description": "The result from keyword relevance analysis.\n\nEnum values:- `TO_BE_CALCULATED`: to be calculated.\n- `PARTIALLY_RELEVANT`: partially relevant.\n- `RELEVANT`: relevant.\n- `IRRELEVANT`:  irrelevant."
+                          },
+                          "relevant_keyword_count": {
+                            "type": "number",
+                            "description": "The number of relevant search keywords."
+                          },
+                          "relevant_keywords": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "A list of relevant search keywords."
+                          },
+                          "irrelevant_keyword_count": {
+                            "type": "number",
+                            "description": "The number of irrelevant search keywords."
+                          },
+                          "irrelevant_keywords": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "A list of irrelevant search keywords."
+                          }
+                        }
+                      },
+                      "description": "Details on the relevance of keywords to the ad group or ads."
+                    },
+                    "bid_budget": {
+                      "type": "object",
+                      "properties": {
+                        "bid_budget_status": {
+                          "type": "string",
+                          "description": "The result from bid and budget analysis.\n\nEnum values:- `GOOD`: Good.\n- `LOW_BID_AND_BUDGET`: Low bid and budget.\n- `LOW_BUDGET`: Low budget.\n- `LOW_BID`: Low bid.\n- `NO_DATA`: No data."
+                        },
+                        "bid_suggestion_status": {
+                          "type": "string",
+                          "description": "The diagnostic result specifically for the bid.\n\nEnum values:- `GOOD`: Good.\n- `LOW`: Low bid.\n- `NO_DATA`: No data."
+                        },
+                        "suggested_value": {
+                          "type": "string",
+                          "description": "The recommended bid price. \n\nBased on historical data, your ad groups or ads might get more conversions by increasing your bid to at least this value."
+                        }
+                      },
+                      "description": "Details on bid and budget diagnosis."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/tool/diagnosis/search/health/",
+        "x-tiktok-business-permission": "No permission needed.",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1848591212970082",
+          "docKind": "doc_id",
+          "docKey": "1848591212970082"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "adgroup_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad group ID.\nSpecify this field if you want to get the diagnoses for an existing ad group.\n\nTo get the IDs of ad groups within a Search Ads Campaign, use [/adgroup/get/](https://business-api.tiktok.com/portal/docs?id=1739314558673922) with the filter field `campaign_ids` set to the ID of a Search Ads Campaign.\n\nNote: If both `adgroup id` and `ad_ids` are specified, `adgroup id` will be ignored."
+          },
+          {
+            "depth": 0,
+            "name": "ad_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of ad IDs. \nSpecify this field if you want to get the diagnoses for existing ads\n\nThe ad IDs must belong to the same ad group.\n\nMax size: 50.\n\nTo get the IDs of ads within a Search Ads Group, use [/ad/get/](https://business-api.tiktok.com/portal/docs?id=1735735588640770) with the filter field `adgroup_ids` set to the ID of a Search Ads Group within a Search Ads Campaign.\n\nNote: If both `adgroup id` and `ad_ids` are specified, `adgroup id` will be ignored."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "search_health_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The overall search health status. This status provides an overview of how well your ad groups or ads are set up.\n\nEnum values:- `GOOD`: Good. You’re set up for better performance.\n- `NEED_IMPROVEMENT`: Need improvement. \n- `NO_DATA`: No data."
+          },
+          {
+            "depth": 1,
+            "name": "search_volume",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Detailed metrics of search volume for your keywords."
+          },
+          {
+            "depth": 2,
+            "name": "diagnosis_result",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The result from search volume analysis.\n\nEnum values:- `HIGH`: high.\n- `MEDIUM`: medium.\n- `LOW`: low.\n- `INVALID`: invalid."
+          },
+          {
+            "depth": 2,
+            "name": "total_monthly_searches",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The estimated number of searches that your keywords get each month. \n\nThis number is subject to change according to your match type setting. Broad matches can help maximize the search volume."
+          },
+          {
+            "depth": 1,
+            "name": "total_keyword_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The total number of search keywords."
+          },
+          {
+            "depth": 1,
+            "name": "total_relevant_keyword_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The total number of search keywords found to be relevant to the ad group or ads."
+          },
+          {
+            "depth": 1,
+            "name": "keyword_relevance",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Details on the relevance of keywords to the ad group or ads."
+          },
+          {
+            "depth": 2,
+            "name": "adgroup_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad group ID."
+          },
+          {
+            "depth": 2,
+            "name": "ad_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad ID."
+          },
+          {
+            "depth": 2,
+            "name": "keyword_relevance_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The result from keyword relevance analysis.\n\nEnum values:- `TO_BE_CALCULATED`: to be calculated.\n- `PARTIALLY_RELEVANT`: partially relevant.\n- `RELEVANT`: relevant.\n- `IRRELEVANT`:  irrelevant."
+          },
+          {
+            "depth": 2,
+            "name": "relevant_keyword_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of relevant search keywords."
+          },
+          {
+            "depth": 2,
+            "name": "relevant_keywords",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of relevant search keywords."
+          },
+          {
+            "depth": 2,
+            "name": "irrelevant_keyword_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of irrelevant search keywords."
+          },
+          {
+            "depth": 2,
+            "name": "irrelevant_keywords",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of irrelevant search keywords."
+          },
+          {
+            "depth": 1,
+            "name": "bid_budget",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Details on bid and budget diagnosis."
+          },
+          {
+            "depth": 2,
+            "name": "bid_budget_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The result from bid and budget analysis.\n\nEnum values:- `GOOD`: Good.\n- `LOW_BID_AND_BUDGET`: Low bid and budget.\n- `LOW_BUDGET`: Low budget.\n- `LOW_BID`: Low bid.\n- `NO_DATA`: No data."
+          },
+          {
+            "depth": 2,
+            "name": "bid_suggestion_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The diagnostic result specifically for the bid.\n\nEnum values:- `GOOD`: Good.\n- `LOW`: Low bid.\n- `NO_DATA`: No data."
+          },
+          {
+            "depth": 2,
+            "name": "suggested_value",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The recommended bid price. \n\nBased on historical data, your ad groups or ads might get more conversions by increasing your bid to at least this value."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "tools",
+  "x-tiktok-business-version": "v1.3"
+}

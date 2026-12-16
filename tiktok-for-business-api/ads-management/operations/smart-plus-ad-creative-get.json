@@ -1,0 +1,429 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get creatives in an Upgraded Smart+ Ad",
+    "version": "v1.3",
+    "description": "Use this endpoint to retrieve all creatives within an Upgraded Smart+ Ad, including manually specified creatives and creatives automatically added during delivery."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/smart_plus/ad/creative/get/": {
+      "get": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "smart_plus_ad_creative_get",
+        "summary": "Get creatives in an Upgraded Smart+ Ad.",
+        "description": "Use this endpoint to retrieve all creatives within an Upgraded Smart+ Ad, including manually specified creatives and creatives automatically added during delivery.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "smart_plus_ad_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The ID of an Upgraded Smart+ Ad. \n\nTo retrieve existing Upgraded Smart+ Ads within an ad account, use [/smart_plus/ad/get/](https://business-api.tiktok.com/portal/docs/get-upgraded-smart-ads/v1.3)."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Cursor for pagination. \n\nIf the response parameter `has_more` is `true`, pass the returned `cursor` in this parameter in the subsequent request to receive the next page of results. \n\nFor your first call, omit this field."
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "The maximum number of creatives to return for each page. \n\nValue range: 1-100. \nDefault value: 20."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of the request, which uniquely identifies a request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "creative_list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "smart_plus_creative_id": {
+                            "type": "string",
+                            "description": "The ID of the creative in the Upgraded Smart+ Ad.\n\nThis ID is the same as the creative ID you retrieve in the following scenarios:- The `smart_plus_creative_id` you receive from [/smart_plus/ad/get/](https://business-api.tiktok.com/portal/docs/get-upgraded-smart-ads/v1.3).\n- The `ad_id` you receive from [/ad/get/](https://business-api.tiktok.com/portal/docs/get-ads/v1.3) when you do not specify the `ad_ids_v2` filter.\n- The `ad_id` metric you retrieve from [/report/integrated/get/](https://business-api.tiktok.com/portal/docs/run-a-synchronous-report/v1.3) when you set `data_level` to `AUCTION_AD` and include `ad_id` in `dimensions`."
+                          },
+                          "ad_material_id": {
+                            "type": "string",
+                            "description": "An ad-specific material ID generated when a particular creative is used in an ad.\n\nThis ID differs from the creative ID you receive when uploading the creative to your ad account’s Creative Library."
+                          },
+                          "material_operation_status": {
+                            "type": "string",
+                            "description": "The status of the creative.\n\nEnum values:- `ENABLE`: The creative is enabled (in 'ON' status).\n- `DISABLE`: The creative is disabled (in 'OFF' status)."
+                          },
+                          "creative_info": {
+                            "type": "object",
+                            "properties": {
+                              "ad_format": {
+                                "type": "string",
+                                "description": "The ad format.\n\nEnum values:- `SINGLE_VIDEO`: Single Video.\n- `CAROUSEL_ADS`: Standard Carousel.\n- `CATALOG_CAROUSEL`: Catalog Carousel."
+                              },
+                              "video_info": {
+                                "type": "object",
+                                "properties": {
+                                  "video_id": {
+                                    "type": "string",
+                                    "description": "Video ID."
+                                  }
+                                },
+                                "description": "Video information."
+                              },
+                              "image_info": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "web_uri": {
+                                      "type": "string",
+                                      "description": "Image ID."
+                                    }
+                                  }
+                                },
+                                "description": "Image information."
+                              },
+                              "music_info": {
+                                "type": "object",
+                                "properties": {
+                                  "music_id": {
+                                    "type": "string",
+                                    "description": "The ID of the piece of music to use in the Carousel Ads."
+                                  }
+                                },
+                                "description": "Music information."
+                              },
+                              "tiktok_item_id": {
+                                "type": "string",
+                                "description": "The ID of the TikTok post to be used as an ad (Spark Ads)."
+                              },
+                              "identity_type": {
+                                "type": "string",
+                                "description": "Returned for Spark Ads created without using catalog creatives.\n\nIdentity type.\n\nEnum values: `AUTH_CODE`, `TT_USER`, `BC_AUTH_TT`.\n\nFor details about identities, see [Identities](https://business-api.tiktok.com/portal/docs?id=1738958351620097)."
+                              },
+                              "identity_id": {
+                                "type": "string",
+                                "description": "Returned for Spark Ads created without using catalog creatives.\n\nIdentity ID."
+                              },
+                              "identity_authorized_bc_id": {
+                                "type": "string",
+                                "description": "Returned when `identity_type` within `creative_info` is `BC_AUTH_TT`.\n\nThe ID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+                              },
+                              "media_tag": {
+                                "type": "string",
+                                "description": "The category of the recommended creative.\n\nEnum values:- `OWN_CONTENT`: Manually specified \"your own content\" creative. This marks a recommended creative from the \"your own content\" creative group that you manually added to the ad during ad creation. \"Your own content\" refers to content with a high potential for success from linked TikTok accounts and your Creative Library.\n- `CREATOR_CONTENT`: Manually specified \"creator content\" creative. This marks a recommended creative from the \"creator content\" creative group that you manually added to the ad during ad creation. \"Creator content\" refers to high-performing creator content from TikTok One, Content Suite, and authorized TikTok posts.\n- `AIGC`: Manually specified \"auto-generated\" creative. This marks a recommended creative from the \"auto-generated\" creative group that you manually added to the ad during ad creation. \"Auto-generated\" content refers to brand new creatives generated by AI based on your destination.\n- `OWN_CONTENT_AUTO_PULL`: Auto-added \"your own content\" creative. This marks a recommended creative from the \"your own content\" creative group that the system automatically added to the ad during delivery. \"Your own content\" refers to content with a high potential for success from linked TikTok accounts and your Creative Library.- You can use the request parameter `own_content_auto_add_toggle` to control what happens to this creative type as your campaign runs.\n\n- `CREATOR_CONTENT_AUTO_PULL`: Auto-added \"creator content\" creative. This marks a recommended creative from the \"creator content\" creative group that the system automatically added to the ad during delivery. \"Creator content\" refers to high-performing creator content from TikTok One, Content Suite, and authorized TikTok posts.- You can use the request parameter `creator_content_auto_add_toggle` to control what happens to this creative type as your campaign runs.\n\n- `AIGC_AUTO_PULL`: Auto-added \"auto-generated\" creative. This marks a recommended creative from the \"auto-generated\" creative group that the system automatically added to the ad during delivery. \"Auto-generated\" content refers to brand new creatives generated by AI based on your destination.- You can use the request parameter `aigc_auto_add_toggle` to control what happens to this creative type as your campaign runs."
+                              }
+                            },
+                            "description": "Creative information."
+                          }
+                        }
+                      },
+                      "description": "The list of creatives in the ad."
+                    },
+                    "cursor": {
+                      "type": "number",
+                      "description": "Cursor for fetching the next page of results.\n\nTo fetch the next page, you can pass this value into the `cursor` query parameter of your subsequent API request."
+                    },
+                    "has_more": {
+                      "type": "boolean",
+                      "description": "Whether an additional page of data is available.\n\nSupported values: `true`, `false`."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/smart_plus/ad/creative/get/",
+        "x-tiktok-business-permission": "Ads Management > Ad > Read ads",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs/get-creatives-in-an-upgraded-smart-ad/v1.3",
+          "docKind": "content_slug",
+          "docKey": "get-creatives-in-an-upgraded-smart-ad"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "smart_plus_ad_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The ID of an Upgraded Smart+ Ad. \n\nTo retrieve existing Upgraded Smart+ Ads within an ad account, use [/smart_plus/ad/get/](https://business-api.tiktok.com/portal/docs/get-upgraded-smart-ads/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "cursor",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Cursor for pagination. \n\nIf the response parameter `has_more` is `true`, pass the returned `cursor` in this parameter in the subsequent request to receive the next page of results. \n\nFor your first call, omit this field."
+          },
+          {
+            "depth": 0,
+            "name": "count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The maximum number of creatives to return for each page. \n\nValue range: 1-100. \nDefault value: 20."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of the request, which uniquely identifies a request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "creative_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of creatives in the ad."
+          },
+          {
+            "depth": 2,
+            "name": "smart_plus_creative_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the creative in the Upgraded Smart+ Ad.\n\nThis ID is the same as the creative ID you retrieve in the following scenarios:- The `smart_plus_creative_id` you receive from [/smart_plus/ad/get/](https://business-api.tiktok.com/portal/docs/get-upgraded-smart-ads/v1.3).\n- The `ad_id` you receive from [/ad/get/](https://business-api.tiktok.com/portal/docs/get-ads/v1.3) when you do not specify the `ad_ids_v2` filter.\n- The `ad_id` metric you retrieve from [/report/integrated/get/](https://business-api.tiktok.com/portal/docs/run-a-synchronous-report/v1.3) when you set `data_level` to `AUCTION_AD` and include `ad_id` in `dimensions`."
+          },
+          {
+            "depth": 2,
+            "name": "ad_material_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "An ad-specific material ID generated when a particular creative is used in an ad.\n\nThis ID differs from the creative ID you receive when uploading the creative to your ad account’s Creative Library."
+          },
+          {
+            "depth": 2,
+            "name": "material_operation_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the creative.\n\nEnum values:- `ENABLE`: The creative is enabled (in 'ON' status).\n- `DISABLE`: The creative is disabled (in 'OFF' status)."
+          },
+          {
+            "depth": 2,
+            "name": "creative_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Creative information."
+          },
+          {
+            "depth": 3,
+            "name": "ad_format",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ad format.\n\nEnum values:- `SINGLE_VIDEO`: Single Video.\n- `CAROUSEL_ADS`: Standard Carousel.\n- `CATALOG_CAROUSEL`: Catalog Carousel."
+          },
+          {
+            "depth": 3,
+            "name": "video_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Video information."
+          },
+          {
+            "depth": 4,
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video ID."
+          },
+          {
+            "depth": 3,
+            "name": "image_info",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Image information."
+          },
+          {
+            "depth": 4,
+            "name": "web_uri",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Image ID."
+          },
+          {
+            "depth": 3,
+            "name": "music_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Music information."
+          },
+          {
+            "depth": 4,
+            "name": "music_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the piece of music to use in the Carousel Ads."
+          },
+          {
+            "depth": 3,
+            "name": "tiktok_item_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the TikTok post to be used as an ad (Spark Ads)."
+          },
+          {
+            "depth": 3,
+            "name": "identity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned for Spark Ads created without using catalog creatives.\n\nIdentity type.\n\nEnum values: `AUTH_CODE`, `TT_USER`, `BC_AUTH_TT`.\n\nFor details about identities, see [Identities](https://business-api.tiktok.com/portal/docs?id=1738958351620097)."
+          },
+          {
+            "depth": 3,
+            "name": "identity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned for Spark Ads created without using catalog creatives.\n\nIdentity ID."
+          },
+          {
+            "depth": 3,
+            "name": "identity_authorized_bc_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `identity_type` within `creative_info` is `BC_AUTH_TT`.\n\nThe ID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+          },
+          {
+            "depth": 3,
+            "name": "media_tag",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The category of the recommended creative.\n\nEnum values:- `OWN_CONTENT`: Manually specified \"your own content\" creative. This marks a recommended creative from the \"your own content\" creative group that you manually added to the ad during ad creation. \"Your own content\" refers to content with a high potential for success from linked TikTok accounts and your Creative Library.\n- `CREATOR_CONTENT`: Manually specified \"creator content\" creative. This marks a recommended creative from the \"creator content\" creative group that you manually added to the ad during ad creation. \"Creator content\" refers to high-performing creator content from TikTok One, Content Suite, and authorized TikTok posts.\n- `AIGC`: Manually specified \"auto-generated\" creative. This marks a recommended creative from the \"auto-generated\" creative group that you manually added to the ad during ad creation. \"Auto-generated\" content refers to brand new creatives generated by AI based on your destination.\n- `OWN_CONTENT_AUTO_PULL`: Auto-added \"your own content\" creative. This marks a recommended creative from the \"your own content\" creative group that the system automatically added to the ad during delivery. \"Your own content\" refers to content with a high potential for success from linked TikTok accounts and your Creative Library.- You can use the request parameter `own_content_auto_add_toggle` to control what happens to this creative type as your campaign runs.\n\n- `CREATOR_CONTENT_AUTO_PULL`: Auto-added \"creator content\" creative. This marks a recommended creative from the \"creator content\" creative group that the system automatically added to the ad during delivery. \"Creator content\" refers to high-performing creator content from TikTok One, Content Suite, and authorized TikTok posts.- You can use the request parameter `creator_content_auto_add_toggle` to control what happens to this creative type as your campaign runs.\n\n- `AIGC_AUTO_PULL`: Auto-added \"auto-generated\" creative. This marks a recommended creative from the \"auto-generated\" creative group that the system automatically added to the ad during delivery. \"Auto-generated\" content refers to brand new creatives generated by AI based on your destination.- You can use the request parameter `aigc_auto_add_toggle` to control what happens to this creative type as your campaign runs."
+          },
+          {
+            "depth": 1,
+            "name": "cursor",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Cursor for fetching the next page of results.\n\nTo fetch the next page, you can pass this value into the `cursor` query parameter of your subsequent API request."
+          },
+          {
+            "depth": 1,
+            "name": "has_more",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether an additional page of data is available.\n\nSupported values: `true`, `false`."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

@@ -1,0 +1,404 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get welcome messages within an ad account",
+    "version": "v1.3",
+    "description": "Use this endpoint to retrieve the welcome messages within the welcome message library of your ad account."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/creative/auto_message/get/": {
+      "get": {
+        "tags": [
+          "creative"
+        ],
+        "operationId": "creative_auto_message_get",
+        "summary": "Get welcome messages within an ad account.",
+        "description": "Use this endpoint to retrieve the welcome messages within the welcome message library of your ad account.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "auto_message_type",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The type of automatic message to greet people with when they start a conversation with you.\n\nEnum value: - `WELCOME_MESSAGE`: welcome message. A welcome message is a message that is automatically sent to welcome people to the conversation after they tap on your ad."
+          },
+          {
+            "name": "auto_message_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The ID of the automatic message. \n\nWhen `auto_message_type` is `WELCOME_MESSAGE`, you can specify the ID of a welcome message via this field to filter the results. \n\n If this field is not passed, all messages that belong to the specified automatic message type will be returned."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Current page number.\n\n Value range: ≥ 1.\nDefault value: 1."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Page size.\n\n Value range: 1-100.\nDefault value: 10."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "auto_message_id": {
+                            "type": "string",
+                            "description": "The ID of the automatic message."
+                          },
+                          "auto_message_type": {
+                            "type": "string",
+                            "description": "The type of automatic message to greet people with when they start a conversation with you.\n\nEnum value: - `WELCOME_MESSAGE`: welcome message. A welcome message is a message that is automatically sent to welcome people to the conversation after they tap on your ad."
+                          },
+                          "welcome_message": {
+                            "type": "string",
+                            "description": "Information about the welcome message."
+                          },
+                          "title": {
+                            "type": "string",
+                            "description": "The name of the welcome message.\n\nYou can use the name to distinguish between different welcome messages within the welcome message library of your ad account."
+                          },
+                          "content": {
+                            "type": "string",
+                            "description": "The greeting within the welcome message. \n\n Example: `Hi, thanks for contacting us. How can we help you?`"
+                          },
+                          "suggested_questions": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "question": {
+                                  "type": "string",
+                                  "description": "A frequently asked question to help users start a conversation."
+                                },
+                                "answer": {
+                                  "type": "string",
+                                  "description": "The preset answer that will be automatically sent when a user selects the question."
+                                }
+                              }
+                            },
+                            "description": "A list of suggested questions for customers to tap.\nA suggested question is a frequently asked question displayed at the beginning of a chat. When the user selects a suggested question, the user will automatically receive the corresponding preset answer.Suggested questions."
+                          },
+                          "audit_status": {
+                            "type": "string",
+                            "description": "The review status of the automatic message. \n\nEnum values: - `AUDITING`: The automatic message is pending review.\n- `PASS`: The automatic message has been approved.\n- `REJECTED`: The automatic message has been rejected."
+                          },
+                          "create_time": {
+                            "type": "string",
+                            "description": "The time when the automatic message was created, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0). \n\n Example: `2025-01-01 00:00:01`."
+                          }
+                        }
+                      },
+                      "description": "The list of automatic messages within the ad account."
+                    },
+                    "page_info": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "number",
+                          "description": "Current page number."
+                        },
+                        "page_size": {
+                          "type": "number",
+                          "description": "Page size."
+                        },
+                        "total_number": {
+                          "type": "number",
+                          "description": "Total number of results."
+                        },
+                        "total_page": {
+                          "type": "number",
+                          "description": "Total pages of results."
+                        }
+                      },
+                      "description": "Pagination information.\n\nNote: If `auto_message_id` is specified in the request, `page_info` will not be returned."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/creative/auto_message/get/",
+        "x-tiktok-business-permission": "Creative Management > TikTok Message Management",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1822106498804738",
+          "docKind": "doc_id",
+          "docKey": "1822106498804738"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "auto_message_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The type of automatic message to greet people with when they start a conversation with you.\n\nEnum value: - `WELCOME_MESSAGE`: welcome message. A welcome message is a message that is automatically sent to welcome people to the conversation after they tap on your ad."
+          },
+          {
+            "depth": 0,
+            "name": "auto_message_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the automatic message. \n\nWhen `auto_message_type` is `WELCOME_MESSAGE`, you can specify the ID of a welcome message via this field to filter the results. \n\n If this field is not passed, all messages that belong to the specified automatic message type will be returned."
+          },
+          {
+            "depth": 0,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number.\n\n Value range: ≥ 1.\nDefault value: 1."
+          },
+          {
+            "depth": 0,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size.\n\n Value range: 1-100.\nDefault value: 10."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of automatic messages within the ad account."
+          },
+          {
+            "depth": 2,
+            "name": "auto_message_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the automatic message."
+          },
+          {
+            "depth": 2,
+            "name": "auto_message_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The type of automatic message to greet people with when they start a conversation with you.\n\nEnum value: - `WELCOME_MESSAGE`: welcome message. A welcome message is a message that is automatically sent to welcome people to the conversation after they tap on your ad."
+          },
+          {
+            "depth": 2,
+            "name": "welcome_message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the welcome message."
+          },
+          {
+            "depth": 3,
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the welcome message.\n\nYou can use the name to distinguish between different welcome messages within the welcome message library of your ad account."
+          },
+          {
+            "depth": 3,
+            "name": "content",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The greeting within the welcome message. \n\n Example: `Hi, thanks for contacting us. How can we help you?`"
+          },
+          {
+            "depth": 3,
+            "name": "suggested_questions",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of suggested questions for customers to tap.\nA suggested question is a frequently asked question displayed at the beginning of a chat. When the user selects a suggested question, the user will automatically receive the corresponding preset answer.Suggested questions."
+          },
+          {
+            "depth": 4,
+            "name": "question",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "A frequently asked question to help users start a conversation."
+          },
+          {
+            "depth": 4,
+            "name": "answer",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The preset answer that will be automatically sent when a user selects the question."
+          },
+          {
+            "depth": 2,
+            "name": "audit_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The review status of the automatic message. \n\nEnum values: - `AUDITING`: The automatic message is pending review.\n- `PASS`: The automatic message has been approved.\n- `REJECTED`: The automatic message has been rejected."
+          },
+          {
+            "depth": 2,
+            "name": "create_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The time when the automatic message was created, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0). \n\n Example: `2025-01-01 00:00:01`."
+          },
+          {
+            "depth": 1,
+            "name": "page_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Pagination information.\n\nNote: If `auto_message_id` is specified in the request, `page_info` will not be returned."
+          },
+          {
+            "depth": 2,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number."
+          },
+          {
+            "depth": 2,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size."
+          },
+          {
+            "depth": 2,
+            "name": "total_number",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of results."
+          },
+          {
+            "depth": 2,
+            "name": "total_page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total pages of results."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "creative",
+  "x-tiktok-business-version": "v1.3"
+}

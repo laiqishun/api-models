@@ -1,0 +1,524 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Create a feed",
+    "version": "v1.3",
+    "description": "Use this endpoint to create a feed."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/catalog/feed/create/": {
+      "post": {
+        "tags": [
+          "dpa-catalog"
+        ],
+        "operationId": "catalog_feed_create",
+        "summary": "Create a feed.",
+        "description": "Use this endpoint to create a feed.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type.\nAllowed format: `\"application/json\"`."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "bc_id": {
+                  "type": "string",
+                  "description": "Business Center ID."
+                },
+                "catalog_id": {
+                  "type": "string",
+                  "description": "Catalog ID.\n\nTo retrieve the catalogs within a Business Center, use [/catalog/get/](https://business-api.tiktok.com/portal/docs/get-catalogs/v1.3)."
+                },
+                "feed_name": {
+                  "type": "string",
+                  "description": "Name of the feed."
+                },
+                "update_mode": {
+                  "type": "string",
+                  "description": "The update mode.\n\nEnum values:- `INCREMENTAL`: Update your feed. Upload a file to add new products to your feed or update existing ones. Any existing products that are not in your new data feed will remain. \n- `OVERWRITE`: Replace your feed. Upload a new data feed to replace your existing one. Any existing products that are not in your new data feed will be removed."
+                },
+                "feed_type": {
+                  "type": "string",
+                  "description": "Feed type.\n\nEnum values:- `DATA_FEED`: Data feed. A structured file containing a comprehensive list of products and their key attributes (such as price, images, and URLs) used to automatically populate and update a catalog.- For a multi-country catalog, data feed contains the full SKU set and serves as the default source of product information across all markets. Any product attribute not overridden by a country feed will automatically inherit from the main feed.\n\n- `COUNTRY_FEED`: Country feed. A specialized, localized version designed for a specific market containing market-specific product information.- For a multi-country catalog, a country feed overrides specific product attributes (such as price, availability, title, and description) for individual markets.\n- To use `COUNTRY_FEED`, ensure the catalog (`catalog_id`) is a multi-country catalog that already has existing products. To confirm this, check whether the `is_multi_country` returned from [/catalog/get/](https://business-api.tiktok.com/portal/docs/get-catalogs/v1.3) is `true` and whether there are existing products via [/catalog/product/get/](https://business-api.tiktok.com/portal/docs/get-products/v1.3).\n\nDefault value: `DATA_FEED`."
+                },
+                "schedule_param": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "uri": {
+                          "type": "string",
+                          "description": "Required if you pass in `interval_type` or `timezone`.  \n\nData Feed URL, the URL where your file is hosted. \n\nIt should start with http, https, ftp or sftp. \n\nFiles can be up to 8 GB and in the CSV, TSV, or XML (RSS/ATOM) format.\n\nThe file can be a data feed or country feed.- CSV Catalog Data Feed templates are available for different types of catalogs as below:- [Template for E-commerce catalogs](https://bytedance.my.larkoffice.com/sheets/CdiwsnZ9dhPSD9tPjq6mN6bCyVf)\n- [Template for hotel catalogs](https://bytedance.feishu.cn/sheets/FJNUsA17Xhp540t41Kecq8ZInCf)- When your CSV file contains alias fields, the system will automatically map these fields to their corresponding existing fields. To learn more about the alias fields and their related existing fields, see [Alias fields for hotel catalogs](https://business-api.tiktok.com/portal/docs/upload-products-via-a-file-url/v1.3#anchor-0-2-1).\n\n- [Template for flight catalogs](https://bytedance.sg.larkoffice.com/sheets/SII0sykCGhEObgtJaENcPSDpnyc)- When your CSV file contains alias fields, the system will automatically map these fields to their corresponding existing fields. To learn more about the alias fields and their related existing fields, see [Alias fields for flight catalogs](https://business-api.tiktok.com/portal/docs/upload-products-via-a-file-url/v1.3#anchor-0-2-2).\n\n- [Template for destination catalogs](https://bytedance.feishu.cn/sheets/OvJIsVlNfhl30ttKs7MciksInPh)\n- [Template for entertainment catalogs](https://bytedance.feishu.cn/sheets/MrBAsQuGchn0pQtRRiyc47lynyg)\n- [Template for Auto-Inventory catalogs](https://bytedance.sg.larkoffice.com/sheets/QuGIs2PgjhXLtOtDLaBceZnVnVg)\n- [Template for Auto-Model catalogs](https://bytedance.sg.larkoffice.com/sheets/RjwhsCwlIhepPHtOq1SlD868g8b)\n- [Template for mini series catalogs](https://bytedance.sg.larkoffice.com/sheets/SmHxs8C4oh0mKWtenOslDZ0Sg6b)\n- [Template for generic catalogs](https://bytedance.sg.larkoffice.com/sheets/I4uXsH0G4hvUHGtsUZSlcOFCg7c)- To learn about the detailed parameters and available values for the generic catalog CSV data feed template, see [Generic catalog CSV feed parameters](https://business-api.tiktok.com/portal/docs/generic-catalog-csv-feed-parameters/v1.3).\n\n- [Template for online-to-offline catalogs](https://bytedance.sg.larkoffice.com/sheets/Cj78sxAd8h2UDItyxmFlNmtIg5e)- To learn about the detailed parameters and available values for the online to offline CSV data feed template, see [O2O catalog CSV feed parameters](https://business-api.tiktok.com/portal/docs/o2o-catalog-csv-feed-parameters/v1.3).\n\n- CSV Catalog Country Feed templates are available for different types of catalogs as below:- [Country Feed template for E-commerce catalogs](https://bytedance.my.larkoffice.com/sheets/KFiSsl7TFhbVvWtffQMmNaLDy8f)- To learn about the detailed parameters and available values for the country feed template, see [E-commerce catalog CSV country feed parameters](https://business-api.tiktok.com/portal/docs/e-commerce-catalog-csv-country-feed-parameters/v1.3).\n\n- [Country Feed template for hotel catalogs](https://bytedance.my.larkoffice.com/sheets/BJiMsX8vChyQGdtvMo8mBbuEyUc)- To learn about the detailed parameters and available values for the country feed template, see [Hotel catalog CSV country feed parameters](https://business-api.tiktok.com/portal/docs/hotel-catalog-csv-country-feed-parameters/v1.3).\n\n- [Country Feed template for flight catalogs](https://bytedance.my.larkoffice.com/sheets/WtvZsvFTjhZsM2t38r2moYVDyeg)- To learn about the detailed parameters and available values for the country feed template, see [Flight catalog CSV country feed parameters](https://business-api.tiktok.com/portal/docs/flight-catalog-csv-country-feed-parameters/v1.3).\n\n- [Country Feed template for destination catalogs](https://bytedance.my.larkoffice.com/sheets/Zx93sc428h7cSgtaMY0mMqv1yuf)- To learn about the detailed parameters and available values for the country feed template, see [Destination catalog CSV country feed parameters](https://business-api.tiktok.com/portal/docs/destination-catalog-csv-country-feed-parameters/v1.3).\n\n- To learn about the detailed introduction of each catalog product parameter, see [`products`object array parameters](https://business-api.tiktok.com/portal/docs/upload-products-via-a-json-schema/v1.3#anchor-0-2-1).\nTo understand how a field and its corresponding value in JSON format are represented in the CSV Data Feed template, see [Comparison of Catalog Product Parameters in JSON Format & CSV Template](https://bytedance.sg.larkoffice.com/sheets/F7CGsxjuahfnAYt7GzTlR5X5ghb?sheet=gJ73Xi).\n\nNote: If your additional image URL contains commas (,), URL-encode them by replacing with %2C before adding them to this field.\nFor example, for URLs such as `https://img.example.com/product.jpg?width=800&height=600&quality=85&format=webp`and `https://img.example.com/product_800x600,q85,webp.jpg`, you need to set this field to `[\"https://img.example.com/product.jpg?width=800&height=600&quality=85&format=webp\",\"https://img.example.com/product_800x600%2Cq85%2Cwebp.jpg\"]`."
+                        },
+                        "username": {
+                          "type": "string",
+                          "description": "If the feed is password protected, you need to specify a user name for authentication."
+                        },
+                        "password": {
+                          "type": "string",
+                          "description": "If the feed is password protected, you need to specify a password for authentication."
+                        }
+                      },
+                      "description": "Feed source."
+                    },
+                    "interval_type": {
+                      "type": "string",
+                      "description": "Required if you pass in `uri` or `timezone`.\n\nSchedule interval. \n\nEnum values: `HOURLY`, `DAILY`, `MONTHLY`."
+                    },
+                    "interval_count": {
+                      "type": "number",
+                      "description": "Number of intervals between two consecutive feed runs.\n\n - If `interval_type` is `HOURLY`, the allowed values are 1-23. \n- If `interval_type` is `DAILY`, the allowed values are 1-30. \n- If `interval_type` is `MONTHLY`, the allowed values are 1-12."
+                    },
+                    "timezone": {
+                      "type": "string",
+                      "description": "Required if you pass in `uri` or `interval_type`.\n\nTime zone of the schedule. \n\nExample: `Africa/Accra`. \n\nFor the list of time zones, see [Appendix-Time Zone](https://ads.tiktok.com/marketing_api/docs?id=1737586324313089)."
+                    },
+                    "day_of_month": {
+                      "type": "number",
+                      "description": "For monthly schedules, the day of the month to fetch feed."
+                    },
+                    "hour": {
+                      "type": "number",
+                      "description": "Hour of the day to fetch feed. \n\n - If the interval type is hourly, this is the hour of the first schedule. \n- If the interval type is daily or monthly, this is the hour of the schedule.\n\nValue range: 0-23. \n\nDefault value: 0."
+                    },
+                    "minute": {
+                      "type": "number",
+                      "description": "Minute of the day to fetch feed. \n\n- If the interval type is hourly, this is the minute of the first schedule.\n- If the interval type is daily or monthly, this is the minute of the schedule.\n \nValue range: 0-59. \n\nDefault value: 0."
+                    }
+                  },
+                  "description": "Schedule data."
+                }
+              },
+              "required": [
+                "bc_id",
+                "catalog_id",
+                "feed_name",
+                "update_mode"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log id of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "feed_id": {
+                      "type": "string",
+                      "description": "Feed ID."
+                    },
+                    "feed_name": {
+                      "type": "string",
+                      "description": "Feed name."
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "The schedule status of the feed. Enum values: - `ON`: The schedule for the feed is with the  \"ON\" status.\n- `OFF`: The schedule for the feed is with the  \"OFF\" status, or there is no schedule for the feed."
+                    },
+                    "last_update_param": {
+                      "type": "object",
+                      "properties": {
+                        "uri": {
+                          "type": "string",
+                          "description": "Data Feed URL, the URL where your file is hosted."
+                        },
+                        "update_mode": {
+                          "type": "string",
+                          "description": "The update mode. \n\nEnum values: - `OVERWRITE`: In this mode, a full replacement will be performed to the catalog. Products not present in the feed will be removed. New products will be created. Existing products will be updated.\n- `INCREMENTAL`: In this mode, new products will be created, and existing products will be updated."
+                        },
+                        "timezone": {
+                          "type": "string",
+                          "description": "Time zone of the schedule. \n\nExample: `Africa/Accra`.\n\nFor the list of time zones, see [Appendix-Time Zone](https://ads.tiktok.com/marketing_api/docs?id=1737586324313089)."
+                        },
+                        "interval_type": {
+                          "type": "string",
+                          "description": "Schedule interval.\n\n Enum values: `HOURLY`, `DAILY`, `MONTHLY`."
+                        },
+                        "interval_count": {
+                          "type": "number",
+                          "description": "Number of intervals between two consecutive feed runs.\n\n-  If `interval_type` is `HOURLY`, the allowed values are 1-23.\n-  If `interval_type` is `DAILY`, the allowed values are 1-30. \n- If `interval_type` is `MONTHLY`, the allowed values are 1-12."
+                        },
+                        "day_of_month": {
+                          "type": "number",
+                          "description": "For monthly schedules, the day of the month to fetch feed."
+                        },
+                        "hour": {
+                          "type": "number",
+                          "description": "Hour of the day to fetch feed. \n\n- If the interval type is hourly, this is the hour of the first schedule. \n- If the interval type is daily or monthly, this is the hour of the schedule."
+                        },
+                        "minute": {
+                          "type": "number",
+                          "description": "Minute of the day to fetch feed.  \n\n-  If the interval type is hourly, this is the minute of the first schedule.\n- If the interval type is daily or monthly, this is the minute of the schedule."
+                        }
+                      },
+                      "description": "Information about the last update."
+                    },
+                    "next_update_time": {
+                      "type": "string",
+                      "description": "Date and time for the next feed run. \n\nExample: \"2021-05-23 16:33:23\"."
+                    },
+                    "number_of_products": {
+                      "type": "number",
+                      "description": "Number of products in the feed."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/catalog/feed/create/",
+        "x-tiktok-business-permission": "DPA Catalog Management > Feed > Post Feed",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1740665161957377",
+          "docKind": "doc_id",
+          "docKey": "1740665161957377"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type.\nAllowed format: `\"application/json\"`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "bc_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Business Center ID."
+          },
+          {
+            "depth": 0,
+            "name": "catalog_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Catalog ID.\n\nTo retrieve the catalogs within a Business Center, use [/catalog/get/](https://business-api.tiktok.com/portal/docs/get-catalogs/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "feed_name",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Name of the feed."
+          },
+          {
+            "depth": 0,
+            "name": "update_mode",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The update mode.\n\nEnum values:- `INCREMENTAL`: Update your feed. Upload a file to add new products to your feed or update existing ones. Any existing products that are not in your new data feed will remain. \n- `OVERWRITE`: Replace your feed. Upload a new data feed to replace your existing one. Any existing products that are not in your new data feed will be removed."
+          },
+          {
+            "depth": 0,
+            "name": "feed_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Feed type.\n\nEnum values:- `DATA_FEED`: Data feed. A structured file containing a comprehensive list of products and their key attributes (such as price, images, and URLs) used to automatically populate and update a catalog.- For a multi-country catalog, data feed contains the full SKU set and serves as the default source of product information across all markets. Any product attribute not overridden by a country feed will automatically inherit from the main feed.\n\n- `COUNTRY_FEED`: Country feed. A specialized, localized version designed for a specific market containing market-specific product information.- For a multi-country catalog, a country feed overrides specific product attributes (such as price, availability, title, and description) for individual markets.\n- To use `COUNTRY_FEED`, ensure the catalog (`catalog_id`) is a multi-country catalog that already has existing products. To confirm this, check whether the `is_multi_country` returned from [/catalog/get/](https://business-api.tiktok.com/portal/docs/get-catalogs/v1.3) is `true` and whether there are existing products via [/catalog/product/get/](https://business-api.tiktok.com/portal/docs/get-products/v1.3).\n\nDefault value: `DATA_FEED`."
+          },
+          {
+            "depth": 0,
+            "name": "schedule_param",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Schedule data."
+          },
+          {
+            "depth": 1,
+            "name": "source",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Feed source."
+          },
+          {
+            "depth": 2,
+            "name": "uri",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required if you pass in `interval_type` or `timezone`.  \n\nData Feed URL, the URL where your file is hosted. \n\nIt should start with http, https, ftp or sftp. \n\nFiles can be up to 8 GB and in the CSV, TSV, or XML (RSS/ATOM) format.\n\nThe file can be a data feed or country feed.- CSV Catalog Data Feed templates are available for different types of catalogs as below:- [Template for E-commerce catalogs](https://bytedance.my.larkoffice.com/sheets/CdiwsnZ9dhPSD9tPjq6mN6bCyVf)\n- [Template for hotel catalogs](https://bytedance.feishu.cn/sheets/FJNUsA17Xhp540t41Kecq8ZInCf)- When your CSV file contains alias fields, the system will automatically map these fields to their corresponding existing fields. To learn more about the alias fields and their related existing fields, see [Alias fields for hotel catalogs](https://business-api.tiktok.com/portal/docs/upload-products-via-a-file-url/v1.3#anchor-0-2-1).\n\n- [Template for flight catalogs](https://bytedance.sg.larkoffice.com/sheets/SII0sykCGhEObgtJaENcPSDpnyc)- When your CSV file contains alias fields, the system will automatically map these fields to their corresponding existing fields. To learn more about the alias fields and their related existing fields, see [Alias fields for flight catalogs](https://business-api.tiktok.com/portal/docs/upload-products-via-a-file-url/v1.3#anchor-0-2-2).\n\n- [Template for destination catalogs](https://bytedance.feishu.cn/sheets/OvJIsVlNfhl30ttKs7MciksInPh)\n- [Template for entertainment catalogs](https://bytedance.feishu.cn/sheets/MrBAsQuGchn0pQtRRiyc47lynyg)\n- [Template for Auto-Inventory catalogs](https://bytedance.sg.larkoffice.com/sheets/QuGIs2PgjhXLtOtDLaBceZnVnVg)\n- [Template for Auto-Model catalogs](https://bytedance.sg.larkoffice.com/sheets/RjwhsCwlIhepPHtOq1SlD868g8b)\n- [Template for mini series catalogs](https://bytedance.sg.larkoffice.com/sheets/SmHxs8C4oh0mKWtenOslDZ0Sg6b)\n- [Template for generic catalogs](https://bytedance.sg.larkoffice.com/sheets/I4uXsH0G4hvUHGtsUZSlcOFCg7c)- To learn about the detailed parameters and available values for the generic catalog CSV data feed template, see [Generic catalog CSV feed parameters](https://business-api.tiktok.com/portal/docs/generic-catalog-csv-feed-parameters/v1.3).\n\n- [Template for online-to-offline catalogs](https://bytedance.sg.larkoffice.com/sheets/Cj78sxAd8h2UDItyxmFlNmtIg5e)- To learn about the detailed parameters and available values for the online to offline CSV data feed template, see [O2O catalog CSV feed parameters](https://business-api.tiktok.com/portal/docs/o2o-catalog-csv-feed-parameters/v1.3).\n\n- CSV Catalog Country Feed templates are available for different types of catalogs as below:- [Country Feed template for E-commerce catalogs](https://bytedance.my.larkoffice.com/sheets/KFiSsl7TFhbVvWtffQMmNaLDy8f)- To learn about the detailed parameters and available values for the country feed template, see [E-commerce catalog CSV country feed parameters](https://business-api.tiktok.com/portal/docs/e-commerce-catalog-csv-country-feed-parameters/v1.3).\n\n- [Country Feed template for hotel catalogs](https://bytedance.my.larkoffice.com/sheets/BJiMsX8vChyQGdtvMo8mBbuEyUc)- To learn about the detailed parameters and available values for the country feed template, see [Hotel catalog CSV country feed parameters](https://business-api.tiktok.com/portal/docs/hotel-catalog-csv-country-feed-parameters/v1.3).\n\n- [Country Feed template for flight catalogs](https://bytedance.my.larkoffice.com/sheets/WtvZsvFTjhZsM2t38r2moYVDyeg)- To learn about the detailed parameters and available values for the country feed template, see [Flight catalog CSV country feed parameters](https://business-api.tiktok.com/portal/docs/flight-catalog-csv-country-feed-parameters/v1.3).\n\n- [Country Feed template for destination catalogs](https://bytedance.my.larkoffice.com/sheets/Zx93sc428h7cSgtaMY0mMqv1yuf)- To learn about the detailed parameters and available values for the country feed template, see [Destination catalog CSV country feed parameters](https://business-api.tiktok.com/portal/docs/destination-catalog-csv-country-feed-parameters/v1.3).\n\n- To learn about the detailed introduction of each catalog product parameter, see [`products`object array parameters](https://business-api.tiktok.com/portal/docs/upload-products-via-a-json-schema/v1.3#anchor-0-2-1).\nTo understand how a field and its corresponding value in JSON format are represented in the CSV Data Feed template, see [Comparison of Catalog Product Parameters in JSON Format & CSV Template](https://bytedance.sg.larkoffice.com/sheets/F7CGsxjuahfnAYt7GzTlR5X5ghb?sheet=gJ73Xi).\n\nNote: If your additional image URL contains commas (,), URL-encode them by replacing with %2C before adding them to this field.\nFor example, for URLs such as `https://img.example.com/product.jpg?width=800&height=600&quality=85&format=webp`and `https://img.example.com/product_800x600,q85,webp.jpg`, you need to set this field to `[\"https://img.example.com/product.jpg?width=800&height=600&quality=85&format=webp\",\"https://img.example.com/product_800x600%2Cq85%2Cwebp.jpg\"]`."
+          },
+          {
+            "depth": 2,
+            "name": "username",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "If the feed is password protected, you need to specify a user name for authentication."
+          },
+          {
+            "depth": 2,
+            "name": "password",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "If the feed is password protected, you need to specify a password for authentication."
+          },
+          {
+            "depth": 1,
+            "name": "interval_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required if you pass in `uri` or `timezone`.\n\nSchedule interval. \n\nEnum values: `HOURLY`, `DAILY`, `MONTHLY`."
+          },
+          {
+            "depth": 1,
+            "name": "interval_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Number of intervals between two consecutive feed runs.\n\n - If `interval_type` is `HOURLY`, the allowed values are 1-23. \n- If `interval_type` is `DAILY`, the allowed values are 1-30. \n- If `interval_type` is `MONTHLY`, the allowed values are 1-12."
+          },
+          {
+            "depth": 1,
+            "name": "timezone",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required if you pass in `uri` or `interval_type`.\n\nTime zone of the schedule. \n\nExample: `Africa/Accra`. \n\nFor the list of time zones, see [Appendix-Time Zone](https://ads.tiktok.com/marketing_api/docs?id=1737586324313089)."
+          },
+          {
+            "depth": 1,
+            "name": "day_of_month",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "For monthly schedules, the day of the month to fetch feed."
+          },
+          {
+            "depth": 1,
+            "name": "hour",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Hour of the day to fetch feed. \n\n - If the interval type is hourly, this is the hour of the first schedule. \n- If the interval type is daily or monthly, this is the hour of the schedule.\n\nValue range: 0-23. \n\nDefault value: 0."
+          },
+          {
+            "depth": 1,
+            "name": "minute",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Minute of the day to fetch feed. \n\n- If the interval type is hourly, this is the minute of the first schedule.\n- If the interval type is daily or monthly, this is the minute of the schedule.\n \nValue range: 0-59. \n\nDefault value: 0."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log id of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "feed_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Feed ID."
+          },
+          {
+            "depth": 1,
+            "name": "feed_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Feed name."
+          },
+          {
+            "depth": 1,
+            "name": "status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The schedule status of the feed. Enum values: - `ON`: The schedule for the feed is with the  \"ON\" status.\n- `OFF`: The schedule for the feed is with the  \"OFF\" status, or there is no schedule for the feed."
+          },
+          {
+            "depth": 1,
+            "name": "last_update_param",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the last update."
+          },
+          {
+            "depth": 2,
+            "name": "uri",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Data Feed URL, the URL where your file is hosted."
+          },
+          {
+            "depth": 2,
+            "name": "update_mode",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The update mode. \n\nEnum values: - `OVERWRITE`: In this mode, a full replacement will be performed to the catalog. Products not present in the feed will be removed. New products will be created. Existing products will be updated.\n- `INCREMENTAL`: In this mode, new products will be created, and existing products will be updated."
+          },
+          {
+            "depth": 2,
+            "name": "timezone",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Time zone of the schedule. \n\nExample: `Africa/Accra`.\n\nFor the list of time zones, see [Appendix-Time Zone](https://ads.tiktok.com/marketing_api/docs?id=1737586324313089)."
+          },
+          {
+            "depth": 2,
+            "name": "interval_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Schedule interval.\n\n Enum values: `HOURLY`, `DAILY`, `MONTHLY`."
+          },
+          {
+            "depth": 2,
+            "name": "interval_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Number of intervals between two consecutive feed runs.\n\n-  If `interval_type` is `HOURLY`, the allowed values are 1-23.\n-  If `interval_type` is `DAILY`, the allowed values are 1-30. \n- If `interval_type` is `MONTHLY`, the allowed values are 1-12."
+          },
+          {
+            "depth": 2,
+            "name": "day_of_month",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "For monthly schedules, the day of the month to fetch feed."
+          },
+          {
+            "depth": 2,
+            "name": "hour",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Hour of the day to fetch feed. \n\n- If the interval type is hourly, this is the hour of the first schedule. \n- If the interval type is daily or monthly, this is the hour of the schedule."
+          },
+          {
+            "depth": 2,
+            "name": "minute",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Minute of the day to fetch feed.  \n\n-  If the interval type is hourly, this is the minute of the first schedule.\n- If the interval type is daily or monthly, this is the minute of the schedule."
+          },
+          {
+            "depth": 1,
+            "name": "next_update_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Date and time for the next feed run. \n\nExample: \"2021-05-23 16:33:23\"."
+          },
+          {
+            "depth": 1,
+            "name": "number_of_products",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Number of products in the feed."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "dpa-catalog",
+  "x-tiktok-business-version": "v1.3"
+}

@@ -8,6 +8,7 @@ The current dataset contains:
 - [Amazon Ads API Models](amazon-ads-api/README.md)
 - [Temu API Models](temu-api/README.md)
 - [TikTok Shop API Models](tiktok-shop-api/README.md)
+- [TikTok API for Business Models](tiktok-for-business-api/README.md)
 - [Shopee API Models](shopee-api/README.md)
 - [Lazada Open Platform API Models](lazada-api/README.md)
 - [Mercado Libre API Models](mercado-libre-api/README.md)
@@ -24,6 +25,7 @@ api-models/
   amazon-ads-api/
   temu-api/
   tiktok-shop-api/
+  tiktok-for-business-api/
   shopee-api/
   lazada-api/
   mercado-libre-api/
@@ -51,6 +53,8 @@ This keeps broad discovery lightweight while still preserving the detailed endpo
 `temu-api` contains processed Temu CN, US local, EU local, and global local API documentation. It follows the same progressive disclosure pattern, with regional routing guidance, group READMEs, operation-level Swagger 2.0 JSON files, and a CN offline data dictionary for reference values that otherwise live in source docs. CN coverage follows the [third-party ERP scope](temu-api/temu-cn-api/README.md#适用边界).
 
 `tiktok-shop-api` contains processed TikTok Shop Partner Center API documentation. Each business module links to operation-level Swagger 2.0 JSON files; official Download Markdown source files are not included in the current tree.
+
+`tiktok-for-business-api` contains processed TikTok API for Business (Marketing API v1.3) documentation covering 352 operations across 15 modules aligned with approved advertising permissions (including OAuth, Ad Accounts, Ads Management with GMV Max and Upgraded Smart+, Reporting with GMV Max reports, Audiences, Creative Assets, Pixels, DPA Catalogs, Creators, Comments, Automated Rules, Diagnosis, Measurement, Custom Conversions, and Tools), plus local offline reference docs (`offline-docs/`) for return codes, enumerations, and reporting metrics.
 
 `shopee-api` contains Shopee Open Platform API documentation organized by business module. Each module links to operation-level Swagger 2.0 JSON files; rendered request, response, error, permission, tool, update-log, and example data are retained in `x-shopee-*` fields because Shopee does not provide a Markdown download source.
 

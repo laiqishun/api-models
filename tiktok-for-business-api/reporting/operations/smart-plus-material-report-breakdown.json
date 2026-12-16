@@ -1,0 +1,614 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Run an Upgraded Smart+ Creative Breakdown Report",
+    "version": "v1.3",
+    "description": "Use this endpoint to retrieve an Upgraded Smart+ Creative Breakdown Report, a breakdown of the reporting data on creatives within Upgraded Smart+ Ads.\nUpgraded Smart+ Creative Breakdown Reports support breakdown by time range (hour, day, week, or month)."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/smart_plus/material_report/breakdown/": {
+      "get": {
+        "tags": [
+          "reporting"
+        ],
+        "operationId": "smart_plus_material_report_breakdown",
+        "summary": "Run an Upgraded Smart+ Creative Breakdown Report.",
+        "description": "Use this endpoint to retrieve an Upgraded Smart+ Creative Breakdown Report, a breakdown of the reporting data on creatives within Upgraded Smart+ Ads.\nUpgraded Smart+ Creative Breakdown Reports support breakdown by time range (hour, day, week, or month).",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "dimensions",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Dimension grouping conditions.\n\nFor example, `[\"main_material_id\",\"stat_time_day\"]` indicates that both `main_material_id` and `stat_time_day` are grouped.\n\nTo learn about available dimensions and supported dimension groupings, see [Supported dimensions](https://business-api.tiktok.com/portal/docs?id=1843337879988226). (JSON-encoded)"
+          },
+          {
+            "name": "metrics",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Metrics to query.\n\nDefault value: `[\"spend\", \"impressions\"]`.\n\nNote that the amount of currency metrics is based on the currency of the ad account (`advertiser_id`).\n\nTo learn about the supported metrics at the ad level, see [Supported ad-level metrics for Upgraded Smart+ Creative Reports](https://business-api.tiktok.com/portal/docs?id=1843337909199938). (JSON-encoded)"
+          },
+          {
+            "name": "filtering",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Filtering conditions. (JSON-encoded)"
+          },
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Query start date (closed interval) in the format of `YYYY-MM-DD`.\n\nThe date is based on the ad account time zone."
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Query end date (closed interval) in the format of `YYYY-MM-DD`.\n\nThe date is based on the ad account time zone.\n\nNote:- The time difference between `start_date` and `end_date` must be equal to or less than 365 days.\n- If `dimensions` contains `stat_time_hour`, the time difference between `start_date` and `end_date` must be equal to or less than 7 days"
+          },
+          {
+            "name": "sort_field",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Sorting field.\n\nDefault sorting field: `spend`.\n\nAll supported metrics (excluding attribute metrics) support sorting."
+          },
+          {
+            "name": "sort_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Sorting order.\n\nEnum values: `ASC` (ascending), `DESC`(descending).\nDefault value: `DESC`."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Current page number.\n\nValue range: ≥1.\nDefault value: 1."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Page size.\n\nValue range: 1-100.\nDefault value: 10."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "dimensions": {
+                            "type": "object",
+                            "properties": {
+                              "main_material_id": {
+                                "type": "string",
+                                "description": "Returned when the parameter `dimensions` contains `main_material_id` in the request.\n\nMaterial ID.\n\n- When `main_material_type` is `VIDEO_NON_SPARK_ADS`, `CATALOG_VIDEO`, or `SINGLE_IMAGE_NON_SPARK_ADS`, this field represents the ID of a main creative.\n- When `main_material_type` is `VIDEO_SPARK_ADS` or `CAROUSEL_SPARK_ADS`, this field represents the ID of TikTok post.\n- When `main_material_type` is `CATALOG_VIDEO_TEMPLATE`, `CATALOG_CAROUSEL`, or `CATALOG_MULTI_SHOW`, this field represents the ID of a catalog.\n- When `main_material_type` is `CAROUSEL_NON_SPARK_ADS`, this field represents the ID of a carousel."
+                              },
+                              "main_material_type": {
+                                "type": "string",
+                                "description": "Main creative type.\n\nEnum values:- `VIDEO_NON_SPARK_ADS`: Video (non-Spark Ads).\n- `VIDEO_SPARK_ADS`: Video (Spark Ads).\n- `CAROUSEL_NON_SPARK_ADS`: Carousel (non-Spark Ads).\n- `CAROUSEL_SPARK_ADS`: Carousel (Spark Ads).\n- `SINGLE_IMAGE_NON_SPARK_ADS`: Single image (non-Spark Ads).\n- `CATALOG_VIDEO`: Catalog video.\n- `CATALOG_VIDEO_TEMPLATE`: Catalog video template.\n- `CATALOG_CAROUSEL`: Catalog carousel.\n- `CATALOG_MULTI_SHOW`: Catalog Multi Show."
+                              },
+                              "ad_text_entity_id": {
+                                "type": "string",
+                                "description": "Ad text entity ID.\n\nThe ID is a system-generated unique identifier for an ad text."
+                              },
+                              "ad_text_entity_type": {
+                                "type": "string",
+                                "description": "Ad text entity type.\n\nEnum value:- `text`: ad text."
+                              },
+                              "call_to_action_entity_id": {
+                                "type": "string",
+                                "description": "Call-to-action entity ID.\n\nThe ID is a system-generated unique identifier for a call-to-action."
+                              },
+                              "call_to_action_entity_type": {
+                                "type": "string",
+                                "description": "Call-to-action entity type.\n\nEnum values:- `manual_call_to_action`: standard call to action.\n- `dynamic_call_to_action`: dynamic call to action."
+                              },
+                              "interactive_add_on_entity_id": {
+                                "type": "string",
+                                "description": "Interactive add-on entity ID.\n\nThe ID is a system-generated unique identifier for an interactive add-on."
+                              },
+                              "interactive_add_on_entity_type": {
+                                "type": "string",
+                                "description": "Interactive add-on entity type.\n\nEnum value:- `add_on`: interactive add-on."
+                              }
+                            },
+                            "description": "Dimension data."
+                          },
+                          "metrics": {
+                            "type": "object",
+                            "properties": {
+                              "multi_name": {
+                                "type": "string",
+                                "description": "A combination of setting names based on the setting dimensions (`ad_text_entity_ids`, `call_to_action_entity_ids`, and `interactive_add_on_entity_ids`) specified in the request.\n\nFor instance, if you specify the dimensions `ad_text_entity_ids` and `call_to_action_entity_ids` in the request, the `multi_name` will be `{ad_text_name}_{call_to_action_name}`.\n\nExample: `Video1_Adtext1_CTA1`."
+                              },
+                              "main_material_name": {
+                                "type": "string",
+                                "description": "Main creative name."
+                              },
+                              "ad_text": {
+                                "type": "string",
+                                "description": "Ad text."
+                              },
+                              "call_to_action": {
+                                "type": "string",
+                                "description": "Call-to-action."
+                              },
+                              "interactive_add_on_name": {
+                                "type": "string",
+                                "description": "Interactive add-on name."
+                              },
+                              "interactive_add_on_id": {
+                                "type": "string",
+                                "description": "Interactive add-on ID.\n\nThis ID is generated when you create the interactive add-on in the Creative Library and is different from `interactive_add_on_entity_id`."
+                              }
+                            },
+                            "description": "Metric data."
+                          }
+                        }
+                      },
+                      "description": "Data list."
+                    },
+                    "page_info": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "number",
+                          "description": "Current page number."
+                        },
+                        "page_size": {
+                          "type": "number",
+                          "description": "Page size."
+                        },
+                        "total_number": {
+                          "type": "number",
+                          "description": "Total number of results."
+                        },
+                        "total_page": {
+                          "type": "number",
+                          "description": "Total pages of results."
+                        }
+                      },
+                      "description": "Pagination information."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/smart_plus/material_report/breakdown/",
+        "x-tiktok-business-permission": "Reporting > Upgraded Smart+ Report",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1843317510389761",
+          "docKind": "doc_id",
+          "docKey": "1843317510389761"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "dimensions",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "Dimension grouping conditions.\n\nFor example, `[\"main_material_id\",\"stat_time_day\"]` indicates that both `main_material_id` and `stat_time_day` are grouped.\n\nTo learn about available dimensions and supported dimension groupings, see [Supported dimensions](https://business-api.tiktok.com/portal/docs?id=1843337879988226)."
+          },
+          {
+            "depth": 0,
+            "name": "metrics",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Metrics to query.\n\nDefault value: `[\"spend\", \"impressions\"]`.\n\nNote that the amount of currency metrics is based on the currency of the ad account (`advertiser_id`).\n\nTo learn about the supported metrics at the ad level, see [Supported ad-level metrics for Upgraded Smart+ Creative Reports](https://business-api.tiktok.com/portal/docs?id=1843337909199938)."
+          },
+          {
+            "depth": 0,
+            "name": "filtering",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Filtering conditions."
+          },
+          {
+            "depth": 1,
+            "name": "campaign_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of campaign IDs.\n\nMax size: 200.\n\nTo obtain campaign IDs, use [/smart_plus/campaign/get/](https://business-api.tiktok.com/portal/docs?id=1843312818332930).\n\n- Filter combination rule: You cannot combine the filter `campaign_ids` with the filter `adgroup_ids` or `smart_plus_ad_ids`.\n- Filter and dimension combination rule: You can combine the filter with any of the following dimensions:- `advertiser_id`\n- `campaign_id`\n- `adgroup_id`\n- `smart_plus_ad_id`"
+          },
+          {
+            "depth": 1,
+            "name": "adgroup_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of campaign IDs.\n\nMax size: 200.\n\nTo obtain ad group IDs, use [/smart_plus/adgroup/get/](https://business-api.tiktok.com/portal/docs?id=1843314879617026).\n\n-  Filter combination rule: You cannot combine the filter `campaign_ids` with the filter `adgroup_ids` or `smart_plus_ad_ids`.\n- Filter and dimension combination rule: You can combine the filter with any of the following dimensions:- `advertiser_id`\n- `campaign_id`\n- `adgroup_id`\n- `smart_plus_ad_id`"
+          },
+          {
+            "depth": 1,
+            "name": "smart_plus_ad_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of ad IDs.\n\nMax size: 200.\n\nTo obtain ad IDs, use [/smart_plus/ad/get/](https://business-api.tiktok.com/portal/docs?id=1843317378982914).\n\n- Filter combination rule: You cannot combine the filter `smart_plus_ad_ids` with the filter `campaign_ids` or `adgroup_ids`.\n-  Filter and dimension combination rule: You can combine the filter with any of the following dimensions:- `advertiser_id`\n- `smart_plus_ad_id`"
+          },
+          {
+            "depth": 1,
+            "name": "main_material_types",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of main creative types.\n\nEnum values:- `VIDEO_NON_SPARK_ADS`: Video (non-Spark Ads).\n- `VIDEO_SPARK_ADS`: Video (Spark Ads).\n- `CAROUSEL_NON_SPARK_ADS`: Carousel (non-Spark Ads).\n- `CAROUSEL_SPARK_ADS`: Carousel (Spark Ads).\n- `SINGLE_IMAGE_NON_SPARK_ADS`: Single image (non-Spark Ads).\n- `CATALOG_VIDEO`: Catalog video.\n- `CATALOG_VIDEO_TEMPLATE`: Catalog video template.\n- `CATALOG_CAROUSEL`: Catalog carousel.\n- `CATALOG_MULTI_SHOW`: Catalog Multi Show.\n\n- Filter combination rule: The filter `main_material_types` can be used alone.\n- Filter and dimension combination rule: You can combine the filter with any of the following dimensions:- `advertiser_id`\n- `campaign_id`\n- `adgroup_id`\n- `smart_plus_ad_id`"
+          },
+          {
+            "depth": 1,
+            "name": "main_material_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of of main creative IDs.\n\n- Filter combination rule: When you use this filter, you can specify up to 400 IDs in total for the filters `main_material_ids`, `ad_text_entity_ids`, `call_to_action_entity_ids`, and `interactive_add_on_entity_ids`.\n- Filter and dimension combination rule: You can combine the filter with any of the following dimensions:- `advertiser_id`\n- `campaign_id`\n- `adgroup_id`\n- `smart_plus_ad_id`"
+          },
+          {
+            "depth": 1,
+            "name": "ad_text_entity_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of ad text entity IDs.\n\nThe ID is a system-generated unique identifier for an ad text.\n\n- Filter combination rule: When you use this filter, you can specify up to 400 IDs in total for the filters `main_material_ids`, `ad_text_entity_ids`, `call_to_action_entity_ids`, and `interactive_add_on_entity_ids`.\n- Filter and dimension combination rule: You can combine the filter with any of the following dimensions:- `advertiser_id`\n- `campaign_id`\n- `adgroup_id`\n- `smart_plus_ad_id`"
+          },
+          {
+            "depth": 1,
+            "name": "call_to_action_entity_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of call-to-action entity IDs.\n\nThe ID is a system-generated unique identifier for a call-to-action.\n\n- Filter combination rule: When you use this filter, you can specify up to 400 IDs in total for the filters `main_material_ids`, `ad_text_entity_ids`, `call_to_action_entity_ids`, and `interactive_add_on_entity_ids`.\n-  Filter and dimension combination rule: You can combine the filter with any of the following dimensions:- `advertiser_id`\n- `campaign_id`\n- `adgroup_id`\n- `smart_plus_ad_id`"
+          },
+          {
+            "depth": 1,
+            "name": "interactive_add_on_entity_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of interactive add-on entity IDs.\n\nThe ID is a system-generated unique identifier for an interactive add-on.\n\n- Filter combination rule: When you use this filter, you can specify up to 400 IDs in total for the filters `main_material_ids`, `ad_text_entity_ids`, `call_to_action_entity_ids`, and `interactive_add_on_entity_ids`.\n- Filter and dimension combination rule: You can combine the filter with any of the following dimensions:- `advertiser_id`\n- `campaign_id`\n- `adgroup_id`\n- `smart_plus_ad_id`"
+          },
+          {
+            "depth": 0,
+            "name": "start_date",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Query start date (closed interval) in the format of `YYYY-MM-DD`.\n\nThe date is based on the ad account time zone."
+          },
+          {
+            "depth": 0,
+            "name": "end_date",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Query end date (closed interval) in the format of `YYYY-MM-DD`.\n\nThe date is based on the ad account time zone.\n\nNote:- The time difference between `start_date` and `end_date` must be equal to or less than 365 days.\n- If `dimensions` contains `stat_time_hour`, the time difference between `start_date` and `end_date` must be equal to or less than 7 days"
+          },
+          {
+            "depth": 0,
+            "name": "sort_field",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Sorting field.\n\nDefault sorting field: `spend`.\n\nAll supported metrics (excluding attribute metrics) support sorting."
+          },
+          {
+            "depth": 0,
+            "name": "sort_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Sorting order.\n\nEnum values: `ASC` (ascending), `DESC`(descending).\nDefault value: `DESC`."
+          },
+          {
+            "depth": 0,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number.\n\nValue range: ≥1.\nDefault value: 1."
+          },
+          {
+            "depth": 0,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size.\n\nValue range: 1-100.\nDefault value: 10."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Data list."
+          },
+          {
+            "depth": 2,
+            "name": "dimensions",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Dimension data."
+          },
+          {
+            "depth": 3,
+            "name": "main_material_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when the parameter `dimensions` contains `main_material_id` in the request.\n\nMaterial ID.\n\n- When `main_material_type` is `VIDEO_NON_SPARK_ADS`, `CATALOG_VIDEO`, or `SINGLE_IMAGE_NON_SPARK_ADS`, this field represents the ID of a main creative.\n- When `main_material_type` is `VIDEO_SPARK_ADS` or `CAROUSEL_SPARK_ADS`, this field represents the ID of TikTok post.\n- When `main_material_type` is `CATALOG_VIDEO_TEMPLATE`, `CATALOG_CAROUSEL`, or `CATALOG_MULTI_SHOW`, this field represents the ID of a catalog.\n- When `main_material_type` is `CAROUSEL_NON_SPARK_ADS`, this field represents the ID of a carousel."
+          },
+          {
+            "depth": 3,
+            "name": "main_material_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Main creative type.\n\nEnum values:- `VIDEO_NON_SPARK_ADS`: Video (non-Spark Ads).\n- `VIDEO_SPARK_ADS`: Video (Spark Ads).\n- `CAROUSEL_NON_SPARK_ADS`: Carousel (non-Spark Ads).\n- `CAROUSEL_SPARK_ADS`: Carousel (Spark Ads).\n- `SINGLE_IMAGE_NON_SPARK_ADS`: Single image (non-Spark Ads).\n- `CATALOG_VIDEO`: Catalog video.\n- `CATALOG_VIDEO_TEMPLATE`: Catalog video template.\n- `CATALOG_CAROUSEL`: Catalog carousel.\n- `CATALOG_MULTI_SHOW`: Catalog Multi Show."
+          },
+          {
+            "depth": 3,
+            "name": "ad_text_entity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad text entity ID.\n\nThe ID is a system-generated unique identifier for an ad text."
+          },
+          {
+            "depth": 3,
+            "name": "ad_text_entity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad text entity type.\n\nEnum value:- `text`: ad text."
+          },
+          {
+            "depth": 3,
+            "name": "call_to_action_entity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Call-to-action entity ID.\n\nThe ID is a system-generated unique identifier for a call-to-action."
+          },
+          {
+            "depth": 3,
+            "name": "call_to_action_entity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Call-to-action entity type.\n\nEnum values:- `manual_call_to_action`: standard call to action.\n- `dynamic_call_to_action`: dynamic call to action."
+          },
+          {
+            "depth": 3,
+            "name": "interactive_add_on_entity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Interactive add-on entity ID.\n\nThe ID is a system-generated unique identifier for an interactive add-on."
+          },
+          {
+            "depth": 3,
+            "name": "interactive_add_on_entity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Interactive add-on entity type.\n\nEnum value:- `add_on`: interactive add-on."
+          },
+          {
+            "depth": 2,
+            "name": "metrics",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Metric data."
+          },
+          {
+            "depth": 3,
+            "name": "multi_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "A combination of setting names based on the setting dimensions (`ad_text_entity_ids`, `call_to_action_entity_ids`, and `interactive_add_on_entity_ids`) specified in the request.\n\nFor instance, if you specify the dimensions `ad_text_entity_ids` and `call_to_action_entity_ids` in the request, the `multi_name` will be `{ad_text_name}_{call_to_action_name}`.\n\nExample: `Video1_Adtext1_CTA1`."
+          },
+          {
+            "depth": 3,
+            "name": "main_material_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Main creative name."
+          },
+          {
+            "depth": 3,
+            "name": "ad_text",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad text."
+          },
+          {
+            "depth": 3,
+            "name": "call_to_action",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Call-to-action."
+          },
+          {
+            "depth": 3,
+            "name": "interactive_add_on_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Interactive add-on name."
+          },
+          {
+            "depth": 3,
+            "name": "interactive_add_on_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Interactive add-on ID.\n\nThis ID is generated when you create the interactive add-on in the Creative Library and is different from `interactive_add_on_entity_id`."
+          },
+          {
+            "depth": 1,
+            "name": "page_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Pagination information."
+          },
+          {
+            "depth": 2,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number."
+          },
+          {
+            "depth": 2,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size."
+          },
+          {
+            "depth": 2,
+            "name": "total_number",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of results."
+          },
+          {
+            "depth": 2,
+            "name": "total_page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total pages of results."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "reporting",
+  "x-tiktok-business-version": "v1.3"
+}

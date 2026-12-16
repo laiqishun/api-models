@@ -1,0 +1,311 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Remove products",
+    "version": "v1.3",
+    "description": "Use this endpoint to delete products in bulk.\nIn the response, you will get a task processing ID `feed_log_id`. With this ID you can view the processing status and final results of the task via the [/catalog/product/log/](https://ads.tiktok.com/marketing_api/docs?id=1740570027173889) endpoint.\n>  **Note**\n>  - The SKU is unique under the same Catalog, and the re-upload operation for a SKU can only be carried out under the feed that belongs to this SKU.\n- For each catalog, you can make up to 1,000 requests per hour. If this does not meet your needs, please contact your TikTok representative.\n- For each catalog, you can only send one request at a time. The limit applies to both uploading and deleting. If you send two requests at the same time, the latter will fail. You are recommended to send one request first, and send the next after the previous request is completed."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/catalog/product/delete/": {
+      "post": {
+        "tags": [
+          "dpa-catalog"
+        ],
+        "operationId": "catalog_product_delete",
+        "summary": "Delete products in bulk.",
+        "description": "Use this endpoint to delete products in bulk.\nIn the response, you will get a task processing ID `feed_log_id`. With this ID you can view the processing status and final results of the task via the [/catalog/product/log/](https://ads.tiktok.com/marketing_api/docs?id=1740570027173889) endpoint.\n>  **Note**\n>  - The SKU is unique under the same Catalog, and the re-upload operation for a SKU can only be carried out under the feed that belongs to this SKU.\n- For each catalog, you can make up to 1,000 requests per hour. If this does not meet your needs, please contact your TikTok representative.\n- For each catalog, you can only send one request at a time. The limit applies to both uploading and deleting. If you send two requests at the same time, the latter will fail. You are recommended to send one request first, and send the next after the previous request is completed.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request content type. \nAccepted Value: `\"application/json\"` ."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "bc_id": {
+                  "type": "string",
+                  "description": "Business Center ID. \n\nTo obtain the list of Business Centers that you can access, use [/bc/get/](https://business-api.tiktok.com/portal/docs?id=1737115687501826)."
+                },
+                "catalog_id": {
+                  "type": "string",
+                  "description": "Catalog ID. \n\nTo obtain the list of catalogs that you can access, use [/bc/asset/get/](https://business-api.tiktok.com/portal/docs?id=1739432717798401) and set `asset_type` to `CATALOG`."
+                },
+                "sku_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Required for products in an E-commerce catalog.\n \n SKU IDs of E-commerce products that you want to delete. \n \n   Max size: 1,000.  \n Length limit: 100 characters for each SKU ID and cannot contain emojis.\n\nTo obtain SKU IDs for products in an E-commerce catalog, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs?id=1740564136678402). The SKU IDs will be available from the response parameter `sku_id`.\n \n Note: Duplicate SKU IDs are not supported."
+                },
+                "hotel_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Required for products in a hotel catalog. \n \nHotel IDs of products that you want to delete.\n \nMax size: 1,000. \nLength limit: 100 characters for each hotel ID.\n\nTo obtain hotel IDs for products in a hotel catalog, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs?id=1740564136678402). The hotel IDs will be available from the response parameter `hotel_id`.\n\nNote: Duplicate hotel IDs are not supported."
+                },
+                "flight_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Required for products in a flight catalog.\n \n Flight IDs of products that you want to delete.  \n \n Max size: 1,000.  \n Length limit: 150 characters for each flight ID.  \n\nTo obtain flight IDs for products in a flight catalog, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs?id=1740564136678402). The flight IDs will be available from the response parameter `flight_id`. \n \nNote: Duplicate flight IDs are not supported."
+                },
+                "destination_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Required for products in a destination catalog. \n \nDestination IDs of products that you want to delete.  \n \n Max size: 1,000. \n Length limit: 100 characters for each destination ID.  \n\nTo obtain destination IDs for products in a destination catalog, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs?id=1740564136678402). The destination IDs will be available from the response parameter `destination_id`.\n \nNote: Duplicate destination IDs are not supported."
+                },
+                "vehicle_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Required for products in an Auto-Inventory or Auto-Model catalog.\n \nIDs of vehicles that you want to delete.  \n \nMax size: 1,000.  \n Length limit: 100 characters for each vehicle ID and cannot contain emojis.\n\nTo obtain vehicle IDs for products in an Auto-Inventory or Auto-Model catalog, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs?id=1740564136678402). The vehicle IDs will be available from the response parameter `vehicle_id`.\n \nNote: Duplicate vehicle IDs are not supported."
+                },
+                "series_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Required for products in a mini series catalog.\n \nIDs of the short drama series that you want to delete. \n \nMax size: 1,000.  \n Length limit: 100 characters for each short drama series ID.\n\nTo obtain short drama series IDs for products in a mini series catalog, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs?id=1740564136678402). The short drama series IDs will be available from the response parameter `series_id`.\n \nNote: Duplicate short drama series IDs are not supported."
+                },
+                "item_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Required for products or services in a generic catalog.\n\nIDs of products or services that you want to delete.\n\nMax size: 10,000.\n\nTo obtain IDs for products or services in a generic catalog, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs/get-products/v1.3). The IDs will be available from the response parameter `item_id`.\n\nNote: Duplicate IDs are not supported."
+                },
+                "listing_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Required for product listings in an online-to-offline catalog.\n\nListing IDs of product listings that you want to delete.\n\nMax size: 10,000.\n\nTo obtain listing IDs for product listings in an online-to-offline catalog, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs/get-products/v1.3). The listing IDs will be available from the response parameter `listing_id`.\n\nNote: Duplicate listing IDs are not supported."
+                },
+                "feed_id": {
+                  "type": "string",
+                  "description": "Feed ID.  \n\nIf the value of this field is empty, the default catalog will be processed."
+                }
+              },
+              "required": [
+                "bc_id",
+                "catalog_id"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Return code, see [Appendix - return code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Return message, see [Appendix-Return message](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log id of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {},
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/catalog/product/delete/",
+        "x-tiktok-business-permission": "DPA Catalog Management > Product Management > Create and Update Product",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1740562489236481",
+          "docKind": "doc_id",
+          "docKey": "1740562489236481"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request content type. \nAccepted Value: `\"application/json\"` ."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "bc_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Business Center ID. \n\nTo obtain the list of Business Centers that you can access, use [/bc/get/](https://business-api.tiktok.com/portal/docs?id=1737115687501826)."
+          },
+          {
+            "depth": 0,
+            "name": "catalog_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Catalog ID. \n\nTo obtain the list of catalogs that you can access, use [/bc/asset/get/](https://business-api.tiktok.com/portal/docs?id=1739432717798401) and set `asset_type` to `CATALOG`."
+          },
+          {
+            "depth": 0,
+            "name": "sku_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required for products in an E-commerce catalog.\n \n SKU IDs of E-commerce products that you want to delete. \n \n   Max size: 1,000.  \n Length limit: 100 characters for each SKU ID and cannot contain emojis.\n\nTo obtain SKU IDs for products in an E-commerce catalog, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs?id=1740564136678402). The SKU IDs will be available from the response parameter `sku_id`.\n \n Note: Duplicate SKU IDs are not supported."
+          },
+          {
+            "depth": 0,
+            "name": "hotel_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required for products in a hotel catalog. \n \nHotel IDs of products that you want to delete.\n \nMax size: 1,000. \nLength limit: 100 characters for each hotel ID.\n\nTo obtain hotel IDs for products in a hotel catalog, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs?id=1740564136678402). The hotel IDs will be available from the response parameter `hotel_id`.\n\nNote: Duplicate hotel IDs are not supported."
+          },
+          {
+            "depth": 0,
+            "name": "flight_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required for products in a flight catalog.\n \n Flight IDs of products that you want to delete.  \n \n Max size: 1,000.  \n Length limit: 150 characters for each flight ID.  \n\nTo obtain flight IDs for products in a flight catalog, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs?id=1740564136678402). The flight IDs will be available from the response parameter `flight_id`. \n \nNote: Duplicate flight IDs are not supported."
+          },
+          {
+            "depth": 0,
+            "name": "destination_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required for products in a destination catalog. \n \nDestination IDs of products that you want to delete.  \n \n Max size: 1,000. \n Length limit: 100 characters for each destination ID.  \n\nTo obtain destination IDs for products in a destination catalog, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs?id=1740564136678402). The destination IDs will be available from the response parameter `destination_id`.\n \nNote: Duplicate destination IDs are not supported."
+          },
+          {
+            "depth": 0,
+            "name": "vehicle_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required for products in an Auto-Inventory or Auto-Model catalog.\n \nIDs of vehicles that you want to delete.  \n \nMax size: 1,000.  \n Length limit: 100 characters for each vehicle ID and cannot contain emojis.\n\nTo obtain vehicle IDs for products in an Auto-Inventory or Auto-Model catalog, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs?id=1740564136678402). The vehicle IDs will be available from the response parameter `vehicle_id`.\n \nNote: Duplicate vehicle IDs are not supported."
+          },
+          {
+            "depth": 0,
+            "name": "series_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required for products in a mini series catalog.\n \nIDs of the short drama series that you want to delete. \n \nMax size: 1,000.  \n Length limit: 100 characters for each short drama series ID.\n\nTo obtain short drama series IDs for products in a mini series catalog, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs?id=1740564136678402). The short drama series IDs will be available from the response parameter `series_id`.\n \nNote: Duplicate short drama series IDs are not supported."
+          },
+          {
+            "depth": 0,
+            "name": "item_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required for products or services in a generic catalog.\n\nIDs of products or services that you want to delete.\n\nMax size: 10,000.\n\nTo obtain IDs for products or services in a generic catalog, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs/get-products/v1.3). The IDs will be available from the response parameter `item_id`.\n\nNote: Duplicate IDs are not supported."
+          },
+          {
+            "depth": 0,
+            "name": "listing_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required for product listings in an online-to-offline catalog.\n\nListing IDs of product listings that you want to delete.\n\nMax size: 10,000.\n\nTo obtain listing IDs for product listings in an online-to-offline catalog, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs/get-products/v1.3). The listing IDs will be available from the response parameter `listing_id`.\n\nNote: Duplicate listing IDs are not supported."
+          },
+          {
+            "depth": 0,
+            "name": "feed_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Feed ID.  \n\nIf the value of this field is empty, the default catalog will be processed."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Return code, see [Appendix - return code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Return message, see [Appendix-Return message](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log id of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "dpa-catalog",
+  "x-tiktok-business-version": "v1.3"
+}

@@ -1,0 +1,328 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Report App, Web, Offline, or CRM Events",
+    "version": "v1.3",
+    "description": "Use this endpoint to report a single App, Web, Offline, or CRM (Customer relationship management) event, or multiple App, Web, Offline, or CRM events in batch."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/event/track/": {
+      "post": {
+        "tags": [
+          "measurement"
+        ],
+        "operationId": "event_track",
+        "summary": "Report a single App, Web, or Offline event, or multiple App, Web, or Offline events in batch.",
+        "description": "Use this endpoint to report a single App, Web, Offline, or CRM (Customer relationship management) event, or multiple App, Web, Offline, or CRM events in batch.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. \nTo obtain an access token, refer to [Events API 2.0 - Authentication](https://business-api.tiktok.com/portal/docs/events-api-v2-authentication/v1.3)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type.\nAllowed format: `application/json`."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "event_source": {
+                  "type": "string",
+                  "description": "This field is used to specify the type of events you are uploading through Events API.  \nEnum values:  -  `web`: The events took place on your website and are measured by a Pixel Code. - To generate sample code in cURL, Python, or Node.js format for reporting Web Events via the Events API 2.0, use [the Payload Helper for Web](https://business-api.tiktok.com/portal/docs?id=1807346079965186). \n  \n- `app`: The events took place on your app and are measured by a TikTok App ID.\n- `offline` : The conversions took place in a physical store and are measured by an Offline Event Set ID.\n- `crm`: The lead events took place in a CRM system and are measured by a CRM Event Set ID.\n \nNote: Reporting App Events using Events API 2.0 is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+                },
+                "event_source_id": {
+                  "type": "string",
+                  "description": "An Event Source ID that is used to measure events.  - When `event_source` is set to `web`, specify a Pixel Code through this field. \nTo obtain a Pixel Code, refer to [FAQs - Where can I find the Pixel Code](https://ads.tiktok.com/marketing_api/docs?id=1771101001228290). \n- When `event_source` is set to `offline`, specify an Offline Event Set ID through this field. \nTo obtain an Offline Event Set ID, refer to [Setup Guide for Offline](https://ads.tiktok.com/marketing_api/docs?id=1771101027431425).\n- When `event_source` is set to `app`, specify a TikTok App ID through this field. \nTo obtain a TikTok App ID, refer to [Setup Guide for App](https://ads.tiktok.com/marketing_api/docs?id=1771101111730178).\n- When `event_source` is set to `crm`, specify a CRM Event Set ID through this field.\nTo obtain a CRM Event Set ID, use [/crm/list/](https://business-api.tiktok.com/portal/docs?id=1780896521680898)."
+                },
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "event": {
+                        "type": "string",
+                        "description": "For web, app, offline, and CRM events.\nConversion event name. \n- For web and app events, it can be either a Standard Event or Custom Event.\n- For offline events, it can only be a Standard Event.\n- For CRM events, it can only be a Custom Event.\nTo find out the supported values for Standard Events, refer to [Events API 2.0-Supported events](https://ads.tiktok.com/marketing_api/docs?id=1771101186666498).  \nTo report a Custom Web Event or Custom App Event, pass a customized name in this field.\n Do not use sensitive words in the name of Custom Events. Otherwise, the responsibility for any consequences that may arise will be borne by you."
+                      },
+                      "event_time": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "For web, app, offline, and CRM events.\nThe time when the event occurred, indicated as a Unix timestamp measured in seconds, and in UTC+0 time zone."
+                      },
+                      "event_id": {
+                        "type": "string",
+                        "description": "For web, offline, and CRM events.\nRequired in any of the following scenarios:- You are sending web events (`event_source` = `web`) from both TikTok browser pixel and Events API.\n- You are sending CRM events (`event_source` = `crm`) from both Events API and by uploading CSV files on Events Manager.\nThe ID that is used to identify a unique event. It can be hashed or unhashed.   \n TikTok uses the `event_source_id`, `event_id` and `event` to deduplicate the same event sent multiple times from a single channel or across multiple channels (for instance browser pixel and Events API).  \nFor more information on event deduplication and how to complete the setup, refer to [Events API 2.0 - Event Deduplication](https://ads.tiktok.com/marketing_api/docs?id=1771100965992450)."
+                      },
+                      "user": {
+                        "type": "object",
+                        "properties": {},
+                        "description": "For web, app, offline, and CRM events.\n Information about the customer.   \n  To view the list of fields included in the `user` object, refer to the \"<a href=\"#item-link-user parameters\">`user` parameters</a>\" section below."
+                      },
+                      "properties": {
+                        "type": "object",
+                        "properties": {},
+                        "description": "For web, app, offline, and CRM events.\n Information about the product, order and additional information to help improve ad performance.  \nTo view the list of fields included in the `properties` object, refer to the \"<a href=\"#item-link-properties parameters\">`properties` parameters</a>\" section below."
+                      },
+                      "page": {
+                        "type": "object",
+                        "properties": {},
+                        "description": "Required for web events.\nInformation about the web page.  \n To view the list of fields included in the `page` object, refer to the \"<a href=\"#item-link-page parameters\">`page` parameters</a>\" section below."
+                      },
+                      "app": {
+                        "type": "object",
+                        "properties": {},
+                        "description": "Required for app events.\nInformation about the app.  \n To view the list of fields included in the `app` object, refer to the \"<a href=\"#item-link-app parameters\">`app` parameters</a>\" section below.\nNote: Reporting App Events using Events API 2.0 is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+                      },
+                      "ad": {
+                        "type": "object",
+                        "properties": {},
+                        "description": "Only for app and web events.\nInformation about the ad. \nTo view the list of fields included in the `ad` object, refer to the \"<a href=\"#item-link-ad parameters\">`ad` parameters</a>\" section below."
+                      },
+                      "limited_data_use": {
+                        "type": "boolean",
+                        "description": "For web and app events.\nTo learn more about the Limited Data Use feature, refer to [Events API 2.0 - Limited Data Use](https://ads.tiktok.com/marketing_api/docs?id=1771101204435970)."
+                      },
+                      "lead": {
+                        "type": "object",
+                        "properties": {},
+                        "description": "Required for CRM events. \nInformation about the lead. \nTo view the list of fields included in the `lead` object, refer to the \"<a href=\"#item-link-lead parameters\">`lead` parameters</a>\" section below."
+                      }
+                    },
+                    "required": [
+                      "event",
+                      "event_time"
+                    ]
+                  },
+                  "description": "An object array of the events you want to report.  -  If you are sending a single event, pass one object in the array. \n-  If you are batching multiple events in a single payload, you can report up to 1,000 events in one request. If a request contains more than 1,000 events, the entire request will be rejected.  \n-  To optimize campaign performance, it's highly recommended to send the event in real-time (without batching) as soon as it is seen on the advertiser's server."
+                }
+              },
+              "required": [
+                "event_source",
+                "event_source_id",
+                "data"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of the request, which uniquely identifies a request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {},
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/event/track/",
+        "x-tiktok-business-permission": "Measurement > Report Conversion Event",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1771101303285761",
+          "docKind": "doc_id",
+          "docKey": "1771101303285761"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. \nTo obtain an access token, refer to [Events API 2.0 - Authentication](https://business-api.tiktok.com/portal/docs/events-api-v2-authentication/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type.\nAllowed format: `application/json`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "event_source",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "This field is used to specify the type of events you are uploading through Events API.  \nEnum values:  -  `web`: The events took place on your website and are measured by a Pixel Code. - To generate sample code in cURL, Python, or Node.js format for reporting Web Events via the Events API 2.0, use [the Payload Helper for Web](https://business-api.tiktok.com/portal/docs?id=1807346079965186). \n  \n- `app`: The events took place on your app and are measured by a TikTok App ID.\n- `offline` : The conversions took place in a physical store and are measured by an Offline Event Set ID.\n- `crm`: The lead events took place in a CRM system and are measured by a CRM Event Set ID.\n \nNote: Reporting App Events using Events API 2.0 is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 0,
+            "name": "event_source_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "An Event Source ID that is used to measure events.  - When `event_source` is set to `web`, specify a Pixel Code through this field. \nTo obtain a Pixel Code, refer to [FAQs - Where can I find the Pixel Code](https://ads.tiktok.com/marketing_api/docs?id=1771101001228290). \n- When `event_source` is set to `offline`, specify an Offline Event Set ID through this field. \nTo obtain an Offline Event Set ID, refer to [Setup Guide for Offline](https://ads.tiktok.com/marketing_api/docs?id=1771101027431425).\n- When `event_source` is set to `app`, specify a TikTok App ID through this field. \nTo obtain a TikTok App ID, refer to [Setup Guide for App](https://ads.tiktok.com/marketing_api/docs?id=1771101111730178).\n- When `event_source` is set to `crm`, specify a CRM Event Set ID through this field.\nTo obtain a CRM Event Set ID, use [/crm/list/](https://business-api.tiktok.com/portal/docs?id=1780896521680898)."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object[]",
+            "required": true,
+            "deprecated": false,
+            "description": "An object array of the events you want to report.  -  If you are sending a single event, pass one object in the array. \n-  If you are batching multiple events in a single payload, you can report up to 1,000 events in one request. If a request contains more than 1,000 events, the entire request will be rejected.  \n-  To optimize campaign performance, it's highly recommended to send the event in real-time (without batching) as soon as it is seen on the advertiser's server."
+          },
+          {
+            "depth": 1,
+            "name": "event",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "For web, app, offline, and CRM events.\nConversion event name. \n- For web and app events, it can be either a Standard Event or Custom Event.\n- For offline events, it can only be a Standard Event.\n- For CRM events, it can only be a Custom Event.\nTo find out the supported values for Standard Events, refer to [Events API 2.0-Supported events](https://ads.tiktok.com/marketing_api/docs?id=1771101186666498).  \nTo report a Custom Web Event or Custom App Event, pass a customized name in this field.\n Do not use sensitive words in the name of Custom Events. Otherwise, the responsibility for any consequences that may arise will be borne by you."
+          },
+          {
+            "depth": 1,
+            "name": "event_time",
+            "type": "integer",
+            "required": true,
+            "deprecated": false,
+            "description": "For web, app, offline, and CRM events.\nThe time when the event occurred, indicated as a Unix timestamp measured in seconds, and in UTC+0 time zone."
+          },
+          {
+            "depth": 1,
+            "name": "event_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "For web, offline, and CRM events.\nRequired in any of the following scenarios:- You are sending web events (`event_source` = `web`) from both TikTok browser pixel and Events API.\n- You are sending CRM events (`event_source` = `crm`) from both Events API and by uploading CSV files on Events Manager.\nThe ID that is used to identify a unique event. It can be hashed or unhashed.   \n TikTok uses the `event_source_id`, `event_id` and `event` to deduplicate the same event sent multiple times from a single channel or across multiple channels (for instance browser pixel and Events API).  \nFor more information on event deduplication and how to complete the setup, refer to [Events API 2.0 - Event Deduplication](https://ads.tiktok.com/marketing_api/docs?id=1771100965992450)."
+          },
+          {
+            "depth": 1,
+            "name": "user",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "For web, app, offline, and CRM events.\n Information about the customer.   \n  To view the list of fields included in the `user` object, refer to the \"<a href=\"#item-link-user parameters\">`user` parameters</a>\" section below."
+          },
+          {
+            "depth": 1,
+            "name": "properties",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "For web, app, offline, and CRM events.\n Information about the product, order and additional information to help improve ad performance.  \nTo view the list of fields included in the `properties` object, refer to the \"<a href=\"#item-link-properties parameters\">`properties` parameters</a>\" section below."
+          },
+          {
+            "depth": 1,
+            "name": "page",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Required for web events.\nInformation about the web page.  \n To view the list of fields included in the `page` object, refer to the \"<a href=\"#item-link-page parameters\">`page` parameters</a>\" section below."
+          },
+          {
+            "depth": 1,
+            "name": "app",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Required for app events.\nInformation about the app.  \n To view the list of fields included in the `app` object, refer to the \"<a href=\"#item-link-app parameters\">`app` parameters</a>\" section below.\nNote: Reporting App Events using Events API 2.0 is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 1,
+            "name": "ad",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Only for app and web events.\nInformation about the ad. \nTo view the list of fields included in the `ad` object, refer to the \"<a href=\"#item-link-ad parameters\">`ad` parameters</a>\" section below."
+          },
+          {
+            "depth": 1,
+            "name": "limited_data_use",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "For web and app events.\nTo learn more about the Limited Data Use feature, refer to [Events API 2.0 - Limited Data Use](https://ads.tiktok.com/marketing_api/docs?id=1771101204435970)."
+          },
+          {
+            "depth": 1,
+            "name": "lead",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Required for CRM events. \nInformation about the lead. \nTo view the list of fields included in the `lead` object, refer to the \"<a href=\"#item-link-lead parameters\">`lead` parameters</a>\" section below."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of the request, which uniquely identifies a request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "measurement",
+  "x-tiktok-business-version": "v1.3"
+}

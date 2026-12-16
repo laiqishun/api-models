@@ -1,0 +1,447 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get GMV Max Campaigns",
+    "version": "v1.3",
+    "description": "Use this endpoint to retrieve the GMV Max Campaigns within an ad account."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/gmv_max/campaign/get/": {
+      "get": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "gmv_max_campaign_get",
+        "summary": "Get GMV Max Campaigns.",
+        "description": "Use this endpoint to retrieve the GMV Max Campaigns within an ad account.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Fields that you want to get.\n\nIf this field is not specified, all fields are returned by default.\n\nFor allowed fields, see the fields under `list` in the response. (JSON-encoded)"
+          },
+          {
+            "name": "filtering",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Filters on the data.\n\nExample: `filtering={\"gmv_max_promotion_types\":[\"PRODUCT_GMV_MAX\"]}`. (JSON-encoded)"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "description": "Current page number.\n\nValue range: ≥ 1.\nDefault value: 1."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "description": "Page size.\n\nValue range: 1-100.\nDefault value: 10."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "advertiser_id": {
+                            "type": "string",
+                            "description": "Advertiser ID."
+                          },
+                          "campaign_id": {
+                            "type": "string",
+                            "description": "Campaign ID."
+                          },
+                          "campaign_name": {
+                            "type": "string",
+                            "description": "Campaign name."
+                          },
+                          "operation_status": {
+                            "type": "string",
+                            "description": "The ON/OFF status of campaign.\n\nEnum values:- `ENABLE`: in the ON status.\n- `DISABLE`: in the OFF status."
+                          },
+                          "create_time": {
+                            "type": "string",
+                            "description": "The time when the campaign was created, in the format of `YYYY-MM-DD HH:MM:SS` (UTC time).\n\nExample: `2025-01-01 00:00:01`."
+                          },
+                          "modify_time": {
+                            "type": "string",
+                            "description": "The time when the campaign was last modified, in the format of `YYYY-MM-DD HH:MM:SS` (UTC time).\n\nExample: `2025-01-01 00:00:01`."
+                          },
+                          "objective_type": {
+                            "type": "string",
+                            "description": "Advertising objective.\n\nEnum value: `PRODUCT_SALES` (Product Sales)."
+                          },
+                          "secondary_status": {
+                            "type": "string",
+                            "description": "Secondary status.\n\nFor enum values, see [Supported campaign secondary statuses for GMV Max Campaigns](https://business-api.tiktok.com/portal/docs?id=1757239620352002#item-link-For%20GMV%20Max%20Campaigns)."
+                          },
+                          "roi_protection_compensation_status": {
+                            "type": "string",
+                            "description": "The ROI protection compensation status of the campaign.\nROI protection is a feature that automatically issues ad credits when the return on investment (ROI) for your campaign falls below a certain threshold despite following GMV Max guidelines and best practices. To learn about the eligibility criteria for ROI protection and scenarios where the campaign is ineligible for ROI protection, see [About ROI protection for GMV Max campaigns](https://ads.tiktok.com/help/article/about-roi-protection-for-gmv-max-campaigns).\n\nEnum values: - `IN_EFFECT`: ROI protection eligible. This campaign is eligible for an ad credit if your ads drive more than 20 conversions in 24 hours, but your ROI result is less than 90% of your target. To maintain campaign eligibility for ROI protection, don't edit your ROI, pause ad delivery, or enable max delivery. Campaign eligibility resets every 24 hours.\n- `NOT_ELIGIBLE`: ROI protection ineligible. This campaign isn't eligible for an ad credit if the target ROI isn't met because its ROI has been edited, the campaign has been paused, max delivery is enabled, or there are issues with your shop, ad accounts, livestreams, or products. Campaign eligibility resets every 24 hours."
+                          }
+                        }
+                      },
+                      "description": "A list of campaigns.\n\nThe returned fields are generated based on the `fields` specified in the request. All fields are returned by default."
+                    },
+                    "page_info": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "Current page number."
+                        },
+                        "page_size": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "Paging size."
+                        },
+                        "total_number": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "Total number of results."
+                        },
+                        "total_page": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "Total pages of results."
+                        }
+                      },
+                      "description": "Pagination information."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/gmv_max/campaign/get/",
+        "x-tiktok-business-permission": "Ads Management > Campaign > Read Campaigns",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1826463372290177",
+          "docKind": "doc_id",
+          "docKey": "1826463372290177"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "fields",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Fields that you want to get.\n\nIf this field is not specified, all fields are returned by default.\n\nFor allowed fields, see the fields under `list` in the response."
+          },
+          {
+            "depth": 0,
+            "name": "filtering",
+            "type": "object",
+            "required": true,
+            "deprecated": false,
+            "description": "Filters on the data.\n\nExample: `filtering={\"gmv_max_promotion_types\":[\"PRODUCT_GMV_MAX\"]}`."
+          },
+          {
+            "depth": 1,
+            "name": "gmv_max_promotion_types",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "GMV Max Campaign type.\n\nEnum values:- `PRODUCT_GMV_MAX`: [Product GMV Max Campaign](https://business-api.tiktok.com/portal/docs?id=1822009220448257).\n- `LIVE_GMV_MAX`: [Live GMV Max Campaign](https://business-api.tiktok.com/portal/docs?id=1822009242546258)."
+          },
+          {
+            "depth": 1,
+            "name": "store_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of TikTok Shop IDs.\n\nMax size: 10.\n\nTo obtain a TikTok Shop that is available for GMV Max Campaigns, use [/gmv_max/store/list/](https://business-api.tiktok.com/portal/docs?id=1822001044479041) and confirm that the returned `is_gmv_max_available` is `true`."
+          },
+          {
+            "depth": 1,
+            "name": "campaign_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of campaign IDs.\n\nMax size: 100."
+          },
+          {
+            "depth": 1,
+            "name": "campaign_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign name."
+          },
+          {
+            "depth": 1,
+            "name": "primary_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Primary status.\n\nEnum values:- `STATUS_DELIVERY_OK`: Active.\n- `STATUS_DISABLE`: Inactive.\n- `STATUS_DELETE`: Deleted."
+          },
+          {
+            "depth": 1,
+            "name": "creation_filter_start_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The earliest campaign creation time, in the format of `YYYY-MM-DD HH:MM:SS` (UTC time). This filter will retrieve campaigns created after this time.\n\nExample: `2025-01-01 00:00:01`.\n\nIf `creation_filter_start_time` and `creation_filter_end_time` are not specified, the results will include GMV Max Campaigns created at any time.\n\nNote: To ensure task efficiency and speed, consider setting a time range within 6 months for the creation time filters."
+          },
+          {
+            "depth": 1,
+            "name": "creation_filter_end_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The latest campaign creation time, in the format of `YYYY-MM-DD HH:MM:SS` (UTC time). This filter will retrieve campaigns created before this time.\n\nExample: `2025-02-01 00:00:01`.\n\nIf `creation_filter_start_time` and `creation_filter_end_time` are not specified, the results will include GMV Max Campaigns created at any time.\n\nNote: To ensure task efficiency and speed, consider setting a time range within 6 months for the creation time filters."
+          },
+          {
+            "depth": 0,
+            "name": "page",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number.\n\nValue range: ≥ 1.\nDefault value: 1."
+          },
+          {
+            "depth": 0,
+            "name": "page_size",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size.\n\nValue range: 1-100.\nDefault value: 10."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of campaigns.\n\nThe returned fields are generated based on the `fields` specified in the request. All fields are returned by default."
+          },
+          {
+            "depth": 2,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 2,
+            "name": "campaign_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign ID."
+          },
+          {
+            "depth": 2,
+            "name": "campaign_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign name."
+          },
+          {
+            "depth": 2,
+            "name": "operation_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ON/OFF status of campaign.\n\nEnum values:- `ENABLE`: in the ON status.\n- `DISABLE`: in the OFF status."
+          },
+          {
+            "depth": 2,
+            "name": "create_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The time when the campaign was created, in the format of `YYYY-MM-DD HH:MM:SS` (UTC time).\n\nExample: `2025-01-01 00:00:01`."
+          },
+          {
+            "depth": 2,
+            "name": "modify_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The time when the campaign was last modified, in the format of `YYYY-MM-DD HH:MM:SS` (UTC time).\n\nExample: `2025-01-01 00:00:01`."
+          },
+          {
+            "depth": 2,
+            "name": "objective_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Advertising objective.\n\nEnum value: `PRODUCT_SALES` (Product Sales)."
+          },
+          {
+            "depth": 2,
+            "name": "secondary_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Secondary status.\n\nFor enum values, see [Supported campaign secondary statuses for GMV Max Campaigns](https://business-api.tiktok.com/portal/docs?id=1757239620352002#item-link-For%20GMV%20Max%20Campaigns)."
+          },
+          {
+            "depth": 2,
+            "name": "roi_protection_compensation_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ROI protection compensation status of the campaign.\nROI protection is a feature that automatically issues ad credits when the return on investment (ROI) for your campaign falls below a certain threshold despite following GMV Max guidelines and best practices. To learn about the eligibility criteria for ROI protection and scenarios where the campaign is ineligible for ROI protection, see [About ROI protection for GMV Max campaigns](https://ads.tiktok.com/help/article/about-roi-protection-for-gmv-max-campaigns).\n\nEnum values: - `IN_EFFECT`: ROI protection eligible. This campaign is eligible for an ad credit if your ads drive more than 20 conversions in 24 hours, but your ROI result is less than 90% of your target. To maintain campaign eligibility for ROI protection, don't edit your ROI, pause ad delivery, or enable max delivery. Campaign eligibility resets every 24 hours.\n- `NOT_ELIGIBLE`: ROI protection ineligible. This campaign isn't eligible for an ad credit if the target ROI isn't met because its ROI has been edited, the campaign has been paused, max delivery is enabled, or there are issues with your shop, ad accounts, livestreams, or products. Campaign eligibility resets every 24 hours."
+          },
+          {
+            "depth": 1,
+            "name": "page_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Pagination information."
+          },
+          {
+            "depth": 2,
+            "name": "page",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number."
+          },
+          {
+            "depth": 2,
+            "name": "page_size",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Paging size."
+          },
+          {
+            "depth": 2,
+            "name": "total_number",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of results."
+          },
+          {
+            "depth": 2,
+            "name": "total_page",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Total pages of results."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

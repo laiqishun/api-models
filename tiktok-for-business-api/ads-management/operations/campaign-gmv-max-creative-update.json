@@ -1,0 +1,240 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Remove or add back creatives in a GMV Max Campaign",
+    "version": "v1.3",
+    "description": "Use this endpoint to either remove creatives (videos) from a Product or Live GMV Max Campaign or to restore creatives that were previously removed."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/campaign/gmv_max/creative/update/": {
+      "post": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "campaign_gmv_max_creative_update",
+        "summary": "Remove or add back creatives in a GMV Max Campaign",
+        "description": "Use this endpoint to either remove creatives (videos) from a Product or Live GMV Max Campaign or to restore creatives that were previously removed.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type.\nAllowed value: `application/json`."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "advertiser_id": {
+                  "type": "string",
+                  "description": "Advertiser ID."
+                },
+                "campaign_id": {
+                  "type": "string",
+                  "description": "Campaign ID.\n\nNote:- The campaign must be in an active status. To retrieve active GMV Max Campaigns in your ad account, use [/gmv_max/report/get/](https://business-api.tiktok.com/portal/docs?id=1824721673497601) with `filtering` set to `{\"campaign_statuses\":[\"STATUS_DELIVERY_OK\"]}`.\n- If the campaign is a Product GMV Max Campaign, the `product_video_specific_type` of the campaign must be `AUTO_SELECTION`."
+                },
+                "action": {
+                  "type": "string",
+                  "description": "The type of action to perform.\n\nEnum values:- `REMOVE`: To remove creatives from a GMV Max Campaign.\n- `ADD`: To add previously removed creatives back into a GMV Max Campaign.\n\nNote:- Once the action is performed, wait 20 minutes before verifying the updated statuses using [/gmv_max/report/get/](https://business-api.tiktok.com/portal/docs?id=1824721673497601).\n- If a creative is successfully removed from a Product GMV Max Campaign, its `creative_delivery_status` in [/gmv_max/report/get/](https://business-api.tiktok.com/portal/docs?id=1824721673497601) will be `EXCLUDED`."
+                },
+                "item_list": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "item_id": {
+                        "type": "string",
+                        "description": "The ID of the TikTok post to operate on.- When `action` is `REMOVE`, use [/gmv_max/report/get/](https://business-api.tiktok.com/portal/docs?id=1824721673497601) with `filtering` set to `{\"creative_delivery_statuses\":[\"IN_QUEUE\",\"LEARNING\",\"DELIVERING\",\"NOT_DELIVERYING\",\"UNAVAILABLE\",\"NOT_ACTIVE\"]}` to retrieve eligible creatives.\n- When `action` is `ADD`, use [/gmv_max/report/get/](https://business-api.tiktok.com/portal/docs?id=1824721673497601) with `filtering` set to `{\"creative_delivery_statuses\":[\"EXCLUDED\"]}` to retrieve previously removed creatives.\n\nNote: Currently, you can only obtain the `item_id` of TikTok posts in Live GMV Max Campaigns on TikTok Ads Manager."
+                      },
+                      "spu_id_list": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Required for a Product GMV Max Campaign.\n\nThe list of Product SPU IDs that the TikTok post is associated with.\n\nTo obtain the list of Product SPU IDs associated with a TikTok post in a Product GMV Max Campaign, use [/campaign/gmv_max/info/](https://business-api.tiktok.com/portal/docs?id=1822000968821762)."
+                      }
+                    },
+                    "required": [
+                      "item_id"
+                    ]
+                  },
+                  "description": "The list of TikTok posts (videos) to be operated on.\n\nMax size: 400.\n\nNote:- This endpoint allows for the removal of up to 10,000 posts from a GMV Max Campaign created via API and up to 2,500 posts from a GMV Max Campaign created via TikTok Ads Manager, with a limit of 400 posts per request.\n- For example, if you need to exclude 800 posts, send a first request with 400 posts in this field, followed by a second request with the remaining 400."
+                }
+              },
+              "required": [
+                "advertiser_id",
+                "campaign_id",
+                "action",
+                "item_list"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of the request, which uniquely identifies a request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {},
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/campaign/gmv_max/creative/update/",
+        "x-tiktok-business-permission": "Ads Management > GMV MAX > Identity And Video",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1861260625563202",
+          "docKind": "doc_id",
+          "docKey": "1861260625563202"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type.\nAllowed value: `application/json`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "campaign_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Campaign ID.\n\nNote:- The campaign must be in an active status. To retrieve active GMV Max Campaigns in your ad account, use [/gmv_max/report/get/](https://business-api.tiktok.com/portal/docs?id=1824721673497601) with `filtering` set to `{\"campaign_statuses\":[\"STATUS_DELIVERY_OK\"]}`.\n- If the campaign is a Product GMV Max Campaign, the `product_video_specific_type` of the campaign must be `AUTO_SELECTION`."
+          },
+          {
+            "depth": 0,
+            "name": "action",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The type of action to perform.\n\nEnum values:- `REMOVE`: To remove creatives from a GMV Max Campaign.\n- `ADD`: To add previously removed creatives back into a GMV Max Campaign.\n\nNote:- Once the action is performed, wait 20 minutes before verifying the updated statuses using [/gmv_max/report/get/](https://business-api.tiktok.com/portal/docs?id=1824721673497601).\n- If a creative is successfully removed from a Product GMV Max Campaign, its `creative_delivery_status` in [/gmv_max/report/get/](https://business-api.tiktok.com/portal/docs?id=1824721673497601) will be `EXCLUDED`."
+          },
+          {
+            "depth": 0,
+            "name": "item_list",
+            "type": "object[]",
+            "required": true,
+            "deprecated": false,
+            "description": "The list of TikTok posts (videos) to be operated on.\n\nMax size: 400.\n\nNote:- This endpoint allows for the removal of up to 10,000 posts from a GMV Max Campaign created via API and up to 2,500 posts from a GMV Max Campaign created via TikTok Ads Manager, with a limit of 400 posts per request.\n- For example, if you need to exclude 800 posts, send a first request with 400 posts in this field, followed by a second request with the remaining 400."
+          },
+          {
+            "depth": 1,
+            "name": "item_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The ID of the TikTok post to operate on.- When `action` is `REMOVE`, use [/gmv_max/report/get/](https://business-api.tiktok.com/portal/docs?id=1824721673497601) with `filtering` set to `{\"creative_delivery_statuses\":[\"IN_QUEUE\",\"LEARNING\",\"DELIVERING\",\"NOT_DELIVERYING\",\"UNAVAILABLE\",\"NOT_ACTIVE\"]}` to retrieve eligible creatives.\n- When `action` is `ADD`, use [/gmv_max/report/get/](https://business-api.tiktok.com/portal/docs?id=1824721673497601) with `filtering` set to `{\"creative_delivery_statuses\":[\"EXCLUDED\"]}` to retrieve previously removed creatives.\n\nNote: Currently, you can only obtain the `item_id` of TikTok posts in Live GMV Max Campaigns on TikTok Ads Manager."
+          },
+          {
+            "depth": 1,
+            "name": "spu_id_list",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required for a Product GMV Max Campaign.\n\nThe list of Product SPU IDs that the TikTok post is associated with.\n\nTo obtain the list of Product SPU IDs associated with a TikTok post in a Product GMV Max Campaign, use [/campaign/gmv_max/info/](https://business-api.tiktok.com/portal/docs?id=1822000968821762)."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of the request, which uniquely identifies a request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

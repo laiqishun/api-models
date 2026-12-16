@@ -1,0 +1,268 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Update a max delivery or creative boost session",
+    "version": "v1.3",
+    "description": "Use this endpoint to update a max delivery session for a specific product or a creative boost session for a specific video within a Product GMV Max Campaign.\n>**Note**\n> You cannot update max delivery or creative boost sessions that have ended."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/campaign/gmv_max/session/update/": {
+      "post": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "campaign_gmv_max_session_update",
+        "summary": "Update a max delivery or creative boost session.",
+        "description": "Use this endpoint to update a max delivery session for a specific product or a creative boost session for a specific video within a Product GMV Max Campaign.\n>**Note**\n> You cannot update max delivery or creative boost sessions that have ended.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type.\nAllowed format: `application/json`."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "advertiser_id": {
+                  "type": "string",
+                  "description": "Advertiser ID."
+                },
+                "campaign_id": {
+                  "type": "string",
+                  "description": "The ID of the Product GMV Max Campaign.\n\n- To create a Product GMV Max Campaign and obtain the campaign ID, use [/campaign/gmv_max/create/](https://business-api.tiktok.com/portal/docs?id=1822000988713089) and set `shopping_ads_type` to `PRODUCT`.\n- To filter existing Product GMV Max Campaigns within your ad account, use [/gmv_max/campaign/get/](https://business-api.tiktok.com/portal/docs?id=1826463372290177) and set `filtering` to `{\"gmv_max_promotion_types\":[\"PRODUCT_GMV_MAX\"]}`."
+                },
+                "store_id": {
+                  "type": "string",
+                  "description": "The ID of the TikTok Shop.\n\nTo obtain the ID of the TikTok Shop that is associated with a GMV Max Campaign, use [/campaign/gmv_max/info/](https://business-api.tiktok.com/portal/docs?id=1822000968821762)."
+                },
+                "session_id": {
+                  "type": "string",
+                  "description": "The ID of the max delivery session for a product in the Product GMV Max Campaign.\n\nTo obtain the ID list of active max delivery sessions within a Product GMV Max Campaign, use [/campaign/gmv_max/session/list/](https://business-api.tiktok.com/portal/docs?id=1835246996436162) and select sessions with `bid_type` as `NO_BID`."
+                },
+                "session": {
+                  "type": "object",
+                  "properties": {
+                    "budget": {
+                      "type": "number",
+                      "description": "The daily max delivery budget.\nMax delivery uses additional budget, separate from target ROI optimization budget, paced for more predictable ad spending. Your target ROI budget won't be used for products using max delivery while max delivery is active.\n\nValue range: ≥ 10 (USD)."
+                    },
+                    "schedule_type": {
+                      "type": "string",
+                      "description": "Schedule type for max delivery.\n\nEnum values:- `SCHEDULE_FROM_NOW`: To enable the max delivery mode for the product continuously after the `schedule_start_time`, until the campaign scheduled end time.\n- `SCHEDULE_START_END`: To enable the max delivery mode for the product between the `schedule_start_time` and `schedule_end_time`."
+                    },
+                    "schedule_start_time": {
+                      "type": "string",
+                      "description": "The start time for the max delivery mode, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0).\n\nNote:- The start time cannot be earlier than the current time + 5 minutes.\n- The start time should be later than or equal to the campaign start time.\n- Your daily budget will be spent evenly throughout the day. If your max delivery duration is less than 24 hours in a given day, your full budget will still be spent.\n- Max delivery will be active between your set start and end times for your selected products. If your campaign is still active when max delivery ends, the optimization mode for those products will automatically change to target ROI."
+                    },
+                    "schedule_end_time": {
+                      "type": "string",
+                      "description": "- Required when `schedule_type` is `SCHEDULE_START_END`.\n- Not supported when `schedule_type` is `SCHEDULE_FROM_NOW`.\n\nThe end time for the max delivery mode, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0).\n\nNote:- The end time cannot be earlier than the current time.\n- The end time should be earlier or equal to the campaign end time."
+                    }
+                  },
+                  "description": "Details about the max delivery mode for the campaign."
+                }
+              },
+              "required": [
+                "advertiser_id",
+                "campaign_id",
+                "store_id",
+                "session_id",
+                "session"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {},
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/campaign/gmv_max/session/update/",
+        "x-tiktok-business-permission": "Ads Management > GMV MAX > Session",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1835247009119233",
+          "docKind": "doc_id",
+          "docKey": "1835247009119233"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type.\nAllowed format: `application/json`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "campaign_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The ID of the Product GMV Max Campaign.\n\n- To create a Product GMV Max Campaign and obtain the campaign ID, use [/campaign/gmv_max/create/](https://business-api.tiktok.com/portal/docs?id=1822000988713089) and set `shopping_ads_type` to `PRODUCT`.\n- To filter existing Product GMV Max Campaigns within your ad account, use [/gmv_max/campaign/get/](https://business-api.tiktok.com/portal/docs?id=1826463372290177) and set `filtering` to `{\"gmv_max_promotion_types\":[\"PRODUCT_GMV_MAX\"]}`."
+          },
+          {
+            "depth": 0,
+            "name": "store_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The ID of the TikTok Shop.\n\nTo obtain the ID of the TikTok Shop that is associated with a GMV Max Campaign, use [/campaign/gmv_max/info/](https://business-api.tiktok.com/portal/docs?id=1822000968821762)."
+          },
+          {
+            "depth": 0,
+            "name": "session_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The ID of the max delivery session for a product in the Product GMV Max Campaign.\n\nTo obtain the ID list of active max delivery sessions within a Product GMV Max Campaign, use [/campaign/gmv_max/session/list/](https://business-api.tiktok.com/portal/docs?id=1835246996436162) and select sessions with `bid_type` as `NO_BID`."
+          },
+          {
+            "depth": 0,
+            "name": "session",
+            "type": "object",
+            "required": true,
+            "deprecated": false,
+            "description": "Details about the max delivery mode for the campaign."
+          },
+          {
+            "depth": 1,
+            "name": "budget",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The daily max delivery budget.\nMax delivery uses additional budget, separate from target ROI optimization budget, paced for more predictable ad spending. Your target ROI budget won't be used for products using max delivery while max delivery is active.\n\nValue range: ≥ 10 (USD)."
+          },
+          {
+            "depth": 1,
+            "name": "schedule_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Schedule type for max delivery.\n\nEnum values:- `SCHEDULE_FROM_NOW`: To enable the max delivery mode for the product continuously after the `schedule_start_time`, until the campaign scheduled end time.\n- `SCHEDULE_START_END`: To enable the max delivery mode for the product between the `schedule_start_time` and `schedule_end_time`."
+          },
+          {
+            "depth": 1,
+            "name": "schedule_start_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The start time for the max delivery mode, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0).\n\nNote:- The start time cannot be earlier than the current time + 5 minutes.\n- The start time should be later than or equal to the campaign start time.\n- Your daily budget will be spent evenly throughout the day. If your max delivery duration is less than 24 hours in a given day, your full budget will still be spent.\n- Max delivery will be active between your set start and end times for your selected products. If your campaign is still active when max delivery ends, the optimization mode for those products will automatically change to target ROI."
+          },
+          {
+            "depth": 1,
+            "name": "schedule_end_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "- Required when `schedule_type` is `SCHEDULE_START_END`.\n- Not supported when `schedule_type` is `SCHEDULE_FROM_NOW`.\n\nThe end time for the max delivery mode, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0).\n\nNote:- The end time cannot be earlier than the current time.\n- The end time should be earlier or equal to the campaign end time."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

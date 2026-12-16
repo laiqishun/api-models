@@ -1,0 +1,384 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get all audiences",
+    "version": "v1.3",
+    "description": "Use this endpoint to get all audiences. The returned list is paginated with a maximum paging size of 100. For each audience, information like ID, name, type, creation time, expiration time will be returned in the response. This endpoint returns both owned and shared audiences. You can use `is_creator` to check whether this advertiser is the owner of this audience.\nTo get more details about an audience, such as current status and modification record, use [/dmp/custom_audience/get/](https://ads.tiktok.com/marketing_api/docs?id=1739940507792385)  instead."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/dmp/custom_audience/list/": {
+      "get": {
+        "tags": [
+          "audience"
+        ],
+        "operationId": "dmp_custom_audience_list",
+        "summary": "Get all audiences.",
+        "description": "Use this endpoint to get all audiences. The returned list is paginated with a maximum paging size of 100. For each audience, information like ID, name, type, creation time, expiration time will be returned in the response. This endpoint returns both owned and shared audiences. You can use `is_creator` to check whether this advertiser is the owner of this audience.\nTo get more details about an audience, such as current status and modification record, use [/dmp/custom_audience/get/](https://ads.tiktok.com/marketing_api/docs?id=1739940507792385)  instead.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "custom_audience_ids",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "A list of Audience IDs. Length range is [1, 100]. (JSON-encoded)"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Current page number. Default value: `1`. Value range: ≥ 1."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Page size. Defaults is `10`. Value range: 1-100."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Return code, see [Appendix-Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Return message, see [Appendix-Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "shared": {
+                            "type": "boolean",
+                            "description": "Whether this audience is shared with others. Enum values: `True`, `False`."
+                          },
+                          "is_creator": {
+                            "type": "boolean",
+                            "description": "Whether this advertiser is the owner of the audience.  Enum values: `true`, `false`. You can use `shared` and `is_creator` to check audience ownership and shared status. The rules are as follows:\n1. `shared` = `true` and `is_creator` = `true`: The advertiser is the owner and the audience is shared to others. \n2. `shared` = `true` and `is_creator` = `false`: The advertiser is NOT the owner and the audience is shared by others. \n3. `shared` = `false` and `is_creator` = `true`: The advertiser is the owner and the audience has not been shared to others."
+                          },
+                          "audience_id": {
+                            "type": "string",
+                            "description": "Audience ID."
+                          },
+                          "cover_num": {
+                            "type": "number",
+                            "description": "Coverage, or number of matched users on TikTok."
+                          },
+                          "create_time": {
+                            "type": "string",
+                            "description": "Time when the audience was created. GMT time."
+                          },
+                          "is_valid": {
+                            "type": "boolean",
+                            "description": "Audience availability. An audience becomes available after it has been processed. An audience becomes invalid after it is expired."
+                          },
+                          "is_expiring": {
+                            "type": "boolean",
+                            "description": "Whether an audience is expiring. When an audience is expiring, it will expire in less than 60 days."
+                          },
+                          "expired_time": {
+                            "type": "string",
+                            "description": "Time when the audience expires, in the format of \"YYYY-MM-DD HH:MM:SS\"."
+                          },
+                          "audience_type": {
+                            "type": "string",
+                            "description": "Audience type. Enum values:\n- `Customer File Audience` ([Customer File Audience](https://ads.tiktok.com/help/article?aid=6721963343558475781)). \n- `Engagement Audience` ([Engagement Audience](https://ads.tiktok.com/help/article?aid=6721963298155134982)). \n- `App Activity Audience` ([App Activity Audience](https://ads.tiktok.com/help/article?aid=6721962999092871173)). \n- `Website Audience` ([Website Traffic Audience](https://ads.tiktok.com/help/article?aid=6721962903081058309)). \n- `Lookalike Audience` ([Lookalike Audience](https://ads.tiktok.com/help/article?aid=6746381707865227270)).\n- `Lead Generation `([Lead Generation Audience](https://ads.tiktok.com/help/article/lead-generation-audience?lang=en))\n- `Rule Business Account` ([Business Account Audience](https://ads.tiktok.com/help/article?aid=10011405&redirected=1))\n- `Rule ad shop` ([Shop Activity Audience](https://ads.tiktok.com/help/article/shop-retargeting?lang=en))\n- `Partner` (Partner Audience)\n-  `Challenge` (Challenge Audience) \n- `Preferred Population` (Premium Audience)\nNote: Currently, Partner Audience, Challenge Audience and Premium Audience cannot be created through the API."
+                          },
+                          "calculate_type": {
+                            "type": "string",
+                            "description": "Encryption type, only applies to customer file audience. For enum values, see [Enumeration - Encryption Type](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                          }
+                        }
+                      },
+                      "description": "A list of Audience."
+                    },
+                    "page_info": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "number",
+                          "description": "Current page number."
+                        },
+                        "page_size": {
+                          "type": "number",
+                          "description": "Paging size."
+                        },
+                        "total_number": {
+                          "type": "number",
+                          "description": "Total number of results."
+                        },
+                        "total_page": {
+                          "type": "number",
+                          "description": "Total pages of results."
+                        }
+                      },
+                      "description": "Pagination information."
+                    }
+                  },
+                  "description": "Returned data."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/dmp/custom_audience/list/",
+        "x-tiktok-business-permission": "Audience Management > Read Custom Audiences",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1739940506015746",
+          "docKind": "doc_id",
+          "docKey": "1739940506015746"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "custom_audience_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of Audience IDs. Length range is [1, 100]."
+          },
+          {
+            "depth": 0,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number. Default value: `1`. Value range: ≥ 1."
+          },
+          {
+            "depth": 0,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size. Defaults is `10`. Value range: 1-100."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Return code, see [Appendix-Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Return message, see [Appendix-Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of Audience."
+          },
+          {
+            "depth": 2,
+            "name": "shared",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether this audience is shared with others. Enum values: `True`, `False`."
+          },
+          {
+            "depth": 2,
+            "name": "is_creator",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether this advertiser is the owner of the audience.  Enum values: `true`, `false`. You can use `shared` and `is_creator` to check audience ownership and shared status. The rules are as follows:\n1. `shared` = `true` and `is_creator` = `true`: The advertiser is the owner and the audience is shared to others. \n2. `shared` = `true` and `is_creator` = `false`: The advertiser is NOT the owner and the audience is shared by others. \n3. `shared` = `false` and `is_creator` = `true`: The advertiser is the owner and the audience has not been shared to others."
+          },
+          {
+            "depth": 2,
+            "name": "audience_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Audience ID."
+          },
+          {
+            "depth": 2,
+            "name": "cover_num",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Coverage, or number of matched users on TikTok."
+          },
+          {
+            "depth": 2,
+            "name": "create_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Time when the audience was created. GMT time."
+          },
+          {
+            "depth": 2,
+            "name": "is_valid",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Audience availability. An audience becomes available after it has been processed. An audience becomes invalid after it is expired."
+          },
+          {
+            "depth": 2,
+            "name": "is_expiring",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether an audience is expiring. When an audience is expiring, it will expire in less than 60 days."
+          },
+          {
+            "depth": 2,
+            "name": "expired_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Time when the audience expires, in the format of \"YYYY-MM-DD HH:MM:SS\"."
+          },
+          {
+            "depth": 2,
+            "name": "audience_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Audience type. Enum values:\n- `Customer File Audience` ([Customer File Audience](https://ads.tiktok.com/help/article?aid=6721963343558475781)). \n- `Engagement Audience` ([Engagement Audience](https://ads.tiktok.com/help/article?aid=6721963298155134982)). \n- `App Activity Audience` ([App Activity Audience](https://ads.tiktok.com/help/article?aid=6721962999092871173)). \n- `Website Audience` ([Website Traffic Audience](https://ads.tiktok.com/help/article?aid=6721962903081058309)). \n- `Lookalike Audience` ([Lookalike Audience](https://ads.tiktok.com/help/article?aid=6746381707865227270)).\n- `Lead Generation `([Lead Generation Audience](https://ads.tiktok.com/help/article/lead-generation-audience?lang=en))\n- `Rule Business Account` ([Business Account Audience](https://ads.tiktok.com/help/article?aid=10011405&redirected=1))\n- `Rule ad shop` ([Shop Activity Audience](https://ads.tiktok.com/help/article/shop-retargeting?lang=en))\n- `Partner` (Partner Audience)\n-  `Challenge` (Challenge Audience) \n- `Preferred Population` (Premium Audience)\nNote: Currently, Partner Audience, Challenge Audience and Premium Audience cannot be created through the API."
+          },
+          {
+            "depth": 2,
+            "name": "calculate_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Encryption type, only applies to customer file audience. For enum values, see [Enumeration - Encryption Type](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 1,
+            "name": "page_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Pagination information."
+          },
+          {
+            "depth": 2,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number."
+          },
+          {
+            "depth": 2,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Paging size."
+          },
+          {
+            "depth": 2,
+            "name": "total_number",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of results."
+          },
+          {
+            "depth": 2,
+            "name": "total_page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total pages of results."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "audience",
+  "x-tiktok-business-version": "v1.3"
+}

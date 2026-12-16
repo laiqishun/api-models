@@ -1,0 +1,346 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get recommended interest and action categories",
+    "version": "v1.3",
+    "description": "Use this endpoint to get recommended interest and action categories based on historical performance data in the same industries."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/tool/targeting_category/recommend/": {
+      "post": {
+        "tags": [
+          "tools"
+        ],
+        "operationId": "tool_targeting_category_recommend",
+        "summary": "Get recommended interest and action categories based on historical performance data in the same industries.",
+        "description": "Use this endpoint to get recommended interest and action categories based on historical performance data in the same industries.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "The content type of the request. Allowed value: `\"application/json\"`"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "advertiser_id": {
+                  "type": "string",
+                  "description": "Advertiser ID."
+                },
+                "region_codes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "List of country or region codes. For example: `[\"US\", \"JP\", \"KR\"]`"
+                },
+                "app_id": {
+                  "type": "string",
+                  "description": "ID of the mobile app that you want to promote. This field in optional and only valid if you want to promote a mobile app."
+                }
+              },
+              "required": [
+                "advertiser_id",
+                "region_codes"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of error codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "interest_categories": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "interest_category_id": {
+                            "type": "string",
+                            "description": "Interest category ID. It can used as one of the targeting settings when creating an ad group."
+                          },
+                          "interest_category_name": {
+                            "type": "string",
+                            "description": "Interest category name."
+                          },
+                          "placements": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "List of placements that the interest categories can be used. If blank is returned, it means the interest category can be used in all placements."
+                          },
+                          "special_industries": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Ad categories. Enum values: - `HOUSING`: Ads for real estate listings, homeowners insurance, mortgage loans or other related opportunities.\n- `EMPLOYMENT`: Ads for job offers, internship, professional certification programs or other related opportunities.\n- `CREDIT`: Ads for credit card offers, auto loans, long-term financing or other related opportunities. \nNote: - If the returned value is empty(`[]`), it means that the interest categories do not support any industry types.\n- This field is only supported for advertisers who are registered in America or Canada."
+                          }
+                        }
+                      },
+                      "description": "Recommended interest categories."
+                    },
+                    "action_categories": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "action_category_id": {
+                            "type": "string",
+                            "description": "Action category ID. It can be used as one of the targeting settings when creating an ad group."
+                          },
+                          "action_category_name": {
+                            "type": "string",
+                            "description": "Action category name."
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "Action category description."
+                          },
+                          "scene": {
+                            "type": "string",
+                            "description": "Action category scene. Enum values: `CREATOR_RELATED`, `VIDEO_RELATED`."
+                          },
+                          "special_industries": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Ad categories. Enum values:- `HOUSING`: Ads for real estate listings, homeowners insurance, mortgage loans or other related opportunities.\n- `EMPLOYMENT`: Ads for job offers, internship, professional certification programs or other related opportunities.\n- `CREDIT`: Ads for credit card offers, auto loans, long-term financing or other related opportunities.\nNote: - If the returned value is empty(`[]`), it means that the interest categories do not support any industry types.\n- This field is only supported for advertisers who are registered in America or Canada."
+                          }
+                        }
+                      },
+                      "description": "Recommended action categories."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/tool/targeting_category/recommend/",
+        "x-tiktok-business-permission": "No permission needed.",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1736275204260866",
+          "docKind": "doc_id",
+          "docKey": "1736275204260866"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The content type of the request. Allowed value: `\"application/json\"`"
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "region_codes",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "List of country or region codes. For example: `[\"US\", \"JP\", \"KR\"]`"
+          },
+          {
+            "depth": 0,
+            "name": "app_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "ID of the mobile app that you want to promote. This field in optional and only valid if you want to promote a mobile app."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of error codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "interest_categories",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Recommended interest categories."
+          },
+          {
+            "depth": 2,
+            "name": "interest_category_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Interest category ID. It can used as one of the targeting settings when creating an ad group."
+          },
+          {
+            "depth": 2,
+            "name": "interest_category_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Interest category name."
+          },
+          {
+            "depth": 2,
+            "name": "placements",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of placements that the interest categories can be used. If blank is returned, it means the interest category can be used in all placements."
+          },
+          {
+            "depth": 2,
+            "name": "special_industries",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad categories. Enum values: - `HOUSING`: Ads for real estate listings, homeowners insurance, mortgage loans or other related opportunities.\n- `EMPLOYMENT`: Ads for job offers, internship, professional certification programs or other related opportunities.\n- `CREDIT`: Ads for credit card offers, auto loans, long-term financing or other related opportunities. \nNote: - If the returned value is empty(`[]`), it means that the interest categories do not support any industry types.\n- This field is only supported for advertisers who are registered in America or Canada."
+          },
+          {
+            "depth": 1,
+            "name": "action_categories",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Recommended action categories."
+          },
+          {
+            "depth": 2,
+            "name": "action_category_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Action category ID. It can be used as one of the targeting settings when creating an ad group."
+          },
+          {
+            "depth": 2,
+            "name": "action_category_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Action category name."
+          },
+          {
+            "depth": 2,
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Action category description."
+          },
+          {
+            "depth": 2,
+            "name": "scene",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Action category scene. Enum values: `CREATOR_RELATED`, `VIDEO_RELATED`."
+          },
+          {
+            "depth": 2,
+            "name": "special_industries",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad categories. Enum values:- `HOUSING`: Ads for real estate listings, homeowners insurance, mortgage loans or other related opportunities.\n- `EMPLOYMENT`: Ads for job offers, internship, professional certification programs or other related opportunities.\n- `CREDIT`: Ads for credit card offers, auto loans, long-term financing or other related opportunities.\nNote: - If the returned value is empty(`[]`), it means that the interest categories do not support any industry types.\n- This field is only supported for advertisers who are registered in America or Canada."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "tools",
+  "x-tiktok-business-version": "v1.3"
+}

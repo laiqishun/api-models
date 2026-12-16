@@ -1,0 +1,425 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Create, update, or delete a rule set within an ad account",
+    "version": "v1.3",
+    "description": "Use this endpoint to create, update, or delete a rule set within an ad account.\n> **Note**\n> - Creating rule sets is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative.\n> - You can create up to 20 rule sets for each ad account."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/smart_plus/value_rule_set/create_or_update/": {
+      "post": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "smart_plus_value_rule_set_create_or_update",
+        "summary": "Create, update, or delete a rule set within an ad account.",
+        "description": "Use this endpoint to create, update, or delete a rule set within an ad account.\n> **Note**\n> - Creating rule sets is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative.\n> - You can create up to 20 rule sets for each ad account.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type.\nAllowed value: `application/json`."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "advertiser_id": {
+                  "type": "string",
+                  "description": "Advertiser ID."
+                },
+                "operation_type": {
+                  "type": "string",
+                  "description": "Operation type.\n\nEnum values:- `CREATE`: To create a new rule set.\n- `UPDATE`: To update an existing rule set.\n- `DELETE`: To delete an existing rule set."
+                },
+                "value_rule_set": {
+                  "type": "object",
+                  "properties": {
+                    "value_rule_set_id": {
+                      "type": "string",
+                      "description": "- Required when `operation_type` is `UPDATE` or `DELETE`.\n- Not supported when `operation_type` is `CREATE`.\n\nThe ID of the rule set that you want to update or delete.\n\nTo retrieve existing rule sets within an ad account, use [/smart_plus/value_rule_set/get/](https://business-api.tiktok.com/portal/docs/get-rule-sets-within-an-ad-account/v1.3)."
+                    },
+                    "rule_set_name": {
+                      "type": "string",
+                      "description": "- Required when `operation_type` is `CREATE`.\n- Optional when `operation_type` is `UPDATE`.\n- Not supported when `operation_type` is `DELETE`.\n\nThe name of the rule set.\n\nLength limit: 512 characters.\n\nNote: Duplicate rule set names are not supported."
+                    },
+                    "rules": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "order": {
+                            "type": "number",
+                            "description": "Required when `rules` is specified.\n\nThe order of the rule in the rule set.\n\nUse consecutive integers starting from 1 (for example, 1, 2, and 3, rather than 1, 3, and 5).\n\nWhen you configure multiple rules in a rule set, this order indicates their priority. The system will prioritize rule application based on the rule order. If a person meets the criteria for multiple rules, we'll only apply the first applicable rule in the list.\nFor example:\nRule 1: Increase bid by 20% for ages 25–34 in the United States\nRule 2: Increase bid by 50% for iOS operating system\nSo a US-based iOS user aged 25–34 matches both rules, but only gets a 20% bid increase because Rule 1 comes first."
+                          },
+                          "rule_id": {
+                            "type": "string",
+                            "description": "Valid only when `operation_type` is `UPDATE`.\n\nRule ID.- When this field is specified, the `rule_id` will stay the same after the rule set update.\n- When this field is not specified, the system will generate a new `rule_id` after the rule set update."
+                          },
+                          "rule_name": {
+                            "type": "string",
+                            "description": "Required when `rules` is specified.\n\nRule name."
+                          },
+                          "criteria": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "criteria_type": {
+                                  "type": "string",
+                                  "description": "Required when `criteria` is specified.\n\nCriterion type.\n\nEnum values:- `CRITERIA_TYPE_GENDER`: Genders.\n- `CRITERIA_TYPE_AGE`: Ages.\n- `CRITERIA_TYPE_LOCATION`: Locations.\n- `CRITERIA_TYPE_OS`: Operating systems.\n- `CRITERIA_TYPE_AUDIENCE`: Audience"
+                                },
+                                "value": {
+                                  "type": "object",
+                                  "properties": {
+                                    "gender": {
+                                      "type": "string",
+                                      "description": "Required when `criteria_type` is `CRITERIA_TYPE_GENDER`.\n\nGender.\n\nEnum values:- `GENDER_MALE`: Male.\n- `GENDER_FEMALE`: Female."
+                                    },
+                                    "age_groups": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "description": "Required when `criteria_type` is `CRITERIA_TYPE_AGE`.\n\nA list of age groups.\n\nEnum values:- `AGE_18_24`: 18-24.\n- `AGE_25_34`: 25-34.\n- `AGE_35_44`: 35-44.\n- `AGE_45_54`: 45-54.\n- `AGE_55_100`: 55+."
+                                    },
+                                    "location": {
+                                      "type": "object",
+                                      "properties": {
+                                        "location_ids": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          },
+                                          "description": "Required when `location` is specified.\n\nA list of location IDs.- To get the available locations and corresponding IDs based on your placement and objective, use the [/tool/targeting/search/](https://business-api.tiktok.com/portal/docs/search-for-location-targeting-tags/v1.3) or [/tool/region/](https://business-api.tiktok.com/portal/docs/get-available-locations-by-different-settings/v1.3) endpoint.\n- To get the list of location IDs, see [Location IDs](https://business-api.tiktok.com/portal/docs/location-ids/v1.3)."
+                                        }
+                                      },
+                                      "description": "Required when `criteria_type` is `CRITERIA_TYPE_LOCATION`.\n\nDetails of values for the location criterion."
+                                    },
+                                    "operating_systems": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "description": "Required when `criteria_type` is `CRITERIA_TYPE_OS`.\n\nA list of operating systems.\n\nEnum values:- `ANDROID`: Android.\n- `IOS`: iOS."
+                                    },
+                                    "audience_ids": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "description": "Required when `criteria_type` is `CRITERIA_TYPE_AUDIENCE`.\n\nA list of audience IDs.\n\nThe audience can be a custom audience, lookalike audience, or saved audience.\n\nMax size: 5.\n\nEnsure each audience is valid.- To retrieve valid custom or lookalike audience IDs within an ad account, use [/dmp/custom_audience/list/](https://business-api.tiktok.com/portal/docs/get-all-audiences/v1.3) and select audiences with `is_valid` as `true`.\n- To retrieve saved audience IDs within an ad account, use [/dmp/saved_audience/list/](https://business-api.tiktok.com/portal/docs/get-details-of-saved-audiences/v1.3).\n\nNote: Duplicate audience IDs are not supported."
+                                    }
+                                  },
+                                  "description": "Required when `criteria` is specified.\n\nDetails of value or values for the criterion."
+                                }
+                              }
+                            },
+                            "description": "Required when `rules` is specified.\n\nDetails of criteria for the rule.\n\nYou can specify up to two criteria per rule. If you include two criteria in a single rule, the system triggers the rule only when a person meets both criteria."
+                          },
+                          "adjust_percentage": {
+                            "type": "number",
+                            "description": "Required when `rules` is specified.\n\nBid adjustment percentage.- For bid increases: [1, 50].\n- For bid decreases: [-70, -1].\n\nAn `adjust_percentage` of -70 represents a bid decrease of 70% when the conditions defined in `criteria` are met."
+                          }
+                        }
+                      },
+                      "description": "- Required when `operation_type` is `CREATE`.\n- Optional when `operation_type` is `UPDATE`.\n- Not supported when `operation_type` is `DELETE`.\n\nDetails of rules in the rule set.\n\nEach rule set can contain up to 10 rules.\n\nNote: Duplicate rules or criteria are not supported in one rule set."
+                    }
+                  },
+                  "description": "Details of the rule set."
+                }
+              },
+              "required": [
+                "advertiser_id",
+                "operation_type",
+                "value_rule_set"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of the request, which uniquely identifies a request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "value_rule_set_id": {
+                      "type": "string",
+                      "description": "The ID of the rule set."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/smart_plus/value_rule_set/create_or_update/",
+        "x-tiktok-business-permission": "Ads management > Ad group > Create and update ad groups",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs/create-update-or-delete-a-rule-set-within-an-ad-account/v1.3",
+          "docKind": "content_slug",
+          "docKey": "create-update-or-delete-a-rule-set-within-an-ad-account"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type.\nAllowed value: `application/json`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "operation_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Operation type.\n\nEnum values:- `CREATE`: To create a new rule set.\n- `UPDATE`: To update an existing rule set.\n- `DELETE`: To delete an existing rule set."
+          },
+          {
+            "depth": 0,
+            "name": "value_rule_set",
+            "type": "object",
+            "required": true,
+            "deprecated": false,
+            "description": "Details of the rule set."
+          },
+          {
+            "depth": 1,
+            "name": "value_rule_set_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "- Required when `operation_type` is `UPDATE` or `DELETE`.\n- Not supported when `operation_type` is `CREATE`.\n\nThe ID of the rule set that you want to update or delete.\n\nTo retrieve existing rule sets within an ad account, use [/smart_plus/value_rule_set/get/](https://business-api.tiktok.com/portal/docs/get-rule-sets-within-an-ad-account/v1.3)."
+          },
+          {
+            "depth": 1,
+            "name": "rule_set_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "- Required when `operation_type` is `CREATE`.\n- Optional when `operation_type` is `UPDATE`.\n- Not supported when `operation_type` is `DELETE`.\n\nThe name of the rule set.\n\nLength limit: 512 characters.\n\nNote: Duplicate rule set names are not supported."
+          },
+          {
+            "depth": 1,
+            "name": "rules",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "- Required when `operation_type` is `CREATE`.\n- Optional when `operation_type` is `UPDATE`.\n- Not supported when `operation_type` is `DELETE`.\n\nDetails of rules in the rule set.\n\nEach rule set can contain up to 10 rules.\n\nNote: Duplicate rules or criteria are not supported in one rule set."
+          },
+          {
+            "depth": 2,
+            "name": "order",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `rules` is specified.\n\nThe order of the rule in the rule set.\n\nUse consecutive integers starting from 1 (for example, 1, 2, and 3, rather than 1, 3, and 5).\n\nWhen you configure multiple rules in a rule set, this order indicates their priority. The system will prioritize rule application based on the rule order. If a person meets the criteria for multiple rules, we'll only apply the first applicable rule in the list.\nFor example:\nRule 1: Increase bid by 20% for ages 25–34 in the United States\nRule 2: Increase bid by 50% for iOS operating system\nSo a US-based iOS user aged 25–34 matches both rules, but only gets a 20% bid increase because Rule 1 comes first."
+          },
+          {
+            "depth": 2,
+            "name": "rule_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when `operation_type` is `UPDATE`.\n\nRule ID.- When this field is specified, the `rule_id` will stay the same after the rule set update.\n- When this field is not specified, the system will generate a new `rule_id` after the rule set update."
+          },
+          {
+            "depth": 2,
+            "name": "rule_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `rules` is specified.\n\nRule name."
+          },
+          {
+            "depth": 2,
+            "name": "criteria",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `rules` is specified.\n\nDetails of criteria for the rule.\n\nYou can specify up to two criteria per rule. If you include two criteria in a single rule, the system triggers the rule only when a person meets both criteria."
+          },
+          {
+            "depth": 3,
+            "name": "criteria_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `criteria` is specified.\n\nCriterion type.\n\nEnum values:- `CRITERIA_TYPE_GENDER`: Genders.\n- `CRITERIA_TYPE_AGE`: Ages.\n- `CRITERIA_TYPE_LOCATION`: Locations.\n- `CRITERIA_TYPE_OS`: Operating systems.\n- `CRITERIA_TYPE_AUDIENCE`: Audience"
+          },
+          {
+            "depth": 3,
+            "name": "value",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `criteria` is specified.\n\nDetails of value or values for the criterion."
+          },
+          {
+            "depth": 4,
+            "name": "gender",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `criteria_type` is `CRITERIA_TYPE_GENDER`.\n\nGender.\n\nEnum values:- `GENDER_MALE`: Male.\n- `GENDER_FEMALE`: Female."
+          },
+          {
+            "depth": 4,
+            "name": "age_groups",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `criteria_type` is `CRITERIA_TYPE_AGE`.\n\nA list of age groups.\n\nEnum values:- `AGE_18_24`: 18-24.\n- `AGE_25_34`: 25-34.\n- `AGE_35_44`: 35-44.\n- `AGE_45_54`: 45-54.\n- `AGE_55_100`: 55+."
+          },
+          {
+            "depth": 4,
+            "name": "location",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `criteria_type` is `CRITERIA_TYPE_LOCATION`.\n\nDetails of values for the location criterion."
+          },
+          {
+            "depth": 5,
+            "name": "location_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `location` is specified.\n\nA list of location IDs.- To get the available locations and corresponding IDs based on your placement and objective, use the [/tool/targeting/search/](https://business-api.tiktok.com/portal/docs/search-for-location-targeting-tags/v1.3) or [/tool/region/](https://business-api.tiktok.com/portal/docs/get-available-locations-by-different-settings/v1.3) endpoint.\n- To get the list of location IDs, see [Location IDs](https://business-api.tiktok.com/portal/docs/location-ids/v1.3)."
+          },
+          {
+            "depth": 4,
+            "name": "operating_systems",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `criteria_type` is `CRITERIA_TYPE_OS`.\n\nA list of operating systems.\n\nEnum values:- `ANDROID`: Android.\n- `IOS`: iOS."
+          },
+          {
+            "depth": 4,
+            "name": "audience_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `criteria_type` is `CRITERIA_TYPE_AUDIENCE`.\n\nA list of audience IDs.\n\nThe audience can be a custom audience, lookalike audience, or saved audience.\n\nMax size: 5.\n\nEnsure each audience is valid.- To retrieve valid custom or lookalike audience IDs within an ad account, use [/dmp/custom_audience/list/](https://business-api.tiktok.com/portal/docs/get-all-audiences/v1.3) and select audiences with `is_valid` as `true`.\n- To retrieve saved audience IDs within an ad account, use [/dmp/saved_audience/list/](https://business-api.tiktok.com/portal/docs/get-details-of-saved-audiences/v1.3).\n\nNote: Duplicate audience IDs are not supported."
+          },
+          {
+            "depth": 2,
+            "name": "adjust_percentage",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `rules` is specified.\n\nBid adjustment percentage.- For bid increases: [1, 50].\n- For bid decreases: [-70, -1].\n\nAn `adjust_percentage` of -70 represents a bid decrease of 70% when the conditions defined in `criteria` are met."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of the request, which uniquely identifies a request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "value_rule_set_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the rule set."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

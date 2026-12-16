@@ -1,0 +1,336 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Create an MMM data request",
+    "version": "v1.3",
+    "description": "Use this endpoint to create a Media Mix Modeling (MMM) data request.\nAfter you create the data request, wait for up to 24 hours for the data processing to complete. Then use [/mmm/api/check/](https://business-api.tiktok.com/portal/docs/check-the-status-of-an-mmm-data-request/v1.3) to check the data request status."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/mmm/api/create/": {
+      "post": {
+        "tags": [
+          "reporting"
+        ],
+        "operationId": "mmm_api_create",
+        "summary": "Create an MMM data request.",
+        "description": "Use this endpoint to create a Media Mix Modeling (MMM) data request.\nAfter you create the data request, wait for up to 24 hours for the data processing to complete. Then use [/mmm/api/check/](https://business-api.tiktok.com/portal/docs/check-the-status-of-an-mmm-data-request/v1.3) to check the data request status.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type.\nAllowed format: `application/json`."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "advertiser_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "A list of advertiser IDs to request MMM data for. \n\n We recommend limiting the number of advertiser IDs to 5. \n\n To obtain a list of ad accounts within a Business Center that you have access to, use[ /bc/asset/get/](https://business-api.tiktok.com/portal/docs?id=1739432717798401) and set `asset_type` to `ADVERTISER`."
+                },
+                "request_info": {
+                  "type": "object",
+                  "properties": {
+                    "targets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "advertiser_id": {
+                            "type": "string",
+                            "description": "Advertiser ID."
+                          },
+                          "campaign_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "The ID list of campaigns within the ad account to filter the data by. \n\n If you don't specify `campaign_ids`, data for all campaigns within the ad account will be returned. \n\nTo obtain a list of campaigns within an ad account, use [/campaign/get/](https://business-api.tiktok.com/portal/docs?id=1739315828649986)."
+                          },
+                          "brand": {
+                            "type": "string",
+                            "description": "Brand. \nYou can use this field to distinguish between data requests for different brands.\n\nIf you specify this field, the value will be filled in the \"Brand\" column of the data file."
+                          },
+                          "sub_brand": {
+                            "type": "string",
+                            "description": "Sub-brand. \nYou can use this field to distinguish between data requests for different sub-brands.\n\nIf you specify this field, the value will be filled in the \"Sub-brand\" column of the data file."
+                          }
+                        },
+                        "required": [
+                          "advertiser_id"
+                        ]
+                      },
+                      "description": "Details of the ad accounts and campaigns. \n\n The `advertiser_id` value within `targets` should correspond to the specified `advertiser_ids`."
+                    },
+                    "from_date": {
+                      "type": "string",
+                      "description": "Start date, in the format of `YYYY-MM-DD` (UTC+0 time).\n\n The start date cannot be earlier than four years ago."
+                    },
+                    "to_date": {
+                      "type": "string",
+                      "description": "End date, in the format of `YYYY-MM-DD` (UTC+0 time)."
+                    },
+                    "country_code": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Two-letter code of the country or region.\n\nFor enum values, see <a href=\"#item-link-List of values for country_code\">List of values for `country_code`</a>. \n\nIf this field is not specified, data for all countries and regions will be returned. \n\n Example: `US`."
+                    },
+                    "media_type": {
+                      "type": "string",
+                      "description": "Media type.\n\n Enum values: - `All` (recommended): Both paid and earned media.\n-  `Paid`: Paid media. Advertising you have paid for directly, such as TV commercials and social media ads.\n- `Earned`: Earned media. Advertising gained through organic means, such as social media mentions.\nDefault value: `All`."
+                    }
+                  },
+                  "description": "Details of the data request.",
+                  "required": [
+                    "targets",
+                    "from_date",
+                    "to_date"
+                  ]
+                },
+                "email": {
+                  "type": "string",
+                  "description": "The email address to receive the notification when the data is ready for download."
+                }
+              },
+              "required": [
+                "advertiser_ids",
+                "request_info"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "mmm_request_id": {
+                      "type": "string",
+                      "description": "Unique identifier for the MMM data request.\n\nTo check the data request status, wait for up to 24 hours for the data processing to complete, and then pass this value of this field to `mmm_request_id` in [/mmm/api/check/](https://business-api.tiktok.com/portal/docs/check-the-status-of-an-mmm-data-request/v1.3)."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/mmm/api/create/",
+        "x-tiktok-business-permission": "Reporting > MMM Data Report",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs/create-an-mmm-data-request/v1.3",
+          "docKind": "content_slug",
+          "docKey": "create-an-mmm-data-request"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type.\nAllowed format: `application/json`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_ids",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "A list of advertiser IDs to request MMM data for. \n\n We recommend limiting the number of advertiser IDs to 5. \n\n To obtain a list of ad accounts within a Business Center that you have access to, use[ /bc/asset/get/](https://business-api.tiktok.com/portal/docs?id=1739432717798401) and set `asset_type` to `ADVERTISER`."
+          },
+          {
+            "depth": 0,
+            "name": "request_info",
+            "type": "object",
+            "required": true,
+            "deprecated": false,
+            "description": "Details of the data request."
+          },
+          {
+            "depth": 1,
+            "name": "targets",
+            "type": "object[]",
+            "required": true,
+            "deprecated": false,
+            "description": "Details of the ad accounts and campaigns. \n\n The `advertiser_id` value within `targets` should correspond to the specified `advertiser_ids`."
+          },
+          {
+            "depth": 2,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 2,
+            "name": "campaign_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID list of campaigns within the ad account to filter the data by. \n\n If you don't specify `campaign_ids`, data for all campaigns within the ad account will be returned. \n\nTo obtain a list of campaigns within an ad account, use [/campaign/get/](https://business-api.tiktok.com/portal/docs?id=1739315828649986)."
+          },
+          {
+            "depth": 2,
+            "name": "brand",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Brand. \nYou can use this field to distinguish between data requests for different brands.\n\nIf you specify this field, the value will be filled in the \"Brand\" column of the data file."
+          },
+          {
+            "depth": 2,
+            "name": "sub_brand",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Sub-brand. \nYou can use this field to distinguish between data requests for different sub-brands.\n\nIf you specify this field, the value will be filled in the \"Sub-brand\" column of the data file."
+          },
+          {
+            "depth": 1,
+            "name": "from_date",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Start date, in the format of `YYYY-MM-DD` (UTC+0 time).\n\n The start date cannot be earlier than four years ago."
+          },
+          {
+            "depth": 1,
+            "name": "to_date",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "End date, in the format of `YYYY-MM-DD` (UTC+0 time)."
+          },
+          {
+            "depth": 1,
+            "name": "country_code",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Two-letter code of the country or region.\n\nFor enum values, see <a href=\"#item-link-List of values for country_code\">List of values for `country_code`</a>. \n\nIf this field is not specified, data for all countries and regions will be returned. \n\n Example: `US`."
+          },
+          {
+            "depth": 1,
+            "name": "media_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Media type.\n\n Enum values: - `All` (recommended): Both paid and earned media.\n-  `Paid`: Paid media. Advertising you have paid for directly, such as TV commercials and social media ads.\n- `Earned`: Earned media. Advertising gained through organic means, such as social media mentions.\nDefault value: `All`."
+          },
+          {
+            "depth": 0,
+            "name": "email",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The email address to receive the notification when the data is ready for download."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "mmm_request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Unique identifier for the MMM data request.\n\nTo check the data request status, wait for up to 24 hours for the data processing to complete, and then pass this value of this field to `mmm_request_id` in [/mmm/api/check/](https://business-api.tiktok.com/portal/docs/check-the-status-of-an-mmm-data-request/v1.3)."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "reporting",
+  "x-tiktok-business-version": "v1.3"
+}

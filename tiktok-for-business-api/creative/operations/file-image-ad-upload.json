@@ -1,0 +1,477 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Upload an image",
+    "version": "v1.3",
+    "description": "Use this endpoint to upload pictures to the Asset Library and use the obtained image ID for creating ads.\nRequest timeout for this endpoint is 10s, and the transmission speed depends on network bandwidth. Please make sure that the file size is reasonable.\nTo learn about the steps of creating single image ads, refer to [Create single image ads](https://business-api.tiktok.com/portal/docs?id=1777633230937090)."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/file/image/ad/upload/": {
+      "post": {
+        "tags": [
+          "creative"
+        ],
+        "operationId": "file_image_ad_upload",
+        "summary": "Upload an image to the creative repository.",
+        "description": "Use this endpoint to upload pictures to the Asset Library and use the obtained image ID for creating ads.\nRequest timeout for this endpoint is 10s, and the transmission speed depends on network bandwidth. Please make sure that the file size is reasonable.\nTo learn about the steps of creating single image ads, refer to [Create single image ads](https://business-api.tiktok.com/portal/docs?id=1777633230937090).",
+        "consumes": [
+          "multipart/form-data"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type.\nUse `multipart/form-data` when upload_type is `UPLOAD_BY_FILE`. \nUse `application/json` when upload_type is `UPLOAD_BY_URL` or `UPLOAD_BY_FILE_ID`."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "formData",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "file_name",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Image name. \n\nLength limit: 1-100 characters.\n\n The default value is the file name. If the final filename has more than 100 chars, it will be cut off. \n\nImportant: Images under the same `advertiser_id` cannot have duplicated file names. You can call [/file/name/check/](https://ads.tiktok.com/marketing_api/docs?id=1759130033155073) to check whether the file name has been used.\nIf you get an error about duplicated file names, please rename the files or append timestamps to the original file names ( for example, in the format of `<original_filename>_<timestamp>`) , and upload the images again."
+          },
+          {
+            "name": "upload_type",
+            "in": "formData",
+            "required": true,
+            "type": "string",
+            "description": "Image upload method. \n\nDefault value: `UPLOAD_BY_FILE`.\n\nEnum values: `UPLOAD_BY_FILE`, `UPLOAD_BY_URL`, `UPLOAD_BY_FILE_ID`."
+          },
+          {
+            "name": "image_file",
+            "in": "formData",
+            "required": false,
+            "type": "file",
+            "description": "Required when `upload_type` is `UPLOAD_BY_FILE`.\n\nImage file.\n\nRecommended settings: - File size: within 50 MB.\n- Resolution: The total pixel count of the image, which is obtained by multiplying the width and height, should not exceed 3,686,400 pixels (1440 x 2560). For example, a resolution of 2400 x 1256 pixels is within the supported range, while a resolution of 3600 x 1256 pixels will result in an error.\nTo learn about the recommended image resolution for a certain use case, refer to the section \"<a href=\"#item-link-Image resolution guidelines and use cases\">Image resolution guidelines and use cases</a>\".\n- File type: JPG, JPEG, or PNG"
+          },
+          {
+            "name": "image_signature",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Required when `upload_type` is `UPLOAD_BY_FILE`.  \n \nMD5 of the image (used for server verification)."
+          },
+          {
+            "name": "image_url",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Required when `upload_type` is `UPLOAD_BY_URL`. \n \nImage url address. Example: http://xxx.xxx."
+          },
+          {
+            "name": "file_id",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Required when `upload_type` is `UPLOAD_BY_FILE_ID`. \n \nThe `file_id` of the image that you want to upload. \nThis field is for files that are uploaded to the file repository. \n\nYou can get `file_id` via the [Upload Files](https://ads.tiktok.com/marketing_api/docs?id=1737719988918274) endpoints."
+          },
+          {
+            "name": "pre_review_enabled",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Whether to create a pre-review task for the image and any associated materials, which may include ad text and the landing page URL.\n\nA pre-review task is a process initiated to evaluate and assess the compliance and quality of your creatives before they are used to create ads, ensuring that they meet TikTok advertising guidelines and standards.\n\nSupported values: `true`, `false`.\nDefault value: `false`.\n\nWhen you set this field to `true`, you need to specify `pre_review_info` simultaneously, and the response will include the `pre_review_task_id`."
+          },
+          {
+            "name": "pre_review_info",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Required when `pre_review_enabled` is set to `true`.\n\nAdditional details for the pre-review."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of the request, which uniquely identifies a request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "image_id": {
+                      "type": "string",
+                      "description": "Image ID that is used to create ads."
+                    },
+                    "material_id": {
+                      "type": "string",
+                      "description": "Material ID."
+                    },
+                    "is_carousel_usable": {
+                      "type": "boolean",
+                      "description": "Whether the source of the image is valid for Carousel Ads. \n\nNote: - Due to the latency in writing the image data, this field might not be returned. In such situations, we recommend waiting for 10 seconds and then using the `image_id` returned from this endpoint with either [/file/image/ad/info/](https://business-api.tiktok.com/portal/docs?id=1740051721711618) or [/file/image/ad/search/](https://business-api.tiktok.com/portal/docs?id=1740052016789506) to retrieve the data.\n- To use an image in Carousel Ads, you need to ensure the value of this field is `true`, and the image meets the specifications requirements listed in [Create Carousel Ads-Steps-Create an ad](https://ads.tiktok.com/marketing_api/docs?id=1766217791987713)."
+                    },
+                    "displayable": {
+                      "type": "boolean",
+                      "description": "Whether it can be displayed on the platform."
+                    },
+                    "height": {
+                      "type": "number",
+                      "description": "Image height."
+                    },
+                    "width": {
+                      "type": "number",
+                      "description": "Image width."
+                    },
+                    "format": {
+                      "type": "string",
+                      "description": "Image Format."
+                    },
+                    "image_url": {
+                      "type": "string",
+                      "description": "Image URL, valid for an hour and needs to be re-acquired after expiration."
+                    },
+                    "signature": {
+                      "type": "string",
+                      "description": "MD5 of picture."
+                    },
+                    "size": {
+                      "type": "number",
+                      "description": "Image size in bytes."
+                    },
+                    "file_name": {
+                      "type": "string",
+                      "description": "Image name."
+                    },
+                    "create_time": {
+                      "type": "string",
+                      "description": "Creation time. UTC time. Format: 2020-06-10T07:39:14Z. \n\nNote: Due to the latency in writing the image data, this field might not be returned. In such situations, we recommend waiting for 10 seconds and then using the `image_id` returned from this endpoint with either [/file/image/ad/info/](https://business-api.tiktok.com/portal/docs?id=1740051721711618) or [/file/image/ad/search/](https://business-api.tiktok.com/portal/docs?id=1740052016789506) to retrieve the data."
+                    },
+                    "modify_time": {
+                      "type": "string",
+                      "description": "Modification time. UTC time. Format: 2020-06-10T07:39:14Z. \n\nNote: Due to the latency in writing the image data, this field might not be returned. In such situations, we recommend waiting for 10 seconds and then using the `image_id` returned from this endpoint with either [/file/image/ad/info/](https://business-api.tiktok.com/portal/docs?id=1740051721711618) or [/file/image/ad/search/](https://business-api.tiktok.com/portal/docs?id=1740052016789506) to retrieve the data."
+                    },
+                    "pre_review_task_id": {
+                      "type": "string",
+                      "description": "Returned only when `pre_review_enabled` in the request is set to `true`.\n\nThe ID of the pre-review task.\n\nTo obtain the result of the pre-review task, pass the value of this field to the `task_id` field in [/creative/pre_review/task/get/](https://business-api.tiktok.com/portal/docs/get-the-result-of-a-creative-pre-review-task/v1.3)."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/file/image/ad/upload/",
+        "x-tiktok-business-permission": "Creative Management > Image Management > Create and Update Images",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1739067433456642",
+          "docKind": "doc_id",
+          "docKey": "1739067433456642"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type.\nUse `multipart/form-data` when upload_type is `UPLOAD_BY_FILE`. \nUse `application/json` when upload_type is `UPLOAD_BY_URL` or `UPLOAD_BY_FILE_ID`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "file_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Image name. \n\nLength limit: 1-100 characters.\n\n The default value is the file name. If the final filename has more than 100 chars, it will be cut off. \n\nImportant: Images under the same `advertiser_id` cannot have duplicated file names. You can call [/file/name/check/](https://ads.tiktok.com/marketing_api/docs?id=1759130033155073) to check whether the file name has been used.\nIf you get an error about duplicated file names, please rename the files or append timestamps to the original file names ( for example, in the format of `<original_filename>_<timestamp>`) , and upload the images again."
+          },
+          {
+            "depth": 0,
+            "name": "upload_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Image upload method. \n\nDefault value: `UPLOAD_BY_FILE`.\n\nEnum values: `UPLOAD_BY_FILE`, `UPLOAD_BY_URL`, `UPLOAD_BY_FILE_ID`."
+          },
+          {
+            "depth": 0,
+            "name": "image_file",
+            "type": "file",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `upload_type` is `UPLOAD_BY_FILE`.\n\nImage file.\n\nRecommended settings: - File size: within 50 MB.\n- Resolution: The total pixel count of the image, which is obtained by multiplying the width and height, should not exceed 3,686,400 pixels (1440 x 2560). For example, a resolution of 2400 x 1256 pixels is within the supported range, while a resolution of 3600 x 1256 pixels will result in an error.\nTo learn about the recommended image resolution for a certain use case, refer to the section \"<a href=\"#item-link-Image resolution guidelines and use cases\">Image resolution guidelines and use cases</a>\".\n- File type: JPG, JPEG, or PNG"
+          },
+          {
+            "depth": 0,
+            "name": "image_signature",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `upload_type` is `UPLOAD_BY_FILE`.  \n \nMD5 of the image (used for server verification)."
+          },
+          {
+            "depth": 0,
+            "name": "image_url",
+            "type": "url",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `upload_type` is `UPLOAD_BY_URL`. \n \nImage url address. Example: http://xxx.xxx."
+          },
+          {
+            "depth": 0,
+            "name": "file_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `upload_type` is `UPLOAD_BY_FILE_ID`. \n \nThe `file_id` of the image that you want to upload. \nThis field is for files that are uploaded to the file repository. \n\nYou can get `file_id` via the [Upload Files](https://ads.tiktok.com/marketing_api/docs?id=1737719988918274) endpoints."
+          },
+          {
+            "depth": 0,
+            "name": "pre_review_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to create a pre-review task for the image and any associated materials, which may include ad text and the landing page URL.\n\nA pre-review task is a process initiated to evaluate and assess the compliance and quality of your creatives before they are used to create ads, ensuring that they meet TikTok advertising guidelines and standards.\n\nSupported values: `true`, `false`.\nDefault value: `false`.\n\nWhen you set this field to `true`, you need to specify `pre_review_info` simultaneously, and the response will include the `pre_review_task_id`."
+          },
+          {
+            "depth": 0,
+            "name": "pre_review_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `pre_review_enabled` is set to `true`.\n\nAdditional details for the pre-review."
+          },
+          {
+            "depth": 1,
+            "name": "landing_page_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The landing page URL to use in your ad."
+          },
+          {
+            "depth": 1,
+            "name": "ad_text",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ad text to use in your ad.\n\nAn ad text is shown to your audience as part of your ad creative, to deliver the message you intend to communicate to them.\nAd text must be 1-100 characters long and cannot contain emoji.\nEach word in Chinese or Japanese counts as two characters, while each letter in English counts as one character."
+          },
+          {
+            "depth": 1,
+            "name": "location_codes",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `pre_review_info` is specified.\n\nThe codes of the locations that you want to target.\n\nMax size: 1.\n\nFor enum values, see [List of values for `location_codes` or `location_code`](https://business-api.tiktok.com/portal/docs/upload-an-image-reference/v1.3#anchor-2-1).\n\nExample: `US`."
+          },
+          {
+            "depth": 1,
+            "name": "is_ecommerce",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the creatives are intended for use in E-commerce ads, including [GMV Max Campaigns](https://business-api.tiktok.com/portal/docs/create-gmv-max-campaigns/v1.3) and Catalog Ads.\n\nSupported values: `true`, `false`.\nDefault value: `false`."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of the request, which uniquely identifies a request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "image_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Image ID that is used to create ads."
+          },
+          {
+            "depth": 1,
+            "name": "material_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Material ID."
+          },
+          {
+            "depth": 1,
+            "name": "is_carousel_usable",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the source of the image is valid for Carousel Ads. \n\nNote: - Due to the latency in writing the image data, this field might not be returned. In such situations, we recommend waiting for 10 seconds and then using the `image_id` returned from this endpoint with either [/file/image/ad/info/](https://business-api.tiktok.com/portal/docs?id=1740051721711618) or [/file/image/ad/search/](https://business-api.tiktok.com/portal/docs?id=1740052016789506) to retrieve the data.\n- To use an image in Carousel Ads, you need to ensure the value of this field is `true`, and the image meets the specifications requirements listed in [Create Carousel Ads-Steps-Create an ad](https://ads.tiktok.com/marketing_api/docs?id=1766217791987713)."
+          },
+          {
+            "depth": 1,
+            "name": "displayable",
+            "type": "bool",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether it can be displayed on the platform."
+          },
+          {
+            "depth": 1,
+            "name": "height",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Image height."
+          },
+          {
+            "depth": 1,
+            "name": "width",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Image width."
+          },
+          {
+            "depth": 1,
+            "name": "format",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Image Format."
+          },
+          {
+            "depth": 1,
+            "name": "image_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Image URL, valid for an hour and needs to be re-acquired after expiration."
+          },
+          {
+            "depth": 1,
+            "name": "signature",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "MD5 of picture."
+          },
+          {
+            "depth": 1,
+            "name": "size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Image size in bytes."
+          },
+          {
+            "depth": 1,
+            "name": "file_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Image name."
+          },
+          {
+            "depth": 1,
+            "name": "create_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Creation time. UTC time. Format: 2020-06-10T07:39:14Z. \n\nNote: Due to the latency in writing the image data, this field might not be returned. In such situations, we recommend waiting for 10 seconds and then using the `image_id` returned from this endpoint with either [/file/image/ad/info/](https://business-api.tiktok.com/portal/docs?id=1740051721711618) or [/file/image/ad/search/](https://business-api.tiktok.com/portal/docs?id=1740052016789506) to retrieve the data."
+          },
+          {
+            "depth": 1,
+            "name": "modify_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Modification time. UTC time. Format: 2020-06-10T07:39:14Z. \n\nNote: Due to the latency in writing the image data, this field might not be returned. In such situations, we recommend waiting for 10 seconds and then using the `image_id` returned from this endpoint with either [/file/image/ad/info/](https://business-api.tiktok.com/portal/docs?id=1740051721711618) or [/file/image/ad/search/](https://business-api.tiktok.com/portal/docs?id=1740052016789506) to retrieve the data."
+          },
+          {
+            "depth": 1,
+            "name": "pre_review_task_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `pre_review_enabled` in the request is set to `true`.\n\nThe ID of the pre-review task.\n\nTo obtain the result of the pre-review task, pass the value of this field to the `task_id` field in [/creative/pre_review/task/get/](https://business-api.tiktok.com/portal/docs/get-the-result-of-a-creative-pre-review-task/v1.3)."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "creative",
+  "x-tiktok-business-version": "v1.3"
+}

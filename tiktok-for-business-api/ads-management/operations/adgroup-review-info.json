@@ -1,0 +1,849 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get review info of ad groups",
+    "version": "v1.3",
+    "description": "Use this endpoint to get information about the review of ad groups.\nAn ad group needs to be approved before it can be deployed, and it may get rejected due to various reasons, such as incorrect placement or targeting selections. Based on the rejection reasons and suggestions you get, you can adjust your ad group accordingly."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/adgroup/review_info/": {
+      "get": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "adgroup_review_info",
+        "summary": "Get ad group review information.",
+        "description": "Use this endpoint to get information about the review of ad groups.\nAn ad group needs to be approved before it can be deployed, and it may get rejected due to various reasons, such as incorrect placement or targeting selections. Based on the rejection reasons and suggestions you get, you can adjust your ad group accordingly.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "adgroup_ids",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The list of ad group IDs. Currently, we support a maximum of 20 ad group IDs in the request. (JSON-encoded)"
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Language."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "The response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "The response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "ad_review_map": {
+                      "type": "object",
+                      "properties": {
+                        "ad_id": {
+                          "type": "string",
+                          "description": "The ad ID.\n\nNote: For Smart+ ad groups with a partial or complete review failure (`review_status` within `ad_group_review_map` is `PART_AVAILABLE` or `UNAVAILABLE`), the `ad_id` within `ad_review_map` does not represent a real ad ID and cannot be used with [/ad/review_info/](https://business-api.tiktok.com/portal/docs?id=1740559669226498) to fetch ad-level review details. Instead, treat each `ad_id` as a material within the Smart+ Campaign. To understand review failures, examine the `reject_info` within `ad_review_map` returned by [/adgroup/review_info/](https://business-api.tiktok.com/portal/docs?id=1740554277061634). Afterwards, update the Smart+ Campaign accordingly via [/campaign/spc/update/](https://business-api.tiktok.com/portal/docs?id=1767334250066945)."
+                        },
+                        "is_approved": {
+                          "type": "boolean",
+                          "description": "Whether the ad has been approved or not."
+                        },
+                        "review_status": {
+                          "type": "string",
+                          "description": "The ad review status. \nEnum values：- `ALL_AVAILABLE`: The ad has been reviewed and can be delivered.\n- `PART_AVAILABLE`: The ad has been reviewed and can only be delivered to some of the specified targeting countries.\n- `UNAVAILABLE`: The ad has been reviewed and cannot be delivered."
+                        },
+                        "appeal_status": {
+                          "type": "string",
+                          "description": "Ad appeal status. \n\nNote: The value of this field will always be null.",
+                          "x-deprecated": true
+                        },
+                        "forbidden_placements": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The placements that failed the review. For enum values, see [Enumeration - Placement](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                        },
+                        "forbidden_ages": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Age groups that failed the review. For enum values, see [Enumeration - Age Group](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                        },
+                        "forbidden_locations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The targeted regions that failed the review. For enum values, see [Appendix - Location codes](https://ads.tiktok.com/marketing_api/docs?id=1737585867307010)."
+                        },
+                        "forbidden_operation_systems": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The audience operating systems that failed the review. For enum values, see [Enumeration - Operating Systems](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                        },
+                        "last_audit_time": {
+                          "type": "string",
+                          "description": "Note: The value of this field will always be null.\nThe last time when the ad was reviewed."
+                        },
+                        "reject_info": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "suggestion": {
+                                "type": "string",
+                                "description": "The review suggestion."
+                              },
+                              "reasons": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "List of rejection reasons."
+                              },
+                              "forbidden_ages": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "Age groups that failed the review. For enum values, see [Enumeration - Age Group](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                              },
+                              "forbidden_locations": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "The targeted regions that failed the review. For enum values, see [Appendix - Location codes](https://ads.tiktok.com/marketing_api/docs?id=1737585867307010)."
+                              },
+                              "forbidden_placements": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "The placements that failed the review. For enum values, see [Enumeration - Placement](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                              },
+                              "content_info": {
+                                "type": "object",
+                                "properties": {
+                                  "image_content": {
+                                    "type": "object",
+                                    "properties": {
+                                      "image_id": {
+                                        "type": "string",
+                                        "description": "The ID of the image that has been reviewed."
+                                      }
+                                    },
+                                    "description": "The image content."
+                                  },
+                                  "video_content": {
+                                    "type": "object",
+                                    "properties": {
+                                      "video_id": {
+                                        "type": "string",
+                                        "description": "The ID of the video that is being reviewed."
+                                      }
+                                    },
+                                    "description": "The video content that has been reviewed."
+                                  },
+                                  "text_content": {
+                                    "type": "string",
+                                    "description": "The text."
+                                  },
+                                  "content_type": {
+                                    "type": "string",
+                                    "description": "The type of the content that has been reviewed，\nEnum values：`MODE_STRING`，`MODE_IMAGE`，`MODE_VIDEO`, `MODE_CAROUSEL_MUSIC` (Music in the Carousel Ads)."
+                                  },
+                                  "carousel_music_content": {
+                                    "type": "object",
+                                    "properties": {
+                                      "music_id": {
+                                        "type": "string",
+                                        "description": "The ID of the piece of music used in the Carousel Ads."
+                                      }
+                                    },
+                                    "description": "Returned when `content_type` is `MODE_CAROUSEL_MUSIC`.   \nThe content of the music in the Carousel Ads that has been reviewed."
+                                  }
+                                },
+                                "description": "The content of the ad that has been reviewed."
+                              }
+                            }
+                          },
+                          "description": "Details about the rejection."
+                        }
+                      },
+                      "description": "The bi-dimensional structure for the review data at the ad level. The key for the first dimension is `adgroup_id`. The key for the second dimension is `ad_id`."
+                    },
+                    "ad_group_review_map": {
+                      "type": "object",
+                      "properties": {
+                        "adgroup_id": {
+                          "type": "string",
+                          "description": "Ad group ID."
+                        },
+                        "is_approved": {
+                          "type": "boolean",
+                          "description": "Whether the ad group has been approved."
+                        },
+                        "review_status": {
+                          "type": "string",
+                          "description": "The ad group review status. \nEnum values: - `ALL_AVAILABLE`: The ad group has been reviewed and all ads in the ad group can be delivered.\n- `PART_AVAILABLE`: The ad group has been reviewed and only some of the ads in the ad group can be delivered.\n- `UNAVAILABLE`: The ad group has been reviewed and all ads in the ad group cannot be delivered.\n\nNote: For Smart+ ad groups with a partial or complete review failure (`review_status` within `ad_group_review_map` is `PART_AVAILABLE` or `UNAVAILABLE`), the `ad_id` within `ad_review_map` does not represent a real ad ID and cannot be used with [/ad/review_info/](https://business-api.tiktok.com/portal/docs?id=1740559669226498) to fetch ad-level review details. Instead, treat each `ad_id` as a material within the Smart+ Campaign. To understand review failures, examine the `reject_info` within `ad_review_map` returned by [/adgroup/review_info/](https://business-api.tiktok.com/portal/docs?id=1740554277061634). Afterwards, update the Smart+ Campaign accordingly via [/campaign/spc/update/](https://business-api.tiktok.com/portal/docs?id=1767334250066945)."
+                        },
+                        "appeal_status": {
+                          "type": "string",
+                          "description": "Ad group appeal status. \n\nFor enum values, see [Enumeration - Ad Group Review Appeal Status](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138#item-link-Ad%20Group%20Review%20Appeal%20Status). \n\nTo appeal the rejection of an ad group, call [/adgroup/appeal/](https://ads.tiktok.com/marketing_api/docs?id=1740571821728770). Then this field will be set to `APPEALING`(Appeal in progress)."
+                        },
+                        "forbidden_placements": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The placements that failed the review. For enum values, see [Enumeration - Placement](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                        },
+                        "forbidden_ages": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The audience age ranges that failed the review. For enum values, see [Enumeration - Age Groups](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                        },
+                        "forbidden_locations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The targeted locations that failed the review. For enum values, see [Appendix - Location codes](https://ads.tiktok.com/marketing_api/docs?id=1737585867307010)."
+                        },
+                        "forbidden_operation_systems": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The audience operating systems that failed the review. For enum values, see [Enumeration - Operating System](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                        },
+                        "last_audit_time": {
+                          "type": "string",
+                          "description": "Note: The value of this field will be the actual review time only when the ad group has been rejected.\n\nThe last time when the ad group was reviewed (UTC+0), in the format of `YYYY-MM-DD HH:MM:SS`. \nExample: `2023-01-01 00:00:00`."
+                        },
+                        "contain_rejected_ads": {
+                          "type": "boolean",
+                          "description": "Whether ads in this ad group have been rejected."
+                        },
+                        "reject_info": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "suggestion": {
+                                "type": "string",
+                                "description": "The review suggestion."
+                              },
+                              "reasons": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "List of rejection reasons"
+                              },
+                              "forbidden_ages": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "Age groups that failed the review. For enum values, see [Enumeration - Age Group](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                              },
+                              "forbidden_locations": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "The targeted regions that failed the review. For enum values, see [Appendix - Location codes](https://ads.tiktok.com/marketing_api/docs?id=1737585867307010)."
+                              },
+                              "forbidden_placements": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "The placements that failed the review. For enum values, see [Enumeration - Placement](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                              },
+                              "content_info": {
+                                "type": "object",
+                                "properties": {
+                                  "image_content": {
+                                    "type": "object",
+                                    "properties": {
+                                      "image_id": {
+                                        "type": "string",
+                                        "description": "The ID of the image that has been reviewed."
+                                      }
+                                    },
+                                    "description": "The image content."
+                                  },
+                                  "video_content": {
+                                    "type": "object",
+                                    "properties": {
+                                      "video_id": {
+                                        "type": "string",
+                                        "description": "The ID of the video that is being reviewed."
+                                      }
+                                    },
+                                    "description": "The video content that has been reviewed."
+                                  },
+                                  "text_content": {
+                                    "type": "string",
+                                    "description": "The text."
+                                  },
+                                  "content_type": {
+                                    "type": "string",
+                                    "description": "The type of the content that has been reviewed，\nEnum values：`MODE_STRING`，`MODE_IMAGE`，`MODE_VIDEO`, `MODE_CAROUSEL_MUSIC` (Music in the Carousel Ads)."
+                                  },
+                                  "carousel_music_content": {
+                                    "type": "object",
+                                    "properties": {
+                                      "music_id": {
+                                        "type": "string",
+                                        "description": "The ID of the piece of music used in the Carousel Ads."
+                                      }
+                                    },
+                                    "description": "Returned when `content_type` is `MODE_CAROUSEL_MUSIC`.   \nThe content of the music in the Carousel Ads that has been reviewed."
+                                  }
+                                },
+                                "description": "The content of the ad that has been reviewed."
+                              }
+                            }
+                          },
+                          "description": "Details about the rejection."
+                        }
+                      },
+                      "description": "The review data at the ad group level, organized by `adgroup_id`. The key for the first dimension is `adgroup_id`."
+                    }
+                  },
+                  "description": "The returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/adgroup/review_info/",
+        "x-tiktok-business-permission": "Ads Management > Ad Group> Read Ad Groups",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1740554277061634",
+          "docKind": "doc_id",
+          "docKey": "1740554277061634"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "adgroup_ids",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "The list of ad group IDs. Currently, we support a maximum of 20 ad group IDs in the request."
+          },
+          {
+            "depth": 0,
+            "name": "lang",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Language."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The returned data."
+          },
+          {
+            "depth": 1,
+            "name": "ad_review_map",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The bi-dimensional structure for the review data at the ad level. The key for the first dimension is `adgroup_id`. The key for the second dimension is `ad_id`."
+          },
+          {
+            "depth": 2,
+            "name": "ad_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ad ID.\n\nNote: For Smart+ ad groups with a partial or complete review failure (`review_status` within `ad_group_review_map` is `PART_AVAILABLE` or `UNAVAILABLE`), the `ad_id` within `ad_review_map` does not represent a real ad ID and cannot be used with [/ad/review_info/](https://business-api.tiktok.com/portal/docs?id=1740559669226498) to fetch ad-level review details. Instead, treat each `ad_id` as a material within the Smart+ Campaign. To understand review failures, examine the `reject_info` within `ad_review_map` returned by [/adgroup/review_info/](https://business-api.tiktok.com/portal/docs?id=1740554277061634). Afterwards, update the Smart+ Campaign accordingly via [/campaign/spc/update/](https://business-api.tiktok.com/portal/docs?id=1767334250066945)."
+          },
+          {
+            "depth": 2,
+            "name": "is_approved",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the ad has been approved or not."
+          },
+          {
+            "depth": 2,
+            "name": "review_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ad review status. \nEnum values：- `ALL_AVAILABLE`: The ad has been reviewed and can be delivered.\n- `PART_AVAILABLE`: The ad has been reviewed and can only be delivered to some of the specified targeting countries.\n- `UNAVAILABLE`: The ad has been reviewed and cannot be delivered."
+          },
+          {
+            "depth": 2,
+            "name": "appeal_status",
+            "type": "string",
+            "required": false,
+            "deprecated": true,
+            "description": "Ad appeal status. \n\nNote: The value of this field will always be null."
+          },
+          {
+            "depth": 2,
+            "name": "forbidden_placements",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The placements that failed the review. For enum values, see [Enumeration - Placement](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 2,
+            "name": "forbidden_ages",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Age groups that failed the review. For enum values, see [Enumeration - Age Group](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 2,
+            "name": "forbidden_locations",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The targeted regions that failed the review. For enum values, see [Appendix - Location codes](https://ads.tiktok.com/marketing_api/docs?id=1737585867307010)."
+          },
+          {
+            "depth": 2,
+            "name": "forbidden_operation_systems",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The audience operating systems that failed the review. For enum values, see [Enumeration - Operating Systems](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 2,
+            "name": "last_audit_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Note: The value of this field will always be null.\nThe last time when the ad was reviewed."
+          },
+          {
+            "depth": 2,
+            "name": "reject_info",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Details about the rejection."
+          },
+          {
+            "depth": 3,
+            "name": "suggestion",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The review suggestion."
+          },
+          {
+            "depth": 3,
+            "name": "reasons",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of rejection reasons."
+          },
+          {
+            "depth": 3,
+            "name": "forbidden_ages",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Age groups that failed the review. For enum values, see [Enumeration - Age Group](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 3,
+            "name": "forbidden_locations",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The targeted regions that failed the review. For enum values, see [Appendix - Location codes](https://ads.tiktok.com/marketing_api/docs?id=1737585867307010)."
+          },
+          {
+            "depth": 3,
+            "name": "forbidden_placements",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The placements that failed the review. For enum values, see [Enumeration - Placement](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 3,
+            "name": "content_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The content of the ad that has been reviewed."
+          },
+          {
+            "depth": 4,
+            "name": "image_content",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The image content."
+          },
+          {
+            "depth": 5,
+            "name": "image_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the image that has been reviewed."
+          },
+          {
+            "depth": 4,
+            "name": "video_content",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The video content that has been reviewed."
+          },
+          {
+            "depth": 5,
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the video that is being reviewed."
+          },
+          {
+            "depth": 4,
+            "name": "text_content",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The text."
+          },
+          {
+            "depth": 4,
+            "name": "content_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The type of the content that has been reviewed，\nEnum values：`MODE_STRING`，`MODE_IMAGE`，`MODE_VIDEO`, `MODE_CAROUSEL_MUSIC` (Music in the Carousel Ads)."
+          },
+          {
+            "depth": 4,
+            "name": "carousel_music_content",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `content_type` is `MODE_CAROUSEL_MUSIC`.   \nThe content of the music in the Carousel Ads that has been reviewed."
+          },
+          {
+            "depth": 5,
+            "name": "music_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the piece of music used in the Carousel Ads."
+          },
+          {
+            "depth": 1,
+            "name": "ad_group_review_map",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The review data at the ad group level, organized by `adgroup_id`. The key for the first dimension is `adgroup_id`."
+          },
+          {
+            "depth": 2,
+            "name": "adgroup_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad group ID."
+          },
+          {
+            "depth": 2,
+            "name": "is_approved",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the ad group has been approved."
+          },
+          {
+            "depth": 2,
+            "name": "review_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ad group review status. \nEnum values: - `ALL_AVAILABLE`: The ad group has been reviewed and all ads in the ad group can be delivered.\n- `PART_AVAILABLE`: The ad group has been reviewed and only some of the ads in the ad group can be delivered.\n- `UNAVAILABLE`: The ad group has been reviewed and all ads in the ad group cannot be delivered.\n\nNote: For Smart+ ad groups with a partial or complete review failure (`review_status` within `ad_group_review_map` is `PART_AVAILABLE` or `UNAVAILABLE`), the `ad_id` within `ad_review_map` does not represent a real ad ID and cannot be used with [/ad/review_info/](https://business-api.tiktok.com/portal/docs?id=1740559669226498) to fetch ad-level review details. Instead, treat each `ad_id` as a material within the Smart+ Campaign. To understand review failures, examine the `reject_info` within `ad_review_map` returned by [/adgroup/review_info/](https://business-api.tiktok.com/portal/docs?id=1740554277061634). Afterwards, update the Smart+ Campaign accordingly via [/campaign/spc/update/](https://business-api.tiktok.com/portal/docs?id=1767334250066945)."
+          },
+          {
+            "depth": 2,
+            "name": "appeal_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad group appeal status. \n\nFor enum values, see [Enumeration - Ad Group Review Appeal Status](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138#item-link-Ad%20Group%20Review%20Appeal%20Status). \n\nTo appeal the rejection of an ad group, call [/adgroup/appeal/](https://ads.tiktok.com/marketing_api/docs?id=1740571821728770). Then this field will be set to `APPEALING`(Appeal in progress)."
+          },
+          {
+            "depth": 2,
+            "name": "forbidden_placements",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The placements that failed the review. For enum values, see [Enumeration - Placement](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 2,
+            "name": "forbidden_ages",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The audience age ranges that failed the review. For enum values, see [Enumeration - Age Groups](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 2,
+            "name": "forbidden_locations",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The targeted locations that failed the review. For enum values, see [Appendix - Location codes](https://ads.tiktok.com/marketing_api/docs?id=1737585867307010)."
+          },
+          {
+            "depth": 2,
+            "name": "forbidden_operation_systems",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The audience operating systems that failed the review. For enum values, see [Enumeration - Operating System](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 2,
+            "name": "last_audit_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Note: The value of this field will be the actual review time only when the ad group has been rejected.\n\nThe last time when the ad group was reviewed (UTC+0), in the format of `YYYY-MM-DD HH:MM:SS`. \nExample: `2023-01-01 00:00:00`."
+          },
+          {
+            "depth": 2,
+            "name": "contain_rejected_ads",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether ads in this ad group have been rejected."
+          },
+          {
+            "depth": 2,
+            "name": "reject_info",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Details about the rejection."
+          },
+          {
+            "depth": 3,
+            "name": "suggestion",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The review suggestion."
+          },
+          {
+            "depth": 3,
+            "name": "reasons",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of rejection reasons"
+          },
+          {
+            "depth": 3,
+            "name": "forbidden_ages",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Age groups that failed the review. For enum values, see [Enumeration - Age Group](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 3,
+            "name": "forbidden_locations",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The targeted regions that failed the review. For enum values, see [Appendix - Location codes](https://ads.tiktok.com/marketing_api/docs?id=1737585867307010)."
+          },
+          {
+            "depth": 3,
+            "name": "forbidden_placements",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The placements that failed the review. For enum values, see [Enumeration - Placement](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 3,
+            "name": "content_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The content of the ad that has been reviewed."
+          },
+          {
+            "depth": 4,
+            "name": "image_content",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The image content."
+          },
+          {
+            "depth": 5,
+            "name": "image_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the image that has been reviewed."
+          },
+          {
+            "depth": 4,
+            "name": "video_content",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The video content that has been reviewed."
+          },
+          {
+            "depth": 5,
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the video that is being reviewed."
+          },
+          {
+            "depth": 4,
+            "name": "text_content",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The text."
+          },
+          {
+            "depth": 4,
+            "name": "content_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The type of the content that has been reviewed，\nEnum values：`MODE_STRING`，`MODE_IMAGE`，`MODE_VIDEO`, `MODE_CAROUSEL_MUSIC` (Music in the Carousel Ads)."
+          },
+          {
+            "depth": 4,
+            "name": "carousel_music_content",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `content_type` is `MODE_CAROUSEL_MUSIC`.   \nThe content of the music in the Carousel Ads that has been reviewed."
+          },
+          {
+            "depth": 5,
+            "name": "music_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the piece of music used in the Carousel Ads."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

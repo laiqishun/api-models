@@ -1,0 +1,345 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get filters for catalog product insights",
+    "version": "v1.3",
+    "description": "Use this endpoint to obtain the available filters for generating targeted insights on a limited number of products within an E-commerce catalog.\nThe returned filter values can be used with [/catalog/insight/product/get/](https://business-api.tiktok.com/portal/docs?id=1805640886872066) to obtain insights about trending products in your catalog.\n>**Note**\n> - Catalog Product Insights become available 24 hours after you have uploaded a minimum of 20 products to your E-commerce catalog.\n-  The insights are refreshed daily at around 4:00 AM UTC time."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/catalog/insight/filter/get/": {
+      "get": {
+        "tags": [
+          "dpa-catalog"
+        ],
+        "operationId": "catalog_insight_filter_get",
+        "summary": "Get filters for catalog product insights.",
+        "description": "Use this endpoint to obtain the available filters for generating targeted insights on a limited number of products within an E-commerce catalog.\nThe returned filter values can be used with [/catalog/insight/product/get/](https://business-api.tiktok.com/portal/docs?id=1805640886872066) to obtain insights about trending products in your catalog.\n>**Note**\n> - Catalog Product Insights become available 24 hours after you have uploaded a minimum of 20 products to your E-commerce catalog.\n-  The insights are refreshed daily at around 4:00 AM UTC time.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "bc_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Business Center ID.\n\nTo obtain the list of Business Centers that you have access to, use [/bc/get/](https://business-api.tiktok.com/portal/docs?id=1737115687501826)."
+          },
+          {
+            "name": "catalog_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Catalog ID. \nThe catalog needs to be an E-commerce catalog that contains at least 20 products. \n\nTo obtain the list of E-commerce catalogs within a Business Center, use [/catalog/get/](https://business-api.tiktok.com/portal/docs?id=1740315452868610) and retrieve `catalog_id` values with `catalog_type` as `ECOM`. \nTo verify that the catalog contains at least 20 products, use [/catalog/overview/](https://business-api.tiktok.com/portal/docs?id=1740492470201345) and check whether the sum of the values of the returned `approved`, `rejected`, and `processing` fields is equal to or greater than 20."
+          },
+          {
+            "name": "filter_type",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The type of filter options.\n\nEnum values: -  `CATEGORY_ID`: Product category ID. \n-  `BRAND`: Product brand name. \n- `AVAILABILITY`: Product availability status."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "description": "Current page number. \n\n Default value: 1. Value range: ≥ 1."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "description": "Page size. \n\nDefault value: 10. Value range: 1-200.\n \nNote: The `page` and `page_size` parameters are provided to allow you to retrieve paginated results in smaller batches, if needed. However, note that this endpoint does not include pagination information in the response. \n If you don't want to retrieve paginated results, set `page_size` to 50 to obtain the complete set of results in a single response."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "brands": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Returned only when `filter_type` is set to `BRAND` in the request.\n\n The brand names by which you can filter products within the catalog."
+                    },
+                    "availabilities": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Returned only when `filter_type` is set to `AVAILABILITY` in the request. \n\n The availability statuses by which you can filter products within the catalog."
+                    },
+                    "categories": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "category_id": {
+                            "type": "string",
+                            "description": "The TikTok product category ID assigned to the product, consisting of three levels separated by the number sign (#), in the format of `\"level_id_1#level_id_2#level_id_3\"`. \n\nExample: `601152#842248#601302`."
+                          },
+                          "level_info": {
+                            "type": "object",
+                            "properties": {
+                              "level_id_1": {
+                                "type": "string",
+                                "description": "The ID of the level-1 TikTok product category."
+                              },
+                              "level_name_1": {
+                                "type": "string",
+                                "description": "The name of the level-1 TikTok product category."
+                              },
+                              "level_id_2": {
+                                "type": "string",
+                                "description": "The ID of the level-2 TikTok product category."
+                              },
+                              "level_name_2": {
+                                "type": "string",
+                                "description": "The name of the level-2 TikTok product category."
+                              },
+                              "level_id_3": {
+                                "type": "string",
+                                "description": "The ID of the level-3 TikTok product category."
+                              },
+                              "level_name_3": {
+                                "type": "string",
+                                "description": "The name of the level-3 TikTok product category."
+                              }
+                            },
+                            "description": "Details of the levels that the category belongs to."
+                          }
+                        }
+                      },
+                      "description": "Returned only when `filter_type` is set to `CATEGORY_ID` in the request.\n\nInformation about the categories by which you can filter products within the catalog."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/catalog/insight/filter/get/",
+        "x-tiktok-business-permission": "DPA Catalog Management > Catalog Insight > Catalog Insight",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1805640864553985",
+          "docKind": "doc_id",
+          "docKey": "1805640864553985"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "bc_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Business Center ID.\n\nTo obtain the list of Business Centers that you have access to, use [/bc/get/](https://business-api.tiktok.com/portal/docs?id=1737115687501826)."
+          },
+          {
+            "depth": 0,
+            "name": "catalog_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Catalog ID. \nThe catalog needs to be an E-commerce catalog that contains at least 20 products. \n\nTo obtain the list of E-commerce catalogs within a Business Center, use [/catalog/get/](https://business-api.tiktok.com/portal/docs?id=1740315452868610) and retrieve `catalog_id` values with `catalog_type` as `ECOM`. \nTo verify that the catalog contains at least 20 products, use [/catalog/overview/](https://business-api.tiktok.com/portal/docs?id=1740492470201345) and check whether the sum of the values of the returned `approved`, `rejected`, and `processing` fields is equal to or greater than 20."
+          },
+          {
+            "depth": 0,
+            "name": "filter_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The type of filter options.\n\nEnum values: -  `CATEGORY_ID`: Product category ID. \n-  `BRAND`: Product brand name. \n- `AVAILABILITY`: Product availability status."
+          },
+          {
+            "depth": 0,
+            "name": "page",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number. \n\n Default value: 1. Value range: ≥ 1."
+          },
+          {
+            "depth": 0,
+            "name": "page_size",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size. \n\nDefault value: 10. Value range: 1-200.\n \nNote: The `page` and `page_size` parameters are provided to allow you to retrieve paginated results in smaller batches, if needed. However, note that this endpoint does not include pagination information in the response. \n If you don't want to retrieve paginated results, set `page_size` to 50 to obtain the complete set of results in a single response."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "brands",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `filter_type` is set to `BRAND` in the request.\n\n The brand names by which you can filter products within the catalog."
+          },
+          {
+            "depth": 1,
+            "name": "availabilities",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `filter_type` is set to `AVAILABILITY` in the request. \n\n The availability statuses by which you can filter products within the catalog."
+          },
+          {
+            "depth": 1,
+            "name": "categories",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `filter_type` is set to `CATEGORY_ID` in the request.\n\nInformation about the categories by which you can filter products within the catalog."
+          },
+          {
+            "depth": 2,
+            "name": "category_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The TikTok product category ID assigned to the product, consisting of three levels separated by the number sign (#), in the format of `\"level_id_1#level_id_2#level_id_3\"`. \n\nExample: `601152#842248#601302`."
+          },
+          {
+            "depth": 2,
+            "name": "level_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Details of the levels that the category belongs to."
+          },
+          {
+            "depth": 3,
+            "name": "level_id_1",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the level-1 TikTok product category."
+          },
+          {
+            "depth": 3,
+            "name": "level_name_1",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the level-1 TikTok product category."
+          },
+          {
+            "depth": 3,
+            "name": "level_id_2",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the level-2 TikTok product category."
+          },
+          {
+            "depth": 3,
+            "name": "level_name_2",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the level-2 TikTok product category."
+          },
+          {
+            "depth": 3,
+            "name": "level_id_3",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the level-3 TikTok product category."
+          },
+          {
+            "depth": 3,
+            "name": "level_name_3",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the level-3 TikTok product category."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "dpa-catalog",
+  "x-tiktok-business-version": "v1.3"
+}

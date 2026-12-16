@@ -1,0 +1,239 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get the recommended GMV Max ROI target and budget",
+    "version": "v1.3",
+    "description": "Use this endpoint to obtain the recommended ROI target and budget for a Product GMV Max or Live GMV Campaign that uses a specific TikTok Shop."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/gmv_max/bid/recommend/": {
+      "get": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "gmv_max_bid_recommend",
+        "summary": "Get the recommended GMV Max ROI target and budget.",
+        "description": "Use this endpoint to obtain the recommended ROI target and budget for a Product GMV Max or Live GMV Campaign that uses a specific TikTok Shop.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. \nFor details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "store_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The ID of the TikTok Shop.\n\n To obtain a TikTok Shop that is available for GMV Max Campaigns, use [/gmv_max/store/list/](https://business-api.tiktok.com/portal/docs?id=1822001044479041) and confirm that the returned `is_gmv_max_available` is `true`."
+          },
+          {
+            "name": "shopping_ads_type",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The type of the GMV Max Campaign.\n\nEnum values:- `PRODUCT`: Product GMV Max Campaign.\n- `LIVE`: Live GMV Max Campaign."
+          },
+          {
+            "name": "optimization_goal",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Optimization goal. \n\nEnum value:- `VALUE`: Gross revenue."
+          },
+          {
+            "name": "item_group_ids",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Valid only when `shopping_ads_type` is `PRODUCT`. \n\nThe list of SPU (standard product unit) IDs for specific products to be promoted in a Product GMV Max Campaign.\n\n - If you want to promote all products from the TikTok Shop in the Product GMV Max Campaign, you don't need to pass this field.\n- If you want to promote specific products from the TikTok Shop in the Product GMV Max Campaign, specify these products via this field.\n\n Max size: 50.\n\nTo obtain the list of SPU IDs for products within a TikTok Shop, use [/store/product/get/](https://business-api.tiktok.com/portal/docs?id=1793482248880130). Set `ad_creation_eligible` to `GMV_MAX` and select `item_group_id` values where `status` is `AVAILABLE` and `gmv_max_ads_status` is `UNOCCUPIED`. (JSON-encoded)"
+          },
+          {
+            "name": "identity_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Required and valid only when `shopping_ads_type` is `LIVE` \n\nThe LIVE source identity that you want to use in a LIVE GMV Max Campaign.  \n\nTo obtain a list of identities for LIVE GMV Max Campaigns, use [/gmv_max/identity/get/](https://business-api.tiktok.com/portal/docs?id=1822001101474882) and select identities with`live_gmv_max_available` as `true`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "roas_bid": {
+                      "type": "number",
+                      "description": "Recommended ROI target for the optimization goal Groess revenue.\n The ROI is based on the average ROI for your product category."
+                    },
+                    "budget": {
+                      "type": "number",
+                      "description": "Recommended daily budget for the optimization goal Groess revenue, in the currency of the ad account. \nThe budget is calculated with your average ad spend for your selected products or average ad spend in your product category from the previous 14 days. Higher budgets are recommended to ensure delivery throughout the day because lower budgets may spend more quickly and limit your campaign performance. \n\nTo retrieve the currency of an ad account, use [/advertiser/info/](https://business-api.tiktok.com/portal/docs?id=1739593083610113) and check the returned `currency`."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/gmv_max/bid/recommend/",
+        "x-tiktok-business-permission": "Ads Management > Campaign > Read Campaigns",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1822001024720897",
+          "docKind": "doc_id",
+          "docKey": "1822001024720897"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. \nFor details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "store_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The ID of the TikTok Shop.\n\n To obtain a TikTok Shop that is available for GMV Max Campaigns, use [/gmv_max/store/list/](https://business-api.tiktok.com/portal/docs?id=1822001044479041) and confirm that the returned `is_gmv_max_available` is `true`."
+          },
+          {
+            "depth": 0,
+            "name": "shopping_ads_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The type of the GMV Max Campaign.\n\nEnum values:- `PRODUCT`: Product GMV Max Campaign.\n- `LIVE`: Live GMV Max Campaign."
+          },
+          {
+            "depth": 0,
+            "name": "optimization_goal",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Optimization goal. \n\nEnum value:- `VALUE`: Gross revenue."
+          },
+          {
+            "depth": 0,
+            "name": "item_group_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when `shopping_ads_type` is `PRODUCT`. \n\nThe list of SPU (standard product unit) IDs for specific products to be promoted in a Product GMV Max Campaign.\n\n - If you want to promote all products from the TikTok Shop in the Product GMV Max Campaign, you don't need to pass this field.\n- If you want to promote specific products from the TikTok Shop in the Product GMV Max Campaign, specify these products via this field.\n\n Max size: 50.\n\nTo obtain the list of SPU IDs for products within a TikTok Shop, use [/store/product/get/](https://business-api.tiktok.com/portal/docs?id=1793482248880130). Set `ad_creation_eligible` to `GMV_MAX` and select `item_group_id` values where `status` is `AVAILABLE` and `gmv_max_ads_status` is `UNOCCUPIED`."
+          },
+          {
+            "depth": 0,
+            "name": "identity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required and valid only when `shopping_ads_type` is `LIVE` \n\nThe LIVE source identity that you want to use in a LIVE GMV Max Campaign.  \n\nTo obtain a list of identities for LIVE GMV Max Campaigns, use [/gmv_max/identity/get/](https://business-api.tiktok.com/portal/docs?id=1822001101474882) and select identities with`live_gmv_max_available` as `true`."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "roas_bid",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Recommended ROI target for the optimization goal Groess revenue.\n The ROI is based on the average ROI for your product category."
+          },
+          {
+            "depth": 1,
+            "name": "budget",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Recommended daily budget for the optimization goal Groess revenue, in the currency of the ad account. \nThe budget is calculated with your average ad spend for your selected products or average ad spend in your product category from the previous 14 days. Higher budgets are recommended to ensure delivery throughout the day because lower budgets may spend more quickly and limit your campaign performance. \n\nTo retrieve the currency of an ad account, use [/advertiser/info/](https://business-api.tiktok.com/portal/docs?id=1739593083610113) and check the returned `currency`."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

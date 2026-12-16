@@ -1,0 +1,480 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Create a Saved Audience",
+    "version": "v1.3",
+    "description": "Use this endpoint to create a Saved Audience. An advertiser account can have up to 400 Saved Audiences."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/dmp/saved_audience/create/": {
+      "post": {
+        "tags": [
+          "audience"
+        ],
+        "operationId": "dmp_saved_audience_create",
+        "summary": "Create a Saved Audience.",
+        "description": "Use this endpoint to create a Saved Audience. An advertiser account can have up to 400 Saved Audiences.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type. \nAccepted format: `\"application/json\"`"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "advertiser_id": {
+                  "type": "string",
+                  "description": "Advertiser ID."
+                },
+                "saved_audience_name": {
+                  "type": "string",
+                  "description": "Saved Audience name.\nCharacter limit is 512 and cannot contain emoji."
+                },
+                "location_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "IDs of the locations that you want to target. To get the available locations and corresponding IDs, use the [/tool/region/](https://ads.tiktok.com/marketing_api/docs?id=1737189539571713) or [/tool/targeting/search/](https://ads.tiktok.com/marketing_api/docs?id=1761236883355649) endpoint. \nNote: - Overlapping targeted locations are not supported. For instance, you cannot target the U.S. and the state of California at the same time."
+                },
+                "gender": {
+                  "type": "string",
+                  "description": "Gender that you want to target. \nEnum values: `GENDER_FEMALE`,`GENDER_MALE`,`GENDER_UNLIMITED`"
+                },
+                "age_groups": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Age groups you want to target. \nFor enum values, see [Enumeration - Targeting Age Group](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                },
+                "languages": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Codes of the languages that you want to target.  You can get language codes via [/tool/language/](https://ads.tiktok.com/marketing_api/docs?id=1737188554152962), and if you don't want to limit the languages you target, assign an empty value to this field or do not pass in this field."
+                },
+                "audience_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "List of audience IDs. \nYou can get audience IDs via the [/dmp/custom_audience/list/](https://ads.tiktok.com/marketing_api/docs?id=1739940506015746) endpoint."
+                },
+                "excluded_audience_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "List of audience IDs to be excluded. \nYou can get audience IDs via the [/dmp/custom_audience/list/](https://ads.tiktok.com/marketing_api/docs?id=1739940506015746) endpoint."
+                },
+                "interest_category_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Interest classification. \nYou can use [/tool/target_recommend_tags/](https://ads.tiktok.com/marketing_api/docs?id=1736275204260866) to get a list of recommended interest categories based on your targeting regions and your industries, or use [/tool/interest_category/](https://ads.tiktok.com/marketing_api/docs?id=1737174348712961) endpoint to get the complete list of interest categories.\nIf the interest is specified, users who do not meet the interest target will be excluded during delivery. Do not specify if you wish to target everyone."
+                },
+                "interest_keyword_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "IDs of interest keywords that you want to use to target audience. \nYou can use [/tool/interest_keyword/recommend/](https://ads.tiktok.com/marketing_api/docs?id=1763590884474882) to get recommended interest keywords."
+                },
+                "actions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "action_category_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Required when actions has been specified and valid only when TikTok placement is the only placement selected in your ad group. \nIDs of the action categories (behaviors) or hashtags that you want to target.  \nYou can get action category IDs via [/tool/action_category/](https://business-api.tiktok.com/portal/docs?id=1737166752522241)."
+                      },
+                      "action_scene": {
+                        "type": "string",
+                        "description": "Required when `actions` has been specified.\nWhere you can collect information about user actions. \nEnum values: `VIDEO_RELATED`, `CREATOR_RELATED`, `HASHTAG_RELATED`."
+                      },
+                      "action_period": {
+                        "type": "number",
+                        "description": "Required when `actions` has been specified.\nThe time period to include actions from. \nEnum values: `0`, `7`, `15`. If `action_scene` is `CREATOR_RELATED` or `HASHTAG_RELATED`, `0` will be used regardless of the value you pass in. `0` means that there is no definite timeframe to select actions from."
+                      },
+                      "video_user_actions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Required when `actions` has been specified.\nVideo-related Actions.- If `action_scene` is `VIDEO_RELATED`, the allowed values are: `WATCHED_TO_END`,`LIKED`,`COMMENTED`,`SHARED`.\n- If `action_scene` is `CREATOR_RELATED`, the allowed values are: `FOLLOWING`, `VIEW_HOMEPAGE`.\n- If `action_scene` is `HASHTAG_RELATED`, the allowed value is `VIEW_HASHTAG`."
+                      }
+                    }
+                  },
+                  "description": "A list of action category objects."
+                },
+                "operating_systems <br>": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Device operating systems that you want to target. \nEnum values: `ANDROID`, `IOS`. Only one value is allowed."
+                },
+                "min_android_version": {
+                  "type": "string",
+                  "description": "Minimum device Android version. \nFor enum values, see [Enumeration - Minimum Android Version](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                },
+                "min_ios_version": {
+                  "type": "string",
+                  "description": "Minimum iOS version. \nFor enum values, see [Enumeration - Minimum iOS Version](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+                },
+                "device_model_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "IDs of the device models that you want to target. \nUse [/tool/device_model/](https://ads.tiktok.com/marketing_api/docs?id=1737172880570369) to get the complete list of device model IDs and their statuses, and only active devices (`is_active` = `true` in the response of [/tool/device_model/](https://ads.tiktok.com/marketing_api/docs?id=1737172880570369)) can be used to create ads.\n\nNote: Device model (`device_model_ids`) and device price (`device_price_ranges`) cannot be set at the same time."
+                },
+                "network_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Device connection types that you want to target.\nDefault: `unlimited`. For enum values, see [Enumeration - Connection Type](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138#item-link-Connection%20Type)."
+                },
+                "carrier_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Carriers that you want to target. \nUse [/tool/carrier/](https://ads.tiktok.com/marketing_api/docs?id=1737168013095938) endpoint to get a list of carriers.\nA carrier is valid only when the `in_use` field for the carrier is `true`. The carriers must be consistent with the location(s) that you want to target."
+                },
+                "device_price_ranges": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "description": "Targeting device price range. \n10000 means 1000+. The numbers must be in multiples of 50.\n \nImportant: The upper limit you set will be added by 50 and the resulting new number will be used as the actual upper limit for device targeting. The actual upper limit is shown in the ad group settings in TikTok Ads Manager. If you set and get the price range of [0, 250], it actually means [0, 300]."
+                }
+              },
+              "required": [
+                "advertiser_id",
+                "saved_audience_name",
+                "location_ids"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Return code. For the complete list of response codes and descriptions, see [Return codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Return codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "saved_audience_id": {
+                      "type": "string",
+                      "description": "Saved Audience ID."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/dmp/saved_audience/create/",
+        "x-tiktok-business-permission": "Audience Management > Create and Update Custom Audiences",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1780154541898754",
+          "docKind": "doc_id",
+          "docKey": "1780154541898754"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type. \nAccepted format: `\"application/json\"`"
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "saved_audience_name",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Saved Audience name.\nCharacter limit is 512 and cannot contain emoji."
+          },
+          {
+            "depth": 0,
+            "name": "location_ids",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "IDs of the locations that you want to target. To get the available locations and corresponding IDs, use the [/tool/region/](https://ads.tiktok.com/marketing_api/docs?id=1737189539571713) or [/tool/targeting/search/](https://ads.tiktok.com/marketing_api/docs?id=1761236883355649) endpoint. \nNote: - Overlapping targeted locations are not supported. For instance, you cannot target the U.S. and the state of California at the same time."
+          },
+          {
+            "depth": 0,
+            "name": "gender",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Gender that you want to target. \nEnum values: `GENDER_FEMALE`,`GENDER_MALE`,`GENDER_UNLIMITED`"
+          },
+          {
+            "depth": 0,
+            "name": "age_groups",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Age groups you want to target. \nFor enum values, see [Enumeration - Targeting Age Group](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 0,
+            "name": "languages",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Codes of the languages that you want to target.  You can get language codes via [/tool/language/](https://ads.tiktok.com/marketing_api/docs?id=1737188554152962), and if you don't want to limit the languages you target, assign an empty value to this field or do not pass in this field."
+          },
+          {
+            "depth": 0,
+            "name": "audience_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of audience IDs. \nYou can get audience IDs via the [/dmp/custom_audience/list/](https://ads.tiktok.com/marketing_api/docs?id=1739940506015746) endpoint."
+          },
+          {
+            "depth": 0,
+            "name": "excluded_audience_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of audience IDs to be excluded. \nYou can get audience IDs via the [/dmp/custom_audience/list/](https://ads.tiktok.com/marketing_api/docs?id=1739940506015746) endpoint."
+          },
+          {
+            "depth": 0,
+            "name": "interest_category_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Interest classification. \nYou can use [/tool/target_recommend_tags/](https://ads.tiktok.com/marketing_api/docs?id=1736275204260866) to get a list of recommended interest categories based on your targeting regions and your industries, or use [/tool/interest_category/](https://ads.tiktok.com/marketing_api/docs?id=1737174348712961) endpoint to get the complete list of interest categories.\nIf the interest is specified, users who do not meet the interest target will be excluded during delivery. Do not specify if you wish to target everyone."
+          },
+          {
+            "depth": 0,
+            "name": "interest_keyword_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "IDs of interest keywords that you want to use to target audience. \nYou can use [/tool/interest_keyword/recommend/](https://ads.tiktok.com/marketing_api/docs?id=1763590884474882) to get recommended interest keywords."
+          },
+          {
+            "depth": 0,
+            "name": "actions",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of action category objects."
+          },
+          {
+            "depth": 1,
+            "name": "action_category_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when actions has been specified and valid only when TikTok placement is the only placement selected in your ad group. \nIDs of the action categories (behaviors) or hashtags that you want to target.  \nYou can get action category IDs via [/tool/action_category/](https://business-api.tiktok.com/portal/docs?id=1737166752522241)."
+          },
+          {
+            "depth": 1,
+            "name": "action_scene",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `actions` has been specified.\nWhere you can collect information about user actions. \nEnum values: `VIDEO_RELATED`, `CREATOR_RELATED`, `HASHTAG_RELATED`."
+          },
+          {
+            "depth": 1,
+            "name": "action_period",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `actions` has been specified.\nThe time period to include actions from. \nEnum values: `0`, `7`, `15`. If `action_scene` is `CREATOR_RELATED` or `HASHTAG_RELATED`, `0` will be used regardless of the value you pass in. `0` means that there is no definite timeframe to select actions from."
+          },
+          {
+            "depth": 1,
+            "name": "video_user_actions",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `actions` has been specified.\nVideo-related Actions.- If `action_scene` is `VIDEO_RELATED`, the allowed values are: `WATCHED_TO_END`,`LIKED`,`COMMENTED`,`SHARED`.\n- If `action_scene` is `CREATOR_RELATED`, the allowed values are: `FOLLOWING`, `VIEW_HOMEPAGE`.\n- If `action_scene` is `HASHTAG_RELATED`, the allowed value is `VIEW_HASHTAG`."
+          },
+          {
+            "depth": 0,
+            "name": "operating_systems <br>",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Device operating systems that you want to target. \nEnum values: `ANDROID`, `IOS`. Only one value is allowed."
+          },
+          {
+            "depth": 0,
+            "name": "min_android_version",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Minimum device Android version. \nFor enum values, see [Enumeration - Minimum Android Version](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 0,
+            "name": "min_ios_version",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Minimum iOS version. \nFor enum values, see [Enumeration - Minimum iOS Version](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 0,
+            "name": "device_model_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "IDs of the device models that you want to target. \nUse [/tool/device_model/](https://ads.tiktok.com/marketing_api/docs?id=1737172880570369) to get the complete list of device model IDs and their statuses, and only active devices (`is_active` = `true` in the response of [/tool/device_model/](https://ads.tiktok.com/marketing_api/docs?id=1737172880570369)) can be used to create ads.\n\nNote: Device model (`device_model_ids`) and device price (`device_price_ranges`) cannot be set at the same time."
+          },
+          {
+            "depth": 0,
+            "name": "network_types",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Device connection types that you want to target.\nDefault: `unlimited`. For enum values, see [Enumeration - Connection Type](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138#item-link-Connection%20Type)."
+          },
+          {
+            "depth": 0,
+            "name": "carrier_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Carriers that you want to target. \nUse [/tool/carrier/](https://ads.tiktok.com/marketing_api/docs?id=1737168013095938) endpoint to get a list of carriers.\nA carrier is valid only when the `in_use` field for the carrier is `true`. The carriers must be consistent with the location(s) that you want to target."
+          },
+          {
+            "depth": 0,
+            "name": "device_price_ranges",
+            "type": "number[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Targeting device price range. \n10000 means 1000+. The numbers must be in multiples of 50.\n \nImportant: The upper limit you set will be added by 50 and the resulting new number will be used as the actual upper limit for device targeting. The actual upper limit is shown in the ad group settings in TikTok Ads Manager. If you set and get the price range of [0, 250], it actually means [0, 300]."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Return code. For the complete list of response codes and descriptions, see [Return codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Return codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "saved_audience_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Saved Audience ID."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "audience",
+  "x-tiktok-business-version": "v1.3"
+}

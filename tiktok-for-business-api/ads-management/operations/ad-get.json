@@ -1,0 +1,1708 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get ads",
+    "version": "v1.3",
+    "description": "Use this endpoint to get the data of regular ads and Smart Creative ads.\nTo retrieve creative materials for Smart Creative ads, use the [/ad/aco/get/](https://business-api.tiktok.com/portal/docs?id=1739473020978177) endpoint.\n>  **Note**\nTo return the deleted ads, either specify the value of `STATUS_DELETE` in the `primary_status` field or `AD_STATUS_CAMPAIGN_DELETE`/`AD_STATUS_ADGROUP_DELETE` /`AD_STATUS_DELETE` in the `secondary_status` field. Deleted data is not queried by default."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/ad/get/": {
+      "get": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "ad_get",
+        "summary": "Get all ads or use filters to get certain ads.",
+        "description": "Use this endpoint to get the data of regular ads and Smart Creative ads.\nTo retrieve creative materials for Smart Creative ads, use the [/ad/aco/get/](https://business-api.tiktok.com/portal/docs?id=1739473020978177) endpoint.\n>  **Note**\nTo return the deleted ads, either specify the value of `STATUS_DELETE` in the `primary_status` field or `AD_STATUS_CAMPAIGN_DELETE`/`AD_STATUS_ADGROUP_DELETE` /`AD_STATUS_DELETE` in the `secondary_status` field. Deleted data is not queried by default.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Fields that you want to get. For the list of fields that you can specify, see the fields under `list` in the response. If not set, all fields are returned by default. (JSON-encoded)"
+          },
+          {
+            "name": "exclude_field_types_in_response",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The type of fields that you want to remove from the response.\nAllowed enum values: - `NULL_FIELD`: Fields with null values. (JSON-encoded)"
+          },
+          {
+            "name": "filtering",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Filters on the data. This parameter is an array of filter objects. .\n\nExample: `filtering={\"campaign_automation_type\":\"UPGRADED_SMART_PLUS\"}` (JSON-encoded)"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Current page number.\n\nDefault value: 1. Value range: ≥ 1."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Page size.\n\nDefault value:10. Value range: 1-1,000."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "advertiser_id": {
+                            "type": "string",
+                            "description": "Advertiser ID."
+                          },
+                          "campaign_id": {
+                            "type": "string",
+                            "description": "Campaign  ID."
+                          },
+                          "campaign_name": {
+                            "type": "string",
+                            "description": "Campaign name."
+                          },
+                          "campaign_automation_type": {
+                            "type": "string",
+                            "description": "Campaign automation type.\n\nEnum values:- `MANUAL`: Manual Campaigns.\n- `SMART_PLUS`: Smart+ Campaigns.\n- `UPGRADED_SMART_PLUS`: Upgraded Smart+ Campaigns, a new automated campaign type. To learn more about Upgraded Smart+ Campaigns, see [Upgraded Smart+ Campaign](https://business-api.tiktok.com/portal/docs?id=1853452461203458).- When `campaign_automation_type` is `UPGRADED_SMART_PLUS`, the returned `ad_id_v2` is the ID of the Upgraded Smart+ Ad.\n\n- `UPGRADED_SMART_PLUS_CREATIVE`: Upgraded Smart+ Campaigns, a new automated campaign type. To learn more about Upgraded Smart+ Campaigns, see [Upgraded Smart+ Campaign](https://business-api.tiktok.com/portal/docs?id=1853452461203458).- When `campaign_automation_type` is `UPGRADED_SMART_PLUS_CREATIVE`, the returned `ad_id` is the ID of a creative in the Upgraded Smart+ Ad (Asset Group)."
+                          },
+                          "campaign_system_origin": {
+                            "type": "string",
+                            "description": "Returned for Promote ads only. \nNot returned for non-Promote ads. \n\nThe origin (source) of the campaign that the ad belongs to. \n\nEnum values: - `PROMOTE`: The campaign is a Promote campaign created through the TikTok mobile App. \n\nOnly the following settings can be retrieved for a Promote ad (`campaign_system_origin` is `PROMOTE` at the campaign level): - `advertiser_id`\n- `campaign_id`\n-  `campaign_name`\n- `adgroup_id`\n- `adgroup_name` \n- `ad_id`\n- `ad_name` \n-  `create_time`\n- `operation_status`\n- `secondary_status`"
+                          },
+                          "adgroup_id": {
+                            "type": "string",
+                            "description": "Ad group ID."
+                          },
+                          "adgroup_name": {
+                            "type": "string",
+                            "description": "Ad group name."
+                          },
+                          "smart_plus_ad_id": {
+                            "type": "string",
+                            "description": "Returned only when `campaign_automation_type` is `UPGRADED_SMART_PLUS_CREATIVE`.\n\nThe ID of the Upgraded Smart+ Ad."
+                          },
+                          "ad_id": {
+                            "type": "string",
+                            "description": "Ad ID. \n\n- When `campaign_automation_type` is `MANUAL`, this field represents the ID of a Manual Ad.\n- When `campaign_automation_type` is `SMART_PLUS`, this field represents the ID of an ad within a Smart+ Campaign.\n- When `campaign_automation_type` is `UPGRADED_SMART_PLUS_CREATIVE`, this field represents the ID of a creative in the Upgraded Smart+ Ad."
+                          },
+                          "ad_id_v2": {
+                            "type": "string",
+                            "description": "A v2 ad ID.\n\n- When `campaign_automation_type` is `MANUAL`, this field represents the ID of a Manual Ad.\n- When `campaign_automation_type` is `SMART_PLUS`, this field represents the ID of an ad within a Smart+ Campaign.\n- When `campaign_automation_type` is `UPGRADED_SMART_PLUS`, this field represents the ID of an Upgraded Smart+ Ad."
+                          },
+                          "ad_name": {
+                            "type": "string",
+                            "description": "Ad name."
+                          },
+                          "create_time": {
+                            "type": "string",
+                            "description": "Time at which the ad was created, in the format of `YYYY-MM-DD HH:MM:SS` (UTC time zone)."
+                          },
+                          "modify_time": {
+                            "type": "string",
+                            "description": "Time at which the ad was last modified, in the format of `YYYY-MM-DD HH:MM:SS` (UTC time zone)."
+                          },
+                          "identity_id": {
+                            "type": "string",
+                            "description": "Identity ID. \n If you are not using Spark Ads,  `identity_id` and `identity_type` (`CUSTOMIZED_USER`) can be used for better management of ads information."
+                          },
+                          "identity_type": {
+                            "type": "string",
+                            "description": "Identity type. Enum values: `CUSTOMIZED_USER`, `AUTH_CODE`, `TT_USER`, `BC_AUTH_TT`."
+                          },
+                          "identity_authorized_bc_id": {
+                            "type": "string",
+                            "description": "ID of the Business Center that a TikTok Account User in Business Center identity is associated with. Returned when `identity_type` is `BC_AUTH_TT`."
+                          },
+                          "catalog_id": {
+                            "type": "string",
+                            "description": "The catalog you choose for your ads.\n\nNote: Starting June 30th, 2024, this field will no longer be returned for newly created Shopping Ads where `product_source` is `STORE` at the ad group level because the specified `catalog_id` will be ignored. Existing Shopping Ads where `product_source` is `STORE` will not be affected unless you update them. If you update the existing ads, the existing `catalog_id`, if present for the ad, will no longer be returned."
+                          },
+                          "product_specific_type": {
+                            "type": "string",
+                            "description": "Different dimensions to choose products. \n\nEnum values: - `ALL`: Allow TikTok to dynamically choose from all products.\n-  `PRODUCT_SET`: Specify a product set. TikTok will dynamically choose products from this set. \n- `CUSTOMIZED_PRODUCTS`: Specify a customized number of products."
+                          },
+                          "item_group_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Product SPU IDs."
+                          },
+                          "product_set_id": {
+                            "type": "string",
+                            "description": "The ID of the product set."
+                          },
+                          "sku_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "IDs of the SKUs."
+                          },
+                          "vehicle_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "IDs of vehicles."
+                          },
+                          "showcase_products": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "item_group_id": {
+                                  "type": "string",
+                                  "description": "SPU ID of the product."
+                                },
+                                "store_id": {
+                                  "type": "string",
+                                  "description": "The ID of the store that the product (`item_group_id`) belongs to.\n Note that the only supported store type is TikTok Shop."
+                                },
+                                "catalog_id": {
+                                  "type": "string",
+                                  "description": "The ID of the catalog that the product (`item_group_id`) belongs to. \n\nNote: Starting June 30th, 2024, this field will no longer be returned for newly created Shopping Ads where `product_source` is `STORE` at the ad group level because the specified `catalog_id` within the `showcase_products` object array will be ignored. Existing Shopping Ads where `product_source` is `STORE` will not be affected unless you update them. If you update the existing ads, the existing `catalog_id` within the `showcase_products` object array, if present for the ad, will no longer be returned."
+                                }
+                              }
+                            },
+                            "description": "The list of Showcase products that you use in your ad. \nSee [Create Video Shopping Ads with products from Showcase](https://ads.tiktok.com/marketing_api/docs?id=1759232259360770) to learn more."
+                          },
+                          "ad_format": {
+                            "type": "string",
+                            "description": "The ad format. Enum values: `SINGLE_IMAGE`, `SINGLE_VIDEO`, `LIVE_CONTENT`, `CAROUSEL_ADS` (non-VSA Carousel Ads), `CATALOG_CAROUSEL`(VSA Carousel Ads)."
+                          },
+                          "vertical_video_strategy": {
+                            "type": "string",
+                            "description": "The video type that you use for Product Sales scenarios. \n\nEnum values: `UNSET` (unset), `SINGLE_VIDEO` (single video), `CATALOG_VIDEOS` (catalog video using video templates), `CATALOG_UPLOADED_VIDEOS` (catalog video using uploaded videos), `LIVE_STREAM` (livestream video)."
+                          },
+                          "dynamic_format": {
+                            "type": "string",
+                            "description": "Dynamic format. \n\nEnum values: - `UNSET`: Unset.\n- `DYNAMIC_CREATIVE`: smart creative. To display different videos, product cards and destinations to each person based on purchase intent, maximizing conversions."
+                          },
+                          "video_id": {
+                            "type": "string",
+                            "description": "The video ID.  \n\nIf the ad is a Spark Ad created by pulling organic videos from linked Business Account, authorized posts, or authorized TikTok accounts in the Business Center, the value of this field will be null. You can get the the ID of a TikTok post via the `tiktok_item_id` field. \n\nTo learn more about Spark Ads, see [Create Spark Ads](https://business-api.tiktok.com/portal/docs?id=1739470744631298)."
+                          },
+                          "image_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "A list of image IDs"
+                          },
+                          "carousel_image_index": {
+                            "type": "integer",
+                            "format": "int32",
+                            "description": "The index that specifies the additional images to be used in the VSA Carousel ad.\nThe number you set via this field represents the position of the product image within the additional image list  (`additional_image_urls`)  for each  catalog product."
+                          },
+                          "end_card_cta": {
+                            "type": "string",
+                            "description": "Call-to-action for the end card (`image_ids`) of an [Automotive Carousel Ad for Inventory](https://business-api.tiktok.com/portal/docs?id=1827752507854850#item-link-Ad%20format%20as%20Catalog%20Carousel) or [Automotive Carousel Ad for Models](https://business-api.tiktok.com/portal/docs?id=1829635758164994#item-link-Ad%20format%20as%20Catalog%20Carousel).\n\nEnum values:- `SEARCH_INVENTORY` (Recommended): Search inventory.\n- `LEARN_MORE`: Learn more.\n- `SHOP_NOW`: Shop now.\n- `SIGN_UP`: Sign up.\n- `CONTACT_US`: Contact us.\n- `BOOK_NOW`: Book now.\n- `READ_MORE`: Read more.\n- `VIEW_MORE`: View now.\n- `ORDER_NOW`: Order now."
+                          },
+                          "auto_disclaimer_types": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "The type of disclaimer to show in the [Automotive Carousel Ads for Models](https://business-api.tiktok.com/portal/docs?id=1829635758164994#item-link-Ad%20format%20as%20Catalog%20Carousel).  \n\nEnum values: - `EMISSION`: Emssion disclaimer.\n- `DISCOUNT`: Discount or offer disclaimer."
+                          },
+                          "product_display_field_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "A list of product details to display in your [Automotive Carousel Ad for Inventory](https://business-api.tiktok.com/portal/docs?id=1827752507854850#item-link-Ad%20format%20as%20Catalog%20Carousel).\n\nMax size: 2.\n\nEnum values:- `DEALER_NAME`: the `dealer_name` field of vehicles.\n- `MAKE`: the `make` field of vehicles.\n- `MODEL`: the `model` field of vehicles.\n- `YEAR`: the `year` field of vehicles.\n- `MILEAGE`: the `mileage` field of vehicles.\n- `PRICE`: the `price` field of vehicles.\n- `SALE_PRICE`: the `sale_price` field of vehicles.\n- `EXTERIOR_COLOR`: the `exterior_color` field of vehicles.\n- `TRIM`: the `trim` field of vehicles.\n- `ADDRESS_CITY`: the `city` field of vehicles.\n- `VEHICLE_STATE`: the `state_of_vehicle` field of vehicles.\n\nThe title of each vehicle is displayed automatically. For instance, if you set this field to `[\"MILEAGE\",\"YEAR\"]`, the ad will display the `mileage`, `price` and  `title` fields of each vehicle.\nTo retrieve the product detail fields of your vehicles in an Auto-Inventory catalog and check whether you need to update the details, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs?id=1740564136678402)."
+                          },
+                          "music_id": {
+                            "type": "string",
+                            "description": "The ID of the piece of music that is used in the TikTok Carousel Ad."
+                          },
+                          "tiktok_item_id": {
+                            "type": "string",
+                            "description": "The ID of the TikTok post that is used as Spark Ad.\n\nTo learn more about Spark Ads, see [Create Spark Ads](https://business-api.tiktok.com/portal/docs?id=1739470744631298). \n\nNote: This field is returned for any of the following types of Spark Ads:- Spark Ads created through [Spark Ads Pull](https://business-api.tiktok.com/portal/docs?id=1739470744631298#item-link-Spark%20Ads%20Pull).\n- Spark Ads created through [Spark Ads Push](https://business-api.tiktok.com/portal/docs?id=1739470744631298#item-link-Spark%20Ads%20Push) and have passed ad reviews."
+                          },
+                          "promotional_music_disabled": {
+                            "type": "boolean",
+                            "description": "Whether to disable the promotional use of the music in the Spark Ad post. The default value is `true`. If you want to allow dueting and stitching for the Spark Ad post, you need to set this field to `false`. This field is only valid for Spark Ad posts."
+                          },
+                          "item_duet_status": {
+                            "type": "string",
+                            "description": "Whether to enable dueting for the Spark Ad post. This field is valid only when `promotional_music_disabled` is set to `false`. Enum values: `ENABLE`, `DISABLE`.  This field is only valid for Spark Ad posts."
+                          },
+                          "item_stitch_status": {
+                            "type": "string",
+                            "description": "Whether to enable stitching for the Spark Ad post. This field is valid only when `promotional_music_disabled` is set to `false`. Enum values: `ENABLE`, `DISABLE`. This field is only valid for Spark Ad posts."
+                          },
+                          "dark_post_status": {
+                            "type": "string",
+                            "description": "Indicates whether the ad is a Spark Ads dark post. Enum value: `ON`, `OFF`."
+                          },
+                          "branded_content_disabled": {
+                            "type": "boolean",
+                            "description": "Default is `false`. If `branded_content_disabled` is `true`, you cannot modify `dark_post_status`."
+                          },
+                          "shopping_ads_video_package_id": {
+                            "type": "string",
+                            "description": "Catalog video template ID. Returned when the corresponding campaign `objective_type` is `PRODUCT_SALES`."
+                          },
+                          "ad_text": {
+                            "type": "string",
+                            "description": "The ad text. It is shown to your audience as part of your ad creative, to deliver the message you intend to communicate to them."
+                          },
+                          "ad_texts": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "A list of ad texts."
+                          },
+                          "call_to_action": {
+                            "type": "string",
+                            "description": "For call-to-action text, see [Enumeration - Call-to-action](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)"
+                          },
+                          "call_to_action_id": {
+                            "type": "string",
+                            "description": "The ID of the CTA portfolio that you want to use in your ads. A CTA portfolio is a group of auto-optimized CTAs. If both this field and `call_to_action` are specified, `call_to_action` will be ignored. For details about dynamic CTAs, see [CTA Recommendations - Dynamic CTAs](https://ads.tiktok.com/marketing_api/docs?id=1740307296329730)."
+                          },
+                          "card_id": {
+                            "type": "string",
+                            "description": "Creative portfolio ID."
+                          },
+                          "landing_page_url": {
+                            "type": "string",
+                            "description": "Landing page URL."
+                          },
+                          "utm_params": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string",
+                                  "description": "The URL parameter."
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "description": "The value of the URL parameter."
+                                }
+                              }
+                            },
+                            "description": "Returned only in any of the following scenarios:-  Video Shopping Ads (VSA) for Catalog scenarios: -  At the campaign level: - `objective_type` is set to `PRODUCT_SALES`\n\n-  At the ad group level: -  `shopping_ads_type` is set to `VIDEO` (Video Shopping Ads) \n-  `product_source` is set to `CATALOG` \n- `promotion_type` is set to `WEBSITE`, `APP_ANDROID`, or `APP_IOS`\n\n- Automotive Ads for Inventory (AIA)  or [Automotive Ads for Models](https://business-api.tiktok.com/portal/docs?id=1829635758164994) scenarios:- At the campaign level:- `objective_type` is set to `LEAD_GENERATION`\n- `catalog_enabled` is set to `true`\n\n- At the ad group level:- `promotion_target_type` is set to `EXTERNAL_WEBSITE`\n\n \n-  Other scenarios: -  At the campaign level: - `objective_type` is set to `REACH`, `TRAFFIC`, `VIDEO_VIEWS`, `LEAD_GENERATION` (with `catalog_enabled` as `false`), `ENGAGEMENT`, `APP_PROMOTION` (with `app_promotion_type` as `APP_PREREGISTRATION`), `WEB_CONVERSIONS`, or `RF_REACH`.\n\nA list of URL parameters."
+                          },
+                          "page_id": {
+                            "type": "number",
+                            "description": "Page ID."
+                          },
+                          "cpp_url": {
+                            "type": "string",
+                            "description": "The Custom Product Page (CPP) URL. \nCPPs are product pages with customized screenshots, promotional text, and app previews that can be used to highlight specific content or features of the promoted app, or reach specific audiences."
+                          },
+                          "tiktok_page_category": {
+                            "type": "string",
+                            "description": "The category of the TikTok pages that you want to promote. \n\nEnum values: - `PROFILE_PAGE`: TikTok account profile page.\n- `OTHER_TIKTOK_PAGE`: Other TikTok pages, including Playlist Page, Hashtag Page, Music Page and Branded Effect Page. \n- `TIKTOK_INSTANT_PAGE`: Custom TikTok Instant Page."
+                          },
+                          "phone_region_code": {
+                            "type": "string",
+                            "description": "Returned only when `promotion_type` is set to `LEAD_GEN_CLICK_TO_CALL` at the ad group level. \n\nThe region code for the phone number that the audience can click on the ad to call. \n\nTo learn about how to create a Lead Generation ad with promotion type as phone call, refer to [here](https://business-api.tiktok.com/portal/docs?id=1774482936048641). \n\nNote: Creating a Lead Generation ad with promotion type as phone call is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+                          },
+                          "phone_region_calling_code": {
+                            "type": "string",
+                            "description": "Returned only when `promotion_type` is set to `LEAD_GEN_CLICK_TO_CALL` at the ad group level. \n\nThe phone number that the audience can click on the ad to call. \n\nNote: Creating a Lead Generation ad with promotion type as phone call is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+                          },
+                          "phone_number": {
+                            "type": "string",
+                            "description": "Returned only when `promotion_type` is set to `LEAD_GEN_CLICK_TO_CALL` at the ad group level. \n\nThe phone number that the audience can click on the ad to call. \n\nNote: Creating a Lead Generation ad with promotion type as phone call is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+                          },
+                          "creative_auto_enhancement_strategy_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "The list of automatic enhancement strategies to apply to your ads.\nThe enhancements you specified will be automatically applied in real-time as your campaign is delivered.\n\nEnum values:- `VIDEO_QUALITY`: Video quality. Improve overall visual quality with increased resolution and clarity.\n- `MUSIC_REFRESH`: Music refresh. Stay on-trend by swapping in music currently popular on TikTok.\n- `IMAGE_QUALITY`: Image quality. Improve overall visual quality with increased resolution and clarity.\n- `IMAGE_RESIZE`: Resize. Resize your image to take advantage of full-screen capabilities."
+                          },
+                          "deeplink": {
+                            "type": "string",
+                            "description": "The specific location where you want your audience to go if they have your app installed."
+                          },
+                          "deeplink_type": {
+                            "type": "string",
+                            "description": "The deeplink type. Allowed values differs based on campaign objectives.  \n\nEnum values:- `NORMAL`: non-deferred deeplink.\n- `DEFERRED_DEEPLINK`: deferred deeplink."
+                          },
+                          "deeplink_format_type": {
+                            "type": "string",
+                            "description": "The format type of the deeplink. \n\nEnum values: - `UNIVERSAL_OR_APP_LINK`: Apple’s universal link or Android App Link starting with `http://` or `https://`. \n- `SCHEME_LINK`: Custom URL scheme, in the format of `scheme://resource`. For instance, a Custom URL scheme of WhatsApp should follow the format `whatsapp://resource`.\n- `NONE`: Not a deeplink."
+                          },
+                          "shopping_ads_deeplink_type": {
+                            "type": "string",
+                            "description": "The source of the deeplink to be used in the Shopping Ads.\n\nEnum values: - `NONE`: No deeplink.\n- `CUSTOM`: Custom deeplink. Use the deeplink you provided in the ad.\n- `SHOPPING_ADS`: Product deeplink. Use the deeplink you've provided for each product in the catalog."
+                          },
+                          "deeplink_utm_params": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string",
+                                  "description": "The deeplink URL parameter."
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "description": "The value of the deeplink URL parameter."
+                                }
+                              }
+                            },
+                            "description": "A list of deeplink URL parameters.\n\nNote: Deeplink URL parameters are currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+                          },
+                          "shopping_ads_fallback_type": {
+                            "type": "string",
+                            "description": "In the Shopping Ads retargeting scenario, the fallback website type when the deeplink fails to be triggered.\n\nEnum values:- `DEFAULT`:  Unset.\n- `CUSTOM`: Custom link. Fall back to the web page link you provide. \n-  `SHOPPING_ADS`:  Product link. Fall back to the web page link you've provided for each product in the catalog."
+                          },
+                          "fallback_type": {
+                            "type": "string",
+                            "description": "Fallback Type. If the audience do not have the app installed, you can have them fall back to install the app, or to view a specific web page. \n\nEnum values:- `APP_INSTALL`: the App Store or Google Play page for the promoted App that is specified through the `app_id` field at the ad group level.\n- `WEBSITE`: the promoted web page that is specified through `landing_page_url`.\n- `UNSET`: Unset."
+                          },
+                          "dynamic_destination": {
+                            "type": "string",
+                            "description": "Dynamic destination strategy.\nEnum values:- `DLP`: Dynamic Landing Page. Displaying different destinations including a custom website or Instant Product Page to each person based on their profile, behavior, and intent to maximize ad conversion.\n-  `UNSET`: Unset."
+                          },
+                          "auto_message_id": {
+                            "type": "string",
+                            "description": "The ID of the automatic message to use in a TikTok Direct Messaging Ad. \n\n Currently, the only supported automatic message type is welcome message."
+                          },
+                          "aigc_disclosure_type": {
+                            "type": "string",
+                            "description": "Whether to turn on the AIGC (Artificial Intelligence Generated Content) self-disclosure toggle to indicate the ad contains AI-generated content. After the toggle is turned on, your ad will carry an \"Advertiser labeled as Al-generated\" label when viewed in full. \n\n Enum values: - `SELF_DISCLOSURE`: To turn on the toggle to declare that the ad contains AI-generated content. \n- `NOT_DECLARED`: To not declare that the ad contains AI-generated content."
+                          },
+                          "disclaimer_type": {
+                            "type": "string",
+                            "description": "Type of disclaimer in the ad. Enum values: `TEXT_LINK`(clickable disclaimers), `TEXT_ONLY`(text-only disclaimers). \nNote: Disclaimers are currently an allowlist-only feature for advertisers not registered in Canada and America using auction ad objectives, and for all advertisers using Reach & Frequency ad objectives. If you would like to access it, please contact your TikTok representative."
+                          },
+                          "disclaimer_text": {
+                            "type": "object",
+                            "properties": {
+                              "text": {
+                                "type": "string",
+                                "description": "The disclaimer text."
+                              }
+                            },
+                            "description": "The text-only disclaimer in the ad."
+                          },
+                          "disclaimer_clickable_texts": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string",
+                                  "description": "The disclaimer text."
+                                },
+                                "url": {
+                                  "type": "string",
+                                  "description": "The URL for the clickable disclaimer. When users tap each text, they will be redirected to the URL and see more disclaimer details."
+                                }
+                              }
+                            },
+                            "description": "The clickable disclaimer or clickable disclaimers in the ad."
+                          },
+                          "tracking_pixel_id": {
+                            "type": "number",
+                            "description": "The pixel ID that is tracked. You can use this field to track offsite events that do not happen on the TikTok instant page."
+                          },
+                          "tracking_app_id": {
+                            "type": "string",
+                            "description": "The ID of the application that is tracked."
+                          },
+                          "tracking_offline_event_set_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "A list of Offline Event set IDs that are tracked. \nSee [here](https://ads.tiktok.com/marketing_api/docs?id=1758051319816193) to learn more about how to create and manage Offline Event sets."
+                          },
+                          "tracking_message_event_set_id": {
+                            "type": "string",
+                            "description": "The ID of the message event set that is measured in the Instant Messaging Ad."
+                          },
+                          "vast_moat_enabled": {
+                            "type": "boolean",
+                            "description": "Whether Moat Viewability Verification is enabled for the ad. TikTok has partnered with Moat to launch viewability measurement for Brand Auction and Reach & Frequency In-feed ads purchased on TikTok for Business. \nNote: If you want to enable Moat Viewability Measurement for the ad, we recommend setting `viewability_postbid_partner` to `MOAT` instead of using `vast_moat_enabled`."
+                          },
+                          "viewability_postbid_partner": {
+                            "type": "string",
+                            "description": "Post-bid third-party viewability measurement partner. Enum values: `UNSET`, `MOAT`, `DOUBLE_VERIFY`, `IAS`, `ZEFR`.\nNote: Post-bid third-party viewability measurement is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+                          },
+                          "viewability_vast_url": {
+                            "type": "string",
+                            "description": "The wrapped VAST URL used by the post-bid third-party partner to measure viewability. The value is null when `viewability_postbid_partner` is not `IAS`.\nNote: Post-bid third-party viewability measurement is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+                          },
+                          "brand_safety_postbid_partner": {
+                            "type": "string",
+                            "description": "Post-bid third-party brand safety measurement partner. Enum values: `UNSET`，`DOUBLE_VERIFY`, `IAS`, `ZEFR`. \nNote: Post-bid third-party brand safety measurement is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+                          },
+                          "brand_safety_vast_url": {
+                            "type": "string",
+                            "description": "The wrapped VAST URL used by the post-bid third-party partner to measure brand safety. The value is null when `brand_safety_postbid_partner` is not `IAS`. \nNote: Post-bid third-party brand safety measurement is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+                          },
+                          "impression_tracking_url": {
+                            "type": "string",
+                            "description": "Default Impression Tracking URL."
+                          },
+                          "click_tracking_url": {
+                            "type": "string",
+                            "description": "Click Tracking URL."
+                          },
+                          "playable_url": {
+                            "type": "string",
+                            "description": "Playable material URL."
+                          },
+                          "operation_status": {
+                            "type": "string",
+                            "description": "Operation status.\n\nEnum values:- `ENABLE` : The ad is enabled (in 'ON' status).\n- `DISABLE`: The ad is disabled (in 'OFF' status). \n- `FROZEN`: The ad is terminated and cannot be enabled."
+                          },
+                          "secondary_status": {
+                            "type": "string",
+                            "description": "Ad status (Secondary status). For enum values, see [Enumeration-Ad Status - Secondary Status](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138). \nNote: This field is not returned in the sandbox environment because the ad is not actually delivered."
+                          },
+                          "creative_type": {
+                            "type": "string",
+                            "description": "Creative type for Live Shopping Ads, Product Shopping Ads, App Pre-Registration, Automotive Ads for Inventory, or Automotive Ads for Models scenarios. Enum values: - `SHOP_PDP`: Shop ads with a single product link. \n- `SHOP_PLP`: Shop ads with 6-50 product links. \n-  `SHORT_VIDEO_LIVE`: Short videos that direct traffic to live shopping room. \n-  `DIRECT_LIVE`: Live shopping room. Each campaign can have only one live shopping room. \n- `PSA`: The product visuals will be used as ad creative.\n- `CUSTOM_INSTANT_PAGE`: Customized TikTok Instant Page.\nReturned only when `app_promotion_type` is `APP_PREREGISTRATION` at the campaign level and `promotion_website_type` is set to `TIKTOK_NATIVE_PAGE` at the ad group level. \n- `AUTO_INVENTORY_INSTANT_PAGE`：A video or carousel with an auto-generated Instant Product Page showcasing the inventory of the Auto-Inventory catalog in Automotive Ads for Inventory or the models of the Auto-Model Catalog in the Automotive Ads for Models. \nReturned only when `objective_type` is `LEAD_GENERATION` and `catalog_enabled` is set to `true` at the campaign level."
+                          },
+                          "app_name": {
+                            "type": "string",
+                            "description": "App name that is displayed in the ad."
+                          },
+                          "display_name": {
+                            "type": "string",
+                            "description": "The display name of landing page or pure exposure ad."
+                          },
+                          "avatar_icon_web_uri": {
+                            "type": "string",
+                            "description": "ID of the avatar image."
+                          },
+                          "profile_image_url": {
+                            "type": "string",
+                            "description": "Avatar URL."
+                          },
+                          "creative_authorized": {
+                            "type": "boolean",
+                            "description": "Whether you grant displaying some of your ads in our TikTok For Business Creative Center. Only valid for non-US advertisers, the default value is `false`.\nNote: `creative_authorized` can only be used for video ads."
+                          },
+                          "is_aco": {
+                            "type": "boolean",
+                            "description": "Whether the ad is an automated ad or Smart Creative ad. Set to `True` for an automated ad or Smart Creative ad."
+                          },
+                          "is_new_structure": {
+                            "type": "boolean",
+                            "description": "Whether the campaign is a new structure (for the same campaign, the structure of campaign, adgroups and ads are the same)"
+                          },
+                          "optimization_event": {
+                            "type": "string",
+                            "description": "Conversion event for the ad group. See [Conversion events](https://ads.tiktok.com/marketing_api/docs?id=1739361474981889) for more."
+                          },
+                          "share_disabled": {
+                            "type": "boolean",
+                            "description": "Returned only for [TopView ads](https://business-api.tiktok.com/portal/docs/topview/v1.3), where this setting is configured at the ad level rather than the ad group level.\n\nWhether to disable sharing of the ad to third-party platforms.\n\nSupported values: `true`, `false`."
+                          },
+                          "comment_disabled": {
+                            "type": "boolean",
+                            "description": "Returned only for [TopView ads](https://business-api.tiktok.com/portal/docs/topview/v1.3), where this setting is configured at the ad level rather than the ad group level.\n\nWhether to disable comments on the ad.\n\nSupported values: `true`, `false`."
+                          },
+                          "video_download_disabled": {
+                            "type": "boolean",
+                            "description": "Returned only for [TopView ads](https://business-api.tiktok.com/portal/docs/topview/v1.3), where this setting is configured at the ad level rather than the ad group level.\n\nWhether to disable downloading videos from the ad.\n\nSupported values: `true`, `false`."
+                          }
+                        }
+                      },
+                      "description": "A List of ads. The returned fields are generated based on the `fields` specified in the request parameters. If not specified, all fields are returned by default."
+                    },
+                    "page_info": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "number",
+                          "description": "Current page number."
+                        },
+                        "page_size": {
+                          "type": "number",
+                          "description": "Paging size."
+                        },
+                        "total_number": {
+                          "type": "number",
+                          "description": "Total number of results."
+                        },
+                        "total_page": {
+                          "type": "number",
+                          "description": "Total pages of results."
+                        }
+                      },
+                      "description": "Pagination information."
+                    }
+                  },
+                  "description": "Returned data. The returned list is sorted by ad ID (`ad_id`) in reverse order by default.\n\nNote: The data for [Product GMV max ads](https://ads.tiktok.com/help/article/about-automated-product-ads?lang=en) and LIVE GMV max ads created from TikTok Shop is excluded from the response. Shopping Ads created via API or TikTok Ads Manager are not affected."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/ad/get/",
+        "x-tiktok-business-permission": "Ads Management > Ad > Read Ads",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1735735588640770",
+          "docKind": "doc_id",
+          "docKey": "1735735588640770"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "fields",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Fields that you want to get. For the list of fields that you can specify, see the fields under `list` in the response. If not set, all fields are returned by default."
+          },
+          {
+            "depth": 0,
+            "name": "exclude_field_types_in_response",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The type of fields that you want to remove from the response.\nAllowed enum values: - `NULL_FIELD`: Fields with null values."
+          },
+          {
+            "depth": 0,
+            "name": "filtering",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Filters on the data. This parameter is an array of filter objects. .\n\nExample: `filtering={\"campaign_automation_type\":\"UPGRADED_SMART_PLUS\"}`"
+          },
+          {
+            "depth": 1,
+            "name": "campaign_automation_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign automation type.\n\nEnum values:- `MANUAL`: Manual Campaigns.\n- `SMART_PLUS`: Smart+ Campaigns.\n- `UPGRADED_SMART_PLUS`: Upgraded Smart+ Campaigns, a new automated campaign type. To learn more about Upgraded Smart+ Campaigns, see [Upgraded Smart+ Campaign](https://business-api.tiktok.com/portal/docs?id=1853452461203458)."
+          },
+          {
+            "depth": 1,
+            "name": "ad_ids_v2",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of v2 ad IDs.\n\nThe types of ID you can filter include:- The ID of a Manual Ad.\n- The ID of an Upgraded Smart+ Ad. To create Upgraded Smart+ Ads through API, use [Upgraded Smart+ Ads API](https://business-api.tiktok.com/portal/docs?id=1843301794874370).\n\nMax size: 100.\n\nNote: When you filter by the IDs of Upgraded Smart+ Ads, the response will only include the following parameters:- `advertiser_id`\n- `campaign_id`\n- `campaign_name`\n- `adgroup_id`\n- `adgroup_name`\n- `ad_id_v2`\n- `ad_name`\n- `campaign_automation_type`"
+          },
+          {
+            "depth": 1,
+            "name": "campaign_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of Campaign IDs. \nMax size: 100."
+          },
+          {
+            "depth": 1,
+            "name": "campaign_system_origins",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The origins (sources) of the campaigns that the ads belong to. \n\nEnum values: - `PROMOTE`: The campaign is a Promote campaign created through the TikTok mobile App.\n- `TT_ADS_PLATFORM`: The campaign is a non-Promote campaign created through the API or in TikTok Ads Manager. \n Default value: `[\"TT_ADS_PLATFORM\"]`.\n\nOnly the following settings can be retrieved for a Promote ad: - `advertiser_id`\n- `campaign_id`\n-  `campaign_name`\n- `adgroup_id`\n- `adgroup_name` \n- `ad_id`\n- `ad_name` \n-  `create_time`\n- `operation_status`\n- `secondary_status` \n \nTo learn more about the availability of and the supported filters for Promote ads, see [Promote campaigns](https://business-api.tiktok.com/portal/docs?id=1785880454546433)."
+          },
+          {
+            "depth": 1,
+            "name": "adgroup_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of Ad group IDs. \nMax size: 100."
+          },
+          {
+            "depth": 1,
+            "name": "ad_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of Ad IDs. \nMax size: 100."
+          },
+          {
+            "depth": 1,
+            "name": "primary_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Primary status. For enum values, see [Enumeration -Primary status](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)."
+          },
+          {
+            "depth": 1,
+            "name": "secondary_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad secondary status. For enum values, see [Enumeration - Ad Status - Secondary Status](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138). \nNote:- This field is not returned in the sandbox environment because the ad is not actually delivered.\n- See [Supported secondary statuses for a primary status](https://ads.tiktok.com/marketing_api/docs?id=1757239620352002) to learn about the valid values you can pass in via `secondary_status` for the primary status you specify."
+          },
+          {
+            "depth": 1,
+            "name": "objective_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Advertising Objective.  \n \nFor enum values, see [Enumeration - Advertising Objective](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138). \nNote: Whether you choose `WEB_CONVERSIONS` or  `CONVERSIONS` as the objective filter, we will return data of both `WEB_CONVERSIONS` and  `CONVERSIONS`."
+          },
+          {
+            "depth": 1,
+            "name": "buying_types",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Filter by buying types. \n\nEnum values: -  `AUCTION`: Auction ads. \n- `RESERVATION_RF`: Reservation Reach & Frequency ads and TikTok Pulse ads.\n- `RESERVATION_TOP_VIEW`: Reservation TopView ads.\n\nDefault value: `[\"AUCTION\", \"RESERVATION_RF\"]`.\n\n To learn more about the availability of TopView ads in the API, see [TopView](https://business-api.tiktok.com/portal/docs?id=1804258360285186). \n\nNote: The enum value `RESERVATION_TOP_VIEW` cannot be combined with other values. To filter TopView ads, set this field to `[\"RESERVATION_TOP_VIEW\"]`."
+          },
+          {
+            "depth": 1,
+            "name": "optimization_goal",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Optimization goal.   Enum values:  [Enumeration - Optimization Goal](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138#item-link-Optimization%20Goal)."
+          },
+          {
+            "depth": 1,
+            "name": "creative_material_mode",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The strategy that your creatives will be delivered.  \nEnum values: `CUSTOM`(custom), `DYNAMIC`(automated), `SMART_CREATIVE`(Smart Creative)."
+          },
+          {
+            "depth": 1,
+            "name": "destination",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The destination page type that you want to filter by. \n\nEnum values: - `APP`: The download page for the promoted App in Google Play or Apple Store. The `promotion_type` for the corresponding ad group is set as `APP_ANDROID` or `APP_IOS`.\n- `TIKTOK_INSTANT_PAGE`: TikTok Instant Pages, including Custom Page, Instant Form, App Profile Page, and Instant Product Page. The page ID (`page_id`) of a TikTok Instant Page is specified for the ad. \n- `WEBSITE`: Website page. A landing page URL (`landing_page_url`) is specified for the ad.\n- `SOCIAL_MEDIA_APP`: Social media URL. To learn about the ads where the destination can be set as social media URL, see [Create a Lead Generation ad with promotion type as instant messaging apps](https://business-api.tiktok.com/portal/docs?id=1774482999036930).\n- `PHONE_CALL`: Phone number. To learn about the ads where the destination can be set as phone number, see [Create a Lead Generation ad with promotion type as phone call](https://business-api.tiktok.com/portal/docs?id=1774482936048641).\n\nIf you specify `objective_type` at the same type, see [Filterable destination page type for an advertising objective](https://ads.tiktok.com/marketing_api/docs?id=1764306884771842) to learn about the value you can set for this field."
+          },
+          {
+            "depth": 1,
+            "name": "creation_filter_start_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Filter ads created later than a specific time, in the format of `YYYY-MM-DD HH:MM:SS` (UTC time zone).\n\nSuggestion: To ensure the success and speed of the task, limit the creation time filter to a six-month range."
+          },
+          {
+            "depth": 1,
+            "name": "creation_filter_end_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Filter ads created earlier than a specific time, in the format of `YYYY-MM-DD HH:MM:SS` (UTC time zone).\n\nSuggestion: To ensure the success and speed of the task, limit the creation time filter to a six-month range."
+          },
+          {
+            "depth": 1,
+            "name": "modified_after",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Filter ads modified after a specific time, in the format of `YYYY-MM-DD HH:MM:SS` (UTC time zone). \n\nSuggestion: To ensure the success and speed of the task, limit the modification time filter to a six-month range."
+          },
+          {
+            "depth": 0,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number.\n\nDefault value: 1. Value range: ≥ 1."
+          },
+          {
+            "depth": 0,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size.\n\nDefault value:10. Value range: 1-1,000."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data. The returned list is sorted by ad ID (`ad_id`) in reverse order by default.\n\nNote: The data for [Product GMV max ads](https://ads.tiktok.com/help/article/about-automated-product-ads?lang=en) and LIVE GMV max ads created from TikTok Shop is excluded from the response. Shopping Ads created via API or TikTok Ads Manager are not affected."
+          },
+          {
+            "depth": 1,
+            "name": "list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A List of ads. The returned fields are generated based on the `fields` specified in the request parameters. If not specified, all fields are returned by default."
+          },
+          {
+            "depth": 2,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 2,
+            "name": "campaign_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign  ID."
+          },
+          {
+            "depth": 2,
+            "name": "campaign_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign name."
+          },
+          {
+            "depth": 2,
+            "name": "campaign_automation_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign automation type.\n\nEnum values:- `MANUAL`: Manual Campaigns.\n- `SMART_PLUS`: Smart+ Campaigns.\n- `UPGRADED_SMART_PLUS`: Upgraded Smart+ Campaigns, a new automated campaign type. To learn more about Upgraded Smart+ Campaigns, see [Upgraded Smart+ Campaign](https://business-api.tiktok.com/portal/docs?id=1853452461203458).- When `campaign_automation_type` is `UPGRADED_SMART_PLUS`, the returned `ad_id_v2` is the ID of the Upgraded Smart+ Ad.\n\n- `UPGRADED_SMART_PLUS_CREATIVE`: Upgraded Smart+ Campaigns, a new automated campaign type. To learn more about Upgraded Smart+ Campaigns, see [Upgraded Smart+ Campaign](https://business-api.tiktok.com/portal/docs?id=1853452461203458).- When `campaign_automation_type` is `UPGRADED_SMART_PLUS_CREATIVE`, the returned `ad_id` is the ID of a creative in the Upgraded Smart+ Ad (Asset Group)."
+          },
+          {
+            "depth": 2,
+            "name": "campaign_system_origin",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned for Promote ads only. \nNot returned for non-Promote ads. \n\nThe origin (source) of the campaign that the ad belongs to. \n\nEnum values: - `PROMOTE`: The campaign is a Promote campaign created through the TikTok mobile App. \n\nOnly the following settings can be retrieved for a Promote ad (`campaign_system_origin` is `PROMOTE` at the campaign level): - `advertiser_id`\n- `campaign_id`\n-  `campaign_name`\n- `adgroup_id`\n- `adgroup_name` \n- `ad_id`\n- `ad_name` \n-  `create_time`\n- `operation_status`\n- `secondary_status`"
+          },
+          {
+            "depth": 2,
+            "name": "adgroup_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad group ID."
+          },
+          {
+            "depth": 2,
+            "name": "adgroup_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad group name."
+          },
+          {
+            "depth": 2,
+            "name": "smart_plus_ad_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `campaign_automation_type` is `UPGRADED_SMART_PLUS_CREATIVE`.\n\nThe ID of the Upgraded Smart+ Ad."
+          },
+          {
+            "depth": 2,
+            "name": "ad_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad ID. \n\n- When `campaign_automation_type` is `MANUAL`, this field represents the ID of a Manual Ad.\n- When `campaign_automation_type` is `SMART_PLUS`, this field represents the ID of an ad within a Smart+ Campaign.\n- When `campaign_automation_type` is `UPGRADED_SMART_PLUS_CREATIVE`, this field represents the ID of a creative in the Upgraded Smart+ Ad."
+          },
+          {
+            "depth": 2,
+            "name": "ad_id_v2",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "A v2 ad ID.\n\n- When `campaign_automation_type` is `MANUAL`, this field represents the ID of a Manual Ad.\n- When `campaign_automation_type` is `SMART_PLUS`, this field represents the ID of an ad within a Smart+ Campaign.\n- When `campaign_automation_type` is `UPGRADED_SMART_PLUS`, this field represents the ID of an Upgraded Smart+ Ad."
+          },
+          {
+            "depth": 2,
+            "name": "ad_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad name."
+          },
+          {
+            "depth": 2,
+            "name": "create_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Time at which the ad was created, in the format of `YYYY-MM-DD HH:MM:SS` (UTC time zone)."
+          },
+          {
+            "depth": 2,
+            "name": "modify_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Time at which the ad was last modified, in the format of `YYYY-MM-DD HH:MM:SS` (UTC time zone)."
+          },
+          {
+            "depth": 2,
+            "name": "identity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity ID. \n If you are not using Spark Ads,  `identity_id` and `identity_type` (`CUSTOMIZED_USER`) can be used for better management of ads information."
+          },
+          {
+            "depth": 2,
+            "name": "identity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity type. Enum values: `CUSTOMIZED_USER`, `AUTH_CODE`, `TT_USER`, `BC_AUTH_TT`."
+          },
+          {
+            "depth": 2,
+            "name": "identity_authorized_bc_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "ID of the Business Center that a TikTok Account User in Business Center identity is associated with. Returned when `identity_type` is `BC_AUTH_TT`."
+          },
+          {
+            "depth": 2,
+            "name": "catalog_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The catalog you choose for your ads.\n\nNote: Starting June 30th, 2024, this field will no longer be returned for newly created Shopping Ads where `product_source` is `STORE` at the ad group level because the specified `catalog_id` will be ignored. Existing Shopping Ads where `product_source` is `STORE` will not be affected unless you update them. If you update the existing ads, the existing `catalog_id`, if present for the ad, will no longer be returned."
+          },
+          {
+            "depth": 2,
+            "name": "product_specific_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Different dimensions to choose products. \n\nEnum values: - `ALL`: Allow TikTok to dynamically choose from all products.\n-  `PRODUCT_SET`: Specify a product set. TikTok will dynamically choose products from this set. \n- `CUSTOMIZED_PRODUCTS`: Specify a customized number of products."
+          },
+          {
+            "depth": 2,
+            "name": "item_group_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Product SPU IDs."
+          },
+          {
+            "depth": 2,
+            "name": "product_set_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the product set."
+          },
+          {
+            "depth": 2,
+            "name": "sku_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "IDs of the SKUs."
+          },
+          {
+            "depth": 2,
+            "name": "vehicle_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "IDs of vehicles."
+          },
+          {
+            "depth": 2,
+            "name": "showcase_products",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of Showcase products that you use in your ad. \nSee [Create Video Shopping Ads with products from Showcase](https://ads.tiktok.com/marketing_api/docs?id=1759232259360770) to learn more."
+          },
+          {
+            "depth": 3,
+            "name": "item_group_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "SPU ID of the product."
+          },
+          {
+            "depth": 3,
+            "name": "store_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the store that the product (`item_group_id`) belongs to.\n Note that the only supported store type is TikTok Shop."
+          },
+          {
+            "depth": 3,
+            "name": "catalog_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the catalog that the product (`item_group_id`) belongs to. \n\nNote: Starting June 30th, 2024, this field will no longer be returned for newly created Shopping Ads where `product_source` is `STORE` at the ad group level because the specified `catalog_id` within the `showcase_products` object array will be ignored. Existing Shopping Ads where `product_source` is `STORE` will not be affected unless you update them. If you update the existing ads, the existing `catalog_id` within the `showcase_products` object array, if present for the ad, will no longer be returned."
+          },
+          {
+            "depth": 2,
+            "name": "ad_format",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ad format. Enum values: `SINGLE_IMAGE`, `SINGLE_VIDEO`, `LIVE_CONTENT`, `CAROUSEL_ADS` (non-VSA Carousel Ads), `CATALOG_CAROUSEL`(VSA Carousel Ads)."
+          },
+          {
+            "depth": 2,
+            "name": "vertical_video_strategy",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The video type that you use for Product Sales scenarios. \n\nEnum values: `UNSET` (unset), `SINGLE_VIDEO` (single video), `CATALOG_VIDEOS` (catalog video using video templates), `CATALOG_UPLOADED_VIDEOS` (catalog video using uploaded videos), `LIVE_STREAM` (livestream video)."
+          },
+          {
+            "depth": 2,
+            "name": "dynamic_format",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Dynamic format. \n\nEnum values: - `UNSET`: Unset.\n- `DYNAMIC_CREATIVE`: smart creative. To display different videos, product cards and destinations to each person based on purchase intent, maximizing conversions."
+          },
+          {
+            "depth": 2,
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The video ID.  \n\nIf the ad is a Spark Ad created by pulling organic videos from linked Business Account, authorized posts, or authorized TikTok accounts in the Business Center, the value of this field will be null. You can get the the ID of a TikTok post via the `tiktok_item_id` field. \n\nTo learn more about Spark Ads, see [Create Spark Ads](https://business-api.tiktok.com/portal/docs?id=1739470744631298)."
+          },
+          {
+            "depth": 2,
+            "name": "image_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of image IDs"
+          },
+          {
+            "depth": 2,
+            "name": "carousel_image_index",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The index that specifies the additional images to be used in the VSA Carousel ad.\nThe number you set via this field represents the position of the product image within the additional image list  (`additional_image_urls`)  for each  catalog product."
+          },
+          {
+            "depth": 2,
+            "name": "end_card_cta",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Call-to-action for the end card (`image_ids`) of an [Automotive Carousel Ad for Inventory](https://business-api.tiktok.com/portal/docs?id=1827752507854850#item-link-Ad%20format%20as%20Catalog%20Carousel) or [Automotive Carousel Ad for Models](https://business-api.tiktok.com/portal/docs?id=1829635758164994#item-link-Ad%20format%20as%20Catalog%20Carousel).\n\nEnum values:- `SEARCH_INVENTORY` (Recommended): Search inventory.\n- `LEARN_MORE`: Learn more.\n- `SHOP_NOW`: Shop now.\n- `SIGN_UP`: Sign up.\n- `CONTACT_US`: Contact us.\n- `BOOK_NOW`: Book now.\n- `READ_MORE`: Read more.\n- `VIEW_MORE`: View now.\n- `ORDER_NOW`: Order now."
+          },
+          {
+            "depth": 2,
+            "name": "auto_disclaimer_types",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The type of disclaimer to show in the [Automotive Carousel Ads for Models](https://business-api.tiktok.com/portal/docs?id=1829635758164994#item-link-Ad%20format%20as%20Catalog%20Carousel).  \n\nEnum values: - `EMISSION`: Emssion disclaimer.\n- `DISCOUNT`: Discount or offer disclaimer."
+          },
+          {
+            "depth": 2,
+            "name": "product_display_field_list",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of product details to display in your [Automotive Carousel Ad for Inventory](https://business-api.tiktok.com/portal/docs?id=1827752507854850#item-link-Ad%20format%20as%20Catalog%20Carousel).\n\nMax size: 2.\n\nEnum values:- `DEALER_NAME`: the `dealer_name` field of vehicles.\n- `MAKE`: the `make` field of vehicles.\n- `MODEL`: the `model` field of vehicles.\n- `YEAR`: the `year` field of vehicles.\n- `MILEAGE`: the `mileage` field of vehicles.\n- `PRICE`: the `price` field of vehicles.\n- `SALE_PRICE`: the `sale_price` field of vehicles.\n- `EXTERIOR_COLOR`: the `exterior_color` field of vehicles.\n- `TRIM`: the `trim` field of vehicles.\n- `ADDRESS_CITY`: the `city` field of vehicles.\n- `VEHICLE_STATE`: the `state_of_vehicle` field of vehicles.\n\nThe title of each vehicle is displayed automatically. For instance, if you set this field to `[\"MILEAGE\",\"YEAR\"]`, the ad will display the `mileage`, `price` and  `title` fields of each vehicle.\nTo retrieve the product detail fields of your vehicles in an Auto-Inventory catalog and check whether you need to update the details, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs?id=1740564136678402)."
+          },
+          {
+            "depth": 2,
+            "name": "music_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the piece of music that is used in the TikTok Carousel Ad."
+          },
+          {
+            "depth": 2,
+            "name": "tiktok_item_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the TikTok post that is used as Spark Ad.\n\nTo learn more about Spark Ads, see [Create Spark Ads](https://business-api.tiktok.com/portal/docs?id=1739470744631298). \n\nNote: This field is returned for any of the following types of Spark Ads:- Spark Ads created through [Spark Ads Pull](https://business-api.tiktok.com/portal/docs?id=1739470744631298#item-link-Spark%20Ads%20Pull).\n- Spark Ads created through [Spark Ads Push](https://business-api.tiktok.com/portal/docs?id=1739470744631298#item-link-Spark%20Ads%20Push) and have passed ad reviews."
+          },
+          {
+            "depth": 2,
+            "name": "promotional_music_disabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to disable the promotional use of the music in the Spark Ad post. The default value is `true`. If you want to allow dueting and stitching for the Spark Ad post, you need to set this field to `false`. This field is only valid for Spark Ad posts."
+          },
+          {
+            "depth": 2,
+            "name": "item_duet_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to enable dueting for the Spark Ad post. This field is valid only when `promotional_music_disabled` is set to `false`. Enum values: `ENABLE`, `DISABLE`.  This field is only valid for Spark Ad posts."
+          },
+          {
+            "depth": 2,
+            "name": "item_stitch_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to enable stitching for the Spark Ad post. This field is valid only when `promotional_music_disabled` is set to `false`. Enum values: `ENABLE`, `DISABLE`. This field is only valid for Spark Ad posts."
+          },
+          {
+            "depth": 2,
+            "name": "dark_post_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Indicates whether the ad is a Spark Ads dark post. Enum value: `ON`, `OFF`."
+          },
+          {
+            "depth": 2,
+            "name": "branded_content_disabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Default is `false`. If `branded_content_disabled` is `true`, you cannot modify `dark_post_status`."
+          },
+          {
+            "depth": 2,
+            "name": "shopping_ads_video_package_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Catalog video template ID. Returned when the corresponding campaign `objective_type` is `PRODUCT_SALES`."
+          },
+          {
+            "depth": 2,
+            "name": "ad_text",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ad text. It is shown to your audience as part of your ad creative, to deliver the message you intend to communicate to them."
+          },
+          {
+            "depth": 2,
+            "name": "ad_texts",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of ad texts."
+          },
+          {
+            "depth": 2,
+            "name": "call_to_action",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "For call-to-action text, see [Enumeration - Call-to-action](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138)"
+          },
+          {
+            "depth": 2,
+            "name": "call_to_action_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the CTA portfolio that you want to use in your ads. A CTA portfolio is a group of auto-optimized CTAs. If both this field and `call_to_action` are specified, `call_to_action` will be ignored. For details about dynamic CTAs, see [CTA Recommendations - Dynamic CTAs](https://ads.tiktok.com/marketing_api/docs?id=1740307296329730)."
+          },
+          {
+            "depth": 2,
+            "name": "card_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Creative portfolio ID."
+          },
+          {
+            "depth": 2,
+            "name": "landing_page_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Landing page URL."
+          },
+          {
+            "depth": 2,
+            "name": "utm_params",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only in any of the following scenarios:-  Video Shopping Ads (VSA) for Catalog scenarios: -  At the campaign level: - `objective_type` is set to `PRODUCT_SALES`\n\n-  At the ad group level: -  `shopping_ads_type` is set to `VIDEO` (Video Shopping Ads) \n-  `product_source` is set to `CATALOG` \n- `promotion_type` is set to `WEBSITE`, `APP_ANDROID`, or `APP_IOS`\n\n- Automotive Ads for Inventory (AIA)  or [Automotive Ads for Models](https://business-api.tiktok.com/portal/docs?id=1829635758164994) scenarios:- At the campaign level:- `objective_type` is set to `LEAD_GENERATION`\n- `catalog_enabled` is set to `true`\n\n- At the ad group level:- `promotion_target_type` is set to `EXTERNAL_WEBSITE`\n\n \n-  Other scenarios: -  At the campaign level: - `objective_type` is set to `REACH`, `TRAFFIC`, `VIDEO_VIEWS`, `LEAD_GENERATION` (with `catalog_enabled` as `false`), `ENGAGEMENT`, `APP_PROMOTION` (with `app_promotion_type` as `APP_PREREGISTRATION`), `WEB_CONVERSIONS`, or `RF_REACH`.\n\nA list of URL parameters."
+          },
+          {
+            "depth": 3,
+            "name": "key",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The URL parameter."
+          },
+          {
+            "depth": 3,
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The value of the URL parameter."
+          },
+          {
+            "depth": 2,
+            "name": "page_id",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page ID."
+          },
+          {
+            "depth": 2,
+            "name": "cpp_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The Custom Product Page (CPP) URL. \nCPPs are product pages with customized screenshots, promotional text, and app previews that can be used to highlight specific content or features of the promoted app, or reach specific audiences."
+          },
+          {
+            "depth": 2,
+            "name": "tiktok_page_category",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The category of the TikTok pages that you want to promote. \n\nEnum values: - `PROFILE_PAGE`: TikTok account profile page.\n- `OTHER_TIKTOK_PAGE`: Other TikTok pages, including Playlist Page, Hashtag Page, Music Page and Branded Effect Page. \n- `TIKTOK_INSTANT_PAGE`: Custom TikTok Instant Page."
+          },
+          {
+            "depth": 2,
+            "name": "phone_region_code",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `promotion_type` is set to `LEAD_GEN_CLICK_TO_CALL` at the ad group level. \n\nThe region code for the phone number that the audience can click on the ad to call. \n\nTo learn about how to create a Lead Generation ad with promotion type as phone call, refer to [here](https://business-api.tiktok.com/portal/docs?id=1774482936048641). \n\nNote: Creating a Lead Generation ad with promotion type as phone call is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 2,
+            "name": "phone_region_calling_code",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `promotion_type` is set to `LEAD_GEN_CLICK_TO_CALL` at the ad group level. \n\nThe phone number that the audience can click on the ad to call. \n\nNote: Creating a Lead Generation ad with promotion type as phone call is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 2,
+            "name": "phone_number",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `promotion_type` is set to `LEAD_GEN_CLICK_TO_CALL` at the ad group level. \n\nThe phone number that the audience can click on the ad to call. \n\nNote: Creating a Lead Generation ad with promotion type as phone call is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 2,
+            "name": "creative_auto_enhancement_strategy_list",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of automatic enhancement strategies to apply to your ads.\nThe enhancements you specified will be automatically applied in real-time as your campaign is delivered.\n\nEnum values:- `VIDEO_QUALITY`: Video quality. Improve overall visual quality with increased resolution and clarity.\n- `MUSIC_REFRESH`: Music refresh. Stay on-trend by swapping in music currently popular on TikTok.\n- `IMAGE_QUALITY`: Image quality. Improve overall visual quality with increased resolution and clarity.\n- `IMAGE_RESIZE`: Resize. Resize your image to take advantage of full-screen capabilities."
+          },
+          {
+            "depth": 2,
+            "name": "deeplink",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The specific location where you want your audience to go if they have your app installed."
+          },
+          {
+            "depth": 2,
+            "name": "deeplink_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The deeplink type. Allowed values differs based on campaign objectives.  \n\nEnum values:- `NORMAL`: non-deferred deeplink.\n- `DEFERRED_DEEPLINK`: deferred deeplink."
+          },
+          {
+            "depth": 2,
+            "name": "deeplink_format_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The format type of the deeplink. \n\nEnum values: - `UNIVERSAL_OR_APP_LINK`: Apple’s universal link or Android App Link starting with `http://` or `https://`. \n- `SCHEME_LINK`: Custom URL scheme, in the format of `scheme://resource`. For instance, a Custom URL scheme of WhatsApp should follow the format `whatsapp://resource`.\n- `NONE`: Not a deeplink."
+          },
+          {
+            "depth": 2,
+            "name": "shopping_ads_deeplink_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The source of the deeplink to be used in the Shopping Ads.\n\nEnum values: - `NONE`: No deeplink.\n- `CUSTOM`: Custom deeplink. Use the deeplink you provided in the ad.\n- `SHOPPING_ADS`: Product deeplink. Use the deeplink you've provided for each product in the catalog."
+          },
+          {
+            "depth": 2,
+            "name": "deeplink_utm_params",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of deeplink URL parameters.\n\nNote: Deeplink URL parameters are currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 3,
+            "name": "key",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The deeplink URL parameter."
+          },
+          {
+            "depth": 3,
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The value of the deeplink URL parameter."
+          },
+          {
+            "depth": 2,
+            "name": "shopping_ads_fallback_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "In the Shopping Ads retargeting scenario, the fallback website type when the deeplink fails to be triggered.\n\nEnum values:- `DEFAULT`:  Unset.\n- `CUSTOM`: Custom link. Fall back to the web page link you provide. \n-  `SHOPPING_ADS`:  Product link. Fall back to the web page link you've provided for each product in the catalog."
+          },
+          {
+            "depth": 2,
+            "name": "fallback_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Fallback Type. If the audience do not have the app installed, you can have them fall back to install the app, or to view a specific web page. \n\nEnum values:- `APP_INSTALL`: the App Store or Google Play page for the promoted App that is specified through the `app_id` field at the ad group level.\n- `WEBSITE`: the promoted web page that is specified through `landing_page_url`.\n- `UNSET`: Unset."
+          },
+          {
+            "depth": 2,
+            "name": "dynamic_destination",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Dynamic destination strategy.\nEnum values:- `DLP`: Dynamic Landing Page. Displaying different destinations including a custom website or Instant Product Page to each person based on their profile, behavior, and intent to maximize ad conversion.\n-  `UNSET`: Unset."
+          },
+          {
+            "depth": 2,
+            "name": "auto_message_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the automatic message to use in a TikTok Direct Messaging Ad. \n\n Currently, the only supported automatic message type is welcome message."
+          },
+          {
+            "depth": 2,
+            "name": "aigc_disclosure_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to turn on the AIGC (Artificial Intelligence Generated Content) self-disclosure toggle to indicate the ad contains AI-generated content. After the toggle is turned on, your ad will carry an \"Advertiser labeled as Al-generated\" label when viewed in full. \n\n Enum values: - `SELF_DISCLOSURE`: To turn on the toggle to declare that the ad contains AI-generated content. \n- `NOT_DECLARED`: To not declare that the ad contains AI-generated content."
+          },
+          {
+            "depth": 2,
+            "name": "disclaimer_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Type of disclaimer in the ad. Enum values: `TEXT_LINK`(clickable disclaimers), `TEXT_ONLY`(text-only disclaimers). \nNote: Disclaimers are currently an allowlist-only feature for advertisers not registered in Canada and America using auction ad objectives, and for all advertisers using Reach & Frequency ad objectives. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 2,
+            "name": "disclaimer_text",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The text-only disclaimer in the ad."
+          },
+          {
+            "depth": 3,
+            "name": "text",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The disclaimer text."
+          },
+          {
+            "depth": 2,
+            "name": "disclaimer_clickable_texts",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The clickable disclaimer or clickable disclaimers in the ad."
+          },
+          {
+            "depth": 3,
+            "name": "text",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The disclaimer text."
+          },
+          {
+            "depth": 3,
+            "name": "url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The URL for the clickable disclaimer. When users tap each text, they will be redirected to the URL and see more disclaimer details."
+          },
+          {
+            "depth": 2,
+            "name": "tracking_pixel_id",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The pixel ID that is tracked. You can use this field to track offsite events that do not happen on the TikTok instant page."
+          },
+          {
+            "depth": 2,
+            "name": "tracking_app_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the application that is tracked."
+          },
+          {
+            "depth": 2,
+            "name": "tracking_offline_event_set_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of Offline Event set IDs that are tracked. \nSee [here](https://ads.tiktok.com/marketing_api/docs?id=1758051319816193) to learn more about how to create and manage Offline Event sets."
+          },
+          {
+            "depth": 2,
+            "name": "tracking_message_event_set_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the message event set that is measured in the Instant Messaging Ad."
+          },
+          {
+            "depth": 2,
+            "name": "vast_moat_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether Moat Viewability Verification is enabled for the ad. TikTok has partnered with Moat to launch viewability measurement for Brand Auction and Reach & Frequency In-feed ads purchased on TikTok for Business. \nNote: If you want to enable Moat Viewability Measurement for the ad, we recommend setting `viewability_postbid_partner` to `MOAT` instead of using `vast_moat_enabled`."
+          },
+          {
+            "depth": 2,
+            "name": "viewability_postbid_partner",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Post-bid third-party viewability measurement partner. Enum values: `UNSET`, `MOAT`, `DOUBLE_VERIFY`, `IAS`, `ZEFR`.\nNote: Post-bid third-party viewability measurement is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 2,
+            "name": "viewability_vast_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The wrapped VAST URL used by the post-bid third-party partner to measure viewability. The value is null when `viewability_postbid_partner` is not `IAS`.\nNote: Post-bid third-party viewability measurement is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 2,
+            "name": "brand_safety_postbid_partner",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Post-bid third-party brand safety measurement partner. Enum values: `UNSET`，`DOUBLE_VERIFY`, `IAS`, `ZEFR`. \nNote: Post-bid third-party brand safety measurement is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 2,
+            "name": "brand_safety_vast_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The wrapped VAST URL used by the post-bid third-party partner to measure brand safety. The value is null when `brand_safety_postbid_partner` is not `IAS`. \nNote: Post-bid third-party brand safety measurement is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 2,
+            "name": "impression_tracking_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Default Impression Tracking URL."
+          },
+          {
+            "depth": 2,
+            "name": "click_tracking_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Click Tracking URL."
+          },
+          {
+            "depth": 2,
+            "name": "playable_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Playable material URL."
+          },
+          {
+            "depth": 2,
+            "name": "operation_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Operation status.\n\nEnum values:- `ENABLE` : The ad is enabled (in 'ON' status).\n- `DISABLE`: The ad is disabled (in 'OFF' status). \n- `FROZEN`: The ad is terminated and cannot be enabled."
+          },
+          {
+            "depth": 2,
+            "name": "secondary_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad status (Secondary status). For enum values, see [Enumeration-Ad Status - Secondary Status](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138). \nNote: This field is not returned in the sandbox environment because the ad is not actually delivered."
+          },
+          {
+            "depth": 2,
+            "name": "creative_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Creative type for Live Shopping Ads, Product Shopping Ads, App Pre-Registration, Automotive Ads for Inventory, or Automotive Ads for Models scenarios. Enum values: - `SHOP_PDP`: Shop ads with a single product link. \n- `SHOP_PLP`: Shop ads with 6-50 product links. \n-  `SHORT_VIDEO_LIVE`: Short videos that direct traffic to live shopping room. \n-  `DIRECT_LIVE`: Live shopping room. Each campaign can have only one live shopping room. \n- `PSA`: The product visuals will be used as ad creative.\n- `CUSTOM_INSTANT_PAGE`: Customized TikTok Instant Page.\nReturned only when `app_promotion_type` is `APP_PREREGISTRATION` at the campaign level and `promotion_website_type` is set to `TIKTOK_NATIVE_PAGE` at the ad group level. \n- `AUTO_INVENTORY_INSTANT_PAGE`：A video or carousel with an auto-generated Instant Product Page showcasing the inventory of the Auto-Inventory catalog in Automotive Ads for Inventory or the models of the Auto-Model Catalog in the Automotive Ads for Models. \nReturned only when `objective_type` is `LEAD_GENERATION` and `catalog_enabled` is set to `true` at the campaign level."
+          },
+          {
+            "depth": 2,
+            "name": "app_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "App name that is displayed in the ad."
+          },
+          {
+            "depth": 2,
+            "name": "display_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The display name of landing page or pure exposure ad."
+          },
+          {
+            "depth": 2,
+            "name": "avatar_icon_web_uri",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "ID of the avatar image."
+          },
+          {
+            "depth": 2,
+            "name": "profile_image_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Avatar URL."
+          },
+          {
+            "depth": 2,
+            "name": "creative_authorized",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether you grant displaying some of your ads in our TikTok For Business Creative Center. Only valid for non-US advertisers, the default value is `false`.\nNote: `creative_authorized` can only be used for video ads."
+          },
+          {
+            "depth": 2,
+            "name": "is_aco",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the ad is an automated ad or Smart Creative ad. Set to `True` for an automated ad or Smart Creative ad."
+          },
+          {
+            "depth": 2,
+            "name": "is_new_structure",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the campaign is a new structure (for the same campaign, the structure of campaign, adgroups and ads are the same)"
+          },
+          {
+            "depth": 2,
+            "name": "optimization_event",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Conversion event for the ad group. See [Conversion events](https://ads.tiktok.com/marketing_api/docs?id=1739361474981889) for more."
+          },
+          {
+            "depth": 2,
+            "name": "share_disabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for [TopView ads](https://business-api.tiktok.com/portal/docs/topview/v1.3), where this setting is configured at the ad level rather than the ad group level.\n\nWhether to disable sharing of the ad to third-party platforms.\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 2,
+            "name": "comment_disabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for [TopView ads](https://business-api.tiktok.com/portal/docs/topview/v1.3), where this setting is configured at the ad level rather than the ad group level.\n\nWhether to disable comments on the ad.\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 2,
+            "name": "video_download_disabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for [TopView ads](https://business-api.tiktok.com/portal/docs/topview/v1.3), where this setting is configured at the ad level rather than the ad group level.\n\nWhether to disable downloading videos from the ad.\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 1,
+            "name": "page_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Pagination information."
+          },
+          {
+            "depth": 2,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number."
+          },
+          {
+            "depth": 2,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Paging size."
+          },
+          {
+            "depth": 2,
+            "name": "total_number",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of results."
+          },
+          {
+            "depth": 2,
+            "name": "total_page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total pages of results."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

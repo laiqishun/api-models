@@ -1,0 +1,352 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Discover new keywords",
+    "version": "v1.3",
+    "description": "Use this endpoint to discover new keywords and explore keyword ideas to reach people interested in your business."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/tool/search_keyword/keyword_idea/": {
+      "get": {
+        "tags": [
+          "tools"
+        ],
+        "operationId": "tool_search_keyword_keyword_idea",
+        "summary": "Discover new keywords.",
+        "description": "Use this endpoint to discover new keywords and explore keyword ideas to reach people interested in your business.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "keywords",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "A list of keywords.\nYou can specify products or services closely related to your business.\n\nMax size: 10.\nLength limit for each keyword: 80 characters.\n\n- Only English words are supported.\n- Emojis and special symbols such as # are not supported.\n\nNote: For optimal results, provide all keywords in lowercase. Providing uppercase keyword is not recommended. (JSON-encoded)"
+          },
+          {
+            "name": "order_field",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Sorting logic.\n\nEnum values:- `AVG_MONTHLY_SEARCHES`: Sort the results by the range of average monthly searches as indicated by the response parameters `avg_monthly_searches_lower` and `avg_monthly_searches_upper`.\n- `THREE_MONTH_CHANGE`: Sort the results by the response parameter `three_month_change`.\n- `YEAR_OVER_YEAR_CHANGE`: Sort the results by the response parameter `year_over_year_change`.\n- `COMPETITION`: Sort the results by the response parameter `competition`.\nDefault value: `AVG_MONTHLY_SEARCHES`."
+          },
+          {
+            "name": "order_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Sorting order.\n\nEnum values:- `ASC`: ascending.\n- `DESC`: descending.\nDefault value: `DESC`."
+          },
+          {
+            "name": "brand_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Brand type.\n\nEnum values:- `BRAND`: Brand.\n- `NON_BRAND`: Non-brand.\n- `ALL`: All.\nDefault value: `ALL`.\n\nNote: This filter is only available when `country_codes` is set to `[\"US\"]`. For all other countries or regions, `ALL` is the default and only allowed value."
+          },
+          {
+            "name": "country_codes",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The location code of the country or region that you want to target.\n\nMax size: 1.\n\nDefault value: `US`.\nFor enum values, see <a href=\"#item-link-List of values for country_codes\">List of values for `country_codes`</a>.\n\nNote: Discovering new keywords for supported non-US locations outside of your home country is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative. (JSON-encoded)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "total_search_volume_lower": {
+                      "type": "number",
+                      "description": "The start of the range of total search volume for all the suggested keywords (`keywords`)."
+                    },
+                    "total_search_volume_upper": {
+                      "type": "number",
+                      "description": "The end of the range of total search volume for all the suggested keywords (`keywords`)."
+                    },
+                    "keywords": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "recommended_keyword": {
+                            "type": "string",
+                            "description": "Keyword.\n\nA suggested keyword relevant to the specified keyword or keywords."
+                          },
+                          "avg_monthly_searches_lower": {
+                            "type": "number",
+                            "description": "Average monthly searches (Low).\n\nThis is the start of the range of the average number of monthly searches for the past month of a keyword and similar terms based on the specified targeting country or region."
+                          },
+                          "avg_monthly_searches_upper": {
+                            "type": "number",
+                            "description": "Average monthly searches (High).\n\nThis is the end of the range of the average number of monthly searches for the past month of a keyword and similar terms based on the specified targeting country or region."
+                          },
+                          "three_month_change": {
+                            "type": "number",
+                            "description": "3 month change.\n\nThis data compares the monthly search volume of the most recent month's data to the data from two months before."
+                          },
+                          "year_over_year_change": {
+                            "type": "number",
+                            "description": "YoY change.\n\nThis data compares the monthly search volume of the last month to the same month last year."
+                          },
+                          "competition": {
+                            "type": "string",
+                            "description": "Competition.\n\nThis shows how competitive ad placement is for a keyword, based on unique advertiser count bidding on the keyword in the last month.\n\nEnum values: - `HIGH`: High.\n- `MEDIUM`: Medium.\n- `LOW`: Low."
+                          },
+                          "estimated_cpc_lower": {
+                            "type": "number",
+                            "description": "Estimated CPC (Low), in USD.\n\nThis is the start of the range of CPC of what advertisers paid in the last month for the keyword’s top of search page ad based on specified targeting country or region. The average CPC of your keywords may vary."
+                          },
+                          "estimated_cpc_upper": {
+                            "type": "number",
+                            "description": "Estimated CPC (High), in USD.\n\nThis is the end of the range of CPC of what advertisers have paid in the last month for the keyword’s top of search page ad based on specified targeting country or region. The average CPC of your keywords may vary."
+                          }
+                        }
+                      },
+                      "description": "A list of suggested keywords relevant to the specified keyword or keywords based on the specified targeting country or region (`country_codes`)."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/tool/search_keyword/keyword_idea/",
+        "x-tiktok-business-permission": "No permission needed.",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1855460985594881",
+          "docKind": "doc_id",
+          "docKey": "1855460985594881"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "keywords",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "A list of keywords.\nYou can specify products or services closely related to your business.\n\nMax size: 10.\nLength limit for each keyword: 80 characters.\n\n- Only English words are supported.\n- Emojis and special symbols such as # are not supported.\n\nNote: For optimal results, provide all keywords in lowercase. Providing uppercase keyword is not recommended."
+          },
+          {
+            "depth": 0,
+            "name": "order_field",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Sorting logic.\n\nEnum values:- `AVG_MONTHLY_SEARCHES`: Sort the results by the range of average monthly searches as indicated by the response parameters `avg_monthly_searches_lower` and `avg_monthly_searches_upper`.\n- `THREE_MONTH_CHANGE`: Sort the results by the response parameter `three_month_change`.\n- `YEAR_OVER_YEAR_CHANGE`: Sort the results by the response parameter `year_over_year_change`.\n- `COMPETITION`: Sort the results by the response parameter `competition`.\nDefault value: `AVG_MONTHLY_SEARCHES`."
+          },
+          {
+            "depth": 0,
+            "name": "order_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Sorting order.\n\nEnum values:- `ASC`: ascending.\n- `DESC`: descending.\nDefault value: `DESC`."
+          },
+          {
+            "depth": 0,
+            "name": "brand_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Brand type.\n\nEnum values:- `BRAND`: Brand.\n- `NON_BRAND`: Non-brand.\n- `ALL`: All.\nDefault value: `ALL`.\n\nNote: This filter is only available when `country_codes` is set to `[\"US\"]`. For all other countries or regions, `ALL` is the default and only allowed value."
+          },
+          {
+            "depth": 0,
+            "name": "country_codes",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The location code of the country or region that you want to target.\n\nMax size: 1.\n\nDefault value: `US`.\nFor enum values, see <a href=\"#item-link-List of values for country_codes\">List of values for `country_codes`</a>.\n\nNote: Discovering new keywords for supported non-US locations outside of your home country is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "total_search_volume_lower",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The start of the range of total search volume for all the suggested keywords (`keywords`)."
+          },
+          {
+            "depth": 1,
+            "name": "total_search_volume_upper",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The end of the range of total search volume for all the suggested keywords (`keywords`)."
+          },
+          {
+            "depth": 1,
+            "name": "keywords",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of suggested keywords relevant to the specified keyword or keywords based on the specified targeting country or region (`country_codes`)."
+          },
+          {
+            "depth": 2,
+            "name": "recommended_keyword",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Keyword.\n\nA suggested keyword relevant to the specified keyword or keywords."
+          },
+          {
+            "depth": 2,
+            "name": "avg_monthly_searches_lower",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Average monthly searches (Low).\n\nThis is the start of the range of the average number of monthly searches for the past month of a keyword and similar terms based on the specified targeting country or region."
+          },
+          {
+            "depth": 2,
+            "name": "avg_monthly_searches_upper",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Average monthly searches (High).\n\nThis is the end of the range of the average number of monthly searches for the past month of a keyword and similar terms based on the specified targeting country or region."
+          },
+          {
+            "depth": 2,
+            "name": "three_month_change",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "3 month change.\n\nThis data compares the monthly search volume of the most recent month's data to the data from two months before."
+          },
+          {
+            "depth": 2,
+            "name": "year_over_year_change",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "YoY change.\n\nThis data compares the monthly search volume of the last month to the same month last year."
+          },
+          {
+            "depth": 2,
+            "name": "competition",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Competition.\n\nThis shows how competitive ad placement is for a keyword, based on unique advertiser count bidding on the keyword in the last month.\n\nEnum values: - `HIGH`: High.\n- `MEDIUM`: Medium.\n- `LOW`: Low."
+          },
+          {
+            "depth": 2,
+            "name": "estimated_cpc_lower",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "Estimated CPC (Low), in USD.\n\nThis is the start of the range of CPC of what advertisers paid in the last month for the keyword’s top of search page ad based on specified targeting country or region. The average CPC of your keywords may vary."
+          },
+          {
+            "depth": 2,
+            "name": "estimated_cpc_upper",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "Estimated CPC (High), in USD.\n\nThis is the end of the range of CPC of what advertisers have paid in the last month for the keyword’s top of search page ad based on specified targeting country or region. The average CPC of your keywords may vary."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "tools",
+  "x-tiktok-business-version": "v1.3"
+}

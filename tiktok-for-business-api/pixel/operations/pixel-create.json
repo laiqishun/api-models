@@ -1,0 +1,378 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Create a pixel",
+    "version": "v1.3",
+    "description": "Use this endpoint to create a Pixel and install it on your website. Please refer to [Installing Pixel](https://ads.tiktok.com/help/article?aid=717665906670358459) for help.\n> **Important**\n> By using Events API endpoints, you agree to the [TikTok Business Products (Data) Terms](https://ads.tiktok.com/i18n/official/policy/business-products-terms) and that you will not share sensitive data with TikTok."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/pixel/create/": {
+      "post": {
+        "tags": [
+          "pixel"
+        ],
+        "operationId": "pixel_create",
+        "summary": "Create a Pixel.",
+        "description": "Use this endpoint to create a Pixel and install it on your website. Please refer to [Installing Pixel](https://ads.tiktok.com/help/article?aid=717665906670358459) for help.\n> **Important**\n> By using Events API endpoints, you agree to the [TikTok Business Products (Data) Terms](https://ads.tiktok.com/i18n/official/policy/business-products-terms) and that you will not share sensitive data with TikTok.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type. \n Allowed values: `\"application/json\"`"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "advertiser_id": {
+                  "type": "string",
+                  "description": "Advertiser ID."
+                },
+                "pixel_name": {
+                  "type": "string",
+                  "description": "Pixel name. \n\nLength limit: 40 characters and cannot contain emojis.\n\nNote: Duplicate pixel names are not supported."
+                },
+                "pixel_category": {
+                  "type": "string",
+                  "description": "Pixel data connection event category.\n\nNote: This field no longer determines the pixel events that the Pixel can measure, even if it is passed. We recommend not including this field for new Pixels. Note that this field will be deprecated in the next API version.",
+                  "x-deprecated": true
+                }
+              },
+              "required": [
+                "advertiser_id",
+                "pixel_name"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Return code, see [Appendix-Return codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Return message, see [Appendix-Return information](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "Unique ID of the request"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "pixel_code": {
+                      "type": "string",
+                      "description": "Pixel Code, the ID you see on the event manager's platform."
+                    },
+                    "pixel_id": {
+                      "type": "string",
+                      "description": "Pixel ID."
+                    },
+                    "pixel_name": {
+                      "type": "string",
+                      "description": "Pixel name."
+                    },
+                    "pixel_category": {
+                      "type": "string",
+                      "description": "The Pixel data connection event category for the Pixel. \n\n Enum values: - `ONLINE_STORE`: E-commerce events. \n-  `FILLING_FORM`: Form. \n- `CONTACTS`: Consultation events. \n- `LANDING_PAGE`: APK download events.\n- `CUSTOMIZE_EVENTS`: Custom events.\n\nIf this field is not passed in the request, this field will default to `CUSTOMIZE_EVENTS`.\n\nNote: This field no longer determines the pixel events that the Pixel can measure and will be deprecated in the next API version.",
+                      "x-deprecated": true
+                    },
+                    "partner_name": {
+                      "type": "string",
+                      "description": "Name of the merchant partner."
+                    },
+                    "advanced_matching_fields": {
+                      "type": "object",
+                      "properties": {
+                        "phone_number": {
+                          "type": "boolean",
+                          "description": "Whether phone number is enabled for Manual Advanced Matching. \n\nDefault value: `true`."
+                        },
+                        "email": {
+                          "type": "boolean",
+                          "description": "Whether email is enabled for Manual Advanced Matching. \n\nDefault value: `true`."
+                        }
+                      },
+                      "description": "Manual Advanced Matching settings for the pixel."
+                    },
+                    "automatic_advanced_matching_fields": {
+                      "type": "object",
+                      "properties": {
+                        "phone_number": {
+                          "type": "boolean",
+                          "description": "Whether phone number is enabled for Automatic Advanced Matching. \n\nDefault value: `false`."
+                        },
+                        "email": {
+                          "type": "boolean",
+                          "description": "Whether email is enabled for Automatic Advanced Matching. \n\nDefault value: `false`."
+                        },
+                        "address": {
+                          "type": "boolean",
+                          "description": "Whether address is enabled for Automatic Advanced Matching. \n\nDefault value: `false`."
+                        },
+                        "external_id": {
+                          "type": "boolean",
+                          "description": "Whether external ID is enabled for Automatic Advanced Matching. \n\nDefault value: `false`."
+                        }
+                      },
+                      "description": "Automatic Advanced Matching settings for the pixel.\n\nAutomatic Advanced Matching automatically uses customer information collected through your TikTok Pixel, like email, name, and phone number, to improve match rates, conversion tracking, and retargeting."
+                    },
+                    "enable_first_party_cookies": {
+                      "type": "boolean",
+                      "description": "Whether to allow first-party cookies.\n\nAllowing first-party cookies will allow the system to share data from your website's first-party cookies with TikTok to improve measurement and help reach more users. [Learn more about using cookies with TikTok Pixel](https://ads.tiktok.com/help/article/using-cookies-with-tiktok-pixel).\n\nDefault value: `true`."
+                    },
+                    "enable_expanded_data_sharing": {
+                      "type": "boolean",
+                      "description": "Whether to enable expanded data sharing.\n\nEnabling expanded data sharing allows this pixel to collect more information from your website, including page content (such as meta tags, and product details), visitor actions (such as clicks, button interactions, and time spent), and website performance (such as page load speed and responsiveness). This data may be used to improve ad delivery and campaign performance on TikTok. You can view all collected data in TikTok Pixel Helper. [Learn more about Expanded Data Sharing with the TikTok Pixel](https://ads.tiktok.com/help/article/enhance-data-postback-with-the-tiktok-pixel).\n\nDefault value: `true`."
+                    }
+                  },
+                  "description": "Return data"
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/pixel/create/",
+        "x-tiktok-business-permission": "Pixel Management > Create and Update Pixels",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1740858779758593",
+          "docKind": "doc_id",
+          "docKey": "1740858779758593"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type. \n Allowed values: `\"application/json\"`"
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "pixel_name",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Pixel name. \n\nLength limit: 40 characters and cannot contain emojis.\n\nNote: Duplicate pixel names are not supported."
+          },
+          {
+            "depth": 0,
+            "name": "pixel_category",
+            "type": "string",
+            "required": false,
+            "deprecated": true,
+            "description": "Pixel data connection event category.\n\nNote: This field no longer determines the pixel events that the Pixel can measure, even if it is passed. We recommend not including this field for new Pixels. Note that this field will be deprecated in the next API version."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Return code, see [Appendix-Return codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Return message, see [Appendix-Return information](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Unique ID of the request"
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Return data"
+          },
+          {
+            "depth": 1,
+            "name": "pixel_code",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Pixel Code, the ID you see on the event manager's platform."
+          },
+          {
+            "depth": 1,
+            "name": "pixel_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Pixel ID."
+          },
+          {
+            "depth": 1,
+            "name": "pixel_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Pixel name."
+          },
+          {
+            "depth": 1,
+            "name": "pixel_category",
+            "type": "string",
+            "required": false,
+            "deprecated": true,
+            "description": "The Pixel data connection event category for the Pixel. \n\n Enum values: - `ONLINE_STORE`: E-commerce events. \n-  `FILLING_FORM`: Form. \n- `CONTACTS`: Consultation events. \n- `LANDING_PAGE`: APK download events.\n- `CUSTOMIZE_EVENTS`: Custom events.\n\nIf this field is not passed in the request, this field will default to `CUSTOMIZE_EVENTS`.\n\nNote: This field no longer determines the pixel events that the Pixel can measure and will be deprecated in the next API version."
+          },
+          {
+            "depth": 1,
+            "name": "partner_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Name of the merchant partner."
+          },
+          {
+            "depth": 1,
+            "name": "advanced_matching_fields",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Manual Advanced Matching settings for the pixel."
+          },
+          {
+            "depth": 2,
+            "name": "phone_number",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether phone number is enabled for Manual Advanced Matching. \n\nDefault value: `true`."
+          },
+          {
+            "depth": 2,
+            "name": "email",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether email is enabled for Manual Advanced Matching. \n\nDefault value: `true`."
+          },
+          {
+            "depth": 1,
+            "name": "automatic_advanced_matching_fields",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Automatic Advanced Matching settings for the pixel.\n\nAutomatic Advanced Matching automatically uses customer information collected through your TikTok Pixel, like email, name, and phone number, to improve match rates, conversion tracking, and retargeting."
+          },
+          {
+            "depth": 2,
+            "name": "phone_number",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether phone number is enabled for Automatic Advanced Matching. \n\nDefault value: `false`."
+          },
+          {
+            "depth": 2,
+            "name": "email",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether email is enabled for Automatic Advanced Matching. \n\nDefault value: `false`."
+          },
+          {
+            "depth": 2,
+            "name": "address",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether address is enabled for Automatic Advanced Matching. \n\nDefault value: `false`."
+          },
+          {
+            "depth": 2,
+            "name": "external_id",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether external ID is enabled for Automatic Advanced Matching. \n\nDefault value: `false`."
+          },
+          {
+            "depth": 1,
+            "name": "enable_first_party_cookies",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to allow first-party cookies.\n\nAllowing first-party cookies will allow the system to share data from your website's first-party cookies with TikTok to improve measurement and help reach more users. [Learn more about using cookies with TikTok Pixel](https://ads.tiktok.com/help/article/using-cookies-with-tiktok-pixel).\n\nDefault value: `true`."
+          },
+          {
+            "depth": 1,
+            "name": "enable_expanded_data_sharing",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to enable expanded data sharing.\n\nEnabling expanded data sharing allows this pixel to collect more information from your website, including page content (such as meta tags, and product details), visitor actions (such as clicks, button interactions, and time spent), and website performance (such as page load speed and responsiveness). This data may be used to improve ad delivery and campaign performance on TikTok. You can view all collected data in TikTok Pixel Helper. [Learn more about Expanded Data Sharing with the TikTok Pixel](https://ads.tiktok.com/help/article/enhance-data-postback-with-the-tiktok-pixel).\n\nDefault value: `true`."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "pixel",
+  "x-tiktok-business-version": "v1.3"
+}

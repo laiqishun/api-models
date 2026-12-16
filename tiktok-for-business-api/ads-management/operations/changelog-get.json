@@ -1,0 +1,381 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get the activity log of a Business Center",
+    "version": "v1.3",
+    "description": "Use this endpoint to get the activity log of Business Centers. The activity log records the operation history of the Business Center."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/changelog/get/": {
+      "get": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "changelog_get",
+        "summary": "Get the activity log of a Business Center.",
+        "description": "Use this endpoint to get the activity log of Business Centers. The activity log records the operation history of the Business Center.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. \n\nFor details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "bc_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Business Center ID. \n\nTo obtain the list of Business Centers that you can access, use [/bc/get/](https://business-api.tiktok.com/portal/docs?id=1737115687501826)."
+          },
+          {
+            "name": "filtering",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Filtering conditions. (JSON-encoded)"
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The language of the activity log. \n\nDefault value: `en`.\n\nTo find out the enum values, see <a href=\"#item-link-Enum values for lang\">Enum values for lang</a>."
+          },
+          {
+            "name": "sort_field",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Field to sort by. \n\nEnum value: - `operation_time`: To sort by the time when the activity occurred, which corresponds to the `time` parameter within the returned object array `changelog_list`.\nDefault value: `operation_time`."
+          },
+          {
+            "name": "sort_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Sorting order. \n\nEnum values:- `DESC`: Descending.- When `sort_field` is `operation_time` or not passed, this value means to sort from the most recent to earliest activity.\n\n- `ASC`: Ascending.- When `sort_field` is `operation_time` or not passed, this value means to sort from the earliest to the most recent activity. \n\n Default value: `DESC`."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "description": "Current page number. \n\n Value range: ≥ 1.\n Default value: 1."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "description": "Page size. \n\nValue range: 1-50.\n Default value: 10."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "changelog_list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "time": {
+                            "type": "string",
+                            "description": "The time of the activity, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0).\n\n Example: `2025-01-01 00:00:01`."
+                          },
+                          "activity_type": {
+                            "type": "string",
+                            "description": "Activity type. \n\nEnum values: - `USER`: User. Changes mainly related to members and organization, including but not limited to the following scenarios:- Invitation of a member to the Business Center\n- Acceptance of the invitation to join the Business Center\n- Removal of a member from the Business Center\n\n- `ACCOUNT`: Account. Changes mainly related to creation and access management of ad accounts, including but not limited to the following scenarios: - Creating an ad account\n- Assigning a member access to an ad account\n- Revoking a member's access to an ad account \n- Sharing access to an ad account with a partner\n- Revoking a partner's access to an ad account\n\n- `ASSET`: Asset. Changes mainly related to assets, including but not limited to the following scenarios:- Creating or deleting a catalog\n- Requesting to add or approving the request to add a TikTok Shop\n- Assigning a member access to an asset\n- Revoking a member's access to an asset\n\n- `BUSINESS`: Business. Changes mainly related to the Business Center, including but not limited to the following scenarios: -  Creating the Business Center \n- Changing the setting of the Business Center, including name and company name"
+                          },
+                          "operator_id": {
+                            "type": "string",
+                            "description": "The user ID of the operator."
+                          },
+                          "activity_log": {
+                            "type": "string",
+                            "description": "Activity log details."
+                          }
+                        }
+                      },
+                      "description": "Change log information."
+                    },
+                    "page_info": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "number",
+                          "description": "Current page number."
+                        },
+                        "page_size": {
+                          "type": "number",
+                          "description": "Page size."
+                        },
+                        "total_number": {
+                          "type": "number",
+                          "description": "Total number of results."
+                        },
+                        "total_page": {
+                          "type": "number",
+                          "description": "Total number of pages."
+                        }
+                      },
+                      "description": "Page information."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/changelog/get/",
+        "x-tiktok-business-permission": "Ads Management > Change Log > Change Log",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1820767460168705",
+          "docKind": "doc_id",
+          "docKey": "1820767460168705"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. \n\nFor details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "bc_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Business Center ID. \n\nTo obtain the list of Business Centers that you can access, use [/bc/get/](https://business-api.tiktok.com/portal/docs?id=1737115687501826)."
+          },
+          {
+            "depth": 0,
+            "name": "filtering",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Filtering conditions."
+          },
+          {
+            "depth": 1,
+            "name": "start_date",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Query start date, in the format of `YYYY-MM-DD` (UTC+0). \n\n- You need to specify both `start_date` and `end_date` or neither. \n- If both `start_date` and `end_date` are not specified, the activity log for the past seven days will be returned. \n\nRecommended date range: six months. \n\nExample: `2025-01-01`."
+          },
+          {
+            "depth": 1,
+            "name": "end_date",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Query end date, in the format of `YYYY-MM-DD` (UTC+0). \n\n- You need to specify both `start_date` and `end_date` or neither. \n- If both `start_date` and `end_date` are not specified, the activity log for the past seven days will be returned. \n\nRecommended date range: six months. \n\nExample: `2025-01-01`."
+          },
+          {
+            "depth": 1,
+            "name": "activity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Activity type to query. \n\nEnum values: - `ALL`: All types of changes.\n- `USER`: User. Changes mainly related to members and organization, including but not limited to the following scenarios:- Invitation of a member to the Business Center\n- Acceptance of the invitation to join the Business Center\n- Removal of a member from the Business Center\n\n- `ACCOUNT`: Account. Changes mainly related to creation and access management of ad accounts, including but not limited to the following scenarios: - Creating an ad account\n- Assigning a member access to an ad account\n- Revoking a member's access to an ad account \n- Sharing access to an ad account with a partner\n- Revoking a partner's access to an ad account\n\n- `ASSET`: Asset. Changes mainly related to assets, including but not limited to the following scenarios:- Creating or deleting a catalog\n- Requesting to add or approving the request to add a TikTok Shop\n- Assigning a member access to an asset\n- Revoking a member's access to an asset\n\n- `BUSINESS`: Business. Changes mainly related to the Business Center, including but not limited to the following scenarios: -  Creating the Business Center \n- Changing the setting of the Business Center, including name and company name \n\nDefault value: `ALL`."
+          },
+          {
+            "depth": 0,
+            "name": "lang",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The language of the activity log. \n\nDefault value: `en`.\n\nTo find out the enum values, see <a href=\"#item-link-Enum values for lang\">Enum values for lang</a>."
+          },
+          {
+            "depth": 0,
+            "name": "sort_field",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Field to sort by. \n\nEnum value: - `operation_time`: To sort by the time when the activity occurred, which corresponds to the `time` parameter within the returned object array `changelog_list`.\nDefault value: `operation_time`."
+          },
+          {
+            "depth": 0,
+            "name": "sort_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Sorting order. \n\nEnum values:- `DESC`: Descending.- When `sort_field` is `operation_time` or not passed, this value means to sort from the most recent to earliest activity.\n\n- `ASC`: Ascending.- When `sort_field` is `operation_time` or not passed, this value means to sort from the earliest to the most recent activity. \n\n Default value: `DESC`."
+          },
+          {
+            "depth": 0,
+            "name": "page",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number. \n\n Value range: ≥ 1.\n Default value: 1."
+          },
+          {
+            "depth": 0,
+            "name": "page_size",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size. \n\nValue range: 1-50.\n Default value: 10."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "changelog_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Change log information."
+          },
+          {
+            "depth": 2,
+            "name": "time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The time of the activity, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0).\n\n Example: `2025-01-01 00:00:01`."
+          },
+          {
+            "depth": 2,
+            "name": "activity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Activity type. \n\nEnum values: - `USER`: User. Changes mainly related to members and organization, including but not limited to the following scenarios:- Invitation of a member to the Business Center\n- Acceptance of the invitation to join the Business Center\n- Removal of a member from the Business Center\n\n- `ACCOUNT`: Account. Changes mainly related to creation and access management of ad accounts, including but not limited to the following scenarios: - Creating an ad account\n- Assigning a member access to an ad account\n- Revoking a member's access to an ad account \n- Sharing access to an ad account with a partner\n- Revoking a partner's access to an ad account\n\n- `ASSET`: Asset. Changes mainly related to assets, including but not limited to the following scenarios:- Creating or deleting a catalog\n- Requesting to add or approving the request to add a TikTok Shop\n- Assigning a member access to an asset\n- Revoking a member's access to an asset\n\n- `BUSINESS`: Business. Changes mainly related to the Business Center, including but not limited to the following scenarios: -  Creating the Business Center \n- Changing the setting of the Business Center, including name and company name"
+          },
+          {
+            "depth": 2,
+            "name": "operator_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The user ID of the operator."
+          },
+          {
+            "depth": 2,
+            "name": "activity_log",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Activity log details."
+          },
+          {
+            "depth": 1,
+            "name": "page_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Page information."
+          },
+          {
+            "depth": 2,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number."
+          },
+          {
+            "depth": 2,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size."
+          },
+          {
+            "depth": 2,
+            "name": "total_number",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of results."
+          },
+          {
+            "depth": 2,
+            "name": "total_page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of pages."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

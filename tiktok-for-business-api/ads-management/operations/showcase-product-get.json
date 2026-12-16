@@ -1,0 +1,453 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get the available products in a Showcase",
+    "version": "v1.3",
+    "description": "Use this endpoint to get the Showcase products that can be used to target the specified country or region."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/showcase/product/get/": {
+      "get": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "showcase_product_get",
+        "summary": "Get the available products in a Showcase.",
+        "description": "Use this endpoint to get the Showcase products that can be used to target the specified country or region.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "identity_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The ID of the identity that is bound to a Showcase and the identity needs to have permission of the Showcase."
+          },
+          {
+            "name": "identity_type",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Identity type. Enum values: - `TT_USER`: TikTok User.\n- `BC_AUTH_TT`: TikTok Account User in Business Center. \n See [Identities](https://ads.tiktok.com/marketing_api/docs?id=1738958351620097) to learn more about different identity types."
+          },
+          {
+            "name": "identity_authorized_bc_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Required when `identity_type` is `BC_AUTH_TT`. \n\nID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+          },
+          {
+            "name": "region_codes",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The list of country or region codes that you want to use products in the Showcase to target. (JSON-encoded)"
+          },
+          {
+            "name": "filtering",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Filtering conditions. (JSON-encoded)"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Current page number. \nDefault value: 1. Value range: ≥1."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Page size. \n Default value: 10. Value range: [1, 1000]."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "showcase_products": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "item_group_id": {
+                            "type": "string",
+                            "description": "SPU ID of the product."
+                          },
+                          "title": {
+                            "type": "string",
+                            "description": "The title of the product."
+                          },
+                          "product_image_url": {
+                            "type": "string",
+                            "description": "The URL of the product image."
+                          },
+                          "min_price": {
+                            "type": "string",
+                            "description": "The minimum price of the product. \n\nNote: If you specify one fixed price for the product, the values of `min_price` and `max_price` will be the same."
+                          },
+                          "max_price": {
+                            "type": "string",
+                            "description": "The maximum price of the product. \n\nNote: If you specify one fixed price for the product, the values of `min_price` and `max_price` will be the same."
+                          },
+                          "currency": {
+                            "type": "string",
+                            "description": "The code of the currency in which the prices (`min_price` and `max_price`) are specified. \n\nTo learn about the currency that a currency code corresponds to, see [Budget verification ratio and precision of each currency](https://business-api.tiktok.com/portal/docs?id=1737585839634433)."
+                          },
+                          "category": {
+                            "type": "string",
+                            "description": "The category of the product."
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "The status of the product. \n\nEnum values: -  `AVAILABLE`: The product is available for use in ads.\n- `NOT_AVAILABLE`: The product is not available for use in ads."
+                          },
+                          "catalog_id": {
+                            "type": "string",
+                            "description": "The ID of the catalog that the product (`item_group_id`) belongs to.\n\nNote: Starting June 30th, 2024, this field will no longer be returned.",
+                            "x-deprecated": true
+                          },
+                          "store_id": {
+                            "type": "string",
+                            "description": "The ID of the store that the product (`item_group_id`) belongs to.\n Note that the only supported store type is TikTok Shop."
+                          }
+                        }
+                      },
+                      "description": "The list of products in the Showcase that you can use to target the specified countries or regions."
+                    },
+                    "page_info": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "number",
+                          "description": "Current page number."
+                        },
+                        "page_size": {
+                          "type": "number",
+                          "description": "Paging size."
+                        },
+                        "total_number": {
+                          "type": "number",
+                          "description": "Total number of results."
+                        },
+                        "total_page": {
+                          "type": "number",
+                          "description": "Total pages of results."
+                        }
+                      },
+                      "description": "Pagination information."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/showcase/product/get/",
+        "x-tiktok-business-permission": "Ads Management > Ad > Read Ads",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1759233576199169",
+          "docKind": "doc_id",
+          "docKey": "1759233576199169"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "identity_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The ID of the identity that is bound to a Showcase and the identity needs to have permission of the Showcase."
+          },
+          {
+            "depth": 0,
+            "name": "identity_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Identity type. Enum values: - `TT_USER`: TikTok User.\n- `BC_AUTH_TT`: TikTok Account User in Business Center. \n See [Identities](https://ads.tiktok.com/marketing_api/docs?id=1738958351620097) to learn more about different identity types."
+          },
+          {
+            "depth": 0,
+            "name": "identity_authorized_bc_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `identity_type` is `BC_AUTH_TT`. \n\nID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+          },
+          {
+            "depth": 0,
+            "name": "region_codes",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "The list of country or region codes that you want to use products in the Showcase to target."
+          },
+          {
+            "depth": 0,
+            "name": "filtering",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Filtering conditions."
+          },
+          {
+            "depth": 1,
+            "name": "item_group_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Product SPU IDs. \n\nMax size: 10."
+          },
+          {
+            "depth": 0,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number. \nDefault value: 1. Value range: ≥1."
+          },
+          {
+            "depth": 0,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size. \n Default value: 10. Value range: [1, 1000]."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "showcase_products",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of products in the Showcase that you can use to target the specified countries or regions."
+          },
+          {
+            "depth": 2,
+            "name": "item_group_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "SPU ID of the product."
+          },
+          {
+            "depth": 2,
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The title of the product."
+          },
+          {
+            "depth": 2,
+            "name": "product_image_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The URL of the product image."
+          },
+          {
+            "depth": 2,
+            "name": "min_price",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The minimum price of the product. \n\nNote: If you specify one fixed price for the product, the values of `min_price` and `max_price` will be the same."
+          },
+          {
+            "depth": 2,
+            "name": "max_price",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The maximum price of the product. \n\nNote: If you specify one fixed price for the product, the values of `min_price` and `max_price` will be the same."
+          },
+          {
+            "depth": 2,
+            "name": "currency",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The code of the currency in which the prices (`min_price` and `max_price`) are specified. \n\nTo learn about the currency that a currency code corresponds to, see [Budget verification ratio and precision of each currency](https://business-api.tiktok.com/portal/docs?id=1737585839634433)."
+          },
+          {
+            "depth": 2,
+            "name": "category",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The category of the product."
+          },
+          {
+            "depth": 2,
+            "name": "status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the product. \n\nEnum values: -  `AVAILABLE`: The product is available for use in ads.\n- `NOT_AVAILABLE`: The product is not available for use in ads."
+          },
+          {
+            "depth": 2,
+            "name": "catalog_id",
+            "type": "string",
+            "required": false,
+            "deprecated": true,
+            "description": "The ID of the catalog that the product (`item_group_id`) belongs to.\n\nNote: Starting June 30th, 2024, this field will no longer be returned."
+          },
+          {
+            "depth": 2,
+            "name": "store_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the store that the product (`item_group_id`) belongs to.\n Note that the only supported store type is TikTok Shop."
+          },
+          {
+            "depth": 1,
+            "name": "page_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Pagination information."
+          },
+          {
+            "depth": 2,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number."
+          },
+          {
+            "depth": 2,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Paging size."
+          },
+          {
+            "depth": 2,
+            "name": "total_number",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of results."
+          },
+          {
+            "depth": 2,
+            "name": "total_page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total pages of results."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

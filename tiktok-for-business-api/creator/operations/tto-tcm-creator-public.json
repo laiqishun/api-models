@@ -1,0 +1,1117 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get TTO Public Account Insights",
+    "version": "v1.3",
+    "description": "Use this endpoint to get the basic profile information of a creator on [TikTok One (TTO) Creator Marketplace](https://ads.tiktok.com/creative/creatormarketplace)."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/tto/tcm/creator/public/": {
+      "get": {
+        "tags": [
+          "creator"
+        ],
+        "operationId": "tto_tcm_creator_public",
+        "summary": "Get TTO Public Account Insights.",
+        "description": "Use this endpoint to get the basic profile information of a creator on [TikTok One (TTO) Creator Marketplace](https://ads.tiktok.com/creative/creatormarketplace).",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Access token authorized by a TTO Creator Marketplace account. \nFor details, see [Authentication](https://business-api.tiktok.com/portal/docs/obtain-authorization-and-authentication-from-a-tto-creator-marketplace-account/v1.3)."
+          },
+          {
+            "name": "tto_tcm_account_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The ID of the TTO Creator Marketplace account.\n\nTo obtain the IDs of the accounts that you can access via `Access-Token`, use [/tto/oauth2/tcm/](https://business-api.tiktok.com/portal/docs?id=1815693478150146)."
+          },
+          {
+            "name": "handle_name",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The handle name of the TTO Creator Marketplace creator that you want to search for.\n\nThe exact match is supported.\n\nNote: If you specify the handle name of a creator that is not on TTO Creator Marketplace yet, an error will occur."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "handle_name": {
+                      "type": "string",
+                      "description": "The unique handle name of the creator."
+                    },
+                    "display_name": {
+                      "type": "string",
+                      "description": "The display name of the creator."
+                    },
+                    "profile_image": {
+                      "type": "string",
+                      "description": "Temporary URL for profile photo of the creator.\n\nValidity period: around seven days.\n\nThe expiration time is included in the URL after the `x-expires` parameter, in the format of an Epoch/Unix timestamp in seconds.\n\nOnce the URL expires, you can call [/tto/tcm/creator/public/](https://business-api.tiktok.com/portal/docs?id=1828185358712897) to obtain a new URL."
+                    },
+                    "bio": {
+                      "type": "string",
+                      "description": "The bio description of the creator.\n\nNote: If the bio spans multiple lines, any line breaks within the bio will be represented as `\\n` in the field value."
+                    },
+                    "followers_count": {
+                      "type": "number",
+                      "description": "The number of followers for the creator.\n\nExample: 100."
+                    },
+                    "following_count": {
+                      "type": "number",
+                      "description": "The number of accounts that the creator is following.\n\nExample: 100."
+                    },
+                    "videos_count": {
+                      "type": "number",
+                      "description": "The number of public videos posted by the creator.\n\nExample: 100."
+                    },
+                    "likes_count": {
+                      "type": "number",
+                      "description": "The number of likes on public videos posted by the creator.\n\nExample: 100."
+                    },
+                    "creator_id": {
+                      "type": "string",
+                      "description": "The unique ID of the creator.\n\nExample: `1234567891234567891`."
+                    },
+                    "median_views": {
+                      "type": "number",
+                      "description": "Median views.\n\nThe middle value in the range of views across the creator's recent 30 videos, ranked lowest to highest, which showcases the typical video view count of their content."
+                    },
+                    "engagement_rate": {
+                      "type": "number",
+                      "description": "Engagement rate.\n\nThe percentage of people interacted with content across the creator's recent 30 videos. It's calculated by taking the total number of comments, likes, and shares divided by video views.\n\nExample: 0.13669180870056152."
+                    },
+                    "creator_price": {
+                      "type": "number",
+                      "description": "The starting price of the creator.\n\nExample: 500."
+                    },
+                    "currency": {
+                      "type": "string",
+                      "description": "The currency for the starting price, in ISO 4217 format.\n\nExample: `USD`."
+                    },
+                    "industry_labels": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label_id": {
+                            "type": "string",
+                            "description": "The ID of the creator industry label.\n\nExample: `20000000000`."
+                          },
+                          "label_name": {
+                            "type": "string",
+                            "description": "The name of the creator industry label.\n\nExample: `Apps`."
+                          }
+                        }
+                      },
+                      "description": "The list of creator industry labels, which can be used to obtain Branded Content creator rankings on TTO Creator Leaderboard.\n\nCreator industry labels are assigned to creators based on the commercial content they produce, including ad creatives and branded content on their TikTok accounts, and represent their commercial experience in certain industries.\n\nEach `label_id` can be used in [/tto/tcm/rank/](https://business-api.tiktok.com/portal/docs?id=1816378813274113) to obtain a list of up to 100 US creators who rank highest for that label."
+                    },
+                    "content_labels": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label_id": {
+                            "type": "string",
+                            "description": "The ID of the content tag label.\n\nExample: `11005001007`."
+                          },
+                          "label_name": {
+                            "type": "string",
+                            "description": "The name of the content tag label.\n\nExample: `Shooting Games`."
+                          }
+                        }
+                      },
+                      "description": "The list of content tag labels, which can be used to obtain Organic Content creator rankings on TTO Creator Leaderboard.\n\nContent tag labels are assigned to creators based on the main focus of the creator’s TikTok account, and represent the direction of the creator’s organic content.\n\nEach `label_id` can be used in [/tto/tcm/rank/](https://business-api.tiktok.com/portal/docs?id=1816378813274113) to obtain a list of up to 100 US creators who rank highest for that label."
+                    },
+                    "reached_audience_ages": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "age": {
+                            "type": "string",
+                            "description": "Age group.\n\nEnum values:- `13-17`: 13-17.\n- `18-24`: 18-24.\n- `25-34`: 25-34.\n- `35-44`: 35-44.\n- `45-54`: 45-54."
+                          },
+                          "percentage": {
+                            "type": "number",
+                            "description": "The percentage of the reached audience in the age group."
+                          }
+                        }
+                      },
+                      "description": "Information about the creator's reached audience in each age group.\n\nReached audience includes audiences who have seen this creator's content in the past 30 days."
+                    },
+                    "reached_audience_countries": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "country": {
+                            "type": "string",
+                            "description": "Country or region code in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) format.\n\nExample: `US`."
+                          },
+                          "percentage": {
+                            "type": "number",
+                            "description": "The percentage of the reached audience in the country or region."
+                          }
+                        }
+                      },
+                      "description": "Information about the creator's reached audience in each of the top five countries or regions."
+                    },
+                    "reached_audience_devices": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "device": {
+                            "type": "string",
+                            "description": "The mobile device manufacturer."
+                          },
+                          "percentage": {
+                            "type": "number",
+                            "description": "The percentage of the reached audience using the device manufacturer's devices."
+                          }
+                        }
+                      },
+                      "description": "Information about the creator's reached audience for the top five mobile device manufacturers plus an \"Other\" category and their associated distributions.\n\nThe manufacturer list is not fixed.\n\nNote: This metric is only available for EU creators."
+                    },
+                    "reached_audience_followers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "follower": {
+                            "type": "boolean",
+                            "description": "Whether the audience members follow the creator.\n\nSupported values: `true`, `false`."
+                          },
+                          "percentage": {
+                            "type": "number",
+                            "description": "The percentage of the reached audience represented by the follower status."
+                          }
+                        }
+                      },
+                      "description": "Information about the creator's reached audience who follow the creator."
+                    },
+                    "reached_audience_genders": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "gender": {
+                            "type": "string",
+                            "description": "Gender category.\n\nEnum values:- `Female`: Female.\n- `Male`: Male.\n- `Unknown`: Unkown."
+                          },
+                          "percentage": {
+                            "type": "number",
+                            "description": "The percentage of the reached audience in the gender category."
+                          }
+                        }
+                      },
+                      "description": "Information about the creator's reached audience by gender."
+                    },
+                    "reached_audience_personas": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "persona": {
+                            "type": "string",
+                            "description": "Persona group.\n\nEnum values:- `Gen Z - high spenders`: Gen Z - high spenders. People ages 25 or younger with high spending power.\n- `Gen Z - low spenders`: Gen Z - low spenders. People ages 25 or younger with low spending power.\n- `Young adult - low spenders`: Young adult - low spenders. People ages 25 to 35 with low spending power.\n- `Moms - high spenders`: Moms- high spenders. Women ages 25 to 35 with interests in baby and maternity and high spending power.\n- `Young adult - high spenders`: Young adult - high spenders. People ages 25 to 35 with interests outside of baby and maternity and high spending power.\n- `Midlife - high spenders`: Midlife - high spenders. People ages 35 to 55 with high spending power.\n- `Midlight - low spenders`: Midlife - low spenders. People ages 35 to 55 with low spending power.\n- `Seniors`: Seniors. People age 55 and older."
+                          },
+                          "percentage": {
+                            "type": "number",
+                            "description": "The percentage of the reached audience in the persona group."
+                          }
+                        }
+                      },
+                      "description": "Information about the creator's reached audience in each of the top five persona groups."
+                    },
+                    "engaged_audience_ages": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "age": {
+                            "type": "string",
+                            "description": "Age group.\n\nEnum values:- `13-17`: 13-17.\n- `18-24`: 18-24.\n- `25-34`: 25-34.\n- `35-44`: 35-44.\n- `45-54`: 45-54."
+                          },
+                          "percentage": {
+                            "type": "number",
+                            "description": "The percentage of the engaged audience in the age group."
+                          }
+                        }
+                      },
+                      "description": "Information about the creator's engaged audience in each age group.\n\nEngaged audience includes audiences who had interactions with this creator's content such as likes, comments, or shares in the past 30 days."
+                    },
+                    "engaged_audience_countries": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "country": {
+                            "type": "string",
+                            "description": "Country or region code in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) format.\n\nExample: `US`."
+                          },
+                          "percentage": {
+                            "type": "number",
+                            "description": "The percentage of the engaged audience in the country or region."
+                          }
+                        }
+                      },
+                      "description": "Information about the creator's engaged audience in each of the top five countries or regions."
+                    },
+                    "engaged_audience_devices": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "device": {
+                            "type": "string",
+                            "description": "The mobile device manufacturer."
+                          },
+                          "percentage": {
+                            "type": "number",
+                            "description": "The percentage of the engaged audience using the device manufacturer's devices."
+                          }
+                        }
+                      },
+                      "description": "Information about the creator's engaged audience for the top five mobile device manufacturers plus an \"Other\" category and their associated distributions.\n\nThe manufacturer list is not fixed.\n\nNote: This metric is only available for EU creators."
+                    },
+                    "engaged_audience_followers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "follower": {
+                            "type": "boolean",
+                            "description": "Whether the audience members follow the creator.\n\nSupported values: `true`, `false`."
+                          },
+                          "percentage": {
+                            "type": "number",
+                            "description": "The percentage of the engaged audience represented by the follower status."
+                          }
+                        }
+                      },
+                      "description": "Information about the creator's engaged audience who follow the creator."
+                    },
+                    "engaged_audience_genders": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "gender": {
+                            "type": "string",
+                            "description": "Gender category.\n\nEnum values:- `Female`: Female.\n- `Male`: Male.\n- `Unknown`: Unkown."
+                          },
+                          "percentage": {
+                            "type": "number",
+                            "description": "The percentage of the engaged audience in the gender category."
+                          }
+                        }
+                      },
+                      "description": "Information about the creator's engaged audience by gender."
+                    },
+                    "engaged_audience_personas": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "persona": {
+                            "type": "string",
+                            "description": "Persona group.\n\nEnum values:- `Gen Z - high spenders`: Gen Z - high spenders. People ages 25 or younger with high spending power.\n- `Gen Z - low spenders`: Gen Z - low spenders. People ages 25 or younger with low spending power.\n- `Young adult - low spenders`: Young adult - low spenders. People ages 25 to 35 with low spending power.\n- `Moms - high spenders`: Moms- high spenders. Women ages 25 to 35 with interests in baby and maternity and high spending power.\n- `Young adult - high spenders`: Young adult - high spenders. People ages 25 to 35 with interests outside of baby and maternity and high spending power.\n- `Midlife - high spenders`: Midlife - high spenders. People ages 35 to 55 with high spending power.\n- `Midlight - low spenders`: Midlife - low spenders. People ages 35 to 55 with low spending power.\n- `Seniors`: Seniors. People age 55 and older."
+                          },
+                          "percentage": {
+                            "type": "number",
+                            "description": "The percentage of the engaged audience in the persona group."
+                          }
+                        }
+                      },
+                      "description": "Information about the creator's engaged audience in each of the top five persona groups."
+                    },
+                    "audience_ages": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "age": {
+                            "type": "string",
+                            "description": "Follower age group.\n\nEnum values:- `13-17`: 13-17.\n- `18-24`: 18-24.\n- `25-34`: 25-34.\n- `35-44`: 35-44.\n- `45-54`: 45-54.\n- `Other`: Followers outside the listed age groups."
+                          },
+                          "percentage": {
+                            "type": "number",
+                            "description": "The percentage of followers in the age group."
+                          }
+                        }
+                      },
+                      "description": "Information about the creator's followers in each age group."
+                    },
+                    "audience_countries": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "country": {
+                            "type": "string",
+                            "description": "Country or region code in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) format.\n\nExample: `US`."
+                          },
+                          "percentage": {
+                            "type": "number",
+                            "description": "The percentage of followers in the country or region."
+                          }
+                        }
+                      },
+                      "description": "Information about the creator's followers in each of the top five countries or regions."
+                    },
+                    "audience_devices": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "device": {
+                            "type": "string",
+                            "description": "The mobile device manufacturer."
+                          },
+                          "percentage": {
+                            "type": "number",
+                            "description": "The percentage of followers using the device manufacturer's devices."
+                          }
+                        }
+                      },
+                      "description": "Information about the creator's followers for the top five mobile-device manufacturers plus an \"Other\" category and their associated distributions.\n\nThe manufacturer list is not fixed.\n\nNote: This metric is only available for EU creators."
+                    },
+                    "audience_usages": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "usage": {
+                            "type": "string",
+                            "description": "Follower activity status.\n\nEnum values:- `active`: The followers are defined as active if they have logged into the TikTok app within the last 30 days.\n- `inactive`: Inactive."
+                          },
+                          "percentage": {
+                            "type": "number",
+                            "description": "The percentage of followers represented by the activity status."
+                          }
+                        }
+                      },
+                      "description": "Information about the creator's followers who are active versus inactive."
+                    },
+                    "audience_genders": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "gender": {
+                            "type": "string",
+                            "description": "Follower gender category.\n\nEnum values:- `Female`: Female.\n- `Male`: Male."
+                          },
+                          "percentage": {
+                            "type": "number",
+                            "description": "The percentage of followers in the gender category."
+                          }
+                        }
+                      },
+                      "description": "Information about the creator's followers by gender."
+                    },
+                    "creator_labels": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "A list of creator labels associated with the creator.\n\nEnum values:- `HIGHLY_RESPONSIVE`: The creator has a higher probability of responding to an invitation promptly.\n- `HIGHLY_ACTIVE`: This creator has frequently logged onto TikTok One recently and is more likely to see and respond to new collaboration opportunities.\n- `HIGH_POTENTIAL_TO_DRIVE_SALES`: The creator specializes in conversions and has high potential to drive sales.\n- `HIGH_QUALITY_CONTENT_CREATOR`: The creator specializes in well-crafted and engaging videos."
+                    },
+                    "country_code": {
+                      "type": "string",
+                      "description": "The country or region code of the creator, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) format.\n\nExample: `US`."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/tto/tcm/creator/public/",
+        "x-tiktok-business-permission": "TikTok Creator > Creator User > Get Creator Insights",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs/get-tto-public-account-insights/v1.3",
+          "docKind": "content_slug",
+          "docKey": "get-tto-public-account-insights"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Access token authorized by a TTO Creator Marketplace account. \nFor details, see [Authentication](https://business-api.tiktok.com/portal/docs/obtain-authorization-and-authentication-from-a-tto-creator-marketplace-account/v1.3)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "tto_tcm_account_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The ID of the TTO Creator Marketplace account.\n\nTo obtain the IDs of the accounts that you can access via `Access-Token`, use [/tto/oauth2/tcm/](https://business-api.tiktok.com/portal/docs?id=1815693478150146)."
+          },
+          {
+            "depth": 0,
+            "name": "handle_name",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The handle name of the TTO Creator Marketplace creator that you want to search for.\n\nThe exact match is supported.\n\nNote: If you specify the handle name of a creator that is not on TTO Creator Marketplace yet, an error will occur."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "handle_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The unique handle name of the creator."
+          },
+          {
+            "depth": 1,
+            "name": "display_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The display name of the creator."
+          },
+          {
+            "depth": 1,
+            "name": "profile_image",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Temporary URL for profile photo of the creator.\n\nValidity period: around seven days.\n\nThe expiration time is included in the URL after the `x-expires` parameter, in the format of an Epoch/Unix timestamp in seconds.\n\nOnce the URL expires, you can call [/tto/tcm/creator/public/](https://business-api.tiktok.com/portal/docs?id=1828185358712897) to obtain a new URL."
+          },
+          {
+            "depth": 1,
+            "name": "bio",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The bio description of the creator.\n\nNote: If the bio spans multiple lines, any line breaks within the bio will be represented as `\\n` in the field value."
+          },
+          {
+            "depth": 1,
+            "name": "followers_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of followers for the creator.\n\nExample: 100."
+          },
+          {
+            "depth": 1,
+            "name": "following_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of accounts that the creator is following.\n\nExample: 100."
+          },
+          {
+            "depth": 1,
+            "name": "videos_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of public videos posted by the creator.\n\nExample: 100."
+          },
+          {
+            "depth": 1,
+            "name": "likes_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of likes on public videos posted by the creator.\n\nExample: 100."
+          },
+          {
+            "depth": 1,
+            "name": "creator_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The unique ID of the creator.\n\nExample: `1234567891234567891`."
+          },
+          {
+            "depth": 1,
+            "name": "median_views",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Median views.\n\nThe middle value in the range of views across the creator's recent 30 videos, ranked lowest to highest, which showcases the typical video view count of their content."
+          },
+          {
+            "depth": 1,
+            "name": "engagement_rate",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "Engagement rate.\n\nThe percentage of people interacted with content across the creator's recent 30 videos. It's calculated by taking the total number of comments, likes, and shares divided by video views.\n\nExample: 0.13669180870056152."
+          },
+          {
+            "depth": 1,
+            "name": "creator_price",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The starting price of the creator.\n\nExample: 500."
+          },
+          {
+            "depth": 1,
+            "name": "currency",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The currency for the starting price, in ISO 4217 format.\n\nExample: `USD`."
+          },
+          {
+            "depth": 1,
+            "name": "industry_labels",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of creator industry labels, which can be used to obtain Branded Content creator rankings on TTO Creator Leaderboard.\n\nCreator industry labels are assigned to creators based on the commercial content they produce, including ad creatives and branded content on their TikTok accounts, and represent their commercial experience in certain industries.\n\nEach `label_id` can be used in [/tto/tcm/rank/](https://business-api.tiktok.com/portal/docs?id=1816378813274113) to obtain a list of up to 100 US creators who rank highest for that label."
+          },
+          {
+            "depth": 2,
+            "name": "label_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the creator industry label.\n\nExample: `20000000000`."
+          },
+          {
+            "depth": 2,
+            "name": "label_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the creator industry label.\n\nExample: `Apps`."
+          },
+          {
+            "depth": 1,
+            "name": "content_labels",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of content tag labels, which can be used to obtain Organic Content creator rankings on TTO Creator Leaderboard.\n\nContent tag labels are assigned to creators based on the main focus of the creator’s TikTok account, and represent the direction of the creator’s organic content.\n\nEach `label_id` can be used in [/tto/tcm/rank/](https://business-api.tiktok.com/portal/docs?id=1816378813274113) to obtain a list of up to 100 US creators who rank highest for that label."
+          },
+          {
+            "depth": 2,
+            "name": "label_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the content tag label.\n\nExample: `11005001007`."
+          },
+          {
+            "depth": 2,
+            "name": "label_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the content tag label.\n\nExample: `Shooting Games`."
+          },
+          {
+            "depth": 1,
+            "name": "reached_audience_ages",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the creator's reached audience in each age group.\n\nReached audience includes audiences who have seen this creator's content in the past 30 days."
+          },
+          {
+            "depth": 2,
+            "name": "age",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Age group.\n\nEnum values:- `13-17`: 13-17.\n- `18-24`: 18-24.\n- `25-34`: 25-34.\n- `35-44`: 35-44.\n- `45-54`: 45-54."
+          },
+          {
+            "depth": 2,
+            "name": "percentage",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The percentage of the reached audience in the age group."
+          },
+          {
+            "depth": 1,
+            "name": "reached_audience_countries",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the creator's reached audience in each of the top five countries or regions."
+          },
+          {
+            "depth": 2,
+            "name": "country",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Country or region code in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) format.\n\nExample: `US`."
+          },
+          {
+            "depth": 2,
+            "name": "percentage",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The percentage of the reached audience in the country or region."
+          },
+          {
+            "depth": 1,
+            "name": "reached_audience_devices",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the creator's reached audience for the top five mobile device manufacturers plus an \"Other\" category and their associated distributions.\n\nThe manufacturer list is not fixed.\n\nNote: This metric is only available for EU creators."
+          },
+          {
+            "depth": 2,
+            "name": "device",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The mobile device manufacturer."
+          },
+          {
+            "depth": 2,
+            "name": "percentage",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The percentage of the reached audience using the device manufacturer's devices."
+          },
+          {
+            "depth": 1,
+            "name": "reached_audience_followers",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the creator's reached audience who follow the creator."
+          },
+          {
+            "depth": 2,
+            "name": "follower",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the audience members follow the creator.\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 2,
+            "name": "percentage",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The percentage of the reached audience represented by the follower status."
+          },
+          {
+            "depth": 1,
+            "name": "reached_audience_genders",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the creator's reached audience by gender."
+          },
+          {
+            "depth": 2,
+            "name": "gender",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Gender category.\n\nEnum values:- `Female`: Female.\n- `Male`: Male.\n- `Unknown`: Unkown."
+          },
+          {
+            "depth": 2,
+            "name": "percentage",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The percentage of the reached audience in the gender category."
+          },
+          {
+            "depth": 1,
+            "name": "reached_audience_personas",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the creator's reached audience in each of the top five persona groups."
+          },
+          {
+            "depth": 2,
+            "name": "persona",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Persona group.\n\nEnum values:- `Gen Z - high spenders`: Gen Z - high spenders. People ages 25 or younger with high spending power.\n- `Gen Z - low spenders`: Gen Z - low spenders. People ages 25 or younger with low spending power.\n- `Young adult - low spenders`: Young adult - low spenders. People ages 25 to 35 with low spending power.\n- `Moms - high spenders`: Moms- high spenders. Women ages 25 to 35 with interests in baby and maternity and high spending power.\n- `Young adult - high spenders`: Young adult - high spenders. People ages 25 to 35 with interests outside of baby and maternity and high spending power.\n- `Midlife - high spenders`: Midlife - high spenders. People ages 35 to 55 with high spending power.\n- `Midlight - low spenders`: Midlife - low spenders. People ages 35 to 55 with low spending power.\n- `Seniors`: Seniors. People age 55 and older."
+          },
+          {
+            "depth": 2,
+            "name": "percentage",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The percentage of the reached audience in the persona group."
+          },
+          {
+            "depth": 1,
+            "name": "engaged_audience_ages",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the creator's engaged audience in each age group.\n\nEngaged audience includes audiences who had interactions with this creator's content such as likes, comments, or shares in the past 30 days."
+          },
+          {
+            "depth": 2,
+            "name": "age",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Age group.\n\nEnum values:- `13-17`: 13-17.\n- `18-24`: 18-24.\n- `25-34`: 25-34.\n- `35-44`: 35-44.\n- `45-54`: 45-54."
+          },
+          {
+            "depth": 2,
+            "name": "percentage",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The percentage of the engaged audience in the age group."
+          },
+          {
+            "depth": 1,
+            "name": "engaged_audience_countries",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the creator's engaged audience in each of the top five countries or regions."
+          },
+          {
+            "depth": 2,
+            "name": "country",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Country or region code in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) format.\n\nExample: `US`."
+          },
+          {
+            "depth": 2,
+            "name": "percentage",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The percentage of the engaged audience in the country or region."
+          },
+          {
+            "depth": 1,
+            "name": "engaged_audience_devices",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the creator's engaged audience for the top five mobile device manufacturers plus an \"Other\" category and their associated distributions.\n\nThe manufacturer list is not fixed.\n\nNote: This metric is only available for EU creators."
+          },
+          {
+            "depth": 2,
+            "name": "device",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The mobile device manufacturer."
+          },
+          {
+            "depth": 2,
+            "name": "percentage",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The percentage of the engaged audience using the device manufacturer's devices."
+          },
+          {
+            "depth": 1,
+            "name": "engaged_audience_followers",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the creator's engaged audience who follow the creator."
+          },
+          {
+            "depth": 2,
+            "name": "follower",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the audience members follow the creator.\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 2,
+            "name": "percentage",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The percentage of the engaged audience represented by the follower status."
+          },
+          {
+            "depth": 1,
+            "name": "engaged_audience_genders",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the creator's engaged audience by gender."
+          },
+          {
+            "depth": 2,
+            "name": "gender",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Gender category.\n\nEnum values:- `Female`: Female.\n- `Male`: Male.\n- `Unknown`: Unkown."
+          },
+          {
+            "depth": 2,
+            "name": "percentage",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The percentage of the engaged audience in the gender category."
+          },
+          {
+            "depth": 1,
+            "name": "engaged_audience_personas",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the creator's engaged audience in each of the top five persona groups."
+          },
+          {
+            "depth": 2,
+            "name": "persona",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Persona group.\n\nEnum values:- `Gen Z - high spenders`: Gen Z - high spenders. People ages 25 or younger with high spending power.\n- `Gen Z - low spenders`: Gen Z - low spenders. People ages 25 or younger with low spending power.\n- `Young adult - low spenders`: Young adult - low spenders. People ages 25 to 35 with low spending power.\n- `Moms - high spenders`: Moms- high spenders. Women ages 25 to 35 with interests in baby and maternity and high spending power.\n- `Young adult - high spenders`: Young adult - high spenders. People ages 25 to 35 with interests outside of baby and maternity and high spending power.\n- `Midlife - high spenders`: Midlife - high spenders. People ages 35 to 55 with high spending power.\n- `Midlight - low spenders`: Midlife - low spenders. People ages 35 to 55 with low spending power.\n- `Seniors`: Seniors. People age 55 and older."
+          },
+          {
+            "depth": 2,
+            "name": "percentage",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The percentage of the engaged audience in the persona group."
+          },
+          {
+            "depth": 1,
+            "name": "audience_ages",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the creator's followers in each age group."
+          },
+          {
+            "depth": 2,
+            "name": "age",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Follower age group.\n\nEnum values:- `13-17`: 13-17.\n- `18-24`: 18-24.\n- `25-34`: 25-34.\n- `35-44`: 35-44.\n- `45-54`: 45-54.\n- `Other`: Followers outside the listed age groups."
+          },
+          {
+            "depth": 2,
+            "name": "percentage",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The percentage of followers in the age group."
+          },
+          {
+            "depth": 1,
+            "name": "audience_countries",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the creator's followers in each of the top five countries or regions."
+          },
+          {
+            "depth": 2,
+            "name": "country",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Country or region code in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) format.\n\nExample: `US`."
+          },
+          {
+            "depth": 2,
+            "name": "percentage",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The percentage of followers in the country or region."
+          },
+          {
+            "depth": 1,
+            "name": "audience_devices",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the creator's followers for the top five mobile-device manufacturers plus an \"Other\" category and their associated distributions.\n\nThe manufacturer list is not fixed.\n\nNote: This metric is only available for EU creators."
+          },
+          {
+            "depth": 2,
+            "name": "device",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The mobile device manufacturer."
+          },
+          {
+            "depth": 2,
+            "name": "percentage",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The percentage of followers using the device manufacturer's devices."
+          },
+          {
+            "depth": 1,
+            "name": "audience_usages",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the creator's followers who are active versus inactive."
+          },
+          {
+            "depth": 2,
+            "name": "usage",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Follower activity status.\n\nEnum values:- `active`: The followers are defined as active if they have logged into the TikTok app within the last 30 days.\n- `inactive`: Inactive."
+          },
+          {
+            "depth": 2,
+            "name": "percentage",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The percentage of followers represented by the activity status."
+          },
+          {
+            "depth": 1,
+            "name": "audience_genders",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the creator's followers by gender."
+          },
+          {
+            "depth": 2,
+            "name": "gender",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Follower gender category.\n\nEnum values:- `Female`: Female.\n- `Male`: Male."
+          },
+          {
+            "depth": 2,
+            "name": "percentage",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The percentage of followers in the gender category."
+          },
+          {
+            "depth": 1,
+            "name": "creator_labels",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of creator labels associated with the creator.\n\nEnum values:- `HIGHLY_RESPONSIVE`: The creator has a higher probability of responding to an invitation promptly.\n- `HIGHLY_ACTIVE`: This creator has frequently logged onto TikTok One recently and is more likely to see and respond to new collaboration opportunities.\n- `HIGH_POTENTIAL_TO_DRIVE_SALES`: The creator specializes in conversions and has high potential to drive sales.\n- `HIGH_QUALITY_CONTENT_CREATOR`: The creator specializes in well-crafted and engaging videos."
+          },
+          {
+            "depth": 1,
+            "name": "country_code",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The country or region code of the creator, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) format.\n\nExample: `US`."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "creator",
+  "x-tiktok-business-version": "v1.3"
+}

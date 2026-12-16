@@ -1,0 +1,308 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get product sets",
+    "version": "v1.3",
+    "description": "Use this endpoint to get a list of product sets or one specified product set in a catalog under your Business Center."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/catalog/set/get/": {
+      "get": {
+        "tags": [
+          "dpa-catalog"
+        ],
+        "operationId": "catalog_set_get",
+        "summary": "Get product sets.",
+        "description": "Use this endpoint to get a list of product sets or one specified product set in a catalog under your Business Center.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "bc_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Business Center ID.\n\nTo obtain the list of Business Centers that you can access, use [/bc/get/](https://business-api.tiktok.com/portal/docs?id=1737115687501826)."
+          },
+          {
+            "name": "catalog_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The ID of the catalog that you want to get product sets from. \n\nTo obtain the list of catalogs that you can access, use [/bc/asset/get/](https://business-api.tiktok.com/portal/docs?id=1739432717798401) and set `asset_type` to `CATALOG`."
+          },
+          {
+            "name": "product_set_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The ID of the product set that you want to get.\n\n- If this field is not passed, the system will return the complete list of product sets associated with the catalog (`catalog_id`).\n- If this field is passed, the system will only return the specified product set."
+          },
+          {
+            "name": "return_product_count",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "description": "Whether to return the response parameter `product_count`. \n\nSupported values: `true`, `false`. \nDefault value: `true`. \n\nNote: For product sets with too many products, returning `product_count` might trigger timeout errors. To avoid timeout issues in such cases, set this field to `false`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "The response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "The response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The request ID."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "product_count": {
+                            "type": "number",
+                            "description": "Returned only when `return_product_count` is `true` or not passed in the request. \n\nNumber of products in this product set."
+                          },
+                          "product_set_id": {
+                            "type": "string",
+                            "description": "The product set ID."
+                          },
+                          "catalog_id": {
+                            "type": "string",
+                            "description": "The catalog ID."
+                          },
+                          "product_set_name": {
+                            "type": "string",
+                            "description": "The name of the product set."
+                          },
+                          "conditions": {
+                            "type": "object",
+                            "properties": {
+                              "and/or": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "operation": {
+                                      "type": "string",
+                                      "description": "The filter operator. For enum values, see [Appendix - Product Set - Operators](https://ads.tiktok.com/marketing_api/docs?id=1740673108747265)."
+                                    },
+                                    "value": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "description": "The expected value."
+                                    }
+                                  }
+                                },
+                                "description": "The logical operator that will be applied to multiple filter conditions. You must specify either `and` or `or`. `and` stands for the AND logical operator. `or` stands for the OR logical operator."
+                              }
+                            },
+                            "description": "The filter conditions."
+                          }
+                        }
+                      },
+                      "description": "A list of product sets."
+                    }
+                  },
+                  "description": "The returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/catalog/set/get/",
+        "x-tiktok-business-permission": "DPA Catalog Management > Get Catalog Set",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1740570556295169",
+          "docKind": "doc_id",
+          "docKey": "1740570556295169"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "bc_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Business Center ID.\n\nTo obtain the list of Business Centers that you can access, use [/bc/get/](https://business-api.tiktok.com/portal/docs?id=1737115687501826)."
+          },
+          {
+            "depth": 0,
+            "name": "catalog_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The ID of the catalog that you want to get product sets from. \n\nTo obtain the list of catalogs that you can access, use [/bc/asset/get/](https://business-api.tiktok.com/portal/docs?id=1739432717798401) and set `asset_type` to `CATALOG`."
+          },
+          {
+            "depth": 0,
+            "name": "product_set_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the product set that you want to get.\n\n- If this field is not passed, the system will return the complete list of product sets associated with the catalog (`catalog_id`).\n- If this field is passed, the system will only return the specified product set."
+          },
+          {
+            "depth": 0,
+            "name": "return_product_count",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to return the response parameter `product_count`. \n\nSupported values: `true`, `false`. \nDefault value: `true`. \n\nNote: For product sets with too many products, returning `product_count` might trigger timeout errors. To avoid timeout issues in such cases, set this field to `false`."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The request ID."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The returned data."
+          },
+          {
+            "depth": 1,
+            "name": "list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of product sets."
+          },
+          {
+            "depth": 2,
+            "name": "product_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `return_product_count` is `true` or not passed in the request. \n\nNumber of products in this product set."
+          },
+          {
+            "depth": 2,
+            "name": "product_set_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The product set ID."
+          },
+          {
+            "depth": 2,
+            "name": "catalog_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The catalog ID."
+          },
+          {
+            "depth": 2,
+            "name": "product_set_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the product set."
+          },
+          {
+            "depth": 2,
+            "name": "conditions",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The filter conditions."
+          },
+          {
+            "depth": 3,
+            "name": "and/or",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The logical operator that will be applied to multiple filter conditions. You must specify either `and` or `or`. `and` stands for the AND logical operator. `or` stands for the OR logical operator."
+          },
+          {
+            "depth": 4,
+            "name": "operation",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The filter operator. For enum values, see [Appendix - Product Set - Operators](https://ads.tiktok.com/marketing_api/docs?id=1740673108747265)."
+          },
+          {
+            "depth": 4,
+            "name": "value",
+            "type": "string/string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The expected value."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "dpa-catalog",
+  "x-tiktok-business-version": "v1.3"
+}

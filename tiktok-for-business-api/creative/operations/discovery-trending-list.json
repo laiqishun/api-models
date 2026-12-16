@@ -1,0 +1,436 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get popular hashtags",
+    "version": "v1.3",
+    "description": "Use this endpoint to get a list of the top 200 popular hashtags on TikTok."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/discovery/trending_list/": {
+      "get": {
+        "tags": [
+          "creative"
+        ],
+        "operationId": "discovery_trending_list",
+        "summary": "Get popular hashtags.",
+        "description": "Use this endpoint to get a list of the top 200 popular hashtags on TikTok.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID.\n\nPass one of the advertiser IDs returned via `advertiser_ids` from [/oauth2/access_token/](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "discovery_type",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The type of discovery item.\n\nCurrently, we only support `HASHTAG`."
+          },
+          {
+            "name": "country_code",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Location code.\n\nDefault value: `US`. \n\nSee [Location code](https://business-api.tiktok.com/portal/docs?id=1737585867307010) for the supported values."
+          },
+          {
+            "name": "category_name",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The name of the hashtag industry category.\n\nTo learn about the enum values, see <a href=\"#item-link-Hashtag industry category names\">Hashtag industry category names</a>. You can pass either a level-1 category name or a level-2 category name.\n\nDefault value: `ALL`.\n\nExample: `FOOD_AND_BEVERAGE`.\n\nIf you pass `category_name` and `industry_id` at the same time, `industry_id` will be ignored."
+          },
+          {
+            "name": "date_range",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The timeframe in which the items have been popular.\n\nEnum values:- `1DAY`: last 1 day.\n- `7DAY`: last 7 days.\n- `30DAY`: last 30 days.\n- `120DAY`: last 120 days.\n\nDefault value: `7DAY`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "filter_info": {
+                      "type": "object",
+                      "properties": {
+                        "date_range": {
+                          "type": "string",
+                          "description": "The timeframe in which the items have been popular.\n\nEnum values:- `1DAY`: last 1 day.\n- `7DAY`: last 7 days.\n- `30DAY`: last 30 days.\n- `120DAY`: last 120 days."
+                        },
+                        "country_code": {
+                          "type": "string",
+                          "description": "Location code.\n\nSee [Location code](https://business-api.tiktok.com/portal/docs?id=1737585867307010) for the enum values.\n\nExample: `DE`."
+                        },
+                        "category_name": {
+                          "type": "string",
+                          "description": "The name of the hashtag industry category.\n\nTo learn about the enum values, see <a href=\"#item-link-Hashtag industry category names\">Hashtag industry category names</a>.\n\nExample: `FOOD_AND_BEVERAGE`."
+                        }
+                      },
+                      "description": "Filtering information that is specified in your request.\n\nIf you don't include the following parameters in the request, we will return the default values for them, which are `date_range = 7DAY`, `country_code = US`, `industry_id = ALL`, and `category_name = ALL`."
+                    },
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "hashtag_id": {
+                            "type": "string",
+                            "description": "Hashtag ID.\n\nExample: `4268426520694`."
+                          },
+                          "hashtag_name": {
+                            "type": "string",
+                            "description": "Hashtag name.\n\nExample: `yummy`."
+                          },
+                          "rank_position": {
+                            "type": "string",
+                            "description": "Current rank position of the hashtag among hashtags within the same category (`category_name`) or industry (`industry_id`) in the selected region (`country_code`).\n\nExample: `100`."
+                          },
+                          "rank_change": {
+                            "type": "string",
+                            "description": "The change in rank position compared to the rank in the last time period.\n\n- A positive `rank_change` indicates an increase in rank. For example, if the rank position shifts from 5 to 1, `rank_change` will be `4`.\n- A negative `rank_change` indicates a decrease in rank. For example, if the rank position shifts from 1 to 5, `rank_change` will be `-4`.\n- A `rank_change` of `0` indicates no changes in rank.\n- A `rank_change` marked as `NEW` indicates that the hashtag was not present in the top 200 ranking list in the last time period."
+                          },
+                          "views": {
+                            "type": "integer",
+                            "format": "int32",
+                            "description": "The number of views for related videos that feature this hashtag in the selected region and timeframe.\n\nNote: If you fail to specify `country_code` or `date_range` in your request, we will return data based on the default values for these two parameters, which are `date_range = 7DAY` or `country_code = US`.\n\nExample: 134333716."
+                          },
+                          "views_global_lifetime": {
+                            "type": "integer",
+                            "format": "int32",
+                            "description": "The number of views for related videos that feature this hashtag, globally and across their whole lifetime.\n\nExample: 91639649280."
+                          },
+                          "posts": {
+                            "type": "integer",
+                            "format": "int32",
+                            "description": "The number of posts for related videos that feature this hashtag in the selected region and timeframe.\n\nNote: If you fail to specify `country_code` or `date_range` in your request, we will return data based on the default values for these two parameters, which are `date_range = 7DAY` or `country_code = US`.\n\nExample: 21856."
+                          },
+                          "posts_global_lifetime": {
+                            "type": "integer",
+                            "format": "int32",
+                            "description": "The number of posts for related videos that feature this hashtag, globally and across their whole lifetime.\n\nExample: 7846729."
+                          },
+                          "top_country_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "The location codes of the top five locations in the world where this hashtag is most popular.\n\nTo learn about the location that a location code represents, see [Location code](https://business-api.tiktok.com/portal/docs?id=1737585867307010).\n\nExample: `[\"US\", \"GB\", \"PH\", \"CA\", \"DE\"]`."
+                          },
+                          "trending_history": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "date": {
+                                  "type": "string",
+                                  "description": "Date, in the format of `YYYY-MM-DD`.\n\nExample: `2024-01-01`."
+                                },
+                                "rank_position_daily": {
+                                  "type": "string",
+                                  "description": "The rank position of the hashtag among hashtags across all categories or industries in the selected region (`country_code`) on the date.\n\nExample: `73`.\n\nNote: If the hashtag does not perform well compared to the last time period, the hashtag will not be considered a trending hashtag and the value of this field will be null."
+                                },
+                                "views_daily": {
+                                  "type": "integer",
+                                  "format": "int32",
+                                  "description": "The number of views for related videos that feature this hashtag in the selected region (`country_code`) on the date.\n\nExample: 21215985.\n\nNote: If the daily views are less than 1,000, the value of this field will be null."
+                                }
+                              }
+                            },
+                            "description": "The historical ranking data for the hashtag, spanning up to the past 30 days.."
+                          }
+                        }
+                      },
+                      "description": "The list of popular hashtags."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/discovery/trending_list/",
+        "x-tiktok-business-permission": "Creative Management > Discovery",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1825119032526849",
+          "docKind": "doc_id",
+          "docKey": "1825119032526849"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID.\n\nPass one of the advertiser IDs returned via `advertiser_ids` from [/oauth2/access_token/](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "discovery_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The type of discovery item.\n\nCurrently, we only support `HASHTAG`."
+          },
+          {
+            "depth": 0,
+            "name": "country_code",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Location code.\n\nDefault value: `US`. \n\nSee [Location code](https://business-api.tiktok.com/portal/docs?id=1737585867307010) for the supported values."
+          },
+          {
+            "depth": 0,
+            "name": "category_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the hashtag industry category.\n\nTo learn about the enum values, see <a href=\"#item-link-Hashtag industry category names\">Hashtag industry category names</a>. You can pass either a level-1 category name or a level-2 category name.\n\nDefault value: `ALL`.\n\nExample: `FOOD_AND_BEVERAGE`.\n\nIf you pass `category_name` and `industry_id` at the same time, `industry_id` will be ignored."
+          },
+          {
+            "depth": 0,
+            "name": "date_range",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The timeframe in which the items have been popular.\n\nEnum values:- `1DAY`: last 1 day.\n- `7DAY`: last 7 days.\n- `30DAY`: last 30 days.\n- `120DAY`: last 120 days.\n\nDefault value: `7DAY`."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "filter_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Filtering information that is specified in your request.\n\nIf you don't include the following parameters in the request, we will return the default values for them, which are `date_range = 7DAY`, `country_code = US`, `industry_id = ALL`, and `category_name = ALL`."
+          },
+          {
+            "depth": 2,
+            "name": "date_range",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The timeframe in which the items have been popular.\n\nEnum values:- `1DAY`: last 1 day.\n- `7DAY`: last 7 days.\n- `30DAY`: last 30 days.\n- `120DAY`: last 120 days."
+          },
+          {
+            "depth": 2,
+            "name": "country_code",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Location code.\n\nSee [Location code](https://business-api.tiktok.com/portal/docs?id=1737585867307010) for the enum values.\n\nExample: `DE`."
+          },
+          {
+            "depth": 2,
+            "name": "category_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the hashtag industry category.\n\nTo learn about the enum values, see <a href=\"#item-link-Hashtag industry category names\">Hashtag industry category names</a>.\n\nExample: `FOOD_AND_BEVERAGE`."
+          },
+          {
+            "depth": 1,
+            "name": "list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of popular hashtags."
+          },
+          {
+            "depth": 2,
+            "name": "hashtag_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Hashtag ID.\n\nExample: `4268426520694`."
+          },
+          {
+            "depth": 2,
+            "name": "hashtag_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Hashtag name.\n\nExample: `yummy`."
+          },
+          {
+            "depth": 2,
+            "name": "rank_position",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Current rank position of the hashtag among hashtags within the same category (`category_name`) or industry (`industry_id`) in the selected region (`country_code`).\n\nExample: `100`."
+          },
+          {
+            "depth": 2,
+            "name": "rank_change",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The change in rank position compared to the rank in the last time period.\n\n- A positive `rank_change` indicates an increase in rank. For example, if the rank position shifts from 5 to 1, `rank_change` will be `4`.\n- A negative `rank_change` indicates a decrease in rank. For example, if the rank position shifts from 1 to 5, `rank_change` will be `-4`.\n- A `rank_change` of `0` indicates no changes in rank.\n- A `rank_change` marked as `NEW` indicates that the hashtag was not present in the top 200 ranking list in the last time period."
+          },
+          {
+            "depth": 2,
+            "name": "views",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of views for related videos that feature this hashtag in the selected region and timeframe.\n\nNote: If you fail to specify `country_code` or `date_range` in your request, we will return data based on the default values for these two parameters, which are `date_range = 7DAY` or `country_code = US`.\n\nExample: 134333716."
+          },
+          {
+            "depth": 2,
+            "name": "views_global_lifetime",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of views for related videos that feature this hashtag, globally and across their whole lifetime.\n\nExample: 91639649280."
+          },
+          {
+            "depth": 2,
+            "name": "posts",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of posts for related videos that feature this hashtag in the selected region and timeframe.\n\nNote: If you fail to specify `country_code` or `date_range` in your request, we will return data based on the default values for these two parameters, which are `date_range = 7DAY` or `country_code = US`.\n\nExample: 21856."
+          },
+          {
+            "depth": 2,
+            "name": "posts_global_lifetime",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of posts for related videos that feature this hashtag, globally and across their whole lifetime.\n\nExample: 7846729."
+          },
+          {
+            "depth": 2,
+            "name": "top_country_list",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The location codes of the top five locations in the world where this hashtag is most popular.\n\nTo learn about the location that a location code represents, see [Location code](https://business-api.tiktok.com/portal/docs?id=1737585867307010).\n\nExample: `[\"US\", \"GB\", \"PH\", \"CA\", \"DE\"]`."
+          },
+          {
+            "depth": 2,
+            "name": "trending_history",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The historical ranking data for the hashtag, spanning up to the past 30 days.."
+          },
+          {
+            "depth": 3,
+            "name": "date",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Date, in the format of `YYYY-MM-DD`.\n\nExample: `2024-01-01`."
+          },
+          {
+            "depth": 3,
+            "name": "rank_position_daily",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The rank position of the hashtag among hashtags across all categories or industries in the selected region (`country_code`) on the date.\n\nExample: `73`.\n\nNote: If the hashtag does not perform well compared to the last time period, the hashtag will not be considered a trending hashtag and the value of this field will be null."
+          },
+          {
+            "depth": 3,
+            "name": "views_daily",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of views for related videos that feature this hashtag in the selected region (`country_code`) on the date.\n\nExample: 21215985.\n\nNote: If the daily views are less than 1,000, the value of this field will be null."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "creative",
+  "x-tiktok-business-version": "v1.3"
+}

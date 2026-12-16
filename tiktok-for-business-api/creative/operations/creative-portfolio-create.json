@@ -1,0 +1,1126 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Create a portfolio or an end card",
+    "version": "v1.3",
+    "description": "Use this endpoint to create a portfolio of creative assets or an end card.\n>  **Note**\n>  You can only create one portfolio or end card each time you call the endpoint."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/creative/portfolio/create/": {
+      "post": {
+        "tags": [
+          "creative"
+        ],
+        "operationId": "creative_portfolio_create",
+        "summary": "Create a portfolio or an end card.",
+        "description": "Use this endpoint to create a portfolio of creative assets or an end card.\n>  **Note**\n>  You can only create one portfolio or end card each time you call the endpoint.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type.\nAllowed value: `application/json`."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "advertiser_id": {
+                  "type": "string",
+                  "description": "The advertiser ID"
+                },
+                "creative_portfolio_type": {
+                  "type": "string",
+                  "description": "Type of the portfolio or end card. \n\nEnum values: - `CTA`: call-to-action text.\n- `CARD`: card (Display Card). \n- `HOTEL_CARD` : Hotel Card. Hotel Cards can only be used in [App Travel Catalog Ads](https://business-api.tiktok.com/portal/docs/create-upgraded-smart-app-travel-catalog-ads/v1.3).\n- `FLIGHT_CARD` : Flight Card. Flight Cards can only be used in [App Travel Catalog Ads](https://business-api.tiktok.com/portal/docs/create-upgraded-smart-app-travel-catalog-ads/v1.3).\n- `DESTINATION_CARD`: Destination Card. Destination Cards can only be used in [App Travel Catalog Ads](https://business-api.tiktok.com/portal/docs/create-upgraded-smart-app-travel-catalog-ads/v1.3).\n- `WEB_INFO_CARD`: Website info card.\n- `DOWNLOAD_CARD`: Download Card.\n- `INVENTORY_CARD`: Inventory Card.\n-  `PRODUCT_CARD`: Product Card. \n- `PRODUCT_TILE`: Product Tiles.\n- `STICKER`: Countdown Sticker or Gift Code Sticker. \n- `PREMIUM_BADGE`: Pop-up Showcase.\n- `GESTURE`: Gesture.\n- `SUPER_LIKE`: Superlike. A Superlike engages the audience with a surprise visual element after they like a video ad. With Superlke, heart-shaped and customized icons float across the screen when the audience likes or double-taps on the ads.\n- `END_CARD`: End card. An end card is an interactive screen that appears at the end of an ad. It can include images, product information, a call to action button, and more. Learn more about [how to create end cards](https://business-api.tiktok.com/portal/docs/end-cards/v1.3).\n\nDefault value: `CTA`. \n\nNote: - You can only create one creative portfolio of any type at a time.\n- Website info cards can only be used for auction ads with the `objective_type` as `WEB_CONVERSIONS` or `TRAFFIC` (with `promotion_type` set to `WEBSITE`).\n- You can only use the Inventory Card portfolio in Automotive Ads.\n- Product Cards can only be used in Video Shopping Ads.\n- Product Tiles can only be used in Video Shopping Ads with product source as catalog.\n- Before creating a Product Tiles portfolio, ensure that you have a catalog containing at least four products that have passed the review. To verify whether you have a catalog with enough eligible products for the Product Tile portfolio, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs?id=1740564136678402) and confirm that the `audit_status` of at least four products is `approved`.\n- Using a Product Tiles portfolio to create ads is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative.\n- Countdown Sticker can only be used for auction ads with the advertising objective (`objective_type`) as Reach (`REACH`), Traffic (`TRAFFIC`), Video views(`VIDEO_VIEW`), App promotion (`APP_PROMOTION`), Lead generation(`LEAD_GENERATION`), Website conversions (`WEB_CONVERSIONS`), or Product sales (`PRODUCT_SALES`), as well as for R&F (`RF_REACH`) ads.-  If you want to use Countdown Stickers in Lead Generation ads, you can only set the Optimization location as Website at the ad group level. To learn about how to create such ads, see [Create a Lead Generation ad with optimization location as Website](https://business-api.tiktok.com/portal/docs?id=1774482976097281). \n- Reminder Countdown Sticker (`sticker_type` as `REMINDER_COUNTDOWN` or `LIVE_REMINDER_COUNTDOWN`) is an allowlist-only feature for Traffic (`TRAFFIC`), App promotion (`APP_PROMOTION`), Website conversions (`WEB_CONVERSIONS`) ads. If you would like to access it for ads with these objectives, please contact your TikTok representative. \n\n- Gift Code Sticker can only be used for auction ads with the advertising objective (`objective_type`) as Reach (`REACH`), Traffic (`TRAFFIC`), Video views(`VIDEO_VIEW`),  App promotion (`APP_PROMOTION`),  Lead generation(`LEAD_GENERATION`), Website conversions (`WEB_CONVERSIONS`), or Product sales (`PRODUCT_SALES`), as well as for R&F ads with the advertising objective(`objective_type`) as Reach (`RF_REACH`).\n- Gestures can only be used for auction ads with the `objective_type` (advertising objective) as `REACH`, `TRAFFIC`, `VIDEO_VIEWS` (with `optimization_goal` as `ENGAGED_VIEW`), `APP_PROMOTION`, `WEB_CONVERSIONS`, as well as for R&F ads with the advertising objective (`objective_type`) as Reach (`RF_REACH`).  - Using Gesture portfolios in campaigns with the advertising objective `APP_PROMOTION`, `TRAFFIC`, or `WEB_CONVERSIONS` are currently separate allowlist-only features. If you would like to access them, please contact your TikTok representative.\n\n- Superlikes can only be used for auction ads with the `objective_type` (advertising objective) as `REACH`, `TRAFFIC`, `VIDEO_VIEWS` (with `optimization_goal` as `ENGAGED_VIEW`), `ENGAGEMENT` (with `optimization_goal` as `PAGE_VISIT`), `APP_PROMOTION`, `WEB_CONVERSIONS`, as well as for R&F ads with the advertising objective (`objective_type`) as Reach (`RF_REACH`).  - Using Superlike portfolios in campaigns with the advertising objective `APP_PROMOTION` or `TRAFFIC` are currently separate allowlist-only features. If you would like to access them, please contact your TikTok representative."
+                },
+                "portfolio_content": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "asset_content": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `CTA`. \n\nA call-to-action text. \n\nFor example, `\"Learn More\"`."
+                      },
+                      "asset_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Required when `creative_portfolio_type` is `CTA`. \n\nA list of CTAs. \n\nFor example, `[201781, 201535]`. \n\nTo create a CTA portfolio, you need to get a group of auto-optimized CTAs by using `/creative/cta/recommend/`. Fetch the data in the response and include it as values to this field. \n\nNote: Auto-optimized CTAs can only be used in the advertiser accounts that they were created for."
+                      },
+                      "card_type": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `CARD`. \n\nCard type. \n\nEnum value: `IMAGE` (Display Card)."
+                      },
+                      "primary_text": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `HOTEL_CARD`, `FLIGHT_CARD`, or `DESTINATION_CARD`.\n\nWhen `creative_portfolio_type` is `HOTEL_CARD` or `FLIGHT_CARD`, the allowed values are:- `NONE`: None.\n- `DEALS`: The label \"Deals\".\n- `CUSTOM_LABEL`: The first custom label specified for the hotel or flight product. To retrieve the first custom label for a hotel or flight product, check the `custom_label_0` returned from [/catalog/product/get/](https://business-api.tiktok.com/portal/docs/get-products/v1.3) .\n\nWhen `creative_portfolio_type` is `DESTINATION_CARD`, the allowed values are:- `CUSTOM_LABEL`: Custom label. The primary text will be the `custom_label_0` attribute of destinations in your destination catalog.\n- `DEALS`: Deals. Discounts will be displayed as a percentage based on the original price (`price`) and sale price (`sale_price`) of destinations in your destination catalog. However, if you didn't upload any sales price info, the \"Deals\" tag will be shown instead. \n- `NONE`: None.\n\nDefault value: `CUSTOM_LABEL`."
+                      },
+                      "secondary_text": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `HOTEL_CARD`, `FLIGHT_CARD`, or `DESTINATION_CARD`.\n\nWhen `creative_portfolio_type` is `HOTEL_CARD` , the allowed values are:- `NONE`: None.\n- `RATING`: The rating information, including max score, actual score, and number of reviewers, specified for the hotel product. To retrieve the rating information of a hotel product, check the `max_score`, `score`, and `number_of_reviewers` returned from [/catalog/product/get/](https://business-api.tiktok.com/portal/docs/get-products/v1.3). \n- `CUSTOM_LABEL`: The second custom label specified for the hotel product. To retrieve the second custom label for a hotel product, check the `custom_label_1` returned from [/catalog/product/get/](https://business-api.tiktok.com/portal/docs/get-products/v1.3).\n\nWhen `creative_portfolio_type` is `FLIGHT_CARD` , the allowed values are:- `NONE`: None.\n- `CUSTOM_LABEL`: The second custom label specified for the flight product. To retrieve the second custom label for a flight product, check the `custom_label_1` returned from [/catalog/product/get/](https://business-api.tiktok.com/portal/docs/get-products/v1.3).\n\nWhen `creative_portfolio_type` is `DESTINATION_CARD`, the allowed values are:\n\nEnum values:- `CUSTOM_LABEL`: Custom label. The secondary text will be the `custom_label_1` attribute of destinations in your destination catalog.\n- `NONE`: None.\n\nDefault value: `CUSTOM_LABEL`.\n\nNote: For `MEDIA_CARD` portfolios, you can only set either `primary_text` or `secondary_text` to `GENRES`, but not both simultaneously."
+                      },
+                      "card_show_price": {
+                        "type": "boolean",
+                        "description": "- Optional when `creative_portfolio_type` is `HOTEL_CARD` or `FLIGHT_CARD`.\n- Required when `creative_portfolio_type` is `PRODUCT_CARD`.\n\nWhether to show the price of the catalog product in the card.\n\nSupported values: `true`, `false`.\n\nWhen `creative_portfolio_type` is `HOTEL_CARD` or `FLIGHT_CARD`, the default value is `true`."
+                      },
+                      "image_optimization_enabled": {
+                        "type": "boolean",
+                        "description": "Valid only when `creative_portfolio_type` is `HOTEL_CARD`, `FLIGHT_CARD`, or `DESTINATION_CARD`.\n\nWhether to use AI to optimize the hero image (converting a non-square image to a square image).\n\nSupported values: `true`, `false`.\n\nDefault value: `true`."
+                      },
+                      "display_price_enabled": {
+                        "type": "boolean",
+                        "description": "Valid only when `creative_portfolio_type` is `DESTINATION_CARD`.\n\nWhether to display price information.\n\nSupported values: `true`, `false`.\n\nDefault value: `true`."
+                      },
+                      "gesture_type": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `GESTURE`.\n\nGesture type.\n\nEnum values:  - `CLICK`: Click Gesture.\n- `STRAIGHT_SLIDE`: Straight Slide Gesture.\n- `CURVED_SLIDE`: Curved Slide Gesture."
+                      },
+                      "image_id": {
+                        "type": "string",
+                        "description": "- Required when `creative_portfolio_type` is `CARD`, `WEB_INFO_CARD`, `INVENTORY_CARD`, or `SUPER_LIKE`.\n- When `creative_portfolio_type` is `END_CARD`, either `image_id` or `html_uri` is required.\n\nImage ID. \n\n- The image for a Display Card (`CARD`) must be 750 pixels in width and 421 pixels in height.\n- For an end card (`END_CARD`), the image needs to meet the following specification requirements:- Image format: JPG, JPEG, or PNG.\n- File size: within 10 MB.\n- Aspect ratio: 9:16.\n- Minimum resolution: 270 x 480 pixels (Recommended resolution: 640 x 1138 pixels).\n\n- The recommended dimensions for a Website info card (`WEB_INFO_CARD`) are 800 pixels in width and 800 pixels in height.\n- The image for an Inventory Card (`INVENTORY_CARD`) must be 800 pixels in width and 600 pixels in height.\n- For Superlike (`SUPER_LIKE`), specify the image of a customized icon that floats across the screen together with heart-shaped icons when the audience likes or double-taps on the ads. The image needs to meet the following specification requirements:- Recommended dimensions: 200 pixels in width and 200 pixels in height.\n- Image format: JPG, JPEG, or PNG.\n- File size: within 50KB.\n\nYou can get the image ID via [/file/image/ad/upload/](https://ads.tiktok.com/marketing_api/docs?id=1739067433456642) or [/file/image/ad/search/](https://ads.tiktok.com/marketing_api/docs?id=1740052016789506)."
+                      },
+                      "html_uri": {
+                        "type": "string",
+                        "description": "When `creative_portfolio_type` is `END_CARD`, either `image_id` or `html_uri` is required.\n\nThe URI of the HTML end card file.\n\nTo retrieve this URI, use the `html_uri` returned by [/file/html/get/](https://business-api.tiktok.com/portal/docs/get-the-statuses-of-html-end-card-files/v1.3) when the file `status` is `SUCCESS`."
+                      },
+                      "thumbnail_id": {
+                        "type": "string",
+                        "description": "Required when `html_uri` is specified.\n\nThe ID of the thumbnail for the HTML file.\n\nTo retrieve this ID, use the `thumbnail_id` returned by [/file/html/get/](https://business-api.tiktok.com/portal/docs/get-the-statuses-of-html-end-card-files/v1.3)."
+                      },
+                      "pop_up_window_image_id": {
+                        "type": "string",
+                        "description": "- Required when `creative_portfolio_type` is `GESTURE`.\n- Optional when `creative_portfolio_type` is `SUPER_LIKE`.\n\nThe ID of the pop-up window image in the Superlike or the gesture pop-up card in the Gesture.\n - When `creative_portfolio_type` is `GESTURE`, this field represents the gesture pop-up card that will appear after the viewer follows the gesture.\n- When `creative_portfolio_type` is `SUPER_LIKE`, this field represents the pop-up window that will appear after the Superlike finishes floating across the screen and will take the audience to the ad landing page when they click on it.\n\n Supported specifications: - Recommended dimensions: 620 pixels in width and 788 pixels in height. \n- Image format: JPG, JPEG, PNG, or GIF.\n- File size: within 3MB. \n\n  To upload an image and obtain the image ID, use [/file/image/ad/upload/](https://business-api.tiktok.com/portal/docs?id=1739067433456642)."
+                      },
+                      "title": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `WEB_INFO_CARD`.\n\nThe title of the card.\n\nLength limit: 25 characters."
+                      },
+                      "selling_points": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Required when `creative_portfolio_type` is `WEB_INFO_CARD`.\n\nThe reasons why your products are worth buying.\n\nMax size: 5.\nLength limit for each selling point as a string within the string array: 25 characters."
+                      },
+                      "call_to_action_text": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `GESTURE` or `PREMIUM_BADGE`.\n\nInteractive guide text for the Gesture or Pop-out Showcase.\n  - When `creative_portfolio_type` is `GESTURE`, this field represents the interactive guide text for the Gesture.\nExample text for different Gesture types:      - For a Click Gesture: `Click here for more details`\n- For a Straight Slide Gesture: `Slide in a straight line`\n- For a Curved Slide Gesture: `Slide along the curve`\n \n- When `creative_portfolio_type` is `PREMIUM_BADGE`, this field represents the interactive guide text for the Pop-out Showcase.  - Example text: `Click here for details`\n  \n\nLength limit: 27 characters. Each English letter counts as one character while each Chinese, Japanese, or Korean word counts as two.\nEmojis and special characters `{`, `}`, `@`, and `#` are not supported.\nDo not include bar codes, stock codes, or any social media information."
+                      },
+                      "badge_show_time": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Required when `creative_portfolio_type` is `GESTURE` or `PREMIUM_BADGE`.\n\nThe time when the Gesture icon within the Gesture or the Premium Badge within the Pop-out Showcase will appear in your video, in seconds.\n\nThe first three seconds and the last five seconds of the video cannot be used as the start of the pop-up.\n\nExample: 5."
+                      },
+                      "badge_position": {
+                        "type": "object",
+                        "properties": {
+                          "position_x": {
+                            "type": "number",
+                            "description": "Required when `badge_position` is specified.\n\nRelative X-axis value of the top-left corner of the Gesture icon within a Gesture or the Premium Badge within a Pop-out Showcase.\n\nValue range: 0-1."
+                          },
+                          "position_y": {
+                            "type": "number",
+                            "description": "Required when `badge_position` is specified.\n\nRelative Y-axis value of the top-left corner of the Gesture icon within a Gesture or the Premium Badge within a Pop-out Showcase.\n\nValue range: 0-1."
+                          },
+                          "angle": {
+                            "type": "number",
+                            "description": "Required when `badge_position` is specified and any of the following conditions is met:  - `creative_portfolio_type` is `GESTURE` and `gesture_type` is `STRAIGHT_SLIDE` or `CURVED_SLIDE`.\n- `creative_portfolio_type` is `PREMIUM_BADGE`.\n\nThe angle of the Straight Slide Gesture or Curved Slide Gesture icon within a Gesture or the Premium Badge within a Pop-out Showcase.\n\nValue range:  - When `creative_portfolio_type` is `GESTURE` and `gesture_type` is `STRAIGHT_SLIDE` or `CURVED_SLIDE`, the recommended angle is a value within the range 30-150 or 210-330.\n- When `creative_portfolio_type` is `PREMIUM_BADGE`: 0-360."
+                          }
+                        },
+                        "description": "Required when `creative_portfolio_type` is `GESTURE` or `PREMIUM_BADGE`.\n\nInformation about the position of the Gesture icon within a Gesture or the Premium Badge within a Pop-out Showcase."
+                      },
+                      "badge_image_info": {
+                        "type": "object",
+                        "properties": {
+                          "image_id": {
+                            "type": "string",
+                            "description": "Required when `badge_image_info` is specified.\n\nID of the badge image in the Pop-out Showcase.\n\nSpecification requirements:  - Dimensions: 448 pixels in width and 448 pixels in height.\n- Image format: JPG, JPEG, or PNG.\n- File size: within 1 MB."
+                          }
+                        },
+                        "description": "Required when `creative_portfolio_type` is `PREMIUM_BADGE`.\n\nInformation about the badge image in the Pop-out Showcase."
+                      },
+                      "slide_length": {
+                        "type": "number",
+                        "description": "Required when `creative_portfolio_type` is `GESTURE` and `gesture_type` is `STRAIGHT_SLIDE`.\n\nThe length of the Straight Slide Gesture."
+                      },
+                      "slide_dimension": {
+                        "type": "object",
+                        "properties": {
+                          "dimension_width": {
+                            "type": "number",
+                            "description": "Required when `slide_dimension` is specified.\n\nThe width of the Curved Slide Gesture."
+                          },
+                          "dimension_height": {
+                            "type": "number",
+                            "description": "Required when `slide_dimension` is specified.\n\nThe height of the Curved Slide Gesture."
+                          }
+                        },
+                        "description": "Required when `creative_portfolio_type` is `GESTURE` and `gesture_type` is `CURVED_SLIDE`.\n\nThe dimensions of the Curved Slide Gesture."
+                      },
+                      "interactive_music_id": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `GESTURE`.\n\nThe URL of the background music for the Gesture.\n\nSpecification requirements:  - File size: within 1 MB.\n- File format: MP3.\n- Recommended duration: six seconds.\n\nExample: `https://sf16-sg-default.akamaized.net/obj/tiktok-obj/0123456789.mp3`.\n\nTo ensure a smooth ad experience, use the video ad background music as the Gesture background music.\n\nTo upload a music file to the creative library and obtain the music URL (`url`), use [/file/music/upload/](https://business-api.tiktok.com/portal/docs?id=1740052650395650)."
+                      },
+                      "layouts": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Required when `creative_portfolio_type` is `DOWNLOAD_CARD`. \n\nThe layout type of the Download Card. \n\nEnum values: - `TYPE_1`: Type 1, showing app description in the Download Card. \n-  `TYPE_2` : Type 2, not showing app description in the Download Card. \n You can pass in one or two layout types, and when you pass in both `TYPE_1` and `TYPE_2` in this field, you will create one Type 1 Download Card and one Type 2 Download Card."
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Required in any of the following scenarios:- `creative_portfolio_type` is `DOWNLOAD_CARD` and the value of `layouts` includes `TYPE_1`. \n- `creative_portfolio_type` is `INVENTORY_CARD`.\n\nDescription of the app that you want to promote in the Download Card or text of the Inventory Card. \n\nFor an Inventory Card (`INVENTORY_CARD`), the length limit is 40 characters."
+                      },
+                      "tags": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Required when `creative_portfolio_type` is `DOWNLOAD_CARD`. \n\nTags for the Download Card. Enum values: - `CATEGORIES`：Showing the category of the app you want to promote in the Download Card. \n- `FILESIZE`：Showing the file size of the app you want to promote in the Download Card. \n-  `RATING`：Showing the rating of the app you want to promote in the Download Card. \n-  `RANKING`：Showing the ranking of the app you want to promote in the Download Card. \n- `COMMENT_VOLUME`：Showing the number of comments for the app you want to promote in the Download Card. \n\nNote: - You can pass in multiple tags at one time, but when you pass in more than two tags, only two tags will show in the Download Card according to the following tag priority: `CATEGORIES` > `FILESIZE` > `RATING` > `RANKING`>`COMMENT_VOLUME`. \n- For Type 1 Download Card, you need to pass in at least one tag. \n- For Type 2 Download Card, you need to pass in at least two tags."
+                      },
+                      "category_label": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is  `DOWNLOAD_CARD` and the value of `tags` includes `CATEGORIES`.\n\n Category name of the app you want to promote in the Download Card. \n\nSee [Enumerations-Creative Management-Category Labels](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138) for the enum values, and you need to pass the value as string."
+                      },
+                      "app_id": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `DOWNLOAD_CARD`. \n\nID of the app that you want to promote in the Download Card. It's the App ID from Events Manager."
+                      },
+                      "profile_image": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `DOWNLOAD_CARD`.\n\nProfile image URL."
+                      },
+                      "call_to_action": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `DOWNLOAD_CARD`. \n\nCall-to-action text in the Download Card."
+                      },
+                      "mobile_app_id": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `DOWNLOAD_CARD`.\n\nMobile App ID, used to extract tag information from Google Play or App Store. - For an iOS app, please find the ID number in the app’s App Store URL as the string of numbers directly after `id`. \nFor instance, in `https://apps.apple.com/us/app/hyperpure/id1203646221` the ID would be `1203646221`. \n- For an Android app, please find the package name in the app’s Google Play store URL after `id`. \nFor instance, in `https://play.google.com/store/apps/details?id=com.innersloth.spacemafia` the ID would be `com.innersloth.spacemafia`."
+                      },
+                      "country_code": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Required when `creative_portfolio_type` is `DOWNLOAD_CARD`. \n\nCountry or location code of the region you want to target. \n\nFor enum values, see [Appendix - Location code](https://ads.tiktok.com/marketing_api/docs?id=1737585867307010)."
+                      },
+                      "sticker_param": {
+                        "type": "object",
+                        "properties": {
+                          "sticker_type": {
+                            "type": "string",
+                            "description": "Sticker type. \n\nDefault value: `COUNTDOWN`. \n\nEnum values: - `COUNTDOWN`: A Countdown Sticker with no reminder.\n- `REMINDER_COUNTDOWN`: A Countdown Sticker with reminder for a non-LIVE event.\n- `LIVE_REMINDER_COUNTDOWN`: A Countdown Sticker with reminder for a LIVE event.\n- `GIFTCODE`: A Gift Code Sticker that aims to gain new customers and engage existing customers by providing virtual gifts or coupon redemption codes."
+                          },
+                          "title": {
+                            "type": "string",
+                            "description": "Required when `creative_portfolio_type` is set to `STICKER`. \n\nSticker title. \n\n- For a Countdown Sticker, the maximum length is 54, in UTF-8 bytes, and the hashtag symbol (#) is not supported.\n- For a Gift Code Sticker, the maximum length is 20 in UTF-8 bytes."
+                          },
+                          "giftcode": {
+                            "type": "string",
+                            "description": "Required when `sticker_type` is set to `GIFTCODE`. \nNot supported when `sticker_type` is not set to `GIFTCODE`. \n\nGift code. \n\nThe maximum length is 10 in UTF-8 bytes."
+                          },
+                          "cutoff_time": {
+                            "type": "string",
+                            "description": "Required when `sticker_type` is set to `COUNTDOWN`, `REMINDER_COUNTDOWN`, or `LIVE_REMINDER_COUNTDOWN`. \nNot supported when `sticker_type` is set to `GIFTCODE`. \n\nCountdown deadline (when `sticker_type` is `COUNTDOWN` or `REMINDER_COUNTDOWN`) or LIVE start time (when `sticker_type` is `LIVE_REMINDER_COUNTDOWN`) for the Countdown Sticker, in the format of \"2022-10-30 00:00:00\" (UTC+0 Time). \n\nNote: The time you pass in via this field is regarded as UTC+0 time by default and you cannot modify the default time zone."
+                          },
+                          "color": {
+                            "type": "string",
+                            "description": "Required when `creative_portfolio_type` is set to `STICKER`. \n\nBackground color of the sticker. \n\n- For a Countdown Sticker, the supported enum values are `ORANGE`(orange), `BLACK`(black), `RED`(red), and `BLUE`(blue).\n- For a Gift Code Sticker, the supported enum values are `BLACK`(black) and `BLUE`(blue)."
+                          },
+                          "display_angle": {
+                            "type": "integer",
+                            "format": "int32",
+                            "description": "Required when `sticker_type` is set to `COUNTDOWN`, `REMINDER_COUNTDOWN`, or `LIVE_REMINDER_COUNTDOWN`. \nNot supported when `sticker_type` is set to `GIFTCODE`. \n\nSticker display angle. \n\nValue range: `[-180, +180]`. \n\n`+90` means to rotate the sticker clockwise by 90 degrees."
+                          },
+                          "predefined_placement": {
+                            "type": "string",
+                            "description": "- When `sticker_type` is set to `COUNTDOWN`, `REMINDER_COUNTDOWN`, or `LIVE_REMINDER_COUNTDOWN`, you need to pass in the field `predefined_placement`, or the fields `position_x`, `position_y` and `size`. \n- When `sticker_type` is set to `GIFTCODE`, you need to pass in the field `predefined_placement`,  or the fields `position_x`, `position_y`. \n Use this field to predefine: - the x-axis and y-axis coordinates for a Gift Code Sticker\n- OR the x-axis and y-axis coordinates, and the size for a Countdown Sticker. \n\n- For instance, if you set `predefined_placement`  to `55x143x0.9`, then for the Countdown Sticker, the x-axis coordinate will be 55, the y-axis coordinate will be 143, and the size will be 90%.\n- Similarly, if you set `predefined_placement`  to `86x179`, then for the Gift Code Sticker, the x-axis coordinate will be 86, and the y-axis coordinate will be 179.\n\nTo learn about the enum values of this field, see the section \"<a href=#item-link-Predefined%20placements>Predefined placements</a>\". \n \nNote: -  If you specify the `predefined_placement` for a Countdown Sticker and also provide values for `position_x`, `position_y`, and `size` parameters simultaneously, the values of `position_x`, `position_y`, and `size` will be ignored.\n- If you specify the `predefined_placement` parameter for a Gift Code Sticker and also provide values for `position_x`and `position_y` parameters simultaneously, the values of `position_x` and `position_y` will be ignored."
+                          },
+                          "position_x": {
+                            "type": "integer",
+                            "format": "int32",
+                            "description": "- When `sticker_type` is set to `COUNTDOWN`, `REMINDER_COUNTDOWN`, or `LIVE_REMINDER_COUNTDOWN`, you need to pass in the field `predefined_placement`, or the fields `position_x`, `position_y` and `size`.  \n- When `sticker_type` is set to `GIFTCODE`, you need to pass in the field `predefined_placement`,  or the fields `position_x`, `position_y`.\n \nThe x-axis coordinate relative to the top-left corner of the screen.  \n\n- For Countdown Sticker: \nThe value range of this field varies depending on the sticker size:  - When `size` is set to `0.6`,  the value range is [50, 301].\n- When `size` is set to `0.7`,  the value range is [50, 253].\n- When `size` is set to `0.8`,  the value range is [50, 205].\n- When `size` is set to `0.9`,  the value range is [50, 157].\n- When `size` is set to `1`,  the value range is [50, 109].\n- When` size` is set to `1.1`,  the value range is [50, 61].\n- For Gift Code Sticker: \nThe value range is [79, 145].\nNote: If you pass in both `predefined_placement` and `position_x` for a Countdown Sticker or Gift Code sticker, `position_x` will be ignored."
+                          },
+                          "position_y": {
+                            "type": "integer",
+                            "format": "int32",
+                            "description": "- When `sticker_type` is set to `COUNTDOWN`, `REMINDER_COUNTDOWN`, or `LIVE_REMINDER_COUNTDOWN`, you need to pass in the field `predefined_placement`, or the fields `position_x`, `position_y` and `size`.  \n- When `sticker_type` is set to `GIFTCODE`, you need to pass in the field `predefined_placement`,  or the fields `position_x`, `position_y`.\n \nThe y-axis coordinate relative to the top-left corner of the screen. \n\n- For Countdown Sticker: \nThe value range of this field varies depending on the sticker size:  - When `size` is set to `0.6`,  the value range is [141, 639].\n- When `size` is set to `0.7`,  the value range is [141, 606].\n- When `size` is set to `0.8`,  the value range is [141, 573].\n- When `size` is set to `0.9`,  the value range is [141, 540].\n- When `size` is set to `1`,  the value range is [141, 506].\n- When` size` is set to `1.1`,  the value range is [141, 473].\n- For Gift Code Sticker: \nThe value range is [169, 683].\n Note: If you pass in both `predefined_placement` and `position_y` for a Countdown Sticker or Gift Code sticker, `position_y` will be ignored."
+                          },
+                          "size": {
+                            "type": "string",
+                            "description": "- When `sticker_type` is set to `COUNTDOWN`, `REMINDER_COUNTDOWN`, or `LIVE_REMINDER_COUNTDOWN`, you need to pass in the field `predefined_placement`, or the fields `position_x`, `position_y` and `size`.  \n- When `sticker_type` is set to `GIFTCODE`, the field size is not supported.\n \n Sticker size by percentage. \n \n Enum values: `0.6`(60%), `0.7`(70%), `0.8`(80%), `0.9`(90%), `1`(100%), `1.1`(110%). \n\nNote: If you pass in both `predefined_placement` and `size` for a Countdown Sticker, `size` will be ignored."
+                          },
+                          "opacity": {
+                            "type": "string",
+                            "description": "- Required when sticker_type is set to `COUNTDOWN`, `REMINDER_COUNTDOWN`, or `LIVE_REMINDER_COUNTDOWN`.\n- Not supported when `sticker_type` is set to `GIFTCODE`. \n \n Sticker opacity. \n \n Enum values: `0.7`, `0.8`, `0.9`, `1`.  \n \nThe lower the value, the more transparent the sticker will be."
+                          },
+                          "reminder_time": {
+                            "type": "string",
+                            "description": "The time set for the reminder. Required when `sticker_type` is `REMINDER_COUNTDOWN` or `LIVE_REMINDER_COUNTDOWN`.\n\nFor non-LIVE stickers (when `sticker_type`= `REMINDER_COUNTDOWN`), the enum values are:- `ONE_MINUTE_EARLIER`: send the reminder one minute before the non-LIVE event.\n- `ONE_HOUR_EARLIER `: send the reminder one hour before the non-LIVE event.\n- `ONE_DAY_EARLIER`: send the reminder one day before the non-LIVE event.\n\nFor LIVE stickers (when `sticker_type` is `LIVE_REMINDER_COUNTDOWN`), the enum values are:-  `ONE_MINUTE_AFTER`: send the reminder one minute after the LIVE event starts.\n- `FIVE_MINUTES_AFTER`: send the reminder five minutes after the LIVE event starts.\n- `TEN_MINUTES_AFTER`: send the reminder ten minutes after the LIVE event starts."
+                          },
+                          "landing_page_url": {
+                            "type": "string",
+                            "description": "Required when `sticker_type` is `REMINDER_COUNTDOWN`.\n \nThe landing page URL you will be redirected to when you click the reminder after the countdown for a non-LIVE event ends."
+                          },
+                          "live_tiktok_user_id": {
+                            "type": "string",
+                            "description": "Required when `sticker_type` is `LIVE_REMINDER_COUNTDOWN`. \n \n TikTok user ID of the LIVE event host.\n \n After specifying this field, you will be redirected to the host's LIVE room when you click the reminder for a LIVE event."
+                          }
+                        },
+                        "description": "Required when `creative_portfolio_type` is  `STICKER`. \n\nDetails of the Countdown Sticker or Gift Code Sticker you want to create. \n\nYou can see an example of Countdown Sticker in [Countdown Sticker](https://ads.tiktok.com/help/article?aid=10007423) and an example of Gift Code Sticker in [Gift Code Sticker](https://ads.tiktok.com/help/article/tiktok-interactive-add-on-gift-code-sticker?lang=en). \n\nNote: You can only create one Countdown Sticker or Gift Code Sticker at a time."
+                      },
+                      "product_source": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `PRODUCT_CARD` or `PRODUCT_TILE`. \n When `creative_portfolio_type` is `PRODUCT_TILE`, this field can only be set to `CATALOG`. \n\nProduct source where you want to get products for promotion. \n \nEnum values: `UNSET`, `CATALOG`(Catalog), `STORE` (TikTok Shop), `SHOWCASE` (TikTok Showcase). \n\n \nIf you set this field as `STORE`, you need to pass in `item_group_ids` at the same time. \n \nNote: If you have created a Product Card and want to use it during ad creation, ensure that at the ad group level you pass to the same field the value that is used for creating the Product Card. Otherwise, when the ad is delivered, the product thumbnail in the Product Card may not be of the promoted product."
+                      },
+                      "identity_id": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type`is `PRODUCT_CARD` or `PRODUCT_TILE`. \n \n Identity ID."
+                      },
+                      "identity_type": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type`is `PRODUCT_CARD` or `PRODUCT_TILE`. \nWhen `creative_portfolio_type` is `PRODUCT_CARD` and `product_source` is `STORE`, the supported values for this field are `AUTH_CODE`, `TT_USER`, and `BC_AUTH_TT`.\n \n Identity type. \n \nEnum values: `CUSTOMIZED_USER`, `AUTH_CODE`, `TT_USER`, `BC_AUTH_TT`. \n \nFor details about identities, see [Identities](https://ads.tiktok.com/marketing_api/docs?id=1738958351620097)."
+                      },
+                      "identity_authorized_bc_id": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `PRODUCT_CARD` or `PRODUCT_TILE` and `identity_type` is `BC_AUTH_TT`.  \n \nID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+                      },
+                      "catalog_id": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type`is `PRODUCT_CARD` and `product_source` is `CATALOG`, or when `creative_portfolio_type` is set to `PRODUCT_TILE`.\n \nCatalog ID. \n \nNote:-  You can use [/store/list/](https://ads.tiktok.com/marketing_api/docs?id=1752267762718722) to get the `catalog_id`, `store_id` and `store_authorized_bc_id` for available stores under an ad account.\n-  If you have created a Product Card and want to use it during ad creation, ensure that at the ad group level you pass to the same field the value that is used for creating the Product Card. Otherwise, when the ad is delivered, the product thumbnail in the Product Card may not be of the promoted product."
+                      },
+                      "catalog_authorized_bc_id": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type`is `PRODUCT_CARD` and `product_source` is set as `CATALOG`, or when `creative_portfolio_type` is set to `PRODUCT_TILE`.\n \nID of the Business Center that is authorized to access the catalog (`catalog_id`). \n \nNote: If you have created a Product Card and want to use it during ad creation, ensure that at the ad group level you pass to the same field the value that is used for creating the Product Card. Otherwise, when the ad is delivered, the product thumbnail in the Product Card may not be of the promoted product."
+                      },
+                      "store_id": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `PRODUCT_CARD` and `product_source` is set as `STORE`. \n Not supported when `creative_portfolio_type` is set to `PRODUCT_TILE`.\n \nID of the TikTok Shop. \n \nNote: -  To get the TikTok Shop ID, you can use [/bc/asset/get/](https://ads.tiktok.com/marketing_api/docs?id=1739432717798401): -  When in the response `asset_type` is `TIKTOK_SHOP`, the returned `asset_id` is the TikTok Shop ID. \n \n-  If you have created a Product Card and want to use it during ad creation, ensure that at the ad group level you pass to the same field the value that is used for creating the Product Card. Otherwise, when the ad is delivered, the product thumbnail in the Product Card may not be of the promoted product."
+                      },
+                      "store_authorized_bc_id": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `PRODUCT_CARD` and `product_source` is set as `STORE`. \n Not supported when `creative_portfolio_type` is set to `PRODUCT_TILE`.\n \n ID of the Business Center that is authorized to access the store (`store_id`). \n \nNote: If you have created a Product Card and want to use it during ad creation, ensure that at the ad group level you pass to the same field the value that is used for creating the Product Card. Otherwise, when the ad is delivered, the product thumbnail in the Product Card may not be of the promoted product."
+                      },
+                      "product_specific_type": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `PRODUCT_CARD` and `product_source` is set as `CATALOG`, or when `creative_portfolio_type` is set to `PRODUCT_TILE`.\n \nThe way that you specify the products. \n \nEnum values:  - `ALL`: All products. Allow TikTok to dynamically choose from all catalog products. You don't need to specify any of `sku_ids`, `item_group_ids` and `product_set_id` at the same time.\n- `PRODUCT_SET`: Product set. Select a product set. TikTok will dynamically choose products from this set. You need to specify `item_group_ids` or `product_set_id` at the same time. \n- `CUSTOMIZED_PRODUCTS`: Specific products. Select up to 20 products from your catalog. You need to specify `sku_ids` at the same time.\n\nNote: If you have created a Product Card and want to use it during ad creation, ensure that at the ad level you pass to the same field the value that is used for creating the Product Card. Otherwise, when the ad is delivered, the product thumbnail in the Product Card may not be of the promoted product."
+                      },
+                      "product_set_id": {
+                        "type": "string",
+                        "description": "When `creative_portfolio_type` is `PRODUCT_CARD` or `PRODUCT_TILE` and `product_specific_type` is `PRODUCT_SET`, you need to pass in either `product_set_id` or `item_group_ids`. \n \nID of the Product Set. You can call [/catalog/set/get/](https://ads.tiktok.com/marketing_api/docs?id=1740570556295169) to get a list of Product Sets in a catalog under your Business Center. \n \nNote: If you have created a Product Card and want to use it during ad creation, ensure that at the ad level you pass to the same field the value that is used for creating the Product Card. Otherwise, when the ad is delivered, the product thumbnail in the Product Card may not be of the promoted product."
+                      },
+                      "item_group_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Required when `creative_portfolio_type`is `PRODUCT_CARD` and `product_source` is set as `STORE`. \n \nWhen `creative_portfolio_type` is  `PRODUCT_CARD` or `PRODUCT_TILE` and `product_specific_type` is `PRODUCT_SET`, you need to pass in either `product_set_id` or `item_group_ids`. \n\nProduct SPU IDs. \n\nMax size: 20. \n\nNote: If you have created a Product Card and want to use it during ad creation, ensure that at the ad level you pass to the same field the value that is used for creating the Product Card. Otherwise, when the ad is delivered, the product thumbnail in the Product Card may not be of the promoted product."
+                      },
+                      "sku_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Required when `creative_portfolio_type` is `PRODUCT_CARD` or `PRODUCT_TILE` and `product_specific_type` is set as `CUSTOMIZED_PRODUCTS`.\n\n Product SKU IDs.\n\n Max size: 20. \n\nNote: If you have created a Product Card and want to use it during ad creation, ensure that at the ad level you pass to the same field the value that is used for creating the Product Card. Otherwise, when the ad is delivered, the product thumbnail in the Product Card may not be of the promoted product."
+                      },
+                      "dynamic_format": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `PRODUCT_CARD` and `product_source` is set as `CATALOG`.\n Not supported when `creative_portfolio_type` is set to `PRODUCT_TILE`. \n\nWhen `creative_portfolio_type` is `PRODUCT_CARD` and `product_source` is set as `STORE`, you cannot set `dynamic_format` as `DYNAMIC_CREATIVE`. You can choose not to pass in the field or set it as `UNSET`. \n\nWhether to enable Dynamic Format. Dynamic Format combines video creative, product cards, and landing pages into different variations based on a shopper's purchase intent, maximizing conversions for you.\n\nEnum values: `UNSET`, `DYNAMIC_CREATIVE` (Use Dynamic Format to create creatives). \n\nNote:-  `dynamic_format` cannot be enabled for retargeting ads (i.e. when `shopping_ads_retargeting_type` in the ad group is not `OFF`). When `dynamic_format` is `DYNAMIC_CREATIVE`, we will automatically create cards. This means that you won't need to pass all card related fields (`card_show_price`, `card_tags`, `card_image_index`).\n-  If you have created a Product Card and want to use it during ad creation, ensure that at the ad level you pass to the same field the value that is used for creating the Product Card."
+                      },
+                      "vertical_video_strategy": {
+                        "type": "string",
+                        "description": "Required when `creative_portfolio_type` is `PRODUCT_CARD` and `product_source` is set as `CATALOG`.\n Not supported when `creative_portfolio_type` is set to `PRODUCT_TILE`.\n\n When `creative_portfolio_type` is `PRODUCT_CARD` and `product_source` is set as `STORE`, you can choose not to pass in the field or set it as `SINGLE_VIDEO`.\n\nThe video type that you use for Product Sales scenarios. \n\nEnum values: `UNSET` (unset), `SINGLE_VIDEO` (single video), `CATALOG_VIDEOS` (catalog video). \n\n It must be `UNSET` if `dynamic_format` is `DYNAMIC_CREATIVE`. \n\nNote: If you have created a Product Card and want to use it during ad creation, ensure that at the ad level you pass to the same field the value that is used for creating the Product Card."
+                      },
+                      "ad_text": {
+                        "type": "string",
+                        "description": "Valid when `creative_portfolio_type` is `PRODUCT_CARD`. \n\nAn ad text. It is shown to your audience as part of your ad creative, to deliver the message you intend to communicate to them. \n \nIf you don't know how to create effective ad texts, you can try the [Smart Text](https://ads.tiktok.com/marketing_api/docs?id=1739084248002626) feature, which generates ad text recommendations based on the industry and language.\n \nNote:-  Ad text must be 1-100 characters long and cannot contain emoji. \n-  Each word in Chinese or Japanese counts as two characters, while each letter in English counts as one character."
+                      },
+                      "card_tags": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Required when `creative_portfolio_type` is  `PRODUCT_CARD`. \n\nThe product tags that you want to show on the Product Card. \n\nEnum values: `BRAND` (Brand Name), `DESC` (Description)."
+                      },
+                      "card_image_index": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Valid when `creative_portfolio_type` is `PRODUCT_CARD` or `PRODUCT_TILE`. \n\nYou can use this field to specify the image used in the Product Card or Product Tiles. The number you set via this field will be used as index to query the Image URLs you have passed through `additional_image_urls` in [/catalog/product/upload/](https://ads.tiktok.com/marketing_api/docs?id=1740497429681153). \n\nFor instance, `card_image_index` is 1 means that you will use the image via the second image URL in `additional_image_urls`."
+                      },
+                      "showcase_products": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "item_group_id": {
+                              "type": "string",
+                              "description": "SPU ID of the product."
+                            },
+                            "store_id": {
+                              "type": "string",
+                              "description": "The ID of the store that the product (`item_group_id`) belongs to.\n\n Note that the only supported store type is TikTok Shop."
+                            },
+                            "catalog_id": {
+                              "type": "string",
+                              "description": "The ID of the catalog that the product (`item_group_id`) belongs to."
+                            }
+                          }
+                        },
+                        "description": "Required when `creative_portfolio_type` is `PRODUCT_CARD` and `product_source` is set as `SHOWCASE`. \n\nSee [Create Video Shopping Ads with products from Showcase](https://ads.tiktok.com/marketing_api/docs?id=1759232259360770) to learn more.\n\nThe list of Showcase products that you want to use in your ad. \n\nMax size: 20.\n\nYou can get the available Showcase products via [/showcase/product/get/](https://ads.tiktok.com/marketing_api/docs?id=1759233576199169)."
+                      }
+                    }
+                  },
+                  "description": "The content of the portfolio or end card."
+                }
+              },
+              "required": [
+                "advertiser_id"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of the request, which uniquely identifies a request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "creative_portfolio_id": {
+                      "type": "string",
+                      "description": "ID of the creative portfolio or end card that has just been created."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/creative/portfolio/create/",
+        "x-tiktok-business-permission": "Creative Management > Creative Recommendation > CTA Recommendation",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1739091950439426",
+          "docKind": "doc_id",
+          "docKey": "1739091950439426"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type.\nAllowed value: `application/json`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The advertiser ID"
+          },
+          {
+            "depth": 0,
+            "name": "creative_portfolio_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Type of the portfolio or end card. \n\nEnum values: - `CTA`: call-to-action text.\n- `CARD`: card (Display Card). \n- `HOTEL_CARD` : Hotel Card. Hotel Cards can only be used in [App Travel Catalog Ads](https://business-api.tiktok.com/portal/docs/create-upgraded-smart-app-travel-catalog-ads/v1.3).\n- `FLIGHT_CARD` : Flight Card. Flight Cards can only be used in [App Travel Catalog Ads](https://business-api.tiktok.com/portal/docs/create-upgraded-smart-app-travel-catalog-ads/v1.3).\n- `DESTINATION_CARD`: Destination Card. Destination Cards can only be used in [App Travel Catalog Ads](https://business-api.tiktok.com/portal/docs/create-upgraded-smart-app-travel-catalog-ads/v1.3).\n- `WEB_INFO_CARD`: Website info card.\n- `DOWNLOAD_CARD`: Download Card.\n- `INVENTORY_CARD`: Inventory Card.\n-  `PRODUCT_CARD`: Product Card. \n- `PRODUCT_TILE`: Product Tiles.\n- `STICKER`: Countdown Sticker or Gift Code Sticker. \n- `PREMIUM_BADGE`: Pop-up Showcase.\n- `GESTURE`: Gesture.\n- `SUPER_LIKE`: Superlike. A Superlike engages the audience with a surprise visual element after they like a video ad. With Superlke, heart-shaped and customized icons float across the screen when the audience likes or double-taps on the ads.\n- `END_CARD`: End card. An end card is an interactive screen that appears at the end of an ad. It can include images, product information, a call to action button, and more. Learn more about [how to create end cards](https://business-api.tiktok.com/portal/docs/end-cards/v1.3).\n\nDefault value: `CTA`. \n\nNote: - You can only create one creative portfolio of any type at a time.\n- Website info cards can only be used for auction ads with the `objective_type` as `WEB_CONVERSIONS` or `TRAFFIC` (with `promotion_type` set to `WEBSITE`).\n- You can only use the Inventory Card portfolio in Automotive Ads.\n- Product Cards can only be used in Video Shopping Ads.\n- Product Tiles can only be used in Video Shopping Ads with product source as catalog.\n- Before creating a Product Tiles portfolio, ensure that you have a catalog containing at least four products that have passed the review. To verify whether you have a catalog with enough eligible products for the Product Tile portfolio, use [/catalog/product/get/](https://business-api.tiktok.com/portal/docs?id=1740564136678402) and confirm that the `audit_status` of at least four products is `approved`.\n- Using a Product Tiles portfolio to create ads is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative.\n- Countdown Sticker can only be used for auction ads with the advertising objective (`objective_type`) as Reach (`REACH`), Traffic (`TRAFFIC`), Video views(`VIDEO_VIEW`), App promotion (`APP_PROMOTION`), Lead generation(`LEAD_GENERATION`), Website conversions (`WEB_CONVERSIONS`), or Product sales (`PRODUCT_SALES`), as well as for R&F (`RF_REACH`) ads.-  If you want to use Countdown Stickers in Lead Generation ads, you can only set the Optimization location as Website at the ad group level. To learn about how to create such ads, see [Create a Lead Generation ad with optimization location as Website](https://business-api.tiktok.com/portal/docs?id=1774482976097281). \n- Reminder Countdown Sticker (`sticker_type` as `REMINDER_COUNTDOWN` or `LIVE_REMINDER_COUNTDOWN`) is an allowlist-only feature for Traffic (`TRAFFIC`), App promotion (`APP_PROMOTION`), Website conversions (`WEB_CONVERSIONS`) ads. If you would like to access it for ads with these objectives, please contact your TikTok representative. \n\n- Gift Code Sticker can only be used for auction ads with the advertising objective (`objective_type`) as Reach (`REACH`), Traffic (`TRAFFIC`), Video views(`VIDEO_VIEW`),  App promotion (`APP_PROMOTION`),  Lead generation(`LEAD_GENERATION`), Website conversions (`WEB_CONVERSIONS`), or Product sales (`PRODUCT_SALES`), as well as for R&F ads with the advertising objective(`objective_type`) as Reach (`RF_REACH`).\n- Gestures can only be used for auction ads with the `objective_type` (advertising objective) as `REACH`, `TRAFFIC`, `VIDEO_VIEWS` (with `optimization_goal` as `ENGAGED_VIEW`), `APP_PROMOTION`, `WEB_CONVERSIONS`, as well as for R&F ads with the advertising objective (`objective_type`) as Reach (`RF_REACH`).  - Using Gesture portfolios in campaigns with the advertising objective `APP_PROMOTION`, `TRAFFIC`, or `WEB_CONVERSIONS` are currently separate allowlist-only features. If you would like to access them, please contact your TikTok representative.\n\n- Superlikes can only be used for auction ads with the `objective_type` (advertising objective) as `REACH`, `TRAFFIC`, `VIDEO_VIEWS` (with `optimization_goal` as `ENGAGED_VIEW`), `ENGAGEMENT` (with `optimization_goal` as `PAGE_VISIT`), `APP_PROMOTION`, `WEB_CONVERSIONS`, as well as for R&F ads with the advertising objective (`objective_type`) as Reach (`RF_REACH`).  - Using Superlike portfolios in campaigns with the advertising objective `APP_PROMOTION` or `TRAFFIC` are currently separate allowlist-only features. If you would like to access them, please contact your TikTok representative."
+          },
+          {
+            "depth": 0,
+            "name": "portfolio_content",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The content of the portfolio or end card."
+          },
+          {
+            "depth": 1,
+            "name": "asset_content",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `CTA`. \n\nA call-to-action text. \n\nFor example, `\"Learn More\"`."
+          },
+          {
+            "depth": 1,
+            "name": "asset_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `CTA`. \n\nA list of CTAs. \n\nFor example, `[201781, 201535]`. \n\nTo create a CTA portfolio, you need to get a group of auto-optimized CTAs by using `/creative/cta/recommend/`. Fetch the data in the response and include it as values to this field. \n\nNote: Auto-optimized CTAs can only be used in the advertiser accounts that they were created for."
+          },
+          {
+            "depth": 1,
+            "name": "card_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `CARD`. \n\nCard type. \n\nEnum value: `IMAGE` (Display Card)."
+          },
+          {
+            "depth": 1,
+            "name": "primary_text",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `HOTEL_CARD`, `FLIGHT_CARD`, or `DESTINATION_CARD`.\n\nWhen `creative_portfolio_type` is `HOTEL_CARD` or `FLIGHT_CARD`, the allowed values are:- `NONE`: None.\n- `DEALS`: The label \"Deals\".\n- `CUSTOM_LABEL`: The first custom label specified for the hotel or flight product. To retrieve the first custom label for a hotel or flight product, check the `custom_label_0` returned from [/catalog/product/get/](https://business-api.tiktok.com/portal/docs/get-products/v1.3) .\n\nWhen `creative_portfolio_type` is `DESTINATION_CARD`, the allowed values are:- `CUSTOM_LABEL`: Custom label. The primary text will be the `custom_label_0` attribute of destinations in your destination catalog.\n- `DEALS`: Deals. Discounts will be displayed as a percentage based on the original price (`price`) and sale price (`sale_price`) of destinations in your destination catalog. However, if you didn't upload any sales price info, the \"Deals\" tag will be shown instead. \n- `NONE`: None.\n\nDefault value: `CUSTOM_LABEL`."
+          },
+          {
+            "depth": 1,
+            "name": "secondary_text",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `HOTEL_CARD`, `FLIGHT_CARD`, or `DESTINATION_CARD`.\n\nWhen `creative_portfolio_type` is `HOTEL_CARD` , the allowed values are:- `NONE`: None.\n- `RATING`: The rating information, including max score, actual score, and number of reviewers, specified for the hotel product. To retrieve the rating information of a hotel product, check the `max_score`, `score`, and `number_of_reviewers` returned from [/catalog/product/get/](https://business-api.tiktok.com/portal/docs/get-products/v1.3). \n- `CUSTOM_LABEL`: The second custom label specified for the hotel product. To retrieve the second custom label for a hotel product, check the `custom_label_1` returned from [/catalog/product/get/](https://business-api.tiktok.com/portal/docs/get-products/v1.3).\n\nWhen `creative_portfolio_type` is `FLIGHT_CARD` , the allowed values are:- `NONE`: None.\n- `CUSTOM_LABEL`: The second custom label specified for the flight product. To retrieve the second custom label for a flight product, check the `custom_label_1` returned from [/catalog/product/get/](https://business-api.tiktok.com/portal/docs/get-products/v1.3).\n\nWhen `creative_portfolio_type` is `DESTINATION_CARD`, the allowed values are:\n\nEnum values:- `CUSTOM_LABEL`: Custom label. The secondary text will be the `custom_label_1` attribute of destinations in your destination catalog.\n- `NONE`: None.\n\nDefault value: `CUSTOM_LABEL`.\n\nNote: For `MEDIA_CARD` portfolios, you can only set either `primary_text` or `secondary_text` to `GENRES`, but not both simultaneously."
+          },
+          {
+            "depth": 1,
+            "name": "card_show_price",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "- Optional when `creative_portfolio_type` is `HOTEL_CARD` or `FLIGHT_CARD`.\n- Required when `creative_portfolio_type` is `PRODUCT_CARD`.\n\nWhether to show the price of the catalog product in the card.\n\nSupported values: `true`, `false`.\n\nWhen `creative_portfolio_type` is `HOTEL_CARD` or `FLIGHT_CARD`, the default value is `true`."
+          },
+          {
+            "depth": 1,
+            "name": "image_optimization_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when `creative_portfolio_type` is `HOTEL_CARD`, `FLIGHT_CARD`, or `DESTINATION_CARD`.\n\nWhether to use AI to optimize the hero image (converting a non-square image to a square image).\n\nSupported values: `true`, `false`.\n\nDefault value: `true`."
+          },
+          {
+            "depth": 1,
+            "name": "display_price_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when `creative_portfolio_type` is `DESTINATION_CARD`.\n\nWhether to display price information.\n\nSupported values: `true`, `false`.\n\nDefault value: `true`."
+          },
+          {
+            "depth": 1,
+            "name": "gesture_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `GESTURE`.\n\nGesture type.\n\nEnum values:  - `CLICK`: Click Gesture.\n- `STRAIGHT_SLIDE`: Straight Slide Gesture.\n- `CURVED_SLIDE`: Curved Slide Gesture."
+          },
+          {
+            "depth": 1,
+            "name": "image_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "- Required when `creative_portfolio_type` is `CARD`, `WEB_INFO_CARD`, `INVENTORY_CARD`, or `SUPER_LIKE`.\n- When `creative_portfolio_type` is `END_CARD`, either `image_id` or `html_uri` is required.\n\nImage ID. \n\n- The image for a Display Card (`CARD`) must be 750 pixels in width and 421 pixels in height.\n- For an end card (`END_CARD`), the image needs to meet the following specification requirements:- Image format: JPG, JPEG, or PNG.\n- File size: within 10 MB.\n- Aspect ratio: 9:16.\n- Minimum resolution: 270 x 480 pixels (Recommended resolution: 640 x 1138 pixels).\n\n- The recommended dimensions for a Website info card (`WEB_INFO_CARD`) are 800 pixels in width and 800 pixels in height.\n- The image for an Inventory Card (`INVENTORY_CARD`) must be 800 pixels in width and 600 pixels in height.\n- For Superlike (`SUPER_LIKE`), specify the image of a customized icon that floats across the screen together with heart-shaped icons when the audience likes or double-taps on the ads. The image needs to meet the following specification requirements:- Recommended dimensions: 200 pixels in width and 200 pixels in height.\n- Image format: JPG, JPEG, or PNG.\n- File size: within 50KB.\n\nYou can get the image ID via [/file/image/ad/upload/](https://ads.tiktok.com/marketing_api/docs?id=1739067433456642) or [/file/image/ad/search/](https://ads.tiktok.com/marketing_api/docs?id=1740052016789506)."
+          },
+          {
+            "depth": 1,
+            "name": "html_uri",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "When `creative_portfolio_type` is `END_CARD`, either `image_id` or `html_uri` is required.\n\nThe URI of the HTML end card file.\n\nTo retrieve this URI, use the `html_uri` returned by [/file/html/get/](https://business-api.tiktok.com/portal/docs/get-the-statuses-of-html-end-card-files/v1.3) when the file `status` is `SUCCESS`."
+          },
+          {
+            "depth": 1,
+            "name": "thumbnail_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `html_uri` is specified.\n\nThe ID of the thumbnail for the HTML file.\n\nTo retrieve this ID, use the `thumbnail_id` returned by [/file/html/get/](https://business-api.tiktok.com/portal/docs/get-the-statuses-of-html-end-card-files/v1.3)."
+          },
+          {
+            "depth": 1,
+            "name": "pop_up_window_image_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "- Required when `creative_portfolio_type` is `GESTURE`.\n- Optional when `creative_portfolio_type` is `SUPER_LIKE`.\n\nThe ID of the pop-up window image in the Superlike or the gesture pop-up card in the Gesture.\n - When `creative_portfolio_type` is `GESTURE`, this field represents the gesture pop-up card that will appear after the viewer follows the gesture.\n- When `creative_portfolio_type` is `SUPER_LIKE`, this field represents the pop-up window that will appear after the Superlike finishes floating across the screen and will take the audience to the ad landing page when they click on it.\n\n Supported specifications: - Recommended dimensions: 620 pixels in width and 788 pixels in height. \n- Image format: JPG, JPEG, PNG, or GIF.\n- File size: within 3MB. \n\n  To upload an image and obtain the image ID, use [/file/image/ad/upload/](https://business-api.tiktok.com/portal/docs?id=1739067433456642)."
+          },
+          {
+            "depth": 1,
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `WEB_INFO_CARD`.\n\nThe title of the card.\n\nLength limit: 25 characters."
+          },
+          {
+            "depth": 1,
+            "name": "selling_points",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `WEB_INFO_CARD`.\n\nThe reasons why your products are worth buying.\n\nMax size: 5.\nLength limit for each selling point as a string within the string array: 25 characters."
+          },
+          {
+            "depth": 1,
+            "name": "call_to_action_text",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `GESTURE` or `PREMIUM_BADGE`.\n\nInteractive guide text for the Gesture or Pop-out Showcase.\n  - When `creative_portfolio_type` is `GESTURE`, this field represents the interactive guide text for the Gesture.\nExample text for different Gesture types:      - For a Click Gesture: `Click here for more details`\n- For a Straight Slide Gesture: `Slide in a straight line`\n- For a Curved Slide Gesture: `Slide along the curve`\n \n- When `creative_portfolio_type` is `PREMIUM_BADGE`, this field represents the interactive guide text for the Pop-out Showcase.  - Example text: `Click here for details`\n  \n\nLength limit: 27 characters. Each English letter counts as one character while each Chinese, Japanese, or Korean word counts as two.\nEmojis and special characters `{`, `}`, `@`, and `#` are not supported.\nDo not include bar codes, stock codes, or any social media information."
+          },
+          {
+            "depth": 1,
+            "name": "badge_show_time",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `GESTURE` or `PREMIUM_BADGE`.\n\nThe time when the Gesture icon within the Gesture or the Premium Badge within the Pop-out Showcase will appear in your video, in seconds.\n\nThe first three seconds and the last five seconds of the video cannot be used as the start of the pop-up.\n\nExample: 5."
+          },
+          {
+            "depth": 1,
+            "name": "badge_position",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `GESTURE` or `PREMIUM_BADGE`.\n\nInformation about the position of the Gesture icon within a Gesture or the Premium Badge within a Pop-out Showcase."
+          },
+          {
+            "depth": 2,
+            "name": "position_x",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `badge_position` is specified.\n\nRelative X-axis value of the top-left corner of the Gesture icon within a Gesture or the Premium Badge within a Pop-out Showcase.\n\nValue range: 0-1."
+          },
+          {
+            "depth": 2,
+            "name": "position_y",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `badge_position` is specified.\n\nRelative Y-axis value of the top-left corner of the Gesture icon within a Gesture or the Premium Badge within a Pop-out Showcase.\n\nValue range: 0-1."
+          },
+          {
+            "depth": 2,
+            "name": "angle",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `badge_position` is specified and any of the following conditions is met:  - `creative_portfolio_type` is `GESTURE` and `gesture_type` is `STRAIGHT_SLIDE` or `CURVED_SLIDE`.\n- `creative_portfolio_type` is `PREMIUM_BADGE`.\n\nThe angle of the Straight Slide Gesture or Curved Slide Gesture icon within a Gesture or the Premium Badge within a Pop-out Showcase.\n\nValue range:  - When `creative_portfolio_type` is `GESTURE` and `gesture_type` is `STRAIGHT_SLIDE` or `CURVED_SLIDE`, the recommended angle is a value within the range 30-150 or 210-330.\n- When `creative_portfolio_type` is `PREMIUM_BADGE`: 0-360."
+          },
+          {
+            "depth": 1,
+            "name": "badge_image_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `PREMIUM_BADGE`.\n\nInformation about the badge image in the Pop-out Showcase."
+          },
+          {
+            "depth": 2,
+            "name": "image_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `badge_image_info` is specified.\n\nID of the badge image in the Pop-out Showcase.\n\nSpecification requirements:  - Dimensions: 448 pixels in width and 448 pixels in height.\n- Image format: JPG, JPEG, or PNG.\n- File size: within 1 MB."
+          },
+          {
+            "depth": 1,
+            "name": "slide_length",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `GESTURE` and `gesture_type` is `STRAIGHT_SLIDE`.\n\nThe length of the Straight Slide Gesture."
+          },
+          {
+            "depth": 1,
+            "name": "slide_dimension",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `GESTURE` and `gesture_type` is `CURVED_SLIDE`.\n\nThe dimensions of the Curved Slide Gesture."
+          },
+          {
+            "depth": 2,
+            "name": "dimension_width",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `slide_dimension` is specified.\n\nThe width of the Curved Slide Gesture."
+          },
+          {
+            "depth": 2,
+            "name": "dimension_height",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `slide_dimension` is specified.\n\nThe height of the Curved Slide Gesture."
+          },
+          {
+            "depth": 1,
+            "name": "interactive_music_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `GESTURE`.\n\nThe URL of the background music for the Gesture.\n\nSpecification requirements:  - File size: within 1 MB.\n- File format: MP3.\n- Recommended duration: six seconds.\n\nExample: `https://sf16-sg-default.akamaized.net/obj/tiktok-obj/0123456789.mp3`.\n\nTo ensure a smooth ad experience, use the video ad background music as the Gesture background music.\n\nTo upload a music file to the creative library and obtain the music URL (`url`), use [/file/music/upload/](https://business-api.tiktok.com/portal/docs?id=1740052650395650)."
+          },
+          {
+            "depth": 1,
+            "name": "layouts",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `DOWNLOAD_CARD`. \n\nThe layout type of the Download Card. \n\nEnum values: - `TYPE_1`: Type 1, showing app description in the Download Card. \n-  `TYPE_2` : Type 2, not showing app description in the Download Card. \n You can pass in one or two layout types, and when you pass in both `TYPE_1` and `TYPE_2` in this field, you will create one Type 1 Download Card and one Type 2 Download Card."
+          },
+          {
+            "depth": 1,
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required in any of the following scenarios:- `creative_portfolio_type` is `DOWNLOAD_CARD` and the value of `layouts` includes `TYPE_1`. \n- `creative_portfolio_type` is `INVENTORY_CARD`.\n\nDescription of the app that you want to promote in the Download Card or text of the Inventory Card. \n\nFor an Inventory Card (`INVENTORY_CARD`), the length limit is 40 characters."
+          },
+          {
+            "depth": 1,
+            "name": "tags",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `DOWNLOAD_CARD`. \n\nTags for the Download Card. Enum values: - `CATEGORIES`：Showing the category of the app you want to promote in the Download Card. \n- `FILESIZE`：Showing the file size of the app you want to promote in the Download Card. \n-  `RATING`：Showing the rating of the app you want to promote in the Download Card. \n-  `RANKING`：Showing the ranking of the app you want to promote in the Download Card. \n- `COMMENT_VOLUME`：Showing the number of comments for the app you want to promote in the Download Card. \n\nNote: - You can pass in multiple tags at one time, but when you pass in more than two tags, only two tags will show in the Download Card according to the following tag priority: `CATEGORIES` > `FILESIZE` > `RATING` > `RANKING`>`COMMENT_VOLUME`. \n- For Type 1 Download Card, you need to pass in at least one tag. \n- For Type 2 Download Card, you need to pass in at least two tags."
+          },
+          {
+            "depth": 1,
+            "name": "category_label",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is  `DOWNLOAD_CARD` and the value of `tags` includes `CATEGORIES`.\n\n Category name of the app you want to promote in the Download Card. \n\nSee [Enumerations-Creative Management-Category Labels](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138) for the enum values, and you need to pass the value as string."
+          },
+          {
+            "depth": 1,
+            "name": "app_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `DOWNLOAD_CARD`. \n\nID of the app that you want to promote in the Download Card. It's the App ID from Events Manager."
+          },
+          {
+            "depth": 1,
+            "name": "profile_image",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `DOWNLOAD_CARD`.\n\nProfile image URL."
+          },
+          {
+            "depth": 1,
+            "name": "call_to_action",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `DOWNLOAD_CARD`. \n\nCall-to-action text in the Download Card."
+          },
+          {
+            "depth": 1,
+            "name": "mobile_app_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `DOWNLOAD_CARD`.\n\nMobile App ID, used to extract tag information from Google Play or App Store. - For an iOS app, please find the ID number in the app’s App Store URL as the string of numbers directly after `id`. \nFor instance, in `https://apps.apple.com/us/app/hyperpure/id1203646221` the ID would be `1203646221`. \n- For an Android app, please find the package name in the app’s Google Play store URL after `id`. \nFor instance, in `https://play.google.com/store/apps/details?id=com.innersloth.spacemafia` the ID would be `com.innersloth.spacemafia`."
+          },
+          {
+            "depth": 1,
+            "name": "country_code",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `DOWNLOAD_CARD`. \n\nCountry or location code of the region you want to target. \n\nFor enum values, see [Appendix - Location code](https://ads.tiktok.com/marketing_api/docs?id=1737585867307010)."
+          },
+          {
+            "depth": 1,
+            "name": "sticker_param",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is  `STICKER`. \n\nDetails of the Countdown Sticker or Gift Code Sticker you want to create. \n\nYou can see an example of Countdown Sticker in [Countdown Sticker](https://ads.tiktok.com/help/article?aid=10007423) and an example of Gift Code Sticker in [Gift Code Sticker](https://ads.tiktok.com/help/article/tiktok-interactive-add-on-gift-code-sticker?lang=en). \n\nNote: You can only create one Countdown Sticker or Gift Code Sticker at a time."
+          },
+          {
+            "depth": 2,
+            "name": "sticker_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Sticker type. \n\nDefault value: `COUNTDOWN`. \n\nEnum values: - `COUNTDOWN`: A Countdown Sticker with no reminder.\n- `REMINDER_COUNTDOWN`: A Countdown Sticker with reminder for a non-LIVE event.\n- `LIVE_REMINDER_COUNTDOWN`: A Countdown Sticker with reminder for a LIVE event.\n- `GIFTCODE`: A Gift Code Sticker that aims to gain new customers and engage existing customers by providing virtual gifts or coupon redemption codes."
+          },
+          {
+            "depth": 2,
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is set to `STICKER`. \n\nSticker title. \n\n- For a Countdown Sticker, the maximum length is 54, in UTF-8 bytes, and the hashtag symbol (#) is not supported.\n- For a Gift Code Sticker, the maximum length is 20 in UTF-8 bytes."
+          },
+          {
+            "depth": 2,
+            "name": "giftcode",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `sticker_type` is set to `GIFTCODE`. \nNot supported when `sticker_type` is not set to `GIFTCODE`. \n\nGift code. \n\nThe maximum length is 10 in UTF-8 bytes."
+          },
+          {
+            "depth": 2,
+            "name": "cutoff_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `sticker_type` is set to `COUNTDOWN`, `REMINDER_COUNTDOWN`, or `LIVE_REMINDER_COUNTDOWN`. \nNot supported when `sticker_type` is set to `GIFTCODE`. \n\nCountdown deadline (when `sticker_type` is `COUNTDOWN` or `REMINDER_COUNTDOWN`) or LIVE start time (when `sticker_type` is `LIVE_REMINDER_COUNTDOWN`) for the Countdown Sticker, in the format of \"2022-10-30 00:00:00\" (UTC+0 Time). \n\nNote: The time you pass in via this field is regarded as UTC+0 time by default and you cannot modify the default time zone."
+          },
+          {
+            "depth": 2,
+            "name": "color",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is set to `STICKER`. \n\nBackground color of the sticker. \n\n- For a Countdown Sticker, the supported enum values are `ORANGE`(orange), `BLACK`(black), `RED`(red), and `BLUE`(blue).\n- For a Gift Code Sticker, the supported enum values are `BLACK`(black) and `BLUE`(blue)."
+          },
+          {
+            "depth": 2,
+            "name": "display_angle",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `sticker_type` is set to `COUNTDOWN`, `REMINDER_COUNTDOWN`, or `LIVE_REMINDER_COUNTDOWN`. \nNot supported when `sticker_type` is set to `GIFTCODE`. \n\nSticker display angle. \n\nValue range: `[-180, +180]`. \n\n`+90` means to rotate the sticker clockwise by 90 degrees."
+          },
+          {
+            "depth": 2,
+            "name": "predefined_placement",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "- When `sticker_type` is set to `COUNTDOWN`, `REMINDER_COUNTDOWN`, or `LIVE_REMINDER_COUNTDOWN`, you need to pass in the field `predefined_placement`, or the fields `position_x`, `position_y` and `size`. \n- When `sticker_type` is set to `GIFTCODE`, you need to pass in the field `predefined_placement`,  or the fields `position_x`, `position_y`. \n Use this field to predefine: - the x-axis and y-axis coordinates for a Gift Code Sticker\n- OR the x-axis and y-axis coordinates, and the size for a Countdown Sticker. \n\n- For instance, if you set `predefined_placement`  to `55x143x0.9`, then for the Countdown Sticker, the x-axis coordinate will be 55, the y-axis coordinate will be 143, and the size will be 90%.\n- Similarly, if you set `predefined_placement`  to `86x179`, then for the Gift Code Sticker, the x-axis coordinate will be 86, and the y-axis coordinate will be 179.\n\nTo learn about the enum values of this field, see the section \"<a href=#item-link-Predefined%20placements>Predefined placements</a>\". \n \nNote: -  If you specify the `predefined_placement` for a Countdown Sticker and also provide values for `position_x`, `position_y`, and `size` parameters simultaneously, the values of `position_x`, `position_y`, and `size` will be ignored.\n- If you specify the `predefined_placement` parameter for a Gift Code Sticker and also provide values for `position_x`and `position_y` parameters simultaneously, the values of `position_x` and `position_y` will be ignored."
+          },
+          {
+            "depth": 2,
+            "name": "position_x",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "- When `sticker_type` is set to `COUNTDOWN`, `REMINDER_COUNTDOWN`, or `LIVE_REMINDER_COUNTDOWN`, you need to pass in the field `predefined_placement`, or the fields `position_x`, `position_y` and `size`.  \n- When `sticker_type` is set to `GIFTCODE`, you need to pass in the field `predefined_placement`,  or the fields `position_x`, `position_y`.\n \nThe x-axis coordinate relative to the top-left corner of the screen.  \n\n- For Countdown Sticker: \nThe value range of this field varies depending on the sticker size:  - When `size` is set to `0.6`,  the value range is [50, 301].\n- When `size` is set to `0.7`,  the value range is [50, 253].\n- When `size` is set to `0.8`,  the value range is [50, 205].\n- When `size` is set to `0.9`,  the value range is [50, 157].\n- When `size` is set to `1`,  the value range is [50, 109].\n- When` size` is set to `1.1`,  the value range is [50, 61].\n- For Gift Code Sticker: \nThe value range is [79, 145].\nNote: If you pass in both `predefined_placement` and `position_x` for a Countdown Sticker or Gift Code sticker, `position_x` will be ignored."
+          },
+          {
+            "depth": 2,
+            "name": "position_y",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "- When `sticker_type` is set to `COUNTDOWN`, `REMINDER_COUNTDOWN`, or `LIVE_REMINDER_COUNTDOWN`, you need to pass in the field `predefined_placement`, or the fields `position_x`, `position_y` and `size`.  \n- When `sticker_type` is set to `GIFTCODE`, you need to pass in the field `predefined_placement`,  or the fields `position_x`, `position_y`.\n \nThe y-axis coordinate relative to the top-left corner of the screen. \n\n- For Countdown Sticker: \nThe value range of this field varies depending on the sticker size:  - When `size` is set to `0.6`,  the value range is [141, 639].\n- When `size` is set to `0.7`,  the value range is [141, 606].\n- When `size` is set to `0.8`,  the value range is [141, 573].\n- When `size` is set to `0.9`,  the value range is [141, 540].\n- When `size` is set to `1`,  the value range is [141, 506].\n- When` size` is set to `1.1`,  the value range is [141, 473].\n- For Gift Code Sticker: \nThe value range is [169, 683].\n Note: If you pass in both `predefined_placement` and `position_y` for a Countdown Sticker or Gift Code sticker, `position_y` will be ignored."
+          },
+          {
+            "depth": 2,
+            "name": "size",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "- When `sticker_type` is set to `COUNTDOWN`, `REMINDER_COUNTDOWN`, or `LIVE_REMINDER_COUNTDOWN`, you need to pass in the field `predefined_placement`, or the fields `position_x`, `position_y` and `size`.  \n- When `sticker_type` is set to `GIFTCODE`, the field size is not supported.\n \n Sticker size by percentage. \n \n Enum values: `0.6`(60%), `0.7`(70%), `0.8`(80%), `0.9`(90%), `1`(100%), `1.1`(110%). \n\nNote: If you pass in both `predefined_placement` and `size` for a Countdown Sticker, `size` will be ignored."
+          },
+          {
+            "depth": 2,
+            "name": "opacity",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "- Required when sticker_type is set to `COUNTDOWN`, `REMINDER_COUNTDOWN`, or `LIVE_REMINDER_COUNTDOWN`.\n- Not supported when `sticker_type` is set to `GIFTCODE`. \n \n Sticker opacity. \n \n Enum values: `0.7`, `0.8`, `0.9`, `1`.  \n \nThe lower the value, the more transparent the sticker will be."
+          },
+          {
+            "depth": 2,
+            "name": "reminder_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The time set for the reminder. Required when `sticker_type` is `REMINDER_COUNTDOWN` or `LIVE_REMINDER_COUNTDOWN`.\n\nFor non-LIVE stickers (when `sticker_type`= `REMINDER_COUNTDOWN`), the enum values are:- `ONE_MINUTE_EARLIER`: send the reminder one minute before the non-LIVE event.\n- `ONE_HOUR_EARLIER `: send the reminder one hour before the non-LIVE event.\n- `ONE_DAY_EARLIER`: send the reminder one day before the non-LIVE event.\n\nFor LIVE stickers (when `sticker_type` is `LIVE_REMINDER_COUNTDOWN`), the enum values are:-  `ONE_MINUTE_AFTER`: send the reminder one minute after the LIVE event starts.\n- `FIVE_MINUTES_AFTER`: send the reminder five minutes after the LIVE event starts.\n- `TEN_MINUTES_AFTER`: send the reminder ten minutes after the LIVE event starts."
+          },
+          {
+            "depth": 2,
+            "name": "landing_page_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `sticker_type` is `REMINDER_COUNTDOWN`.\n \nThe landing page URL you will be redirected to when you click the reminder after the countdown for a non-LIVE event ends."
+          },
+          {
+            "depth": 2,
+            "name": "live_tiktok_user_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `sticker_type` is `LIVE_REMINDER_COUNTDOWN`. \n \n TikTok user ID of the LIVE event host.\n \n After specifying this field, you will be redirected to the host's LIVE room when you click the reminder for a LIVE event."
+          },
+          {
+            "depth": 1,
+            "name": "product_source",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `PRODUCT_CARD` or `PRODUCT_TILE`. \n When `creative_portfolio_type` is `PRODUCT_TILE`, this field can only be set to `CATALOG`. \n\nProduct source where you want to get products for promotion. \n \nEnum values: `UNSET`, `CATALOG`(Catalog), `STORE` (TikTok Shop), `SHOWCASE` (TikTok Showcase). \n\n \nIf you set this field as `STORE`, you need to pass in `item_group_ids` at the same time. \n \nNote: If you have created a Product Card and want to use it during ad creation, ensure that at the ad group level you pass to the same field the value that is used for creating the Product Card. Otherwise, when the ad is delivered, the product thumbnail in the Product Card may not be of the promoted product."
+          },
+          {
+            "depth": 1,
+            "name": "identity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type`is `PRODUCT_CARD` or `PRODUCT_TILE`. \n \n Identity ID."
+          },
+          {
+            "depth": 1,
+            "name": "identity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type`is `PRODUCT_CARD` or `PRODUCT_TILE`. \nWhen `creative_portfolio_type` is `PRODUCT_CARD` and `product_source` is `STORE`, the supported values for this field are `AUTH_CODE`, `TT_USER`, and `BC_AUTH_TT`.\n \n Identity type. \n \nEnum values: `CUSTOMIZED_USER`, `AUTH_CODE`, `TT_USER`, `BC_AUTH_TT`. \n \nFor details about identities, see [Identities](https://ads.tiktok.com/marketing_api/docs?id=1738958351620097)."
+          },
+          {
+            "depth": 1,
+            "name": "identity_authorized_bc_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `PRODUCT_CARD` or `PRODUCT_TILE` and `identity_type` is `BC_AUTH_TT`.  \n \nID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+          },
+          {
+            "depth": 1,
+            "name": "catalog_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type`is `PRODUCT_CARD` and `product_source` is `CATALOG`, or when `creative_portfolio_type` is set to `PRODUCT_TILE`.\n \nCatalog ID. \n \nNote:-  You can use [/store/list/](https://ads.tiktok.com/marketing_api/docs?id=1752267762718722) to get the `catalog_id`, `store_id` and `store_authorized_bc_id` for available stores under an ad account.\n-  If you have created a Product Card and want to use it during ad creation, ensure that at the ad group level you pass to the same field the value that is used for creating the Product Card. Otherwise, when the ad is delivered, the product thumbnail in the Product Card may not be of the promoted product."
+          },
+          {
+            "depth": 1,
+            "name": "catalog_authorized_bc_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type`is `PRODUCT_CARD` and `product_source` is set as `CATALOG`, or when `creative_portfolio_type` is set to `PRODUCT_TILE`.\n \nID of the Business Center that is authorized to access the catalog (`catalog_id`). \n \nNote: If you have created a Product Card and want to use it during ad creation, ensure that at the ad group level you pass to the same field the value that is used for creating the Product Card. Otherwise, when the ad is delivered, the product thumbnail in the Product Card may not be of the promoted product."
+          },
+          {
+            "depth": 1,
+            "name": "store_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `PRODUCT_CARD` and `product_source` is set as `STORE`. \n Not supported when `creative_portfolio_type` is set to `PRODUCT_TILE`.\n \nID of the TikTok Shop. \n \nNote: -  To get the TikTok Shop ID, you can use [/bc/asset/get/](https://ads.tiktok.com/marketing_api/docs?id=1739432717798401): -  When in the response `asset_type` is `TIKTOK_SHOP`, the returned `asset_id` is the TikTok Shop ID. \n \n-  If you have created a Product Card and want to use it during ad creation, ensure that at the ad group level you pass to the same field the value that is used for creating the Product Card. Otherwise, when the ad is delivered, the product thumbnail in the Product Card may not be of the promoted product."
+          },
+          {
+            "depth": 1,
+            "name": "store_authorized_bc_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `PRODUCT_CARD` and `product_source` is set as `STORE`. \n Not supported when `creative_portfolio_type` is set to `PRODUCT_TILE`.\n \n ID of the Business Center that is authorized to access the store (`store_id`). \n \nNote: If you have created a Product Card and want to use it during ad creation, ensure that at the ad group level you pass to the same field the value that is used for creating the Product Card. Otherwise, when the ad is delivered, the product thumbnail in the Product Card may not be of the promoted product."
+          },
+          {
+            "depth": 1,
+            "name": "product_specific_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `PRODUCT_CARD` and `product_source` is set as `CATALOG`, or when `creative_portfolio_type` is set to `PRODUCT_TILE`.\n \nThe way that you specify the products. \n \nEnum values:  - `ALL`: All products. Allow TikTok to dynamically choose from all catalog products. You don't need to specify any of `sku_ids`, `item_group_ids` and `product_set_id` at the same time.\n- `PRODUCT_SET`: Product set. Select a product set. TikTok will dynamically choose products from this set. You need to specify `item_group_ids` or `product_set_id` at the same time. \n- `CUSTOMIZED_PRODUCTS`: Specific products. Select up to 20 products from your catalog. You need to specify `sku_ids` at the same time.\n\nNote: If you have created a Product Card and want to use it during ad creation, ensure that at the ad level you pass to the same field the value that is used for creating the Product Card. Otherwise, when the ad is delivered, the product thumbnail in the Product Card may not be of the promoted product."
+          },
+          {
+            "depth": 1,
+            "name": "product_set_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "When `creative_portfolio_type` is `PRODUCT_CARD` or `PRODUCT_TILE` and `product_specific_type` is `PRODUCT_SET`, you need to pass in either `product_set_id` or `item_group_ids`. \n \nID of the Product Set. You can call [/catalog/set/get/](https://ads.tiktok.com/marketing_api/docs?id=1740570556295169) to get a list of Product Sets in a catalog under your Business Center. \n \nNote: If you have created a Product Card and want to use it during ad creation, ensure that at the ad level you pass to the same field the value that is used for creating the Product Card. Otherwise, when the ad is delivered, the product thumbnail in the Product Card may not be of the promoted product."
+          },
+          {
+            "depth": 1,
+            "name": "item_group_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type`is `PRODUCT_CARD` and `product_source` is set as `STORE`. \n \nWhen `creative_portfolio_type` is  `PRODUCT_CARD` or `PRODUCT_TILE` and `product_specific_type` is `PRODUCT_SET`, you need to pass in either `product_set_id` or `item_group_ids`. \n\nProduct SPU IDs. \n\nMax size: 20. \n\nNote: If you have created a Product Card and want to use it during ad creation, ensure that at the ad level you pass to the same field the value that is used for creating the Product Card. Otherwise, when the ad is delivered, the product thumbnail in the Product Card may not be of the promoted product."
+          },
+          {
+            "depth": 1,
+            "name": "sku_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `PRODUCT_CARD` or `PRODUCT_TILE` and `product_specific_type` is set as `CUSTOMIZED_PRODUCTS`.\n\n Product SKU IDs.\n\n Max size: 20. \n\nNote: If you have created a Product Card and want to use it during ad creation, ensure that at the ad level you pass to the same field the value that is used for creating the Product Card. Otherwise, when the ad is delivered, the product thumbnail in the Product Card may not be of the promoted product."
+          },
+          {
+            "depth": 1,
+            "name": "dynamic_format",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `PRODUCT_CARD` and `product_source` is set as `CATALOG`.\n Not supported when `creative_portfolio_type` is set to `PRODUCT_TILE`. \n\nWhen `creative_portfolio_type` is `PRODUCT_CARD` and `product_source` is set as `STORE`, you cannot set `dynamic_format` as `DYNAMIC_CREATIVE`. You can choose not to pass in the field or set it as `UNSET`. \n\nWhether to enable Dynamic Format. Dynamic Format combines video creative, product cards, and landing pages into different variations based on a shopper's purchase intent, maximizing conversions for you.\n\nEnum values: `UNSET`, `DYNAMIC_CREATIVE` (Use Dynamic Format to create creatives). \n\nNote:-  `dynamic_format` cannot be enabled for retargeting ads (i.e. when `shopping_ads_retargeting_type` in the ad group is not `OFF`). When `dynamic_format` is `DYNAMIC_CREATIVE`, we will automatically create cards. This means that you won't need to pass all card related fields (`card_show_price`, `card_tags`, `card_image_index`).\n-  If you have created a Product Card and want to use it during ad creation, ensure that at the ad level you pass to the same field the value that is used for creating the Product Card."
+          },
+          {
+            "depth": 1,
+            "name": "vertical_video_strategy",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `PRODUCT_CARD` and `product_source` is set as `CATALOG`.\n Not supported when `creative_portfolio_type` is set to `PRODUCT_TILE`.\n\n When `creative_portfolio_type` is `PRODUCT_CARD` and `product_source` is set as `STORE`, you can choose not to pass in the field or set it as `SINGLE_VIDEO`.\n\nThe video type that you use for Product Sales scenarios. \n\nEnum values: `UNSET` (unset), `SINGLE_VIDEO` (single video), `CATALOG_VIDEOS` (catalog video). \n\n It must be `UNSET` if `dynamic_format` is `DYNAMIC_CREATIVE`. \n\nNote: If you have created a Product Card and want to use it during ad creation, ensure that at the ad level you pass to the same field the value that is used for creating the Product Card."
+          },
+          {
+            "depth": 1,
+            "name": "ad_text",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid when `creative_portfolio_type` is `PRODUCT_CARD`. \n\nAn ad text. It is shown to your audience as part of your ad creative, to deliver the message you intend to communicate to them. \n \nIf you don't know how to create effective ad texts, you can try the [Smart Text](https://ads.tiktok.com/marketing_api/docs?id=1739084248002626) feature, which generates ad text recommendations based on the industry and language.\n \nNote:-  Ad text must be 1-100 characters long and cannot contain emoji. \n-  Each word in Chinese or Japanese counts as two characters, while each letter in English counts as one character."
+          },
+          {
+            "depth": 1,
+            "name": "card_tags",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is  `PRODUCT_CARD`. \n\nThe product tags that you want to show on the Product Card. \n\nEnum values: `BRAND` (Brand Name), `DESC` (Description)."
+          },
+          {
+            "depth": 1,
+            "name": "card_image_index",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid when `creative_portfolio_type` is `PRODUCT_CARD` or `PRODUCT_TILE`. \n\nYou can use this field to specify the image used in the Product Card or Product Tiles. The number you set via this field will be used as index to query the Image URLs you have passed through `additional_image_urls` in [/catalog/product/upload/](https://ads.tiktok.com/marketing_api/docs?id=1740497429681153). \n\nFor instance, `card_image_index` is 1 means that you will use the image via the second image URL in `additional_image_urls`."
+          },
+          {
+            "depth": 1,
+            "name": "showcase_products",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `creative_portfolio_type` is `PRODUCT_CARD` and `product_source` is set as `SHOWCASE`. \n\nSee [Create Video Shopping Ads with products from Showcase](https://ads.tiktok.com/marketing_api/docs?id=1759232259360770) to learn more.\n\nThe list of Showcase products that you want to use in your ad. \n\nMax size: 20.\n\nYou can get the available Showcase products via [/showcase/product/get/](https://ads.tiktok.com/marketing_api/docs?id=1759233576199169)."
+          },
+          {
+            "depth": 2,
+            "name": "item_group_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "SPU ID of the product."
+          },
+          {
+            "depth": 2,
+            "name": "store_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the store that the product (`item_group_id`) belongs to.\n\n Note that the only supported store type is TikTok Shop."
+          },
+          {
+            "depth": 2,
+            "name": "catalog_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the catalog that the product (`item_group_id`) belongs to."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of the request, which uniquely identifies a request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "creative_portfolio_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "ID of the creative portfolio or end card that has just been created."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "creative",
+  "x-tiktok-business-version": "v1.3"
+}

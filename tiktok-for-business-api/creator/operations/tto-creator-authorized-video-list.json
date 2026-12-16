@@ -1,0 +1,401 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get Authorized TTO Media Insights",
+    "version": "v1.3",
+    "description": "Use this endpoint to get the reporting insights of videos of a TikTok creator who has joined TikTok One (TTO)."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/tto/creator/authorized/video/list/": {
+      "get": {
+        "tags": [
+          "creator"
+        ],
+        "operationId": "tto_creator_authorized_video_list",
+        "summary": "Get Authorized Media Insights.",
+        "description": "Use this endpoint to get the reporting insights of videos of a TikTok creator who has joined TikTok One (TTO).",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Access token authorized by TikTok creators. \nUse [/tt_user/oauth2/token/](https://business-api.tiktok.com/portal/docs/get-renew-or-revoke-a-creator-access-token/v1.3#item-link-Obtain%20a%20Creator%20access%20token) or [/tt_user/oauth2/refresh_token/](https://business-api.tiktok.com/portal/docs/get-renew-or-revoke-a-creator-access-token/v1.3#item-link-Renew%20a%20Creator%20access%20token) endpoint to get or renew an access token."
+          },
+          {
+            "name": "creator_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Application specific unique ID of the TikTok account.\n\n Pass the value of the `open_id` field returned in the response of [/tt_user/oauth2/token/](https://business-api.tiktok.com/portal/docs/get-renew-or-revoke-a-creator-access-token/v1.3#item-link-Obtain%20a%20Creator%20access%20token) or [/tt_user/oauth2/refresh_token/](https://business-api.tiktok.com/portal/docs/get-renew-or-revoke-a-creator-access-token/v1.3#item-link-Renew%20a%20Creator%20access%20token) to this field."
+          },
+          {
+            "name": "video_ids",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The IDs of the videos to retrieve information for.\n\n If `video_ids` is provided, `limit` and `cursor` will be ignored. (JSON-encoded)"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "description": "The number of videos that you want to retrieve per request. \n\nValue range: 1-10.\n Default value: 10."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "description": "Timestamp cursor. \nThe videos before the timestamp value in milliseconds will be returned in reverse-chronological order. \nBy default, the value is 0 and the most recent videos will be returned."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "posts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "video_id": {
+                            "type": "string",
+                            "description": "Unique identifier for the video."
+                          },
+                          "display_name": {
+                            "type": "string",
+                            "description": "The display name (nickname) for the creator."
+                          },
+                          "thumbnail_url": {
+                            "type": "string",
+                            "description": "Temporary URL for profile photo of the creator. \n The expiration time is included in the URL after the `x-expires` parameter, in the format of an Epoch/Unix timestamp in seconds.\n\n Validity period: around 7 days."
+                          },
+                          "embed_url": {
+                            "type": "string",
+                            "description": "An embeddable link for this TikTok video. This URL can be used to embed the TikTok video in external websites or applications."
+                          },
+                          "caption": {
+                            "type": "string",
+                            "description": "Video description."
+                          },
+                          "likes": {
+                            "type": "number",
+                            "description": "Likes. \nTotal number of likes on the video."
+                          },
+                          "comments": {
+                            "type": "number",
+                            "description": "Comments. \nTotal number of comments on the video."
+                          },
+                          "shares": {
+                            "type": "number",
+                            "description": "Shares. \nTotal number of times the video has been shared."
+                          },
+                          "video_views": {
+                            "type": "number",
+                            "description": "Video views.\n The number of times viewers watched your video."
+                          },
+                          "favorites": {
+                            "type": "number",
+                            "description": "Favorites. \nThe total number of times the video has been added to favorites."
+                          },
+                          "create_time": {
+                            "type": "string",
+                            "description": "The time when the video was created, in the format of an Epoch/Unix timestamp in milliseconds.  \n\nExample: `1749206540000`."
+                          },
+                          "caption_hashtags": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "A list of hashtags that appear in the post caption."
+                          },
+                          "mentioned_accounts": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "A list of the display names of TikTok accounts that have been @mentioned in the post caption."
+                          },
+                          "collaboration_status": {
+                            "type": "string",
+                            "description": "A status indicating if the post has been used as Branded Content.\n\nEnum values:- `PAID_PARTNERSHIP`: Posts linked to TTO Campaign Links.\n- `CREATOR_EARNS_COMMISSION`: TikTok Shop creator earns commission from affiliate links, learn more [here](https://ads.tiktok.com/help/article/faqs-affiliate-creatives-authorization?lang=en).\n- `NONE`"
+                          }
+                        }
+                      },
+                      "description": "List of posts within the creator's TikTok account."
+                    },
+                    "has_more": {
+                      "type": "boolean",
+                      "description": "Whether an additional page of data is available.\n\n Supported values: `true`, `false`."
+                    },
+                    "cursor": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "Timestamp cursor. The time value of the last item returned in milliseconds according to the current request. \nYou need to use this cursor value in your subsequent request to get the remaining videos."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/tto/creator/authorized/video/list/",
+        "x-tiktok-business-permission": "TikTok Creator > Creator Media > Get Creator Media",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs/get-authorized-tto-media-insights/v1.3",
+          "docKind": "content_slug",
+          "docKey": "get-authorized-tto-media-insights"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Access token authorized by TikTok creators. \nUse [/tt_user/oauth2/token/](https://business-api.tiktok.com/portal/docs/get-renew-or-revoke-a-creator-access-token/v1.3#item-link-Obtain%20a%20Creator%20access%20token) or [/tt_user/oauth2/refresh_token/](https://business-api.tiktok.com/portal/docs/get-renew-or-revoke-a-creator-access-token/v1.3#item-link-Renew%20a%20Creator%20access%20token) endpoint to get or renew an access token."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "creator_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Application specific unique ID of the TikTok account.\n\n Pass the value of the `open_id` field returned in the response of [/tt_user/oauth2/token/](https://business-api.tiktok.com/portal/docs/get-renew-or-revoke-a-creator-access-token/v1.3#item-link-Obtain%20a%20Creator%20access%20token) or [/tt_user/oauth2/refresh_token/](https://business-api.tiktok.com/portal/docs/get-renew-or-revoke-a-creator-access-token/v1.3#item-link-Renew%20a%20Creator%20access%20token) to this field."
+          },
+          {
+            "depth": 0,
+            "name": "video_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The IDs of the videos to retrieve information for.\n\n If `video_ids` is provided, `limit` and `cursor` will be ignored."
+          },
+          {
+            "depth": 0,
+            "name": "limit",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of videos that you want to retrieve per request. \n\nValue range: 1-10.\n Default value: 10."
+          },
+          {
+            "depth": 0,
+            "name": "cursor",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Timestamp cursor. \nThe videos before the timestamp value in milliseconds will be returned in reverse-chronological order. \nBy default, the value is 0 and the most recent videos will be returned."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "posts",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of posts within the creator's TikTok account."
+          },
+          {
+            "depth": 2,
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Unique identifier for the video."
+          },
+          {
+            "depth": 2,
+            "name": "display_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The display name (nickname) for the creator."
+          },
+          {
+            "depth": 2,
+            "name": "thumbnail_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Temporary URL for profile photo of the creator. \n The expiration time is included in the URL after the `x-expires` parameter, in the format of an Epoch/Unix timestamp in seconds.\n\n Validity period: around 7 days."
+          },
+          {
+            "depth": 2,
+            "name": "embed_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "An embeddable link for this TikTok video. This URL can be used to embed the TikTok video in external websites or applications."
+          },
+          {
+            "depth": 2,
+            "name": "caption",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video description."
+          },
+          {
+            "depth": 2,
+            "name": "likes",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Likes. \nTotal number of likes on the video."
+          },
+          {
+            "depth": 2,
+            "name": "comments",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Comments. \nTotal number of comments on the video."
+          },
+          {
+            "depth": 2,
+            "name": "shares",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Shares. \nTotal number of times the video has been shared."
+          },
+          {
+            "depth": 2,
+            "name": "video_views",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Video views.\n The number of times viewers watched your video."
+          },
+          {
+            "depth": 2,
+            "name": "favorites",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Favorites. \nThe total number of times the video has been added to favorites."
+          },
+          {
+            "depth": 2,
+            "name": "create_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The time when the video was created, in the format of an Epoch/Unix timestamp in milliseconds.  \n\nExample: `1749206540000`."
+          },
+          {
+            "depth": 2,
+            "name": "caption_hashtags",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of hashtags that appear in the post caption."
+          },
+          {
+            "depth": 2,
+            "name": "mentioned_accounts",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of the display names of TikTok accounts that have been @mentioned in the post caption."
+          },
+          {
+            "depth": 2,
+            "name": "collaboration_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "A status indicating if the post has been used as Branded Content.\n\nEnum values:- `PAID_PARTNERSHIP`: Posts linked to TTO Campaign Links.\n- `CREATOR_EARNS_COMMISSION`: TikTok Shop creator earns commission from affiliate links, learn more [here](https://ads.tiktok.com/help/article/faqs-affiliate-creatives-authorization?lang=en).\n- `NONE`"
+          },
+          {
+            "depth": 1,
+            "name": "has_more",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether an additional page of data is available.\n\n Supported values: `true`, `false`."
+          },
+          {
+            "depth": 1,
+            "name": "cursor",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Timestamp cursor. The time value of the last item returned in milliseconds according to the current request. \nYou need to use this cursor value in your subsequent request to get the remaining videos."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "creator",
+  "x-tiktok-business-version": "v1.3"
+}

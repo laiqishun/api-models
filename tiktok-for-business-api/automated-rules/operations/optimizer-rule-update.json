@@ -1,0 +1,757 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Update rules",
+    "version": "v1.3",
+    "description": "Use this endpoint to update the details of rules."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/optimizer/rule/update/": {
+      "post": {
+        "tags": [
+          "automated-rules"
+        ],
+        "operationId": "optimizer_rule_update",
+        "summary": "Update an automated rule.",
+        "description": "Use this endpoint to update the details of rules.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type\nAllowed format: `\"application/json\"`."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "advertiser_id": {
+                  "type": "string",
+                  "description": "Advertiser ID"
+                },
+                "rules": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "apply_objects": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "dimension": {
+                              "type": "string",
+                              "description": "Category of the object. Enum values: `CAMPAIGN`, `ADGROUP`, `AD`."
+                            },
+                            "dimension_ids": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "description": "IDs of the objects"
+                            },
+                            "pre_condition_type": {
+                              "type": "string",
+                              "description": "Conditions to filter objects that you want to include. Enum values: - `SELECTED`: Only include those that are selected by IDs.\n- `ALL_ACTIVE_CAMPAIGN`: Select all active campaigns.\n- `ALL_ACTIVE_AD_GROUP`: Select all active ad groups. \n- `ALL_ACTIVE_AD`: Select all active ads.\n- ` ALL_ACTIVE_AD_GROUP_UNDER_SELECTED`: Select all active ad groups under the selected campaign.\n- `ALL_ACTIVE_AD_UNDER_SELECTED`: Select all active ads under selected dimensions\n- `ALL_INACTIVE_CAMPAIGN`: Select all inactive campaigns. \n- `ALL_INACTIVE_AD_GROUP`: Select all inactive ad groups\n- `ALL_INACTIVE_AD`: Select all inactive ads.\n- `ALL_INACTIVE_AD_GROUP_UNDER_SELECTED`: Select all inactive ad groups under the selected campaign.\n- `ALL_INACTIVE_AD_UNDER_SELECTED`: Select all inactive ads under the selected campaign or ad group (specified by `dimension` and `dimension_ids`)"
+                            }
+                          },
+                          "required": [
+                            "dimension",
+                            "pre_condition_type"
+                          ]
+                        },
+                        "description": "Objects that you want to apply the rules to. Objects can be campaigns, ad groups, or ads."
+                      },
+                      "conditions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "subject_type": {
+                              "type": "string",
+                              "description": "Subjects that the condition will be based on. Enum values: - `COST`\n- `DAILY_BUDGET_SPENDING_RATE`\n- `LIFETIME_BUDGET_SPENDING_RATE`\n- `IMPRESSION`\n- `CLICK`\n- `CONVERSION`\n- `CONVERSION_SKAN`\n- `CVR`\n- `CVR_SKAN`\n- `CPA`\n- `CPM`\n- `CPC`\n- `CTR`\n- `COST_PER_RESULT`\n- `RESULT`\n- `RESULT_RATE`\n- `BID_STRATEGY`: `values` must be one of these: `COST_CAP`, `BID_CAP`, `MAX_CONVERSION`, `LOWEST_COST`.\n- `OPTIMIZATION_GOAL`: `values`must be one of these: `CONVERT`, `CLICK`, `SHOW`, `REACH`, `INSTALL`, `IN_APP_EVENT`, `LEAD_GENERATION`, `TWO_SECOND_VIDEO_VIEW`, `SIX_SECOND_VIDEO_VIEW`\n- `OBJECTIVE`: `values`must be one of these: `TRAFFIC`, `APP_PROMOTION`, `WEB_CONVERSIONS`, `VIDEO_VIEWS`, `REACH`, `LEAD_GENERATION`\n- `NAME`\n- `DAYS_SINCE_CREATION`: `match_type` should be one of `GT`, `LT`, `BETWEEN`, `MATCH`.\n- `NO_CONDITION`: Be careful when setting a rule without any conditions to avoid any unintended changes.\n- `ROAS_PURCHASE`\n- `ROAS_IMPRESSION_ADS`\n- `ROAS_PURCHASE_SKAN`\n- `ROAS_COMPLETE_PAYMENT`\n- `ROAS_PURCHASES_ONSITE`\n- `NOT_REAL_TIME_CPA`\n- `NOT_REAL_TIME_CONVERSION`\n- `NOT_REAL_TIME_CVR`"
+                            },
+                            "range_type": {
+                              "type": "string",
+                              "description": "Time range for the condition. Enum values: - `TODAY`\n- `YESTERDAY`\n- `PAST_THREE_DAYS`\n- `PAST_FIVE_DAYS`\n- `PAST_SEVEN_DAYS`\n- `LIFETIME`"
+                            },
+                            "match_type": {
+                              "type": "string",
+                              "description": "Operator to connect a condition with a value. Enum values: `GT` (greater than), `LT` (less than), `BETWEEN`, `MATCH`. Only when subject_type is `NAME`, can below match_type be used:- `CONTAINS`\n- `NOT_CONTAINS`\n- `START_WITH`\n- `END_WITH`\n- `STRING_EQUAL`"
+                            },
+                            "values": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "description": "Values for the condition. If `match_type` is `BETWEEN`, include two values in this array\nNote: Verification rules for the `values` field vary with the `subject_type` you pass in. See [Verification Rules for values](https://ads.tiktok.com/marketing_api/docs?rid=7xusz43oh3h&id=1738767670852610#item-link-Verification Rules for values) for details."
+                            },
+                            "calculation_type": {
+                              "type": "string",
+                              "description": "The `subject_type` has to be `COST`. Set to `OF_EACH_OBJECT` by default if this field is not provided.- `ALL_OBJECTS`\n- `OF_EACH_OBJECT`"
+                            }
+                          },
+                          "required": [
+                            "subject_type"
+                          ]
+                        },
+                        "description": "Conditions"
+                      },
+                      "actions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "subject_type": {
+                              "type": "string",
+                              "description": "Type of actions to take. \n\nEnum values: `TURN_ON`, `TURN_OFF`, `MESSAGE`, `DAILY_BUDGET`, `LIFETIME_BUDGET`, `BID`"
+                            },
+                            "action_type": {
+                              "type": "string",
+                              "description": "Enum values: `INCREASE`, `DECREASE`, `ADJUST_TO`"
+                            },
+                            "value_type": {
+                              "type": "string",
+                              "description": "Enum values: `EXACT`, `PERCENT`"
+                            },
+                            "value": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": "number",
+                                  "description": "Valid when `action_type` is `ADJUST_TO`. \n\nThe exact value to be adjusted to."
+                                },
+                                "limit": {
+                                  "type": "number",
+                                  "description": "Valid when `action_type` is `INCREASE` or `DECREASE`. \n\n-  If `action_type` is `INCREASE`, this field means the maximum number limit. \n-  If `action_type` is `DECREASE`, this field means the minimum number limit.\n \nIf you configure this field, you need to set `use_limit` to `true` at the same time."
+                                },
+                                "use_limit": {
+                                  "type": "boolean",
+                                  "description": "Valid when `action_type` is `INCREASE` or `DECREASE`. \n\nWhether to set a maximum or minimum number limit (`limit`)."
+                                }
+                              },
+                              "description": "- When `action_type` is `INCREASE` or `DECREASE`, users can specify the maximum (if `action_type` is `INCREASE`) or minimum (if `action_type` is `DECREASE`) budget using `use_limit` and `limit`.\n- When `action_type` is `ADJUST_TO`, you don't need to provide `use_limit` and `limit`.\n\nFor example, if `action_type` is `INCREASE`, and `value_type` is `PERCENT`, `value` object is `{\"value\": 20.0, \"use_limit\":true, \"limit\": 100.0}`, then when the condition is met, the budget will be increased by 20.0% but the budget will not exceed $100.0."
+                            },
+                            "frequency_info": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "description": "Enum values:-  `ONLY_ONCE`\n-  `ONCE_IN_24_H`\n-  `ONCE_IN_48_H`\n-  `ONCE_IN_1_W`\n-  `CUSTOM`"
+                                },
+                                "custom_frequency_type": {
+                                  "type": "string",
+                                  "description": "Custom frequency type. Valid only when `type` is `CUSTOM`. Enum values:-  `N_MINTUE_Y_TIMES`\n-  `N_HOUR_Y_TIMES`\n-  `N_DAY_Y_TIMES`"
+                                },
+                                "time": {
+                                  "type": "number",
+                                  "description": "It is the `N` in `custom_frequency_type`"
+                                },
+                                "count": {
+                                  "type": "number",
+                                  "description": "It is the `Y` in `custom_frequency_type`"
+                                }
+                              },
+                              "description": "Frequency settings. It can be used when the action `subject_type` is `DAILY_BUDGET`, `LIFETIME_BUDGET`, or `BID`"
+                            }
+                          },
+                          "required": [
+                            "subject_type"
+                          ]
+                        },
+                        "description": "Actions to be taken when the condition is met"
+                      },
+                      "notification": {
+                        "type": "object",
+                        "properties": {
+                          "notification_type": {
+                            "type": "string",
+                            "description": "Notification type you need. Enum values: - `TASK_FINISH`: Notification will be sent when the task is finished. This option is only for `MESSAGE` subject type.\n- `ANY_CHANGES`: If the `subject_type` for the action is not `MESSAGE` but you still want to receive emails, use this option.\n- `NOT_NOTIFICATION`: No notifications are needed."
+                          },
+                          "email_setting": {
+                            "type": "object",
+                            "properties": {
+                              "notification_period": {
+                                "type": "string",
+                                "description": "Enum values:- `EVERY_TIME`\n- `TIME_SCHEDULE`: notifications will be sent together around a specified time."
+                              },
+                              "email_exec_time": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "Required when `notification_period` is `TIME_SCHEDULE`. Notification email sent time. For example, \"12:00\"."
+                              },
+                              "no_result_notification": {
+                                "type": "boolean",
+                                "description": "It will be set as false by default if not provided, meaning no notification will be sent if there is no result."
+                              },
+                              "mute_option": {
+                                "type": "string",
+                                "description": "This field can be used to mute or unmute email notification for the day. Enum values:- `MUTE`\n- `UNMUTE`"
+                              }
+                            },
+                            "description": "Email notification settings"
+                          }
+                        },
+                        "description": "Notification settings",
+                        "required": [
+                          "notification_type"
+                        ]
+                      },
+                      "rule_exec_info": {
+                        "type": "object",
+                        "properties": {
+                          "exec_time_type": {
+                            "type": "string",
+                            "description": "When the rule will be run. Enum values: - `PER_HALF_HOUR`: the rule will be run every half hour.\n- `CUSTOM`: the rule will be run at a customized time (specified in the `exec_time` field).\n- `HALF_HOUR_IN_SPECIFIC_TIME_PERIOD`: the rule will be run every 30 minutes during specified time range on specifed days during the week.- `SPECIFIC_TIME_ACCURATE_ONCE`: the rule will be run only once at a customized time (specified in the `exec_time` field)."
+                          },
+                          "exec_time": {
+                            "type": "string",
+                            "description": "If `exec_time_type` is set to `CUSTOM` or `SPECIFIC_TIME_ACCURATE_ONCE`, use this field to specify the exact time when the rule will be run. \nFormat:\n- \"HH:MM\" when `exec_time_type` is `CUSTOM`. For example: \"12:00\".\n- \"YYYY-MM-DD HH:MM\" when `exec_time_type` is `SPECIFIC_TIME_ACCURATE_ONCE`. For example: \"2023-04-20 04:20\".\n\nNote: If `exec_time_type` = `SPECIFIC_TIME_ACCURATE_ONCE`, the `exec_time` cannot exceed one year from the current time."
+                          },
+                          "time_period_info": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "num": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "Required when `date_type` is `WEEK` or `MONTH`. Each number in the list represents the day in the week or month.\n- When `date_type` is `WEEK`, value range for this field is  [1, 7], meaning Monday to Sunday.- When `date_type` is `MONTH`, value range for this field is  [1, 28], meaning 1st day to the 28th day of the month."
+                                },
+                                "start_time": {
+                                  "type": "string",
+                                  "description": "Start time of this time period. For example, \"12:00\"."
+                                },
+                                "end_time": {
+                                  "type": "string",
+                                  "description": "End time of this time period. For example, \"12:00\"."
+                                },
+                                "date_type": {
+                                  "type": "string",
+                                  "description": "Type of date. Enum values: `DAY`, `WEEK`, `MONTH`."
+                                }
+                              }
+                            },
+                            "description": "Valid when `exec_time_type` is `HALF_HOUR_IN_SPECIFIC_TIME_PERIOD`. It has `start_time`, `end_time`, `date_type` and `num` to specify the time period information."
+                          }
+                        },
+                        "description": "Rule run settings",
+                        "required": [
+                          "exec_time_type"
+                        ]
+                      },
+                      "tzone": {
+                        "type": "string",
+                        "description": "User timezone. In create/update rules, it's used with `mute_option` in notification.email_setting. For acceptable timezone code, see [Time Zone](https://ads.tiktok.com/marketing_api/docs?id=1737586324313089)."
+                      },
+                      "rule_id": {
+                        "type": "string",
+                        "description": "ID of the rule"
+                      }
+                    },
+                    "required": [
+                      "apply_objects",
+                      "conditions",
+                      "actions",
+                      "notification",
+                      "rule_exec_info",
+                      "rule_id"
+                    ]
+                  },
+                  "description": "List of rules"
+                },
+                "lang": {
+                  "type": "string",
+                  "description": "Language of the error messages. Enum values: `ZH` (Simplified Chinese), `EN` (English)(default), `JA` (Japanese)."
+                }
+              },
+              "required": [
+                "advertiser_id"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "Unique ID of the request"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "rule_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "IDs of the rules that have been created or updated"
+                    }
+                  },
+                  "description": "Returned data"
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/optimizer/rule/update/",
+        "x-tiktok-business-permission": "Automated Rules > Create and Update Automated Rules",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1738769123170306",
+          "docKind": "doc_id",
+          "docKey": "1738769123170306"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type\nAllowed format: `\"application/json\"`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID"
+          },
+          {
+            "depth": 0,
+            "name": "rules",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of rules"
+          },
+          {
+            "depth": 1,
+            "name": "apply_objects",
+            "type": "object[]",
+            "required": true,
+            "deprecated": false,
+            "description": "Objects that you want to apply the rules to. Objects can be campaigns, ad groups, or ads."
+          },
+          {
+            "depth": 2,
+            "name": "dimension",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Category of the object. Enum values: `CAMPAIGN`, `ADGROUP`, `AD`."
+          },
+          {
+            "depth": 2,
+            "name": "dimension_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "IDs of the objects"
+          },
+          {
+            "depth": 2,
+            "name": "pre_condition_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Conditions to filter objects that you want to include. Enum values: - `SELECTED`: Only include those that are selected by IDs.\n- `ALL_ACTIVE_CAMPAIGN`: Select all active campaigns.\n- `ALL_ACTIVE_AD_GROUP`: Select all active ad groups. \n- `ALL_ACTIVE_AD`: Select all active ads.\n- ` ALL_ACTIVE_AD_GROUP_UNDER_SELECTED`: Select all active ad groups under the selected campaign.\n- `ALL_ACTIVE_AD_UNDER_SELECTED`: Select all active ads under selected dimensions\n- `ALL_INACTIVE_CAMPAIGN`: Select all inactive campaigns. \n- `ALL_INACTIVE_AD_GROUP`: Select all inactive ad groups\n- `ALL_INACTIVE_AD`: Select all inactive ads.\n- `ALL_INACTIVE_AD_GROUP_UNDER_SELECTED`: Select all inactive ad groups under the selected campaign.\n- `ALL_INACTIVE_AD_UNDER_SELECTED`: Select all inactive ads under the selected campaign or ad group (specified by `dimension` and `dimension_ids`)"
+          },
+          {
+            "depth": 1,
+            "name": "conditions",
+            "type": "object[]",
+            "required": true,
+            "deprecated": false,
+            "description": "Conditions"
+          },
+          {
+            "depth": 2,
+            "name": "subject_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Subjects that the condition will be based on. Enum values: - `COST`\n- `DAILY_BUDGET_SPENDING_RATE`\n- `LIFETIME_BUDGET_SPENDING_RATE`\n- `IMPRESSION`\n- `CLICK`\n- `CONVERSION`\n- `CONVERSION_SKAN`\n- `CVR`\n- `CVR_SKAN`\n- `CPA`\n- `CPM`\n- `CPC`\n- `CTR`\n- `COST_PER_RESULT`\n- `RESULT`\n- `RESULT_RATE`\n- `BID_STRATEGY`: `values` must be one of these: `COST_CAP`, `BID_CAP`, `MAX_CONVERSION`, `LOWEST_COST`.\n- `OPTIMIZATION_GOAL`: `values`must be one of these: `CONVERT`, `CLICK`, `SHOW`, `REACH`, `INSTALL`, `IN_APP_EVENT`, `LEAD_GENERATION`, `TWO_SECOND_VIDEO_VIEW`, `SIX_SECOND_VIDEO_VIEW`\n- `OBJECTIVE`: `values`must be one of these: `TRAFFIC`, `APP_PROMOTION`, `WEB_CONVERSIONS`, `VIDEO_VIEWS`, `REACH`, `LEAD_GENERATION`\n- `NAME`\n- `DAYS_SINCE_CREATION`: `match_type` should be one of `GT`, `LT`, `BETWEEN`, `MATCH`.\n- `NO_CONDITION`: Be careful when setting a rule without any conditions to avoid any unintended changes.\n- `ROAS_PURCHASE`\n- `ROAS_IMPRESSION_ADS`\n- `ROAS_PURCHASE_SKAN`\n- `ROAS_COMPLETE_PAYMENT`\n- `ROAS_PURCHASES_ONSITE`\n- `NOT_REAL_TIME_CPA`\n- `NOT_REAL_TIME_CONVERSION`\n- `NOT_REAL_TIME_CVR`"
+          },
+          {
+            "depth": 2,
+            "name": "range_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Time range for the condition. Enum values: - `TODAY`\n- `YESTERDAY`\n- `PAST_THREE_DAYS`\n- `PAST_FIVE_DAYS`\n- `PAST_SEVEN_DAYS`\n- `LIFETIME`"
+          },
+          {
+            "depth": 2,
+            "name": "match_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Operator to connect a condition with a value. Enum values: `GT` (greater than), `LT` (less than), `BETWEEN`, `MATCH`. Only when subject_type is `NAME`, can below match_type be used:- `CONTAINS`\n- `NOT_CONTAINS`\n- `START_WITH`\n- `END_WITH`\n- `STRING_EQUAL`"
+          },
+          {
+            "depth": 2,
+            "name": "values",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Values for the condition. If `match_type` is `BETWEEN`, include two values in this array\nNote: Verification rules for the `values` field vary with the `subject_type` you pass in. See [Verification Rules for values](https://ads.tiktok.com/marketing_api/docs?rid=7xusz43oh3h&id=1738767670852610#item-link-Verification Rules for values) for details."
+          },
+          {
+            "depth": 2,
+            "name": "calculation_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The `subject_type` has to be `COST`. Set to `OF_EACH_OBJECT` by default if this field is not provided.- `ALL_OBJECTS`\n- `OF_EACH_OBJECT`"
+          },
+          {
+            "depth": 1,
+            "name": "actions",
+            "type": "object[]",
+            "required": true,
+            "deprecated": false,
+            "description": "Actions to be taken when the condition is met"
+          },
+          {
+            "depth": 2,
+            "name": "subject_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Type of actions to take. \n\nEnum values: `TURN_ON`, `TURN_OFF`, `MESSAGE`, `DAILY_BUDGET`, `LIFETIME_BUDGET`, `BID`"
+          },
+          {
+            "depth": 2,
+            "name": "action_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Enum values: `INCREASE`, `DECREASE`, `ADJUST_TO`"
+          },
+          {
+            "depth": 2,
+            "name": "value_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Enum values: `EXACT`, `PERCENT`"
+          },
+          {
+            "depth": 2,
+            "name": "value",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "- When `action_type` is `INCREASE` or `DECREASE`, users can specify the maximum (if `action_type` is `INCREASE`) or minimum (if `action_type` is `DECREASE`) budget using `use_limit` and `limit`.\n- When `action_type` is `ADJUST_TO`, you don't need to provide `use_limit` and `limit`.\n\nFor example, if `action_type` is `INCREASE`, and `value_type` is `PERCENT`, `value` object is `{\"value\": 20.0, \"use_limit\":true, \"limit\": 100.0}`, then when the condition is met, the budget will be increased by 20.0% but the budget will not exceed $100.0."
+          },
+          {
+            "depth": 3,
+            "name": "value",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid when `action_type` is `ADJUST_TO`. \n\nThe exact value to be adjusted to."
+          },
+          {
+            "depth": 3,
+            "name": "limit",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid when `action_type` is `INCREASE` or `DECREASE`. \n\n-  If `action_type` is `INCREASE`, this field means the maximum number limit. \n-  If `action_type` is `DECREASE`, this field means the minimum number limit.\n \nIf you configure this field, you need to set `use_limit` to `true` at the same time."
+          },
+          {
+            "depth": 3,
+            "name": "use_limit",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid when `action_type` is `INCREASE` or `DECREASE`. \n\nWhether to set a maximum or minimum number limit (`limit`)."
+          },
+          {
+            "depth": 2,
+            "name": "frequency_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Frequency settings. It can be used when the action `subject_type` is `DAILY_BUDGET`, `LIFETIME_BUDGET`, or `BID`"
+          },
+          {
+            "depth": 3,
+            "name": "type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Enum values:-  `ONLY_ONCE`\n-  `ONCE_IN_24_H`\n-  `ONCE_IN_48_H`\n-  `ONCE_IN_1_W`\n-  `CUSTOM`"
+          },
+          {
+            "depth": 3,
+            "name": "custom_frequency_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Custom frequency type. Valid only when `type` is `CUSTOM`. Enum values:-  `N_MINTUE_Y_TIMES`\n-  `N_HOUR_Y_TIMES`\n-  `N_DAY_Y_TIMES`"
+          },
+          {
+            "depth": 3,
+            "name": "time",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "It is the `N` in `custom_frequency_type`"
+          },
+          {
+            "depth": 3,
+            "name": "count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "It is the `Y` in `custom_frequency_type`"
+          },
+          {
+            "depth": 1,
+            "name": "notification",
+            "type": "object",
+            "required": true,
+            "deprecated": false,
+            "description": "Notification settings"
+          },
+          {
+            "depth": 2,
+            "name": "notification_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Notification type you need. Enum values: - `TASK_FINISH`: Notification will be sent when the task is finished. This option is only for `MESSAGE` subject type.\n- `ANY_CHANGES`: If the `subject_type` for the action is not `MESSAGE` but you still want to receive emails, use this option.\n- `NOT_NOTIFICATION`: No notifications are needed."
+          },
+          {
+            "depth": 2,
+            "name": "email_setting",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Email notification settings"
+          },
+          {
+            "depth": 3,
+            "name": "notification_period",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Enum values:- `EVERY_TIME`\n- `TIME_SCHEDULE`: notifications will be sent together around a specified time."
+          },
+          {
+            "depth": 3,
+            "name": "email_exec_time",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `notification_period` is `TIME_SCHEDULE`. Notification email sent time. For example, \"12:00\"."
+          },
+          {
+            "depth": 3,
+            "name": "no_result_notification",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "It will be set as false by default if not provided, meaning no notification will be sent if there is no result."
+          },
+          {
+            "depth": 3,
+            "name": "mute_option",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "This field can be used to mute or unmute email notification for the day. Enum values:- `MUTE`\n- `UNMUTE`"
+          },
+          {
+            "depth": 1,
+            "name": "rule_exec_info",
+            "type": "object",
+            "required": true,
+            "deprecated": false,
+            "description": "Rule run settings"
+          },
+          {
+            "depth": 2,
+            "name": "exec_time_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "When the rule will be run. Enum values: - `PER_HALF_HOUR`: the rule will be run every half hour.\n- `CUSTOM`: the rule will be run at a customized time (specified in the `exec_time` field).\n- `HALF_HOUR_IN_SPECIFIC_TIME_PERIOD`: the rule will be run every 30 minutes during specified time range on specifed days during the week.- `SPECIFIC_TIME_ACCURATE_ONCE`: the rule will be run only once at a customized time (specified in the `exec_time` field)."
+          },
+          {
+            "depth": 2,
+            "name": "exec_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "If `exec_time_type` is set to `CUSTOM` or `SPECIFIC_TIME_ACCURATE_ONCE`, use this field to specify the exact time when the rule will be run. \nFormat:\n- \"HH:MM\" when `exec_time_type` is `CUSTOM`. For example: \"12:00\".\n- \"YYYY-MM-DD HH:MM\" when `exec_time_type` is `SPECIFIC_TIME_ACCURATE_ONCE`. For example: \"2023-04-20 04:20\".\n\nNote: If `exec_time_type` = `SPECIFIC_TIME_ACCURATE_ONCE`, the `exec_time` cannot exceed one year from the current time."
+          },
+          {
+            "depth": 2,
+            "name": "time_period_info",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid when `exec_time_type` is `HALF_HOUR_IN_SPECIFIC_TIME_PERIOD`. It has `start_time`, `end_time`, `date_type` and `num` to specify the time period information."
+          },
+          {
+            "depth": 3,
+            "name": "num",
+            "type": "integers[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `date_type` is `WEEK` or `MONTH`. Each number in the list represents the day in the week or month.\n- When `date_type` is `WEEK`, value range for this field is  [1, 7], meaning Monday to Sunday.- When `date_type` is `MONTH`, value range for this field is  [1, 28], meaning 1st day to the 28th day of the month."
+          },
+          {
+            "depth": 3,
+            "name": "start_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Start time of this time period. For example, \"12:00\"."
+          },
+          {
+            "depth": 3,
+            "name": "end_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "End time of this time period. For example, \"12:00\"."
+          },
+          {
+            "depth": 3,
+            "name": "date_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Type of date. Enum values: `DAY`, `WEEK`, `MONTH`."
+          },
+          {
+            "depth": 1,
+            "name": "tzone",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "User timezone. In create/update rules, it's used with `mute_option` in notification.email_setting. For acceptable timezone code, see [Time Zone](https://ads.tiktok.com/marketing_api/docs?id=1737586324313089)."
+          },
+          {
+            "depth": 1,
+            "name": "rule_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "ID of the rule"
+          },
+          {
+            "depth": 0,
+            "name": "lang",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Language of the error messages. Enum values: `ZH` (Simplified Chinese), `EN` (English)(default), `JA` (Japanese)."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Unique ID of the request"
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data"
+          },
+          {
+            "depth": 1,
+            "name": "rule_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "IDs of the rules that have been created or updated"
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "automated-rules",
+  "x-tiktok-business-version": "v1.3"
+}

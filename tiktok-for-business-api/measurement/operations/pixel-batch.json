@@ -1,0 +1,311 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Report Web Events in bulk",
+    "version": "v1.3",
+    "description": "Use this endpoint to report Web Events in bulk to reduce traffic to the TikTok API for Business. You can report up to 1000 events in one request. If a request contains more than 1000 events, the entire request will be rejected.\n> **Important**\n> By using Events API endpoints, you agree to the [TikTok Business Products (Data) Terms](https://ads.tiktok.com/i18n/official/policy/business-products-terms) and that you will not share sensitive data with TikTok."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/pixel/batch/": {
+      "post": {
+        "tags": [
+          "measurement"
+        ],
+        "operationId": "pixel_batch",
+        "summary": "Report pixel events in bulk.",
+        "description": "Use this endpoint to report Web Events in bulk to reduce traffic to the TikTok API for Business. You can report up to 1000 events in one request. If a request contains more than 1000 events, the entire request will be rejected.\n> **Important**\n> By using Events API endpoints, you agree to the [TikTok Business Products (Data) Terms](https://ads.tiktok.com/i18n/official/policy/business-products-terms) and that you will not share sensitive data with TikTok.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized Access Token. Can be obtained in Events Manger under Assets->Event-> Website Pixel->Select any pixel in TikTok Ads Manager: [https://ads.tiktok.com/i18n/](https://ads.tiktok.com/i18n/) as shown in the following screenshot. Please be aware that all TikTok Ads Manager roles can see the Settings tab. However, only an Admin or Operator role can generate a token."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type.\nAllowed format: `\"application/json\"`."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "pixel_code": {
+                  "type": "string",
+                  "description": "Pixel ID that can be found in events manager of the TikTok ads platform. For details, see the \"[Where to Find pixel_code](https://ads.tiktok.com/marketing_api/docs?id=1739584855420929)\" section."
+                },
+                "batch": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "description": "Currently only accepting value `track`."
+                      },
+                      "event": {
+                        "type": "string",
+                        "description": "Conversion event name. \n\nIt can be either a Standard Event or a Custom Event. \n\nTo find out the supported values for Standard Events, see the the \"Event\" column in the \"[Supported web events](https://business-api.tiktok.com/portal/docs?id=1740858531237890#item-link-Supported%20web%20events)\" section.\nTo report a Custom Event, pass a customized name in this field."
+                      },
+                      "event_id": {
+                        "type": "string",
+                        "description": "{Any hashed ID that can identify a unique user/session and do not contain \"_\"}_RandomNumber. Some examples are: - RandomNumber\n- OrderID (for Purchase event)\n- SessionID_RandomNumber\n- ExternalID_RandomNumber\n- BrowserID_RandomNumber"
+                      },
+                      "timestamp": {
+                        "type": "string",
+                        "description": "Timestamp that the event took place. Timestamp with ISO 8601 format. See [ISO_8601](https://en.wikipedia.org/wiki/ISO_8601). Please note, if timestamp is not provided, the time when TikTok receives the event via the server will be used."
+                      },
+                      "context": {
+                        "type": "object",
+                        "properties": {},
+                        "description": "Required to attribute events to TikTok campaigns. The context object can be removed for testing event fires. Report context info about the event. For the data fields in this object, see the \"`context` object parameters\" section below."
+                      },
+                      "properties": {
+                        "type": "object",
+                        "properties": {},
+                        "description": "Properties associated with the event. For the data fields in this object, see the \"`properties` object parameters\" section above."
+                      }
+                    }
+                  },
+                  "description": "A list of web events."
+                }
+              },
+              "required": [
+                "pixel_code"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log id of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "partial_failure": {
+                      "type": "boolean",
+                      "description": "Whether the event reporting failed partially."
+                    },
+                    "failed_events": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "order_in_batch": {
+                            "type": "number",
+                            "description": "Order in batch request."
+                          },
+                          "error": {
+                            "type": "string",
+                            "description": "Error message."
+                          }
+                        }
+                      },
+                      "description": "List of errors in the case of partial failure."
+                    }
+                  },
+                  "description": "Error details."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/pixel/batch/",
+        "x-tiktok-business-permission": "Measurement > Report Pixel Event",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1740858565852225",
+          "docKind": "doc_id",
+          "docKey": "1740858565852225"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized Access Token. Can be obtained in Events Manger under Assets->Event-> Website Pixel->Select any pixel in TikTok Ads Manager: [https://ads.tiktok.com/i18n/](https://ads.tiktok.com/i18n/) as shown in the following screenshot. Please be aware that all TikTok Ads Manager roles can see the Settings tab. However, only an Admin or Operator role can generate a token."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type.\nAllowed format: `\"application/json\"`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "pixel_code",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Pixel ID that can be found in events manager of the TikTok ads platform. For details, see the \"[Where to Find pixel_code](https://ads.tiktok.com/marketing_api/docs?id=1739584855420929)\" section."
+          },
+          {
+            "depth": 0,
+            "name": "batch",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of web events."
+          },
+          {
+            "depth": 1,
+            "name": "type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Currently only accepting value `track`."
+          },
+          {
+            "depth": 1,
+            "name": "event",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Conversion event name. \n\nIt can be either a Standard Event or a Custom Event. \n\nTo find out the supported values for Standard Events, see the the \"Event\" column in the \"[Supported web events](https://business-api.tiktok.com/portal/docs?id=1740858531237890#item-link-Supported%20web%20events)\" section.\nTo report a Custom Event, pass a customized name in this field."
+          },
+          {
+            "depth": 1,
+            "name": "event_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "{Any hashed ID that can identify a unique user/session and do not contain \"_\"}_RandomNumber. Some examples are: - RandomNumber\n- OrderID (for Purchase event)\n- SessionID_RandomNumber\n- ExternalID_RandomNumber\n- BrowserID_RandomNumber"
+          },
+          {
+            "depth": 1,
+            "name": "timestamp",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Timestamp that the event took place. Timestamp with ISO 8601 format. See [ISO_8601](https://en.wikipedia.org/wiki/ISO_8601). Please note, if timestamp is not provided, the time when TikTok receives the event via the server will be used."
+          },
+          {
+            "depth": 1,
+            "name": "context",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Required to attribute events to TikTok campaigns. The context object can be removed for testing event fires. Report context info about the event. For the data fields in this object, see the \"`context` object parameters\" section below."
+          },
+          {
+            "depth": 1,
+            "name": "properties",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Properties associated with the event. For the data fields in this object, see the \"`properties` object parameters\" section above."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log id of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Error details."
+          },
+          {
+            "depth": 1,
+            "name": "partial_failure",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the event reporting failed partially."
+          },
+          {
+            "depth": 1,
+            "name": "failed_events",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of errors in the case of partial failure."
+          },
+          {
+            "depth": 2,
+            "name": "order_in_batch",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Order in batch request."
+          },
+          {
+            "depth": 2,
+            "name": "error",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Error message."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "measurement",
+  "x-tiktok-business-version": "v1.3"
+}

@@ -1,0 +1,235 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Search for targeting hashtags",
+    "version": "v1.3",
+    "description": "Use this endpoint to search for targeting hashtags based on seed keywords.\nThe returned hashtag (`keyword_id`) can be passed on to the `action_category_ids` field in [/adgroup/create/](https://business-api.tiktok.com/portal/docs?id=1739499616346114) to target users who watched TikTok videos with the hashtag. You need to set `action_scene` to `HASHTAG_RELATED` simultaneously.\n> **Note**\n> We recommend that you use the Consolidated Interest and Behavior API ([/targeting/search/](https://business-api.tiktok.com/portal/docs?id=1796638342793218)) to search for or list targeting categories and hashtags for interests and behaviors. This API provides a consolidated and efficient approach to access the necessary targeting information."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/tool/hashtag/recommend/": {
+      "get": {
+        "tags": [
+          "tools"
+        ],
+        "operationId": "tool_hashtag_recommend",
+        "summary": "Search for targeting hashtags.",
+        "description": "Use this endpoint to search for targeting hashtags based on seed keywords.\nThe returned hashtag (`keyword_id`) can be passed on to the `action_category_ids` field in [/adgroup/create/](https://business-api.tiktok.com/portal/docs?id=1739499616346114) to target users who watched TikTok videos with the hashtag. You need to set `action_scene` to `HASHTAG_RELATED` simultaneously.\n> **Note**\n> We recommend that you use the Consolidated Interest and Behavior API ([/targeting/search/](https://business-api.tiktok.com/portal/docs?id=1796638342793218)) to search for or list targeting categories and hashtags for interests and behaviors. This API provides a consolidated and efficient approach to access the necessary targeting information.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "keywords",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Keywords that you want to get recommended hashtags for. \nIf you specify multiple unrelated keywords and set `operator` to `AND`, it is possible that no recommended hashtags are returned.\n\nMax size: 10. (JSON-encoded)"
+          },
+          {
+            "name": "operator",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The operator to be used between the keywords. \n\n Enum values: - `AND`: Recommended hashtags will be generated based on all the keywords specified in `keywords`. \n- `OR`: Recommended hashtags will be generated separately for each individual keyword in `keywords`.\n\nDefault value: `AND`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of error codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "recommend_keywords": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "input_keyword": {
+                            "type": "string",
+                            "description": "Returned only when `operator` is set to `OR` and more than one keyword is specified in `keywords` in the request. \n\nThe specific keyword for which the recommended hashtag is generated. \n\n For instance, if the hashtag \"#gametime\" is recommended for the keyword \"game\", the returned `input_keyword` will be `\"game\"`, and `keyword` will be `\"#gametime\"`."
+                          },
+                          "keyword": {
+                            "type": "string",
+                            "description": "Recommended hashtag."
+                          },
+                          "keyword_id": {
+                            "type": "string",
+                            "description": "Hashtag keyword ID. \n\nIt can be passed to the `action_category_ids` field when creating an ad group using [/adgroup/create/](https://business-api.tiktok.com/portal/docs?id=1739499616346114). You need to set `action_scene` to `HASHTAG_RELATED` simultaneously to target users who watched TikTok videos with the hashtag."
+                          },
+                          "keyword_status": {
+                            "type": "string",
+                            "description": "Keyword status.\n\n Enum values: `ONLINE` (available for use), `OFFLINE` (not available for use)."
+                          }
+                        }
+                      },
+                      "description": "Recommend hashtags."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/tool/hashtag/recommend/",
+        "x-tiktok-business-permission": "No permission needed.",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1736271339521025",
+          "docKind": "doc_id",
+          "docKey": "1736271339521025"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "keywords",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "Keywords that you want to get recommended hashtags for. \nIf you specify multiple unrelated keywords and set `operator` to `AND`, it is possible that no recommended hashtags are returned.\n\nMax size: 10."
+          },
+          {
+            "depth": 0,
+            "name": "operator",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The operator to be used between the keywords. \n\n Enum values: - `AND`: Recommended hashtags will be generated based on all the keywords specified in `keywords`. \n- `OR`: Recommended hashtags will be generated separately for each individual keyword in `keywords`.\n\nDefault value: `AND`."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of error codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "recommend_keywords",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Recommend hashtags."
+          },
+          {
+            "depth": 2,
+            "name": "input_keyword",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `operator` is set to `OR` and more than one keyword is specified in `keywords` in the request. \n\nThe specific keyword for which the recommended hashtag is generated. \n\n For instance, if the hashtag \"#gametime\" is recommended for the keyword \"game\", the returned `input_keyword` will be `\"game\"`, and `keyword` will be `\"#gametime\"`."
+          },
+          {
+            "depth": 2,
+            "name": "keyword",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Recommended hashtag."
+          },
+          {
+            "depth": 2,
+            "name": "keyword_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Hashtag keyword ID. \n\nIt can be passed to the `action_category_ids` field when creating an ad group using [/adgroup/create/](https://business-api.tiktok.com/portal/docs?id=1739499616346114). You need to set `action_scene` to `HASHTAG_RELATED` simultaneously to target users who watched TikTok videos with the hashtag."
+          },
+          {
+            "depth": 2,
+            "name": "keyword_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Keyword status.\n\n Enum values: `ONLINE` (available for use), `OFFLINE` (not available for use)."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "tools",
+  "x-tiktok-business-version": "v1.3"
+}

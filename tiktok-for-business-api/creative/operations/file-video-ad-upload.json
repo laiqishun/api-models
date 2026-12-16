@@ -1,0 +1,645 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Upload a video",
+    "version": "v1.3",
+    "description": "Use this endpoint to upload a video to the Asset Library and use the obtained video ID for creating ads.\nRequest timeout for this interface is 10s, and the transmission speed depends on network bandwidth. Please make sure that the file size is reasonable.\nIf you upload a video that already exists in the advertiser account, the API response will be the information of the existing video.\n> **Note**\n> - We recommend that you turn on Smart Fix when uploading your videos. This API will automatically detect and fix issues in your videos, ensuring that they meet our requirements for delivery. To learn about how to enable Smart Fix, please refer to [Smart Fix](https://business-api.tiktok.com/portal/docs?id=1741472523309058)."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/file/video/ad/upload/": {
+      "post": {
+        "tags": [
+          "creative"
+        ],
+        "operationId": "file_video_ad_upload",
+        "summary": "Upload a video.",
+        "description": "Use this endpoint to upload a video to the Asset Library and use the obtained video ID for creating ads.\nRequest timeout for this interface is 10s, and the transmission speed depends on network bandwidth. Please make sure that the file size is reasonable.\nIf you upload a video that already exists in the advertiser account, the API response will be the information of the existing video.\n> **Note**\n> - We recommend that you turn on Smart Fix when uploading your videos. This API will automatically detect and fix issues in your videos, ensuring that they meet our requirements for delivery. To learn about how to enable Smart Fix, please refer to [Smart Fix](https://business-api.tiktok.com/portal/docs?id=1741472523309058).",
+        "consumes": [
+          "multipart/form-data"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type.\nIf `upload_type` is `UPLOAD_BY_FILE`, use `multipart/form-data` . \nIf `upload_type` is `UPLOAD_BY_URL` or `UPLOAD_BY_FILE_ID`, use `application/json`."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "formData",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "file_name",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Video name. \n\nLength limit: 1 - 100 characters. \n\nDefault value: - When Smart Fix is not enabled (`flaw_detect` and `auto_fix_enabled` are set to `false`): - If you upload a local file, the default name will be the original file name.\n- If you provide a URL, the default name will be the filename portion of the URL path.\nIf the original file name or the filename portion of the URL path exceeds 100 characters, it will be truncated to use only the first 100 characters.\n- When Smart Fix is enabled (`flaw_detect` and `auto_fix_enabled` are set to `true`):-  The default name will be either the original file name (for a local file) or the filename portion of the URL path (for a URL). If you specify a custom video name via `file_name`, the `file_name` value will be the name of the fixed video.\n\nNote: Videos under the same `advertiser_id` cannot have duplicated file names. You can call [/file/name/check/](https://ads.tiktok.com/marketing_api/docs?id=1759130033155073) to check whether the file name has been used.\nIf you get an error about duplicated file names, please rename the files or append timestamps to the original file names (for example, in the format of `<original_filename>_<timestamp>`, and upload the videos again."
+          },
+          {
+            "name": "upload_type",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Video upload method. \n\nDefault value: `UPLOAD_BY_FILE`\n\nEnum values: `UPLOAD_BY_FILE`, `UPLOAD_BY_URL`, `UPLOAD_BY_FILE_ID`, `UPLOAD_BY_VIDEO_ID`.\n\nNote: If you set this field to `UPLOAD_BY_FILE`, `UPLOAD_BY_URL` or `UPLOAD_BY_FILE_ID`, a new video ID (`video_id`) will be returned. If you upload the same video multiple times using any of these three methods, you'll obtain a new video ID for each upload."
+          },
+          {
+            "name": "video_file",
+            "in": "formData",
+            "required": false,
+            "type": "file",
+            "description": "Required when `upload_type` is `UPLOAD_BY_FILE`. \n\nVideo file.\n\nRecommended settings： \n(1) File size：500 MB limit \n(2) ratio：9:16, 16:9, and 1:1.\n(3) Format：.mp4, .mov, .mpeg, .avi.\n\nExample: `'video_file=@\"/Users/admin/Downloads/sample-mov-file.mov\"'`\n\nNote: Before uploading, make sure that the file is playable and in a supported format."
+          },
+          {
+            "name": "video_signature",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Required when `upload_type` is `UPLOAD_BY_FILE`.\n\nVideo MD5 (used for server verification)."
+          },
+          {
+            "name": "video_url",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Required when `upload_type` is `UPLOAD_BY_URL`.\n\nVideo URL address, such as http://xxx.xxx. \n(1) File size: better within 10MB. \n(2) Verification: We will verify `Content-Type` in the response header. A common invalid media type is text (`Content-Type` = text/*, such as text/html, text/plain). Also, we will verify the data if you set a `Content-MD5` in the response header. \n(3) Encoding: The URL needs to be a valid URL in the browser. For instance, the spaces in the URL need to be encoded into `%20`. You can copy and paste the URL into a browser address bar, then the URL will be automatically encoded.\n(4) Others: ratio, format, resolution and bitrate limitation is the same as `video_file`.\n\nNote: Before uploading, make sure that the video URL is playable and in a supported format. If the URL is invalid or in an unsupported format (i.e. txt.), you may see an error message or obtain an invalid video ID that cannot be used for ad creation."
+          },
+          {
+            "name": "file_id",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Required when `upload_type` is `UPLOAD_BY_FILE_ID`. \n\nThe `file_id` of the file that you want to upload. This field is for files that are uploaded to the file repository. You can get `file_id` via the [Upload Files](https://ads.tiktok.com/marketing_api/docs?id=1737719988918274) endpoints."
+          },
+          {
+            "name": "video_id",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Required when `upload_type` is `UPLOAD_BY_VIDEO_ID`.\n\nVideo ID. \n\nNote: You should pass in the `video_id` of the videos created on TikTok Ads Manager or through API. If you pass in the value from other sources, you may see an error message or cannot use the uploaded video for ad creation.\n You can obtain `video_id` in the response of the [/file/video/ad/upload/](https://business-api.tiktok.com/portal/docs?id=1737587322856449) endpoint or by using the [/file/video/ad/search/](https://business-api.tiktok.com/portal/docs?id=1740050472224769) endpoint."
+          },
+          {
+            "name": "is_third_party",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "The video is third party or not."
+          },
+          {
+            "name": "flaw_detect",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Whether to automatically detect an issue in your video. \n\nDefault value: `false`."
+          },
+          {
+            "name": "auto_fix_enabled",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Whether to automatically fix the detected issue. \n\nDefault value : `false`. \n\n If an issue is detected in your video: - When `auto_fix_enabled` is set to `false`, we'll return an error message with flaw types indicated.\n- When `auto_fix_enabled` is set to `true`, we'll automatically fix the `LOW_RESOLUTION` and `ILLEGAL_VIDEO_SIZE` issues  and return `fix_task_id` and `flaw_types`. \n\nNote: - When a `LOW_RESOLUTION` issue is detected, the video is automatically enhanced to a standard resolution of 1280x720 pixels, also referred to as 720p.\n- When an `ILLEGAL_VIDEO_SIZE` issue is detected, the video is automatically adjusted to one of the standard aspect ratios: 1:1 (square), 9:16 (vertical), or 16:9 (horizontal)."
+          },
+          {
+            "name": "auto_bind_enabled",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Valid only when `flaw_detect` = `true`  and `auto_fix_enabled` = `true`. \n\nWhether to automatically upload the fixed video to your creative library. \n\nDefault value : `false`."
+          },
+          {
+            "name": "pre_review_enabled",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Whether to create a pre-review task for the video and any associated materials, which may include ad text and the landing page URL.\n\nA pre-review task is a process initiated to evaluate and assess the compliance and quality of your creatives before they are used to create ads, ensuring that they meet TikTok advertising guidelines and standards.\n\nSupported values: `true`, `false`.\n\nDefault value: `false`.\n\nWhen you set this field to `true`, you need to specify `pre_review_info` simultaneously, and the response will include the `pre_review_task_id`."
+          },
+          {
+            "name": "pre_review_info",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Required when `pre_review_enabled` is set to `true`.\n\nAdditional details for the pre-review."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log id of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "video_cover_url": {
+                        "type": "string",
+                        "description": "Temporary URL for video cover, valid for six hours and needs to be re-acquired after expiration. \nThe expiration time is included in the URL after the `x-expires` parameter, in the format of an Epoch/Unix timestamp in seconds. \nExample: `http://p16-sign-sg.tiktokcdn.com/v0201/b99a388e3709470be5c~tplv-noop.image?x-expires=1671742348&x-signature=FziJhvED9NDTDmPofv3I%3D`."
+                      },
+                      "format": {
+                        "type": "string",
+                        "description": "Video format."
+                      },
+                      "preview_url": {
+                        "type": "string",
+                        "description": "Video preview link, valid for six hours and needs to be re-acquired after expiration. \nTo find out the expiration time of the preview link, see `preview_url_expire_time`."
+                      },
+                      "preview_url_expire_time": {
+                        "type": "string",
+                        "description": "The expiration time of the video preview link, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0)."
+                      },
+                      "file_name": {
+                        "type": "string",
+                        "description": "Video name."
+                      },
+                      "displayable": {
+                        "type": "boolean",
+                        "description": "Whether it can be displayed on the platform."
+                      },
+                      "height": {
+                        "type": "number",
+                        "description": "Video height."
+                      },
+                      "width": {
+                        "type": "number",
+                        "description": "Video width."
+                      },
+                      "bit_rate": {
+                        "type": "number",
+                        "description": "Bit rate in bps."
+                      },
+                      "create_time": {
+                        "type": "string",
+                        "description": "Creation time. UTC time. Format: 2020-06-10T07:39:14Z."
+                      },
+                      "modify_time": {
+                        "type": "string",
+                        "description": "Modification time. UTC time. Format: 2020-06-10T07:39:14Z."
+                      },
+                      "signature": {
+                        "type": "string",
+                        "description": "Video file MD5."
+                      },
+                      "duration": {
+                        "type": "number",
+                        "description": "Video duration, in seconds."
+                      },
+                      "video_id": {
+                        "type": "string",
+                        "description": "Video ID, which can be used to create ads.\n\nNote: - If you upload via video ID (`upload_type` as `UPLOAD_BY_VIDEO_ID`), the same video ID will be returned.\n- If you upload via file , URL or file ID (`upload_type` as `UPLOAD_BY_FILE`, `UPLOAD_BY_URL` or `UPLOAD_BY_FILE_ID`), a new video ID (`video_id`) will be returned. If you upload the same video multiple times using any of these three methods, you'll obtain a new video ID for each upload."
+                      },
+                      "size": {
+                        "type": "number",
+                        "description": "Video size, in bytes."
+                      },
+                      "material_id": {
+                        "type": "string",
+                        "description": "Material ID"
+                      },
+                      "allowed_placements": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Available placements. Due to music copyright, some materials generated by creative tools can only be shown on TikTok. It won't pass when they are created on other placements. For enum values, see [Enumerations-Ad Management-Placement](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138).\n\nNote: The values `PLACEMENT_TOPBUZZ` and `PLACEMENT_HELO` for this field cannot be used for ad creation and will be deprecated in the next API version."
+                      },
+                      "allow_download": {
+                        "type": "boolean",
+                        "description": "Whether the video is downloadable. Due to the music copyright, some materials generated by creative tools are only allowed to preview. It is prohibited to download and disseminate them."
+                      },
+                      "fix_task_id": {
+                        "type": "string",
+                        "description": "Returned only when you've set both `flaw_detect` and  `auto_fix_enabled` to `true` in request, and video issues are detected. \n\nFix task ID.  \n\nTo obtain the fixed video, you can use one of the following methods:- Pass the value of this field to the `task_id` field in [/video/fix/task/get/](https://business-api.tiktok.com/portal/docs?id=1741469487859714).\n- Retrieve the fixed video from [/file/video/ad/search/](https://business-api.tiktok.com/portal/docs?id=1740050472224769) if you have set `auto_bind_enabled` to `true` in the request."
+                      },
+                      "flaw_types": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Returned only when you've set both `flaw_detect` and  `auto_fix_enabled` to `true` in request, and video issues are detected.\n\nVideo issue types. \n\n Enum values: - `LOW_RESOLUTION`: Video resolution is lower than 540x960 px, which doesn't meet our requirements.\n- `ILLEGAL_VIDEO_SIZE`: The video size is not correct. Use the standard video size: Square (1:1) / Vertical (9:16) / Horizontal (16:9). \n- `NO_BGM`(deprecated): The ad or video has no background audio, or the background audio is incoherent/unclear. \n- `BLACK_EDGE`(deprecated) :  A video image contains black bars, which affects user experience and is not allowed. \n- `ILLEGAL_DURATION`(deprecated): Video length is either longer than 60s or shorter than 5s, which doesn't meet our requirements."
+                      },
+                      "pre_review_task_id": {
+                        "type": "string",
+                        "description": "Returned only when `pre_review_enabled` in the request is set to `true`.\n\nThe ID of the pre-review task.\n\nTo obtain the result of the pre-review task, pass the value of this field to the `task_id` field in [/creative/pre_review/task/get/](https://business-api.tiktok.com/portal/docs/get-the-result-of-a-creative-pre-review-task/v1.3)."
+                      }
+                    }
+                  },
+                  "description": "Returned data. For compatibility reasons, an array, instead of an object, is returned, and the array contains only one object. \nNote: Due to the latency between client and server, it is possible that only `video_id` is returned. In this case, you can wait for 30 seconds to five minutes and use the [/file/video/ad/search/](https://business-api.tiktok.com/portal/docs?id=1740050472224769) endpoint to retrieve other data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/file/video/ad/upload/",
+        "x-tiktok-business-permission": "Creative Management > Video Management > Create and Update Videos",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1737587322856449",
+          "docKind": "doc_id",
+          "docKey": "1737587322856449"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type.\nIf `upload_type` is `UPLOAD_BY_FILE`, use `multipart/form-data` . \nIf `upload_type` is `UPLOAD_BY_URL` or `UPLOAD_BY_FILE_ID`, use `application/json`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "file_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video name. \n\nLength limit: 1 - 100 characters. \n\nDefault value: - When Smart Fix is not enabled (`flaw_detect` and `auto_fix_enabled` are set to `false`): - If you upload a local file, the default name will be the original file name.\n- If you provide a URL, the default name will be the filename portion of the URL path.\nIf the original file name or the filename portion of the URL path exceeds 100 characters, it will be truncated to use only the first 100 characters.\n- When Smart Fix is enabled (`flaw_detect` and `auto_fix_enabled` are set to `true`):-  The default name will be either the original file name (for a local file) or the filename portion of the URL path (for a URL). If you specify a custom video name via `file_name`, the `file_name` value will be the name of the fixed video.\n\nNote: Videos under the same `advertiser_id` cannot have duplicated file names. You can call [/file/name/check/](https://ads.tiktok.com/marketing_api/docs?id=1759130033155073) to check whether the file name has been used.\nIf you get an error about duplicated file names, please rename the files or append timestamps to the original file names (for example, in the format of `<original_filename>_<timestamp>`, and upload the videos again."
+          },
+          {
+            "depth": 0,
+            "name": "upload_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video upload method. \n\nDefault value: `UPLOAD_BY_FILE`\n\nEnum values: `UPLOAD_BY_FILE`, `UPLOAD_BY_URL`, `UPLOAD_BY_FILE_ID`, `UPLOAD_BY_VIDEO_ID`.\n\nNote: If you set this field to `UPLOAD_BY_FILE`, `UPLOAD_BY_URL` or `UPLOAD_BY_FILE_ID`, a new video ID (`video_id`) will be returned. If you upload the same video multiple times using any of these three methods, you'll obtain a new video ID for each upload."
+          },
+          {
+            "depth": 0,
+            "name": "video_file",
+            "type": "file",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `upload_type` is `UPLOAD_BY_FILE`. \n\nVideo file.\n\nRecommended settings： \n(1) File size：500 MB limit \n(2) ratio：9:16, 16:9, and 1:1.\n(3) Format：.mp4, .mov, .mpeg, .avi.\n\nExample: `'video_file=@\"/Users/admin/Downloads/sample-mov-file.mov\"'`\n\nNote: Before uploading, make sure that the file is playable and in a supported format."
+          },
+          {
+            "depth": 0,
+            "name": "video_signature",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `upload_type` is `UPLOAD_BY_FILE`.\n\nVideo MD5 (used for server verification)."
+          },
+          {
+            "depth": 0,
+            "name": "video_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `upload_type` is `UPLOAD_BY_URL`.\n\nVideo URL address, such as http://xxx.xxx. \n(1) File size: better within 10MB. \n(2) Verification: We will verify `Content-Type` in the response header. A common invalid media type is text (`Content-Type` = text/*, such as text/html, text/plain). Also, we will verify the data if you set a `Content-MD5` in the response header. \n(3) Encoding: The URL needs to be a valid URL in the browser. For instance, the spaces in the URL need to be encoded into `%20`. You can copy and paste the URL into a browser address bar, then the URL will be automatically encoded.\n(4) Others: ratio, format, resolution and bitrate limitation is the same as `video_file`.\n\nNote: Before uploading, make sure that the video URL is playable and in a supported format. If the URL is invalid or in an unsupported format (i.e. txt.), you may see an error message or obtain an invalid video ID that cannot be used for ad creation."
+          },
+          {
+            "depth": 0,
+            "name": "file_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `upload_type` is `UPLOAD_BY_FILE_ID`. \n\nThe `file_id` of the file that you want to upload. This field is for files that are uploaded to the file repository. You can get `file_id` via the [Upload Files](https://ads.tiktok.com/marketing_api/docs?id=1737719988918274) endpoints."
+          },
+          {
+            "depth": 0,
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `upload_type` is `UPLOAD_BY_VIDEO_ID`.\n\nVideo ID. \n\nNote: You should pass in the `video_id` of the videos created on TikTok Ads Manager or through API. If you pass in the value from other sources, you may see an error message or cannot use the uploaded video for ad creation.\n You can obtain `video_id` in the response of the [/file/video/ad/upload/](https://business-api.tiktok.com/portal/docs?id=1737587322856449) endpoint or by using the [/file/video/ad/search/](https://business-api.tiktok.com/portal/docs?id=1740050472224769) endpoint."
+          },
+          {
+            "depth": 0,
+            "name": "is_third_party",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "The video is third party or not."
+          },
+          {
+            "depth": 0,
+            "name": "flaw_detect",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to automatically detect an issue in your video. \n\nDefault value: `false`."
+          },
+          {
+            "depth": 0,
+            "name": "auto_fix_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to automatically fix the detected issue. \n\nDefault value : `false`. \n\n If an issue is detected in your video: - When `auto_fix_enabled` is set to `false`, we'll return an error message with flaw types indicated.\n- When `auto_fix_enabled` is set to `true`, we'll automatically fix the `LOW_RESOLUTION` and `ILLEGAL_VIDEO_SIZE` issues  and return `fix_task_id` and `flaw_types`. \n\nNote: - When a `LOW_RESOLUTION` issue is detected, the video is automatically enhanced to a standard resolution of 1280x720 pixels, also referred to as 720p.\n- When an `ILLEGAL_VIDEO_SIZE` issue is detected, the video is automatically adjusted to one of the standard aspect ratios: 1:1 (square), 9:16 (vertical), or 16:9 (horizontal)."
+          },
+          {
+            "depth": 0,
+            "name": "auto_bind_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when `flaw_detect` = `true`  and `auto_fix_enabled` = `true`. \n\nWhether to automatically upload the fixed video to your creative library. \n\nDefault value : `false`."
+          },
+          {
+            "depth": 0,
+            "name": "pre_review_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to create a pre-review task for the video and any associated materials, which may include ad text and the landing page URL.\n\nA pre-review task is a process initiated to evaluate and assess the compliance and quality of your creatives before they are used to create ads, ensuring that they meet TikTok advertising guidelines and standards.\n\nSupported values: `true`, `false`.\n\nDefault value: `false`.\n\nWhen you set this field to `true`, you need to specify `pre_review_info` simultaneously, and the response will include the `pre_review_task_id`."
+          },
+          {
+            "depth": 0,
+            "name": "pre_review_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `pre_review_enabled` is set to `true`.\n\nAdditional details for the pre-review."
+          },
+          {
+            "depth": 1,
+            "name": "landing_page_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The landing page URL to use in your ad."
+          },
+          {
+            "depth": 1,
+            "name": "ad_text",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ad text to use in your ad.\n\nAn ad text is shown to your audience as part of your ad creative, to deliver the message you intend to communicate to them.\nAd text must be 1-100 characters long and cannot contain emoji.\nEach word in Chinese or Japanese counts as two characters, while each letter in English counts as one character."
+          },
+          {
+            "depth": 1,
+            "name": "location_codes",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `pre_review_info` is specified.\n\nThe codes of the locations that you want to target.\n\nMax size: 1.\n\nFor enum values, see [List of values for `location_codes` or `location_code`](https://business-api.tiktok.com/portal/docs/upload-a-video/v1.3#anchor-3-1).\n\nExample: `US`."
+          },
+          {
+            "depth": 1,
+            "name": "is_ecommerce",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the creatives are intended for use in E-commerce ads, including [GMV Max Campaigns](https://business-api.tiktok.com/portal/docs/create-gmv-max-campaigns/v1.3) and Catalog Ads.\n\nSupported values: `true`, `false`.\nDefault value: `false`."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log id of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data. For compatibility reasons, an array, instead of an object, is returned, and the array contains only one object. \nNote: Due to the latency between client and server, it is possible that only `video_id` is returned. In this case, you can wait for 30 seconds to five minutes and use the [/file/video/ad/search/](https://business-api.tiktok.com/portal/docs?id=1740050472224769) endpoint to retrieve other data."
+          },
+          {
+            "depth": 1,
+            "name": "video_cover_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Temporary URL for video cover, valid for six hours and needs to be re-acquired after expiration. \nThe expiration time is included in the URL after the `x-expires` parameter, in the format of an Epoch/Unix timestamp in seconds. \nExample: `http://p16-sign-sg.tiktokcdn.com/v0201/b99a388e3709470be5c~tplv-noop.image?x-expires=1671742348&x-signature=FziJhvED9NDTDmPofv3I%3D`."
+          },
+          {
+            "depth": 1,
+            "name": "format",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video format."
+          },
+          {
+            "depth": 1,
+            "name": "preview_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video preview link, valid for six hours and needs to be re-acquired after expiration. \nTo find out the expiration time of the preview link, see `preview_url_expire_time`."
+          },
+          {
+            "depth": 1,
+            "name": "preview_url_expire_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The expiration time of the video preview link, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0)."
+          },
+          {
+            "depth": 1,
+            "name": "file_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video name."
+          },
+          {
+            "depth": 1,
+            "name": "displayable",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether it can be displayed on the platform."
+          },
+          {
+            "depth": 1,
+            "name": "height",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Video height."
+          },
+          {
+            "depth": 1,
+            "name": "width",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Video width."
+          },
+          {
+            "depth": 1,
+            "name": "bit_rate",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Bit rate in bps."
+          },
+          {
+            "depth": 1,
+            "name": "create_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Creation time. UTC time. Format: 2020-06-10T07:39:14Z."
+          },
+          {
+            "depth": 1,
+            "name": "modify_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Modification time. UTC time. Format: 2020-06-10T07:39:14Z."
+          },
+          {
+            "depth": 1,
+            "name": "signature",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video file MD5."
+          },
+          {
+            "depth": 1,
+            "name": "duration",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "Video duration, in seconds."
+          },
+          {
+            "depth": 1,
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video ID, which can be used to create ads.\n\nNote: - If you upload via video ID (`upload_type` as `UPLOAD_BY_VIDEO_ID`), the same video ID will be returned.\n- If you upload via file , URL or file ID (`upload_type` as `UPLOAD_BY_FILE`, `UPLOAD_BY_URL` or `UPLOAD_BY_FILE_ID`), a new video ID (`video_id`) will be returned. If you upload the same video multiple times using any of these three methods, you'll obtain a new video ID for each upload."
+          },
+          {
+            "depth": 1,
+            "name": "size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Video size, in bytes."
+          },
+          {
+            "depth": 1,
+            "name": "material_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Material ID"
+          },
+          {
+            "depth": 1,
+            "name": "allowed_placements",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Available placements. Due to music copyright, some materials generated by creative tools can only be shown on TikTok. It won't pass when they are created on other placements. For enum values, see [Enumerations-Ad Management-Placement](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138).\n\nNote: The values `PLACEMENT_TOPBUZZ` and `PLACEMENT_HELO` for this field cannot be used for ad creation and will be deprecated in the next API version."
+          },
+          {
+            "depth": 1,
+            "name": "allow_download",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the video is downloadable. Due to the music copyright, some materials generated by creative tools are only allowed to preview. It is prohibited to download and disseminate them."
+          },
+          {
+            "depth": 1,
+            "name": "fix_task_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when you've set both `flaw_detect` and  `auto_fix_enabled` to `true` in request, and video issues are detected. \n\nFix task ID.  \n\nTo obtain the fixed video, you can use one of the following methods:- Pass the value of this field to the `task_id` field in [/video/fix/task/get/](https://business-api.tiktok.com/portal/docs?id=1741469487859714).\n- Retrieve the fixed video from [/file/video/ad/search/](https://business-api.tiktok.com/portal/docs?id=1740050472224769) if you have set `auto_bind_enabled` to `true` in the request."
+          },
+          {
+            "depth": 1,
+            "name": "flaw_types",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when you've set both `flaw_detect` and  `auto_fix_enabled` to `true` in request, and video issues are detected.\n\nVideo issue types. \n\n Enum values: - `LOW_RESOLUTION`: Video resolution is lower than 540x960 px, which doesn't meet our requirements.\n- `ILLEGAL_VIDEO_SIZE`: The video size is not correct. Use the standard video size: Square (1:1) / Vertical (9:16) / Horizontal (16:9). \n- `NO_BGM`(deprecated): The ad or video has no background audio, or the background audio is incoherent/unclear. \n- `BLACK_EDGE`(deprecated) :  A video image contains black bars, which affects user experience and is not allowed. \n- `ILLEGAL_DURATION`(deprecated): Video length is either longer than 60s or shorter than 5s, which doesn't meet our requirements."
+          },
+          {
+            "depth": 1,
+            "name": "pre_review_task_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `pre_review_enabled` in the request is set to `true`.\n\nThe ID of the pre-review task.\n\nTo obtain the result of the pre-review task, pass the value of this field to the `task_id` field in [/creative/pre_review/task/get/](https://business-api.tiktok.com/portal/docs/get-the-result-of-a-creative-pre-review-task/v1.3)."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "creative",
+  "x-tiktok-business-version": "v1.3"
+}

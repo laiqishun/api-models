@@ -1,0 +1,278 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Check the names of files",
+    "version": "v1.3",
+    "description": "Use this endpoint to check whether one or more file names have been used for images or videos.\n>**Note**\n Images or videos under the same ad account (`advertiser_id`) cannot have duplicate file names. If you don't check the file name and get a duplicate name error when calling [/file/image/ad/upload/](https://ads.tiktok.com/marketing_api/docs?id=1739067433456642) or [/file/video/ad/upload/](https://ads.tiktok.com/marketing_api/docs?id=1737587322856449) to upload an image or video, you need to upload the file again."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/file/name/check/": {
+      "get": {
+        "tags": [
+          "creative"
+        ],
+        "operationId": "file_name_check",
+        "summary": "Check the names of files.",
+        "description": "Use this endpoint to check whether one or more file names have been used for images or videos.\n>**Note**\n Images or videos under the same ad account (`advertiser_id`) cannot have duplicate file names. If you don't check the file name and get a duplicate name error when calling [/file/image/ad/upload/](https://ads.tiktok.com/marketing_api/docs?id=1739067433456642) or [/file/video/ad/upload/](https://ads.tiktok.com/marketing_api/docs?id=1737587322856449) to upload an image or video, you need to upload the file again.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "files",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "- If you want to check whether a single file name has been used as video or image name, `file_name` and `file_type` are required.\n- If you want to check whether multiple file names have been used as video or image names, `files` is required. \n\nInformation about the file names to check.\n\n Max size: 20. (JSON-encoded)"
+          },
+          {
+            "name": "file_name",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "- If you want to check whether a single file name has been used as video or image name, `file_name` and `file_type` are required.\n- If you want to check whether multiple file names have been used as video or image names, `files` is required. \n\nFile name."
+          },
+          {
+            "name": "file_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "- If you want to check whether a single file name has been used as video or image name, `file_name` and `file_type` are required.\n- If you want to check whether multiple file names have been used as video or image names, `files` is required. \n\nFile type. \n\nEnum values: `VIDEO` (video), `IMAGE` (image).\n Default value: `VIDEO`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "duplicate": {
+                      "type": "boolean",
+                      "description": "Returned when `files` is not passed in the request. \n\nWhether the file name is duplicate. \n\nSupported values: `true`, `false`."
+                    },
+                    "duplicate_material_id": {
+                      "type": "string",
+                      "description": "Returned when `duplicate` is `true`.\n\n The material ID of the image or video that already uses the file name."
+                    },
+                    "batch_results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "file_name": {
+                            "type": "string",
+                            "description": "File name."
+                          },
+                          "duplicate": {
+                            "type": "boolean",
+                            "description": "Whether the file name is duplicate.\n\n Supported values: `true`, `false`."
+                          },
+                          "duplicate_material_id": {
+                            "type": "string",
+                            "description": "Returned when `duplicate` is `true`. \n\nThe material ID of the image or video that already uses the file name."
+                          }
+                        }
+                      },
+                      "description": "Returned when `files` is passed in the request.\n\nThe results for the list of file names checked."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/file/name/check/",
+        "x-tiktok-business-permission": "Creative Management  > File Name Check",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1759130033155073",
+          "docKind": "doc_id",
+          "docKey": "1759130033155073"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "files",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "- If you want to check whether a single file name has been used as video or image name, `file_name` and `file_type` are required.\n- If you want to check whether multiple file names have been used as video or image names, `files` is required. \n\nInformation about the file names to check.\n\n Max size: 20."
+          },
+          {
+            "depth": 1,
+            "name": "file_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `files` is passed. \n\nFile name."
+          },
+          {
+            "depth": 1,
+            "name": "file_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "File type.\n\n Enum values: `VIDEO` (video), `IMAGE` (image). \n Default value: `VIDEO`."
+          },
+          {
+            "depth": 0,
+            "name": "file_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "- If you want to check whether a single file name has been used as video or image name, `file_name` and `file_type` are required.\n- If you want to check whether multiple file names have been used as video or image names, `files` is required. \n\nFile name."
+          },
+          {
+            "depth": 0,
+            "name": "file_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "- If you want to check whether a single file name has been used as video or image name, `file_name` and `file_type` are required.\n- If you want to check whether multiple file names have been used as video or image names, `files` is required. \n\nFile type. \n\nEnum values: `VIDEO` (video), `IMAGE` (image).\n Default value: `VIDEO`."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "duplicate",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `files` is not passed in the request. \n\nWhether the file name is duplicate. \n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 1,
+            "name": "duplicate_material_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `duplicate` is `true`.\n\n The material ID of the image or video that already uses the file name."
+          },
+          {
+            "depth": 1,
+            "name": "batch_results",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `files` is passed in the request.\n\nThe results for the list of file names checked."
+          },
+          {
+            "depth": 2,
+            "name": "file_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "File name."
+          },
+          {
+            "depth": 2,
+            "name": "duplicate",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the file name is duplicate.\n\n Supported values: `true`, `false`."
+          },
+          {
+            "depth": 2,
+            "name": "duplicate_material_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `duplicate` is `true`. \n\nThe material ID of the image or video that already uses the file name."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "creative",
+  "x-tiktok-business-version": "v1.3"
+}

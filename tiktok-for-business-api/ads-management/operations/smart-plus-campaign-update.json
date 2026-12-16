@@ -1,0 +1,769 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Update an Upgraded Smart+ Campaign",
+    "version": "v1.3",
+    "description": "Use this endpoint to update an Upgraded Smart+ Campaign.\nThis endpoint supports incremental updates."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/smart_plus/campaign/update/": {
+      "post": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "smart_plus_campaign_update",
+        "summary": "Update an Upgraded Smart+ Campaign.",
+        "description": "Use this endpoint to update an Upgraded Smart+ Campaign.\nThis endpoint supports incremental updates.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type.\nAllowed value: `application/json`."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "advertiser_id": {
+                  "type": "string",
+                  "description": "Advertiser ID."
+                },
+                "campaign_id": {
+                  "type": "string",
+                  "description": "Campaign ID.\n\nTo obtain campaign IDs, use [/smart_plus/campaign/get/](https://business-api.tiktok.com/portal/docs?id=1843312818332930)."
+                },
+                "campaign_name": {
+                  "type": "string",
+                  "description": "Campaign name.\n\nLength limit: 512 characters. Emoji is not supported.\nEach word in Chinese or Japanese counts as two characters, while each letter in English counts as one character."
+                },
+                "is_promotional_campaign": {
+                  "type": "boolean",
+                  "description": "Valid in the following scenario:- `objective_type` is `APP_PROMOTION` and `app_promotion_type` is `APP_INSTALL`.\n\nWhether to use promotion campaign settings.\nEnable this feature to activate specialized campaign setup flows and optimization for new releases, event-driven campaigns, or time-bound offers.\n\nSupported values: `true`, `false`."
+                },
+                "budget_auto_adjust_strategy": {
+                  "type": "string",
+                  "description": "The campaign budget strategy for automatic daily campaign budget.\n\nEnum values: - `AUTO_BUDGET_INCREASE`: To enable Goal-based budget increase. Allow your budget to automatically increase when your ads are performing well and target CPA, Day 0 target ROAS, and budget requirements are met.- This value is valid only when the following conditions are all met:- `budget_optimize_on` is `true` or not specified.\n- `budget_mode` is `BUDGET_MODE_DYNAMIC_DAILY_BUDGET`.\n- `app_promotion_type` is not `MINIS`.\n\n- When `budget_auto_adjust_strategy` is `AUTO_BUDGET_INCREASE`, the specified `budget` will be the initial daily budget. Your daily budget will be allowed to automatically increase by 20%, up to 10 times per day, when your budget utilization reaches 90% or more. Your daily budget will reset to your original daily budget each day.\n\n- `SCALE_BUDGET`: To enable safe budget increase. Increase your daily budget if we stay within the cost per result you set. This helps you spend more on what's already performing well. - This value is valid only when the following conditions are all met:- `objective_type` is `APP_PROMOTION`, `WEB_CONVERSIONS`, or `LEAD_GENERATION`.\n- `is_search_campaign` is `false`.\n- `budget_optimize_on` is `true` or not specified.\n- `budget_mode` is `BUDGET_MODE_DAY`.\n- `app_promotion_type` is not `MINIS`.\n\n- `UNSET`: Unset. \n\nNote: - Enabling Goal-based budget increase is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative.- Enabling safe budget increase is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative.\n- You cannot switch between Goal-based budget increase (`AUTO_BUDGET_INCREASE`) and safe budget increase (`SCALE_BUDGET`).\n- When you update `budget_auto_adjust_strategy` from `SCALE_BUDGET` to `UNSET`, ensure the specified `budget` must be equal to or greater than the ad group spend. To retrieve the spend of an ad group, use [/report/integrated/get/](https://business-api.tiktok.com/portal/docs/run-a-synchronous-report/v1.3) or [/report/task/create/](https://business-api.tiktok.com/portal/docs/create-an-asynchronous-report-task/v1.3). Include `adgroup_id` in `dimensions` and `spend` in `metrics`."
+                },
+                "budget_mode": {
+                  "type": "string",
+                  "description": "Valid when `budget_optimize_on` is `true` or not specified.\n\nCampaign budget mode.\n\nEnum values:- `BUDGET_MODE_DYNAMIC_DAILY_BUDGET`: Dynamic daily budget. It is the average daily budget over a week. Daily costs will not exceed 125% of the average daily budget. Weekly costs will not exceed the average daily budget * 7.\n- `BUDGET_MODE_DAY`: Daily budget.\n\nNote: You can only update the budget mode when you want to update `budget_auto_adjust_strategy`. For example, if you want to update `budget_auto_adjust_strategy` to `SCALE_BUDGET`, set `budget_mode` to `BUDGET_MODE_DAY` simultaneously."
+                },
+                "budget": {
+                  "type": "number",
+                  "description": "Fixed campaign budget or initial campaign budget.- When `budget_auto_adjust_strategy`  is `UNSET`, this field represents your fixed campaign budget.\n- When `budget_auto_adjust_strategy`  is `AUTO_BUDGET_INCREASE`, this field represents your initial campaign budget. To retrieve the current campaign budget, check the returned `current_budget`.\n- When `budget_auto_adjust_strategy` is `SCALE_BUDGET`, this field represents your initial campaign daily budget. \n\nTo directly see the daily budget value range for a currency, see [Currency-Daily budget value range](https://business-api.tiktok.com/portal/docs/budget-verification-ratio-and-value-range-for-each-currency/v1.3#anchor-0-2)."
+                },
+                "scale_budget_setting": {
+                  "type": "object",
+                  "properties": {
+                    "target_cpa": {
+                      "type": "number",
+                      "description": "Required when `scale_budget_setting` is specified.\n\nThe target cost per result.-  The amount must be greater than 0 and less than 1,500 USD.\n- The amount must also be less than your total budget (the sum of `budget` and `increase_budget`). For example, if `budget` is 50 and `increase_budget`50, `target_cpa` should be less than 100."
+                    },
+                    "increase_budget": {
+                      "type": "number",
+                      "description": "Required when `scale_budget_setting` is specified.\n\nThe budget increase amount."
+                    }
+                  },
+                  "description": "Required when `budget_auto_adjust_strategy` is `SCALE_BUDGET`.\n\nSafe budget increase settings.\n\nWhen you enable safe budget increase settings, your daily budget is increased from the initial daily budget (`budget`) only when we stay within your target cost per result according to your `scale_budget_setting` setting. Otherwise, your budget will remain as is.\n\nFor example, if you set `budget` to 50, and `scale_budget_setting` to `{\"target_cpa\": 20, \"increase_budget\": 50}`. Then when your cost per result stays within 20 USD, your daily budget will be increased from 50 USD to 100 USD."
+                },
+                "excluded_audience_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Valid when `customer_lifecycle_strategy` is `ACQUIRE_NEW_CUSTOMERS`.\n\nA list of existing audience IDs for you to exclude.\n\nYou need to specify at least one audience ID. Only Website Traffic and App Activity Custom Audiences are supported:- When `sales_destination` is `WEBSITE`, include at least one Web Traffic audience. \n- When `sales_destination` is `APP`, include at least one App Activity audience.\n- When `sales_destination` is `WEB_AND_APP`, include at least one Web Traffic or App Activity audience.\n\nTo get the list of Website Traffic and App Activity Custom Audience IDs within an ad account, use [/dmp/custom_audience/list/](https://business-api.tiktok.com/portal/docs/get-all-audiences/v1.3) and identify audiences with `audience_type` as `App Activity Audience` or `Website Audience`.\n\nNote: - You can set a maximum of 20 excluded audiences in a single campaign. This limit includes all excluded audiences that you configure via `excluded_audience_ids` at both the campaign and ad group levels."
+                },
+                "po_number": {
+                  "type": "string",
+                  "description": "PO (purchase order) number.\n\nPO numbers are useful for invoice tracking and reconciliation. \n\n[Learn more about PO numbers on monthly invoices](https://ads.tiktok.com/help/article/update-po-number-on-monthly-invoices)."
+                }
+              },
+              "required": [
+                "advertiser_id",
+                "campaign_id"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "advertiser_id": {
+                      "type": "string",
+                      "description": "Advertiser ID."
+                    },
+                    "campaign_id": {
+                      "type": "string",
+                      "description": "Campaign ID."
+                    },
+                    "create_time": {
+                      "type": "string",
+                      "description": "The time when the campaign was created, in the format of `YYYY-MM-DD HH:MM:SS` (UTC time)"
+                    },
+                    "modify_time": {
+                      "type": "string",
+                      "description": "The time when the campaign was last modified, in the format of `YYYY-MM-DD HH:MM:SS` (UTC time)"
+                    },
+                    "objective_type": {
+                      "type": "string",
+                      "description": "Advertising objective.\n\nCurrently, we support `APP_PROMOTION`, `WEB_CONVERSIONS`, and `LEAD_GENERATION`. \nFor detailed explanation of enum values, see [Enumeration-Advertising Objective](https://business-api.tiktok.com/portal/docs?id=1737174886619138#item-link-Advertising%20Objective)."
+                    },
+                    "app_promotion_type": {
+                      "type": "string",
+                      "description": "App promotion type.\n\nEnum value:- `APP_INSTALL`: App install. Get new users to install your app.\n- `APP_RETARGETING`: App retargeting. Re-engage existing app users to take action in your app.\n- `MINIS`: TikTok Mini or Series. Promote your Series, mini series, or mini game by optimizing for organic and ads traffic."
+                    },
+                    "sales_destination": {
+                      "type": "string",
+                      "description": "Sales destination, the destination where you want to drive your sales.\n\nEnum values:- `WEBSITE`: Website. Drive sales on your website.\n- `APP`: App. Drive sales on your app (product catalog required).\n- `WEB_AND_APP`: Website and app. Drive sales on both your website and your app."
+                    },
+                    "campaign_type": {
+                      "type": "string",
+                      "description": "Campaign Type.\n\nCurrently, we support `REGULAR_CAMPAIGN` and `IOS14_CAMPAIGN`."
+                    },
+                    "app_id": {
+                      "type": "string",
+                      "description": "The App ID of the app to promote.\n\nTo get a list of App IDs, use [/app/list/](https://business-api.tiktok.com/portal/docs?id=1740859313270786)."
+                    },
+                    "gaming_ad_compliance_agreement": {
+                      "type": "string",
+                      "description": "Whether to agree to the Compliance Assurance Policy for Gaming Advertisers on TikTok.\n\nThe policy is as follows: Yo confirms and attest that any gaming application, product or service (game) you desire to advertise on TikTok, including any associated URL(s), (a) complies with all applicable laws and regulations of the jurisdictions where the game can be accessed or played, and upon request, can provide supporting documentation as evidence of why the game is not considered illegal gambling or lottery; and (b) has not been and is not part of any investigation or lawsuit regarding the game's legality or regulatory compliance.\n\nEnum values: - `ON`: To agree to the policy.\n- `OFF`: To leave the policy not accepted."
+                    },
+                    "is_advanced_dedicated_campaign": {
+                      "type": "boolean",
+                      "description": "Whether the campaign is an Advanced Dedicated Campaign. Advanced Dedicated Campaigns leverage advanced delivery models that benefit from real-time signals.\n\nSupported values: `true`, `false`."
+                    },
+                    "disable_skan_campaign": {
+                      "type": "boolean",
+                      "description": "Whether to disable SKAN (SKAdNetwork) attribution, Apple's conversion attribution solution for iOS campaigns.\n\nEnum values:- `true`: To disable SKAN attribution. The campaign will not be bound by [Dedicated Campaign quota limits](https://business-api.tiktok.com/portal/docs?id=1752256248260610) and you will be able to retrieve [Self Attribution Network (SAN) metrics](https://business-api.tiktok.com/portal/docs?id=1751443967255553#item-link-SAN%20metrics) for the campaign. However, you cannot retrieve [SKAN reporting metrics](https://business-api.tiktok.com/portal/docs?id=1751443967255553#item-link-SKAN%20metrics) for the campaign. Learn more about [SAN integration](https://ads.tiktok.com/help/article/about-self-attribution-transition).\n- `false`: To enable SKAN attribution. The campaign will be bound by [Dedicated Campaign quota limits](https://business-api.tiktok.com/portal/docs?id=1752256248260610) and you will be able to retrieve [SKAN metrics](https://business-api.tiktok.com/portal/docs?id=1751443967255553#item-link-SKAN%20metrics) for the campaign."
+                    },
+                    "bid_align_type": {
+                      "type": "string",
+                      "description": "The attribution type for the Dedicated Campaign. The type determines which attribution network the target CPA (conversion_bid_price) or ROAS (roas_bid) at the ad group level is based on.\n\nEnum values:- `SAN`: SAN.\n- `SKAN`: SKAN."
+                    },
+                    "campaign_app_profile_page_state": {
+                      "type": "string",
+                      "description": "Indicates the status of the App Profile Page.\n\nEnum values: `ON`, `OFF`."
+                    },
+                    "is_search_campaign": {
+                      "type": "boolean",
+                      "description": "Whether the campaign is a Search Ads Campaign.\nWith Search Ads Campaigns, you set up your campaign to target ads in TikTok search results. Search Ads Campaigns reach those in your audience actively looking for products or information related to your brand. You'll use relevant keywords and search terms to help guide audiences to your ads.\n\nSupported values: `true`, `false`."
+                    },
+                    "catalog_enabled": {
+                      "type": "boolean",
+                      "description": "Whether to use your catalog to automatically advertise relevant products or services to people based on their unique interests, intent and actions.\n\nSupported values: `true`, `false`."
+                    },
+                    "catalog_type": {
+                      "type": "string",
+                      "description": "The type of catalog.\nEnum values: - `ECOMMERCE`: e-commerce.\n- `TRAVEL_ENTERTAINMENT`: travel and entertainment.\n- `MINI_SERIES`: mini series.\n- `GENERIC`: generic.\n- `ONLINE_TO_OFFLINE`: online-to-offline."
+                    },
+                    "customer_lifecycle_strategy": {
+                      "type": "string",
+                      "description": "The Customer Lifecycle Strategy of the campaign.\nThis strategy defines how to prioritize conversions from people who bring the most value to your business. This strategy will apply to all ad groups in this campaign.\n\nEnum values:- `ALL_AUDIENCE`: Get conversions from all audiences. Reach all audiences.\n- `ACQUIRE_NEW_CUSTOMERS`: Acquire new customers. Reach new customers by targeting people who haven't made conversions. This may increase your cost per result."
+                    },
+                    "excluded_audience_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Returned when `customer_lifecycle_strategy` is `ACQUIRE_NEW_CUSTOMERS`.\n\nA list of existing audience IDs to be excluded."
+                    },
+                    "campaign_name": {
+                      "type": "string",
+                      "description": "Campaign name."
+                    },
+                    "special_industries": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Ad categories.\n\nEnum values:- `HOUSING`: Ads for real estate listings, homeowners insurance, mortgage loans or other related opportunities.\n- `EMPLOYMENT`: Ads for job offers, internships, professional certification programs or other related opportunities.\n- `CREDIT`: Ads for credit card offers, auto loans, long-term financing or other related opportunities."
+                    },
+                    "budget_optimize_on": {
+                      "type": "boolean",
+                      "description": "Whether CBO is enabled.\n\nSupported values: `true` (enabled), `false` (disabled)."
+                    },
+                    "budget_mode": {
+                      "type": "string",
+                      "description": "Budget mode.\n\n- When `budget_optimize_on` is `true` or not specified, the enum values are:- `BUDGET_MODE_DYNAMIC_DAILY_BUDGET`: Dynamic daily campaign budget. It is the average daily budget over a week. Daily costs will not exceed 125% of the average daily budget. Weekly costs will not exceed the average daily budget * 7.\n- `BUDGET_MODE_DAY`: Daily campaign budget.\n- `BUDGET_MODE_TOTAL`: Lifetime campaign budget.\n\n- When `budget_optimize_on` is `false`, the enum values are:- `BUDGET_MODE_INFINITE`: No limit for all ad groups under this campaign.\n- `BUDGET_MODE_DAY`: Daily budget limit for all ad groups under this campaign.\n- `BUDGET_MODE_TOTAL`: Total budget limit for all ad groups under this campaign."
+                    },
+                    "budget_auto_adjust_strategy": {
+                      "type": "string",
+                      "description": "The campaign budget strategy for automatic daily campaign budget.\n\nEnum values: - `AUTO_BUDGET_INCREASE`: To enable Goal-based budget increase. Allow your budget to automatically increase when your ads are performing well and target CPA, Day 0 target ROAS, and budget requirements are met.- When `budget_auto_adjust_strategy` is `AUTO_BUDGET_INCREASE`, the specified `budget` will be the initial daily budget. Your daily budget will be allowed to automatically increase by 20%, up to 10 times per day, when your budget utilization reaches 90% or more. Your daily budget will reset to your original daily budget each day.\n\n- `SCALE_BUDGET`: To enable safe budget increase. Increase your daily budget if we stay within the cost per result you set. This helps you spend more on what's already performing well. - When `budget_auto_adjust_strategy` is `SCALE_BUDGET`, the specified `budget` will be the initial daily budget. \n\n- `UNSET`: Unset."
+                    },
+                    "budget": {
+                      "type": "number",
+                      "description": "- When `budget_optimize_on` is `true` or not specified, this field represents fixed campaign budget or initial campaign budget.- When `budget_auto_adjust_strategy` is `UNSET`, this field represents your fixed campaign budget.\n- When `budget_auto_adjust_strategy` is `AUTO_BUDGET_INCREASE`, this field represents your initial campaign budget. To retrieve the current campaign budget, check the returned `current_budget`.\n- When `budget_auto_adjust_strategy` is `SCALE_BUDGET`, this field represents your initial campaign daily budget. \n\n- When `budget_optimize_on` is `false`, this field represents the limit for all ad groups under this campaign.- When `budget_mode` is `BUDGET_MODE_DAY`, this field represents the daily limit for all ad groups under this campaign.\n- When `budget_mode` is `BUDGET_MODE_TOTAL`, this field represents the total limit for all ad groups under this campaign."
+                    },
+                    "current_budget": {
+                      "type": "number",
+                      "description": "Returned only when `budget_auto_adjust_strategy`  is `AUTO_BUDGET_INCREASE`.\n\nCurrent campaign budget for a campaign with Goal-based budget increase enabled."
+                    },
+                    "scale_budget_setting": {
+                      "type": "object",
+                      "properties": {
+                        "increase_budget": {
+                          "type": "number",
+                          "description": "The budget increase amount."
+                        },
+                        "target_cpa": {
+                          "type": "number",
+                          "description": "The target cost per result."
+                        }
+                      },
+                      "description": "Returned when `budget_auto_adjust_strategy` is `SCALE_BUDGET`.\n\nSafe budget increase settings.\n\nWhen you enable safe budget increase settings, your daily budget is increased from the initial daily budget (`budget`) only when we stay within your target cost per result according to your `scale_budget_setting` setting. Otherwise, your budget will remain as is.\n\nFor example, if you set `budget` to 50, and `scale_budget_setting` to `{\"target_cpa\": 20, \"increase_budget\": 50}`. Then when your cost per result stays within 20 USD, your daily budget will be increased from 50 USD to 100 USD."
+                    },
+                    "operation_status": {
+                      "type": "string",
+                      "description": "Operation status.\n\nEnum values:- `ENABLE` : The campaign is enabled (in 'ON' status).\n- `DISABLE`: The campaign is disabled (in 'OFF' status)."
+                    },
+                    "secondary_status": {
+                      "type": "string",
+                      "description": "Campaign secondary status.\n\nFor enum values, see [Enumeration- Campaign Status - Secondary Status](https://business-api.tiktok.com/portal/docs?id=1737174886619138#item-link-Campaign%20Status%20-%20Secondary%20Status)."
+                    },
+                    "smart_plus_adgroup_mode": {
+                      "type": "string",
+                      "description": "The ad group mode for the campaign.\n\nEnum values:- `SINGLE`: You can only create one single ad group within the campaign.\n- `MULTIPLE`: You can only create multiple ad groups within the campaign."
+                    },
+                    "postback_window_mode": {
+                      "type": "string",
+                      "description": "The mode that determines which SKAN 4.0 postback you want to secure.\n\nEnum values:- `POSTBACK_WINDOW_MODE1`: This option secures the first postback, which corresponds to the 0-2 day attribution window. The data can take up to 4 days to return, and the campaign will wait for 4 days to release the campaign quota.\n- `POSTBACK_WINDOW_MODE2`: This mode secures the first two postbacks, which correspond to the 3-7 day attribution window. The data can take up to 13 days to return, and the campaign will wait for 13 days to release the campaign quota.\n- `POSTBACK_WINDOW_MODE3`: This mode secures all three postbacks, which correspond to the 8-35 day attribution window. The data can take up to 41 days to return, and the campaign will wait for 41 days to release the campaign quota.\n\nNote: If you have set up Mobile Measurement Partner (MMP) Tracking with Adjust, Airbridge, Appsflyer, Branch, Kochava, or Singular for your App and your MMP SDK version is updated to a SKAN 4.0 supported SDK, you can transition your App to SKAN 4.0 on Events Manager. To learn about how to set up MMP tracking for your App, see [How to Set Up App Attribution in TikTok Ads Manager](https://ads.tiktok.com/help/article/set-up-app-attribution-tiktok-ads-manager). To learn more about how to transition your App to SKAN 4.0, see [About SKAN 4.0 and TikTok](https://ads.tiktok.com/help/article/about-skan-4-0-and-tiktok) and [How to transition to SKAN 4.0](https://ads.tiktok.com/help/article/how-to-transition-to-skan-4-0)."
+                    },
+                    "po_number": {
+                      "type": "string",
+                      "description": "PO (purchase order) number.\n\nPO numbers are useful for invoice tracking and reconciliation. \n\n[Learn more about PO numbers on monthly invoices](https://ads.tiktok.com/help/article/update-po-number-on-monthly-invoices)."
+                    },
+                    "is_promotional_campaign": {
+                      "type": "boolean",
+                      "description": "Whether to use promotion campaign settings.\nEnable this feature to activate specialized campaign setup flows and optimization for new releases, event-driven campaigns, theatrical releases, streaming service promotions, events, or time-bound offers.\n\nSupported values: `true`, `false`."
+                    },
+                    "rta_id": {
+                      "type": "string",
+                      "description": "Realtime API (RTA) ID, the RTA strategy identifier."
+                    },
+                    "rta_bid_enabled": {
+                      "type": "boolean",
+                      "description": "Whether to use RTA bid.\n\nSupported values:- `true`: enabled.\n- `false`: not enabled."
+                    },
+                    "rta_product_selection_enabled": {
+                      "type": "boolean",
+                      "description": "Whether to use RTA to automatically select products.\n\nEnum values:- `true`: enabled.\n- `false`: not enabled."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/smart_plus/campaign/update/",
+        "x-tiktok-business-permission": "Ads Management > Create and Update Campaigns",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1843312876001282",
+          "docKind": "doc_id",
+          "docKey": "1843312876001282"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type.\nAllowed value: `application/json`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "campaign_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Campaign ID.\n\nTo obtain campaign IDs, use [/smart_plus/campaign/get/](https://business-api.tiktok.com/portal/docs?id=1843312818332930)."
+          },
+          {
+            "depth": 0,
+            "name": "campaign_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign name.\n\nLength limit: 512 characters. Emoji is not supported.\nEach word in Chinese or Japanese counts as two characters, while each letter in English counts as one character."
+          },
+          {
+            "depth": 0,
+            "name": "is_promotional_campaign",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid in the following scenario:- `objective_type` is `APP_PROMOTION` and `app_promotion_type` is `APP_INSTALL`.\n\nWhether to use promotion campaign settings.\nEnable this feature to activate specialized campaign setup flows and optimization for new releases, event-driven campaigns, or time-bound offers.\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 0,
+            "name": "budget_auto_adjust_strategy",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The campaign budget strategy for automatic daily campaign budget.\n\nEnum values: - `AUTO_BUDGET_INCREASE`: To enable Goal-based budget increase. Allow your budget to automatically increase when your ads are performing well and target CPA, Day 0 target ROAS, and budget requirements are met.- This value is valid only when the following conditions are all met:- `budget_optimize_on` is `true` or not specified.\n- `budget_mode` is `BUDGET_MODE_DYNAMIC_DAILY_BUDGET`.\n- `app_promotion_type` is not `MINIS`.\n\n- When `budget_auto_adjust_strategy` is `AUTO_BUDGET_INCREASE`, the specified `budget` will be the initial daily budget. Your daily budget will be allowed to automatically increase by 20%, up to 10 times per day, when your budget utilization reaches 90% or more. Your daily budget will reset to your original daily budget each day.\n\n- `SCALE_BUDGET`: To enable safe budget increase. Increase your daily budget if we stay within the cost per result you set. This helps you spend more on what's already performing well. - This value is valid only when the following conditions are all met:- `objective_type` is `APP_PROMOTION`, `WEB_CONVERSIONS`, or `LEAD_GENERATION`.\n- `is_search_campaign` is `false`.\n- `budget_optimize_on` is `true` or not specified.\n- `budget_mode` is `BUDGET_MODE_DAY`.\n- `app_promotion_type` is not `MINIS`.\n\n- `UNSET`: Unset. \n\nNote: - Enabling Goal-based budget increase is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative.- Enabling safe budget increase is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative.\n- You cannot switch between Goal-based budget increase (`AUTO_BUDGET_INCREASE`) and safe budget increase (`SCALE_BUDGET`).\n- When you update `budget_auto_adjust_strategy` from `SCALE_BUDGET` to `UNSET`, ensure the specified `budget` must be equal to or greater than the ad group spend. To retrieve the spend of an ad group, use [/report/integrated/get/](https://business-api.tiktok.com/portal/docs/run-a-synchronous-report/v1.3) or [/report/task/create/](https://business-api.tiktok.com/portal/docs/create-an-asynchronous-report-task/v1.3). Include `adgroup_id` in `dimensions` and `spend` in `metrics`."
+          },
+          {
+            "depth": 0,
+            "name": "budget_mode",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid when `budget_optimize_on` is `true` or not specified.\n\nCampaign budget mode.\n\nEnum values:- `BUDGET_MODE_DYNAMIC_DAILY_BUDGET`: Dynamic daily budget. It is the average daily budget over a week. Daily costs will not exceed 125% of the average daily budget. Weekly costs will not exceed the average daily budget * 7.\n- `BUDGET_MODE_DAY`: Daily budget.\n\nNote: You can only update the budget mode when you want to update `budget_auto_adjust_strategy`. For example, if you want to update `budget_auto_adjust_strategy` to `SCALE_BUDGET`, set `budget_mode` to `BUDGET_MODE_DAY` simultaneously."
+          },
+          {
+            "depth": 0,
+            "name": "budget",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "Fixed campaign budget or initial campaign budget.- When `budget_auto_adjust_strategy`  is `UNSET`, this field represents your fixed campaign budget.\n- When `budget_auto_adjust_strategy`  is `AUTO_BUDGET_INCREASE`, this field represents your initial campaign budget. To retrieve the current campaign budget, check the returned `current_budget`.\n- When `budget_auto_adjust_strategy` is `SCALE_BUDGET`, this field represents your initial campaign daily budget. \n\nTo directly see the daily budget value range for a currency, see [Currency-Daily budget value range](https://business-api.tiktok.com/portal/docs/budget-verification-ratio-and-value-range-for-each-currency/v1.3#anchor-0-2)."
+          },
+          {
+            "depth": 0,
+            "name": "scale_budget_setting",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `budget_auto_adjust_strategy` is `SCALE_BUDGET`.\n\nSafe budget increase settings.\n\nWhen you enable safe budget increase settings, your daily budget is increased from the initial daily budget (`budget`) only when we stay within your target cost per result according to your `scale_budget_setting` setting. Otherwise, your budget will remain as is.\n\nFor example, if you set `budget` to 50, and `scale_budget_setting` to `{\"target_cpa\": 20, \"increase_budget\": 50}`. Then when your cost per result stays within 20 USD, your daily budget will be increased from 50 USD to 100 USD."
+          },
+          {
+            "depth": 1,
+            "name": "target_cpa",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `scale_budget_setting` is specified.\n\nThe target cost per result.-  The amount must be greater than 0 and less than 1,500 USD.\n- The amount must also be less than your total budget (the sum of `budget` and `increase_budget`). For example, if `budget` is 50 and `increase_budget`50, `target_cpa` should be less than 100."
+          },
+          {
+            "depth": 1,
+            "name": "increase_budget",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `scale_budget_setting` is specified.\n\nThe budget increase amount."
+          },
+          {
+            "depth": 0,
+            "name": "excluded_audience_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid when `customer_lifecycle_strategy` is `ACQUIRE_NEW_CUSTOMERS`.\n\nA list of existing audience IDs for you to exclude.\n\nYou need to specify at least one audience ID. Only Website Traffic and App Activity Custom Audiences are supported:- When `sales_destination` is `WEBSITE`, include at least one Web Traffic audience. \n- When `sales_destination` is `APP`, include at least one App Activity audience.\n- When `sales_destination` is `WEB_AND_APP`, include at least one Web Traffic or App Activity audience.\n\nTo get the list of Website Traffic and App Activity Custom Audience IDs within an ad account, use [/dmp/custom_audience/list/](https://business-api.tiktok.com/portal/docs/get-all-audiences/v1.3) and identify audiences with `audience_type` as `App Activity Audience` or `Website Audience`.\n\nNote: - You can set a maximum of 20 excluded audiences in a single campaign. This limit includes all excluded audiences that you configure via `excluded_audience_ids` at both the campaign and ad group levels."
+          },
+          {
+            "depth": 0,
+            "name": "po_number",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "PO (purchase order) number.\n\nPO numbers are useful for invoice tracking and reconciliation. \n\n[Learn more about PO numbers on monthly invoices](https://ads.tiktok.com/help/article/update-po-number-on-monthly-invoices)."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 1,
+            "name": "campaign_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign ID."
+          },
+          {
+            "depth": 1,
+            "name": "create_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The time when the campaign was created, in the format of `YYYY-MM-DD HH:MM:SS` (UTC time)"
+          },
+          {
+            "depth": 1,
+            "name": "modify_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The time when the campaign was last modified, in the format of `YYYY-MM-DD HH:MM:SS` (UTC time)"
+          },
+          {
+            "depth": 1,
+            "name": "objective_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Advertising objective.\n\nCurrently, we support `APP_PROMOTION`, `WEB_CONVERSIONS`, and `LEAD_GENERATION`. \nFor detailed explanation of enum values, see [Enumeration-Advertising Objective](https://business-api.tiktok.com/portal/docs?id=1737174886619138#item-link-Advertising%20Objective)."
+          },
+          {
+            "depth": 1,
+            "name": "app_promotion_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "App promotion type.\n\nEnum value:- `APP_INSTALL`: App install. Get new users to install your app.\n- `APP_RETARGETING`: App retargeting. Re-engage existing app users to take action in your app.\n- `MINIS`: TikTok Mini or Series. Promote your Series, mini series, or mini game by optimizing for organic and ads traffic."
+          },
+          {
+            "depth": 1,
+            "name": "sales_destination",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Sales destination, the destination where you want to drive your sales.\n\nEnum values:- `WEBSITE`: Website. Drive sales on your website.\n- `APP`: App. Drive sales on your app (product catalog required).\n- `WEB_AND_APP`: Website and app. Drive sales on both your website and your app."
+          },
+          {
+            "depth": 1,
+            "name": "campaign_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign Type.\n\nCurrently, we support `REGULAR_CAMPAIGN` and `IOS14_CAMPAIGN`."
+          },
+          {
+            "depth": 1,
+            "name": "app_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The App ID of the app to promote.\n\nTo get a list of App IDs, use [/app/list/](https://business-api.tiktok.com/portal/docs?id=1740859313270786)."
+          },
+          {
+            "depth": 1,
+            "name": "gaming_ad_compliance_agreement",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to agree to the Compliance Assurance Policy for Gaming Advertisers on TikTok.\n\nThe policy is as follows: Yo confirms and attest that any gaming application, product or service (game) you desire to advertise on TikTok, including any associated URL(s), (a) complies with all applicable laws and regulations of the jurisdictions where the game can be accessed or played, and upon request, can provide supporting documentation as evidence of why the game is not considered illegal gambling or lottery; and (b) has not been and is not part of any investigation or lawsuit regarding the game's legality or regulatory compliance.\n\nEnum values: - `ON`: To agree to the policy.\n- `OFF`: To leave the policy not accepted."
+          },
+          {
+            "depth": 1,
+            "name": "is_advanced_dedicated_campaign",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the campaign is an Advanced Dedicated Campaign. Advanced Dedicated Campaigns leverage advanced delivery models that benefit from real-time signals.\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 1,
+            "name": "disable_skan_campaign",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to disable SKAN (SKAdNetwork) attribution, Apple's conversion attribution solution for iOS campaigns.\n\nEnum values:- `true`: To disable SKAN attribution. The campaign will not be bound by [Dedicated Campaign quota limits](https://business-api.tiktok.com/portal/docs?id=1752256248260610) and you will be able to retrieve [Self Attribution Network (SAN) metrics](https://business-api.tiktok.com/portal/docs?id=1751443967255553#item-link-SAN%20metrics) for the campaign. However, you cannot retrieve [SKAN reporting metrics](https://business-api.tiktok.com/portal/docs?id=1751443967255553#item-link-SKAN%20metrics) for the campaign. Learn more about [SAN integration](https://ads.tiktok.com/help/article/about-self-attribution-transition).\n- `false`: To enable SKAN attribution. The campaign will be bound by [Dedicated Campaign quota limits](https://business-api.tiktok.com/portal/docs?id=1752256248260610) and you will be able to retrieve [SKAN metrics](https://business-api.tiktok.com/portal/docs?id=1751443967255553#item-link-SKAN%20metrics) for the campaign."
+          },
+          {
+            "depth": 1,
+            "name": "bid_align_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The attribution type for the Dedicated Campaign. The type determines which attribution network the target CPA (conversion_bid_price) or ROAS (roas_bid) at the ad group level is based on.\n\nEnum values:- `SAN`: SAN.\n- `SKAN`: SKAN."
+          },
+          {
+            "depth": 1,
+            "name": "campaign_app_profile_page_state",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Indicates the status of the App Profile Page.\n\nEnum values: `ON`, `OFF`."
+          },
+          {
+            "depth": 1,
+            "name": "is_search_campaign",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the campaign is a Search Ads Campaign.\nWith Search Ads Campaigns, you set up your campaign to target ads in TikTok search results. Search Ads Campaigns reach those in your audience actively looking for products or information related to your brand. You'll use relevant keywords and search terms to help guide audiences to your ads.\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 1,
+            "name": "catalog_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to use your catalog to automatically advertise relevant products or services to people based on their unique interests, intent and actions.\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 1,
+            "name": "catalog_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The type of catalog.\nEnum values: - `ECOMMERCE`: e-commerce.\n- `TRAVEL_ENTERTAINMENT`: travel and entertainment.\n- `MINI_SERIES`: mini series.\n- `GENERIC`: generic.\n- `ONLINE_TO_OFFLINE`: online-to-offline."
+          },
+          {
+            "depth": 1,
+            "name": "customer_lifecycle_strategy",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The Customer Lifecycle Strategy of the campaign.\nThis strategy defines how to prioritize conversions from people who bring the most value to your business. This strategy will apply to all ad groups in this campaign.\n\nEnum values:- `ALL_AUDIENCE`: Get conversions from all audiences. Reach all audiences.\n- `ACQUIRE_NEW_CUSTOMERS`: Acquire new customers. Reach new customers by targeting people who haven't made conversions. This may increase your cost per result."
+          },
+          {
+            "depth": 1,
+            "name": "excluded_audience_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `customer_lifecycle_strategy` is `ACQUIRE_NEW_CUSTOMERS`.\n\nA list of existing audience IDs to be excluded."
+          },
+          {
+            "depth": 1,
+            "name": "campaign_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign name."
+          },
+          {
+            "depth": 1,
+            "name": "special_industries",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad categories.\n\nEnum values:- `HOUSING`: Ads for real estate listings, homeowners insurance, mortgage loans or other related opportunities.\n- `EMPLOYMENT`: Ads for job offers, internships, professional certification programs or other related opportunities.\n- `CREDIT`: Ads for credit card offers, auto loans, long-term financing or other related opportunities."
+          },
+          {
+            "depth": 1,
+            "name": "budget_optimize_on",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether CBO is enabled.\n\nSupported values: `true` (enabled), `false` (disabled)."
+          },
+          {
+            "depth": 1,
+            "name": "budget_mode",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Budget mode.\n\n- When `budget_optimize_on` is `true` or not specified, the enum values are:- `BUDGET_MODE_DYNAMIC_DAILY_BUDGET`: Dynamic daily campaign budget. It is the average daily budget over a week. Daily costs will not exceed 125% of the average daily budget. Weekly costs will not exceed the average daily budget * 7.\n- `BUDGET_MODE_DAY`: Daily campaign budget.\n- `BUDGET_MODE_TOTAL`: Lifetime campaign budget.\n\n- When `budget_optimize_on` is `false`, the enum values are:- `BUDGET_MODE_INFINITE`: No limit for all ad groups under this campaign.\n- `BUDGET_MODE_DAY`: Daily budget limit for all ad groups under this campaign.\n- `BUDGET_MODE_TOTAL`: Total budget limit for all ad groups under this campaign."
+          },
+          {
+            "depth": 1,
+            "name": "budget_auto_adjust_strategy",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The campaign budget strategy for automatic daily campaign budget.\n\nEnum values: - `AUTO_BUDGET_INCREASE`: To enable Goal-based budget increase. Allow your budget to automatically increase when your ads are performing well and target CPA, Day 0 target ROAS, and budget requirements are met.- When `budget_auto_adjust_strategy` is `AUTO_BUDGET_INCREASE`, the specified `budget` will be the initial daily budget. Your daily budget will be allowed to automatically increase by 20%, up to 10 times per day, when your budget utilization reaches 90% or more. Your daily budget will reset to your original daily budget each day.\n\n- `SCALE_BUDGET`: To enable safe budget increase. Increase your daily budget if we stay within the cost per result you set. This helps you spend more on what's already performing well. - When `budget_auto_adjust_strategy` is `SCALE_BUDGET`, the specified `budget` will be the initial daily budget. \n\n- `UNSET`: Unset."
+          },
+          {
+            "depth": 1,
+            "name": "budget",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "- When `budget_optimize_on` is `true` or not specified, this field represents fixed campaign budget or initial campaign budget.- When `budget_auto_adjust_strategy` is `UNSET`, this field represents your fixed campaign budget.\n- When `budget_auto_adjust_strategy` is `AUTO_BUDGET_INCREASE`, this field represents your initial campaign budget. To retrieve the current campaign budget, check the returned `current_budget`.\n- When `budget_auto_adjust_strategy` is `SCALE_BUDGET`, this field represents your initial campaign daily budget. \n\n- When `budget_optimize_on` is `false`, this field represents the limit for all ad groups under this campaign.- When `budget_mode` is `BUDGET_MODE_DAY`, this field represents the daily limit for all ad groups under this campaign.\n- When `budget_mode` is `BUDGET_MODE_TOTAL`, this field represents the total limit for all ad groups under this campaign."
+          },
+          {
+            "depth": 1,
+            "name": "current_budget",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `budget_auto_adjust_strategy`  is `AUTO_BUDGET_INCREASE`.\n\nCurrent campaign budget for a campaign with Goal-based budget increase enabled."
+          },
+          {
+            "depth": 1,
+            "name": "scale_budget_setting",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned when `budget_auto_adjust_strategy` is `SCALE_BUDGET`.\n\nSafe budget increase settings.\n\nWhen you enable safe budget increase settings, your daily budget is increased from the initial daily budget (`budget`) only when we stay within your target cost per result according to your `scale_budget_setting` setting. Otherwise, your budget will remain as is.\n\nFor example, if you set `budget` to 50, and `scale_budget_setting` to `{\"target_cpa\": 20, \"increase_budget\": 50}`. Then when your cost per result stays within 20 USD, your daily budget will be increased from 50 USD to 100 USD."
+          },
+          {
+            "depth": 2,
+            "name": "increase_budget",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The budget increase amount."
+          },
+          {
+            "depth": 2,
+            "name": "target_cpa",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The target cost per result."
+          },
+          {
+            "depth": 1,
+            "name": "operation_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Operation status.\n\nEnum values:- `ENABLE` : The campaign is enabled (in 'ON' status).\n- `DISABLE`: The campaign is disabled (in 'OFF' status)."
+          },
+          {
+            "depth": 1,
+            "name": "secondary_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign secondary status.\n\nFor enum values, see [Enumeration- Campaign Status - Secondary Status](https://business-api.tiktok.com/portal/docs?id=1737174886619138#item-link-Campaign%20Status%20-%20Secondary%20Status)."
+          },
+          {
+            "depth": 1,
+            "name": "smart_plus_adgroup_mode",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ad group mode for the campaign.\n\nEnum values:- `SINGLE`: You can only create one single ad group within the campaign.\n- `MULTIPLE`: You can only create multiple ad groups within the campaign."
+          },
+          {
+            "depth": 1,
+            "name": "postback_window_mode",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The mode that determines which SKAN 4.0 postback you want to secure.\n\nEnum values:- `POSTBACK_WINDOW_MODE1`: This option secures the first postback, which corresponds to the 0-2 day attribution window. The data can take up to 4 days to return, and the campaign will wait for 4 days to release the campaign quota.\n- `POSTBACK_WINDOW_MODE2`: This mode secures the first two postbacks, which correspond to the 3-7 day attribution window. The data can take up to 13 days to return, and the campaign will wait for 13 days to release the campaign quota.\n- `POSTBACK_WINDOW_MODE3`: This mode secures all three postbacks, which correspond to the 8-35 day attribution window. The data can take up to 41 days to return, and the campaign will wait for 41 days to release the campaign quota.\n\nNote: If you have set up Mobile Measurement Partner (MMP) Tracking with Adjust, Airbridge, Appsflyer, Branch, Kochava, or Singular for your App and your MMP SDK version is updated to a SKAN 4.0 supported SDK, you can transition your App to SKAN 4.0 on Events Manager. To learn about how to set up MMP tracking for your App, see [How to Set Up App Attribution in TikTok Ads Manager](https://ads.tiktok.com/help/article/set-up-app-attribution-tiktok-ads-manager). To learn more about how to transition your App to SKAN 4.0, see [About SKAN 4.0 and TikTok](https://ads.tiktok.com/help/article/about-skan-4-0-and-tiktok) and [How to transition to SKAN 4.0](https://ads.tiktok.com/help/article/how-to-transition-to-skan-4-0)."
+          },
+          {
+            "depth": 1,
+            "name": "po_number",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "PO (purchase order) number.\n\nPO numbers are useful for invoice tracking and reconciliation. \n\n[Learn more about PO numbers on monthly invoices](https://ads.tiktok.com/help/article/update-po-number-on-monthly-invoices)."
+          },
+          {
+            "depth": 1,
+            "name": "is_promotional_campaign",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to use promotion campaign settings.\nEnable this feature to activate specialized campaign setup flows and optimization for new releases, event-driven campaigns, theatrical releases, streaming service promotions, events, or time-bound offers.\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 1,
+            "name": "rta_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Realtime API (RTA) ID, the RTA strategy identifier."
+          },
+          {
+            "depth": 1,
+            "name": "rta_bid_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to use RTA bid.\n\nSupported values:- `true`: enabled.\n- `false`: not enabled."
+          },
+          {
+            "depth": 1,
+            "name": "rta_product_selection_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to use RTA to automatically select products.\n\nEnum values:- `true`: enabled.\n- `false`: not enabled."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

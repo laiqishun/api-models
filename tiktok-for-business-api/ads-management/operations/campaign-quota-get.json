@@ -1,0 +1,386 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "(Deprecated) Get the quota for an iOS 14 Dedicated Campaign",
+    "version": "v1.3",
+    "description": ">  **Note**\n To get the quota details, use [/campaign/quota/info/](https://ads.tiktok.com/marketing_api/docs?id=1752256376677378) instead of this endpoint, because the quota returned by this endpoint is inaccurate.\nUse this endpoint to get the quota for an iOS 14 Dedicated Campaign(DC) and ad groups. Each iOS app can have up to 11 DCs and each DC can have up to two ad groups.\nWith Apple's App Tracking Transparency (ATT) enforcement, you can only create up to 11 iOS 14 DCs under an iOS app. However, with DC quota optimization, you can create up to 11 iOS DCs for each ad network in an iOS app. See [iOS 14 Dedicated Campaign Quota Optimization](https://ads.tiktok.com/marketing_api/docs?id=1752256248260610) to learn about the detailed changes at the campaign and ad group levels. See [iOS 14 Dedicated Campaigns - iOS 14 Dedicated Campaign quota](https://ads.tiktok.com/marketing_api/docs?id=1740029173531649) to find out the quota rules."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/campaign/quota/get/": {
+      "get": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "campaign_quota_get",
+        "summary": "Get iOS14 campaign quota.",
+        "description": ">  **Note**\n To get the quota details, use [/campaign/quota/info/](https://ads.tiktok.com/marketing_api/docs?id=1752256376677378) instead of this endpoint, because the quota returned by this endpoint is inaccurate.\nUse this endpoint to get the quota for an iOS 14 Dedicated Campaign(DC) and ad groups. Each iOS app can have up to 11 DCs and each DC can have up to two ad groups.\nWith Apple's App Tracking Transparency (ATT) enforcement, you can only create up to 11 iOS 14 DCs under an iOS app. However, with DC quota optimization, you can create up to 11 iOS DCs for each ad network in an iOS app. See [iOS 14 Dedicated Campaign Quota Optimization](https://ads.tiktok.com/marketing_api/docs?id=1752256248260610) to learn about the detailed changes at the campaign and ad group levels. See [iOS 14 Dedicated Campaigns - iOS 14 Dedicated Campaign quota](https://ads.tiktok.com/marketing_api/docs?id=1740029173531649) to find out the quota rules.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID"
+          },
+          {
+            "name": "app_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The Application ID of the promoted app. You can get `app_id` by using the [/app/list/](https://ads.tiktok.com/marketing_api/docs?id=1740859313270786) endpoint."
+          },
+          {
+            "name": "campaign_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Campaign ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "The response code. Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "campaign_quota": {
+                      "type": "object",
+                      "properties": {
+                        "used_quota": {
+                          "type": "number",
+                          "description": "The number of iOS 14 campaigns that have been launched"
+                        },
+                        "releasing_quota": {
+                          "type": "number",
+                          "description": "The number of iOS 14 campaigns that wait to be released"
+                        },
+                        "available_quota": {
+                          "type": "number",
+                          "description": "The number of iOS 14 campaigns that you can launch now"
+                        },
+                        "total_quota": {
+                          "type": "number",
+                          "description": "The quota of active iOS 14 campaigns"
+                        }
+                      },
+                      "description": "Campaign quota under an advertiser ID"
+                    },
+                    "adgroup_quota": {
+                      "type": "object",
+                      "properties": {
+                        "campaign_id": {
+                          "type": "number",
+                          "description": "Campaign ID"
+                        },
+                        "used_quota": {
+                          "type": "number",
+                          "description": "The number of ad groups that have been launched"
+                        },
+                        "available_quota": {
+                          "type": "number",
+                          "description": "The number of ad groups that you can launch now"
+                        },
+                        "total_quota": {
+                          "type": "number",
+                          "description": "The quota of active ad groups"
+                        }
+                      },
+                      "description": "Ad group quota under a campaign"
+                    },
+                    "split_test_quota": {
+                      "type": "object",
+                      "properties": {
+                        "max_test_number": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "Maximum test group number in one split-test. It can only be `2`."
+                        },
+                        "available_test_group": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The number of iOS 14 split-test groups that you can launch now in this app."
+                        },
+                        "used_test_group": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The number of iOS 14 split-test groups that have been launched."
+                        },
+                        "releasing_test_group": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The number of iOS 14 split-test groups that wait to be released."
+                        },
+                        "used_quota": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The number of quota that have been launched."
+                        },
+                        "releasing_quota": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The number of quota that wait to be released."
+                        }
+                      },
+                      "description": "Split test quota information."
+                    }
+                  },
+                  "description": "The returned data"
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The unique log id of the request"
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/campaign/quota/get/",
+        "x-tiktok-business-permission": "Ads Management > Campaign > Read Campaigns",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1739324098894850",
+          "docKind": "doc_id",
+          "docKey": "1739324098894850"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID"
+          },
+          {
+            "depth": 0,
+            "name": "app_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The Application ID of the promoted app. You can get `app_id` by using the [/app/list/](https://ads.tiktok.com/marketing_api/docs?id=1740859313270786) endpoint."
+          },
+          {
+            "depth": 0,
+            "name": "campaign_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign ID"
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The response code. Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The returned data"
+          },
+          {
+            "depth": 1,
+            "name": "campaign_quota",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign quota under an advertiser ID"
+          },
+          {
+            "depth": 2,
+            "name": "used_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of iOS 14 campaigns that have been launched"
+          },
+          {
+            "depth": 2,
+            "name": "releasing_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of iOS 14 campaigns that wait to be released"
+          },
+          {
+            "depth": 2,
+            "name": "available_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of iOS 14 campaigns that you can launch now"
+          },
+          {
+            "depth": 2,
+            "name": "total_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The quota of active iOS 14 campaigns"
+          },
+          {
+            "depth": 1,
+            "name": "adgroup_quota",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad group quota under a campaign"
+          },
+          {
+            "depth": 2,
+            "name": "campaign_id",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign ID"
+          },
+          {
+            "depth": 2,
+            "name": "used_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of ad groups that have been launched"
+          },
+          {
+            "depth": 2,
+            "name": "available_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of ad groups that you can launch now"
+          },
+          {
+            "depth": 2,
+            "name": "total_quota",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The quota of active ad groups"
+          },
+          {
+            "depth": 1,
+            "name": "split_test_quota",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Split test quota information."
+          },
+          {
+            "depth": 2,
+            "name": "max_test_number",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Maximum test group number in one split-test. It can only be `2`."
+          },
+          {
+            "depth": 2,
+            "name": "available_test_group",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of iOS 14 split-test groups that you can launch now in this app."
+          },
+          {
+            "depth": 2,
+            "name": "used_test_group",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of iOS 14 split-test groups that have been launched."
+          },
+          {
+            "depth": 2,
+            "name": "releasing_test_group",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of iOS 14 split-test groups that wait to be released."
+          },
+          {
+            "depth": 2,
+            "name": "used_quota",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of quota that have been launched."
+          },
+          {
+            "depth": 2,
+            "name": "releasing_quota",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of quota that wait to be released."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The unique log id of the request"
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

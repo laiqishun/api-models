@@ -1,0 +1,312 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get catalog event trends and match rate",
+    "version": "v1.3",
+    "description": "Use this endpoint to retrieve the trend of app events or pixel events received, identify the number of events available for retargeting, and obtain the catalog match rate of your catalog."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/diagnostic/catalog/eventsource/metric/": {
+      "get": {
+        "tags": [
+          "dpa-catalog"
+        ],
+        "operationId": "diagnostic_catalog_eventsource_metric",
+        "summary": "Get catalog event trends and match rate.",
+        "description": "Use this endpoint to retrieve the trend of app events or pixel events received, identify the number of events available for retargeting, and obtain the catalog match rate of your catalog.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "bc_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Business Center ID. \n\nTo get the list of Business Centers that you can access, use [/bc/get/](https://business-api.tiktok.com/portal/docs?id=1737115687501826)."
+          },
+          {
+            "name": "catalog_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Catalog ID. \n\nTo get the catalogs under a Business Center, use [/catalog/get/](https://business-api.tiktok.com/portal/docs?id=1740315452868610)."
+          },
+          {
+            "name": "event_source_type",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The event source type. \n\nEnum values: - `APP`: App. Pass `app_id` at the same time. \n- `PIXEL`: Pixel. Pass `pixel_code` at the same time."
+          },
+          {
+            "name": "app_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Required when `event_source_type` is set to `APP`. \n\nThe App ID. \n\nTo retrieve the App IDs that are bound to your catalog (`catalog_id`), use [/catalog/eventsource_bind/get/](https://business-api.tiktok.com/portal/docs?id=1740492531343362)."
+          },
+          {
+            "name": "pixel_code",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Required when `event_source_type` is set to `PIXEL`. \n\n The Pixel code. \n\nTo retrieve the Pixel codes that are bound to your catalog (`catalog_id`), use [/catalog/eventsource_bind/get/](https://business-api.tiktok.com/portal/docs?id=1740492531343362).."
+          },
+          {
+            "name": "event_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The event type that you want to retrieve data for. \n\nEnum values: -  `VIEW_CONTENT`: View Content.\n- `ADD_TO_CART`: Add to Cart.\n- `PURCHASE`: Complete Payment.\n\nDefault value: `VIEW_CONTENT`."
+          },
+          {
+            "name": "time_range",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The time range that you want to retrieve data for. \n\nEnum values: -  `YESTERDAY`: Yesterday. \n- `LAST_7_DAYS`: Last 7 days. \n- `LAST_30_DAYS`: Last 30 days. \n\nDefault value: `LAST_7_DAYS`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "available_type": {
+                            "type": "string",
+                            "description": "The available categories of events. \n\n Enum values: - `EVENT_RECEIVED`: All events. \n- `EVENT_WITH_CONTENT_ID`: Events with content IDs.\n- `EVENT_WITH_CONTENT_ID_MATCHING_INVENTORY`: Events matching content IDs (Events with content IDs that match inventory)."
+                          },
+                          "event_details": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "date": {
+                                  "type": "string",
+                                  "description": "The date, in the format of `\"YYYY-MM-DD\"`.\n\nExample: `\"2023-12-30\"`."
+                                },
+                                "count": {
+                                  "type": "string",
+                                  "description": "The number of events that belong to the event category are received on the date. \n\nExample: `\"245076\"`.  \n\nFor instance, when `available_type` is `EVENT_WITH_CONTENT_ID_MATCHING_INVENTORY`, a value of `\"245076\"` for this field represents that 245,076 events with content IDs that match products (SKU ID) in your catalog are received on the date."
+                                },
+                                "percentage": {
+                                  "type": "string",
+                                  "description": "The percentage of the events belonging to the event category that are received on the date, out of all events received on the date. \n\n When `available_type` is `EVENT_WITH_CONTENT_ID_MATCHING_INVENTORY`, the value of this field represents the catalog match rate, which is calculated by dividing the number of signal events that match products in your catalog by the total number of signal events shared with TikTok. \nWe recommend keeping your match rate levels above 90% to ensure optimal ad performance for Video Shopping Ads. \n\nExample: `\"100\"`. \n\nNote: When `available_type` is `EVENT_RECEIVED`, the value of this field is always `\"100\"`."
+                                }
+                              }
+                            },
+                            "description": "The details of the event category (`available_type`)."
+                          }
+                        }
+                      },
+                      "description": "Information about the trend of events received and the number of events available for retargeting."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/diagnostic/catalog/eventsource/metric/",
+        "x-tiktok-business-permission": "DPA Catalog Management > Event Source Bind > Read Event Source Bind",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1780802101608450",
+          "docKind": "doc_id",
+          "docKey": "1780802101608450"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "bc_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Business Center ID. \n\nTo get the list of Business Centers that you can access, use [/bc/get/](https://business-api.tiktok.com/portal/docs?id=1737115687501826)."
+          },
+          {
+            "depth": 0,
+            "name": "catalog_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Catalog ID. \n\nTo get the catalogs under a Business Center, use [/catalog/get/](https://business-api.tiktok.com/portal/docs?id=1740315452868610)."
+          },
+          {
+            "depth": 0,
+            "name": "event_source_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The event source type. \n\nEnum values: - `APP`: App. Pass `app_id` at the same time. \n- `PIXEL`: Pixel. Pass `pixel_code` at the same time."
+          },
+          {
+            "depth": 0,
+            "name": "app_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `event_source_type` is set to `APP`. \n\nThe App ID. \n\nTo retrieve the App IDs that are bound to your catalog (`catalog_id`), use [/catalog/eventsource_bind/get/](https://business-api.tiktok.com/portal/docs?id=1740492531343362)."
+          },
+          {
+            "depth": 0,
+            "name": "pixel_code",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `event_source_type` is set to `PIXEL`. \n\n The Pixel code. \n\nTo retrieve the Pixel codes that are bound to your catalog (`catalog_id`), use [/catalog/eventsource_bind/get/](https://business-api.tiktok.com/portal/docs?id=1740492531343362).."
+          },
+          {
+            "depth": 0,
+            "name": "event_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The event type that you want to retrieve data for. \n\nEnum values: -  `VIEW_CONTENT`: View Content.\n- `ADD_TO_CART`: Add to Cart.\n- `PURCHASE`: Complete Payment.\n\nDefault value: `VIEW_CONTENT`."
+          },
+          {
+            "depth": 0,
+            "name": "time_range",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The time range that you want to retrieve data for. \n\nEnum values: -  `YESTERDAY`: Yesterday. \n- `LAST_7_DAYS`: Last 7 days. \n- `LAST_30_DAYS`: Last 30 days. \n\nDefault value: `LAST_7_DAYS`."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the trend of events received and the number of events available for retargeting."
+          },
+          {
+            "depth": 2,
+            "name": "available_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The available categories of events. \n\n Enum values: - `EVENT_RECEIVED`: All events. \n- `EVENT_WITH_CONTENT_ID`: Events with content IDs.\n- `EVENT_WITH_CONTENT_ID_MATCHING_INVENTORY`: Events matching content IDs (Events with content IDs that match inventory)."
+          },
+          {
+            "depth": 2,
+            "name": "event_details",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The details of the event category (`available_type`)."
+          },
+          {
+            "depth": 3,
+            "name": "date",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The date, in the format of `\"YYYY-MM-DD\"`.\n\nExample: `\"2023-12-30\"`."
+          },
+          {
+            "depth": 3,
+            "name": "count",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of events that belong to the event category are received on the date. \n\nExample: `\"245076\"`.  \n\nFor instance, when `available_type` is `EVENT_WITH_CONTENT_ID_MATCHING_INVENTORY`, a value of `\"245076\"` for this field represents that 245,076 events with content IDs that match products (SKU ID) in your catalog are received on the date."
+          },
+          {
+            "depth": 3,
+            "name": "percentage",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The percentage of the events belonging to the event category that are received on the date, out of all events received on the date. \n\n When `available_type` is `EVENT_WITH_CONTENT_ID_MATCHING_INVENTORY`, the value of this field represents the catalog match rate, which is calculated by dividing the number of signal events that match products in your catalog by the total number of signal events shared with TikTok. \nWe recommend keeping your match rate levels above 90% to ensure optimal ad performance for Video Shopping Ads. \n\nExample: `\"100\"`. \n\nNote: When `available_type` is `EVENT_RECEIVED`, the value of this field is always `\"100\"`."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "dpa-catalog",
+  "x-tiktok-business-version": "v1.3"
+}

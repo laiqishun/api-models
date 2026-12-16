@@ -1,0 +1,290 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Create a Custom Conversion",
+    "version": "v1.3",
+    "description": "Use this endpoint to create a Custom Conversion for a Pixel or an App.\n> **Note**\n> - You can create a maximum of 1,000 Custom Conversions within an ad account.\n> - For a Pixel or an App, you can create a maximum of 100 Custom Conversions."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/custom_conversion/create/": {
+      "post": {
+        "tags": [
+          "custom-conversion"
+        ],
+        "operationId": "custom_conversion_create",
+        "summary": "Create a Custom Conversion.",
+        "description": "Use this endpoint to create a Custom Conversion for a Pixel or an App.\n> **Note**\n> - You can create a maximum of 1,000 Custom Conversions within an ad account.\n> - For a Pixel or an App, you can create a maximum of 100 Custom Conversions.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type.\nAllowed format: `application/json`."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "advertiser_id": {
+                  "type": "string",
+                  "description": "Advertiser ID."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "The description of the Custom Conversion.\n\nLength limit: 500 characters and cannot contain emoji."
+                },
+                "event_source_type": {
+                  "type": "string",
+                  "description": "Event source type.\n\nEnum values:- `PIXEL`: Pixel.\n- `APP`: App."
+                },
+                "event_source_id": {
+                  "type": "string",
+                  "description": "Event source ID.\n\n- When `event_source_type` is `PIXEL`, specify a Pixel ID.- To obtain IDs of Pixels within your ad account, use [/pixel/list/](https://business-api.tiktok.com/portal/docs?id=1740858697598978) and check the returned `pixel_id`.\n\n- When `event_source_type` is `APP`, specify the app platform ID of a Self Attribution Network (SAN) App.- This app can only be used with the TikTok App Events SDK. The SDK creates a direct first-party connection from your app to TikTok, reducing signal loss and providing more accurate measurement. Learn [how to install the SDK](https://business-api.tiktok.com/portal/docs?id=1739584951798785).\n- To obtain app platform IDs of SAN Apps within your ad account, use [/app/list/](https://business-api.tiktok.com/portal/docs?id=1740859313270786). Confirm that the returned `self_attribution_enabled` for the App is `true` and check the returned `app_platform_id`."
+                },
+                "optimization_event": {
+                  "type": "string",
+                  "description": "- Required in any of the following scenarios:- When `event_source_type` is `PIXEL`.\n- When `event_source_type` is `APP` and you are creating a custom conversion using a standard event.\n- When `event_source_type` is `APP` and you are creating a custom conversion using a Custom Event, and the app is allowlisted for mapping Custom Events to Standard Events.\n\n- Not supported when the following conditions are all met:- `event_source_type` is `APP`.\n- You are creating a custom conversion using a Custom Event.\n- The app is not allowlisted for mapping Custom Events to Standard Events.\n\nThe Standard Event to associate with the Custom Conversion.\n\nFor enum values, see <a href=\"#item-link-List of values for optimization_event\">List of values for `optimization_event`</a>.\n\nNote: Mapping Custom Events to Standard Events while creating custom conversions using an app event source and a custom event is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+                },
+                "custom_event_type": {
+                  "type": "string",
+                  "description": "Valid only when the Custom Event has been configured for the App or Pixel (`event_source_id`).\n\nThe Custom Event to associate with the Custom Conversion.\nWhen you specify a Custom Event for the Custom Conversion, you need to specify the Standard Event to map the event to through `optimization_event` simultaneously.\nCustom Events are actions that TikTok partners can define themselves beyond the predefined Standard Events list. To learn more about Custom Events, see [About Custom Events in TikTok Ads Manager](https://ads.tiktok.com/help/article/custom-events).\n\nTo obtain the Custom Events that are configured for a Pixel, use [/pixel/list/](https://business-api.tiktok.com/portal/docs?id=1740858697598978) and check the returned `custom_event_type`.\n\nNote: When creating custom conversions using an app event source and a custom event, ensure that postbacks of the specified App Custom Event (`custom_event_type`) have been received before this custom conversion can be created. Otherwise, an error will occur."
+                },
+                "rules": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "operator": {
+                        "type": "string",
+                        "description": "Operator.\n\n- When `parameter` is `BRAND`, `CONTENT_CATEGORY`, `CONTENT_ID`, `CONTENT_NAME`, `CONTENT_TYPE`, `DESCRIPTION`, `EVENT_ID`, `SEARCH_STRING`, `STATUS`, or `URL`, the enum values are:- `CONTAIN`: Contains.\n- `NOT_CONTAIN`: Does not contain.\n- `START_WITH`: Starts with.\n- `EQUAL`: Is equal to.\n- `NOT_EQUAL`: Is not equal to.\n\n- When `parameter` is `NUM_ITEMS`, `PRICE`, or `VALUE`, the enum values are:- `EQUAL`: Is equal to.\n- `NOT_EQUAL`: Is not equal to.\n- `LT`: Is less than.\n- `GT`: Is greater than.\n- `LTE`: Is less than or equal to.\n- `GTE`: Is greater than or equal to.\n\n- When `parameter` is `CURRENCY`, the enum values are:- `EQUAL`: Is equal to.\n- `NOT_EQUAL`: Is not equal to."
+                      },
+                      "values": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Values for the parameter.\n\n- When `parameter` is `BRAND`, `CONTENT_CATEGORY`, `CONTENT_ID`, `CONTENT_NAME`, `CONTENT_TYPE`, `DESCRIPTION`, `EVENT_ID`, `SEARCH_STRING`, `STATUS`, `URL`, the field will be an array of strings, each with a maximum length of 100 characters and up to 100 entries.\n- When `parameter` is `NUM_ITEMS`, the field will be an integer between 0 and 1,000,000,000.\n- When `parameter` is `PRICE`, `VALUE`, the field will be a float kept to two decimal places, within the range from 0.00 to 1,000,000,000.00.\n- When `parameter` is `CURRENCY`, the field will be an array of strings. To learn about the enum values, see <a href=\"#item-link-List of currency values\">List of currency values</a>."
+                      }
+                    },
+                    "required": [
+                      "operator",
+                      "values"
+                    ]
+                  },
+                  "description": "Details of the conversion rules for the Custom Conversion.\n\nOnly actions that meet these conditions will count as Custom Conversions.\n\nSize range: 1-10."
+                }
+              },
+              "required": [
+                "advertiser_id",
+                "event_source_type",
+                "event_source_id",
+                "rules"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "custom_conversion_id": {
+                      "type": "string",
+                      "description": "The ID of the Custom Conversion."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/custom_conversion/create/",
+        "x-tiktok-business-permission": "Custom Conversion Management > Create and Update Custom Conversion",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1842225226006530",
+          "docKind": "doc_id",
+          "docKey": "1842225226006530"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type.\nAllowed format: `application/json`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The description of the Custom Conversion.\n\nLength limit: 500 characters and cannot contain emoji."
+          },
+          {
+            "depth": 0,
+            "name": "event_source_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Event source type.\n\nEnum values:- `PIXEL`: Pixel.\n- `APP`: App."
+          },
+          {
+            "depth": 0,
+            "name": "event_source_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Event source ID.\n\n- When `event_source_type` is `PIXEL`, specify a Pixel ID.- To obtain IDs of Pixels within your ad account, use [/pixel/list/](https://business-api.tiktok.com/portal/docs?id=1740858697598978) and check the returned `pixel_id`.\n\n- When `event_source_type` is `APP`, specify the app platform ID of a Self Attribution Network (SAN) App.- This app can only be used with the TikTok App Events SDK. The SDK creates a direct first-party connection from your app to TikTok, reducing signal loss and providing more accurate measurement. Learn [how to install the SDK](https://business-api.tiktok.com/portal/docs?id=1739584951798785).\n- To obtain app platform IDs of SAN Apps within your ad account, use [/app/list/](https://business-api.tiktok.com/portal/docs?id=1740859313270786). Confirm that the returned `self_attribution_enabled` for the App is `true` and check the returned `app_platform_id`."
+          },
+          {
+            "depth": 0,
+            "name": "optimization_event",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "- Required in any of the following scenarios:- When `event_source_type` is `PIXEL`.\n- When `event_source_type` is `APP` and you are creating a custom conversion using a standard event.\n- When `event_source_type` is `APP` and you are creating a custom conversion using a Custom Event, and the app is allowlisted for mapping Custom Events to Standard Events.\n\n- Not supported when the following conditions are all met:- `event_source_type` is `APP`.\n- You are creating a custom conversion using a Custom Event.\n- The app is not allowlisted for mapping Custom Events to Standard Events.\n\nThe Standard Event to associate with the Custom Conversion.\n\nFor enum values, see <a href=\"#item-link-List of values for optimization_event\">List of values for `optimization_event`</a>.\n\nNote: Mapping Custom Events to Standard Events while creating custom conversions using an app event source and a custom event is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 0,
+            "name": "custom_event_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when the Custom Event has been configured for the App or Pixel (`event_source_id`).\n\nThe Custom Event to associate with the Custom Conversion.\nWhen you specify a Custom Event for the Custom Conversion, you need to specify the Standard Event to map the event to through `optimization_event` simultaneously.\nCustom Events are actions that TikTok partners can define themselves beyond the predefined Standard Events list. To learn more about Custom Events, see [About Custom Events in TikTok Ads Manager](https://ads.tiktok.com/help/article/custom-events).\n\nTo obtain the Custom Events that are configured for a Pixel, use [/pixel/list/](https://business-api.tiktok.com/portal/docs?id=1740858697598978) and check the returned `custom_event_type`.\n\nNote: When creating custom conversions using an app event source and a custom event, ensure that postbacks of the specified App Custom Event (`custom_event_type`) have been received before this custom conversion can be created. Otherwise, an error will occur."
+          },
+          {
+            "depth": 0,
+            "name": "rules",
+            "type": "object[]",
+            "required": true,
+            "deprecated": false,
+            "description": "Details of the conversion rules for the Custom Conversion.\n\nOnly actions that meet these conditions will count as Custom Conversions.\n\nSize range: 1-10."
+          },
+          {
+            "depth": 1,
+            "name": "operator",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Operator.\n\n- When `parameter` is `BRAND`, `CONTENT_CATEGORY`, `CONTENT_ID`, `CONTENT_NAME`, `CONTENT_TYPE`, `DESCRIPTION`, `EVENT_ID`, `SEARCH_STRING`, `STATUS`, or `URL`, the enum values are:- `CONTAIN`: Contains.\n- `NOT_CONTAIN`: Does not contain.\n- `START_WITH`: Starts with.\n- `EQUAL`: Is equal to.\n- `NOT_EQUAL`: Is not equal to.\n\n- When `parameter` is `NUM_ITEMS`, `PRICE`, or `VALUE`, the enum values are:- `EQUAL`: Is equal to.\n- `NOT_EQUAL`: Is not equal to.\n- `LT`: Is less than.\n- `GT`: Is greater than.\n- `LTE`: Is less than or equal to.\n- `GTE`: Is greater than or equal to.\n\n- When `parameter` is `CURRENCY`, the enum values are:- `EQUAL`: Is equal to.\n- `NOT_EQUAL`: Is not equal to."
+          },
+          {
+            "depth": 1,
+            "name": "values",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "Values for the parameter.\n\n- When `parameter` is `BRAND`, `CONTENT_CATEGORY`, `CONTENT_ID`, `CONTENT_NAME`, `CONTENT_TYPE`, `DESCRIPTION`, `EVENT_ID`, `SEARCH_STRING`, `STATUS`, `URL`, the field will be an array of strings, each with a maximum length of 100 characters and up to 100 entries.\n- When `parameter` is `NUM_ITEMS`, the field will be an integer between 0 and 1,000,000,000.\n- When `parameter` is `PRICE`, `VALUE`, the field will be a float kept to two decimal places, within the range from 0.00 to 1,000,000,000.00.\n- When `parameter` is `CURRENCY`, the field will be an array of strings. To learn about the enum values, see <a href=\"#item-link-List of currency values\">List of currency values</a>."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "custom_conversion_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the Custom Conversion."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "custom-conversion",
+  "x-tiktok-business-version": "v1.3"
+}

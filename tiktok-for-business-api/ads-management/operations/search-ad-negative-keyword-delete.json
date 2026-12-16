@@ -1,0 +1,265 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Delete negative keywords",
+    "version": "v1.3",
+    "description": "Use this endpoint to get the list of negative keywords for Search Ads Campaigns."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/search_ad/negative_keyword/delete/": {
+      "post": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "search_ad_negative_keyword_delete",
+        "summary": "Delete negative keywords.",
+        "description": "Use this endpoint to get the list of negative keywords for Search Ads Campaigns.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type.\nAllowed format: `application/json`."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "advertiser_id": {
+                  "type": "string",
+                  "description": "Advertiser ID."
+                },
+                "object_type": {
+                  "type": "string",
+                  "description": "The target object type.\nUse this field to specify the entity level for your negative keywords.\n\nEnum values:- `ADVERTISER`: ad account.\n- `CAMPAIGN`: campaign.\n- `ADGROUP`: ad group."
+                },
+                "object_id": {
+                  "type": "string",
+                  "description": "The target object ID.\nSpecify the specific entity ID that you want to delete the negative keywords for.\n\nSpecify this field based on your `object_type` selection:- If `object_type` is `ADVERTISER`, specify ad account IDs.- To retrieve the ad accounts that you can access from a Business Center, use [/bc/asset/get/](https://business-api.tiktok.com/portal/docs/get-assets/v1.3) with `asset_type` set to `TT_ACCOUNT`.\n\n- If `object_type` is `CAMPAIGN`, specify campaign IDs. - To retrieve the IDs of Upgraded Smart+ Campaigns within an ad account, use [/smart_plus/campaign/get/](https://business-api.tiktok.com/portal/docs/get-upgraded-smart-campaigns/v1.3).\n\n- If `object_type` is `ADGROUP`, specify ad group IDs.- To retrieve the IDs of Upgraded Smart+ Ad Groups within an ad account, use [/smart_plus/adgroup/get/](https://business-api.tiktok.com/portal/docs/get-upgraded-smart-ad-groups/v1.3)."
+                },
+                "keyword_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "ID of the negative keywords that you want to delete.\n \nMax size: 1,000.\n \n To obtain negative keyword IDs, use [/search_ad/negative_word/get/](https://business-api.tiktok.com/portal/docs?id=1775104887052289).  \n\nNote: If any of the negative keyword IDs that you specify does not exist, an error will occur."
+                },
+                "keyword_info_to_delete": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "keyword_id": {
+                        "type": "string",
+                        "description": "Required when `keyword_info_to_delete` is specified.\n\nThe ID of the negative keyword that you want to delete.\n\nTo obtain IDs and match types for negative keywords, use [/search_ad/negative_word/get/](https://business-api.tiktok.com/portal/docs/get-negative-keywords/v1.3)."
+                      },
+                      "match_type": {
+                        "type": "string",
+                        "description": "Required when `keyword_info_to_delete` is specified.\n\nThe match type of the negative keyword that you want to delete.\n\nTo obtain IDs and match types for negative keywords, use [/search_ad/negative_word/get/](https://business-api.tiktok.com/portal/docs/get-negative-keywords/v1.3)."
+                      }
+                    }
+                  },
+                  "description": "Details of the negative keywords that you want to delete.\n\nNote: To ensure more accurate deletion of negative keyword and match type pairs, specify `keyword_info_to_delete` simultaneously.."
+                }
+              },
+              "required": [
+                "advertiser_id",
+                "object_type",
+                "object_id",
+                "keyword_ids"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "deleted_keyword_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The IDs of successfully deleted negative keywords."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/search_ad/negative_keyword/delete/",
+        "x-tiktok-business-permission": "Ads Management > Search Ads > Negative Keywords",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1775104910010369",
+          "docKind": "doc_id",
+          "docKey": "1775104910010369"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type.\nAllowed format: `application/json`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "object_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The target object type.\nUse this field to specify the entity level for your negative keywords.\n\nEnum values:- `ADVERTISER`: ad account.\n- `CAMPAIGN`: campaign.\n- `ADGROUP`: ad group."
+          },
+          {
+            "depth": 0,
+            "name": "object_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The target object ID.\nSpecify the specific entity ID that you want to delete the negative keywords for.\n\nSpecify this field based on your `object_type` selection:- If `object_type` is `ADVERTISER`, specify ad account IDs.- To retrieve the ad accounts that you can access from a Business Center, use [/bc/asset/get/](https://business-api.tiktok.com/portal/docs/get-assets/v1.3) with `asset_type` set to `TT_ACCOUNT`.\n\n- If `object_type` is `CAMPAIGN`, specify campaign IDs. - To retrieve the IDs of Upgraded Smart+ Campaigns within an ad account, use [/smart_plus/campaign/get/](https://business-api.tiktok.com/portal/docs/get-upgraded-smart-campaigns/v1.3).\n\n- If `object_type` is `ADGROUP`, specify ad group IDs.- To retrieve the IDs of Upgraded Smart+ Ad Groups within an ad account, use [/smart_plus/adgroup/get/](https://business-api.tiktok.com/portal/docs/get-upgraded-smart-ad-groups/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "keyword_ids",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "ID of the negative keywords that you want to delete.\n \nMax size: 1,000.\n \n To obtain negative keyword IDs, use [/search_ad/negative_word/get/](https://business-api.tiktok.com/portal/docs?id=1775104887052289).  \n\nNote: If any of the negative keyword IDs that you specify does not exist, an error will occur."
+          },
+          {
+            "depth": 0,
+            "name": "keyword_info_to_delete",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Details of the negative keywords that you want to delete.\n\nNote: To ensure more accurate deletion of negative keyword and match type pairs, specify `keyword_info_to_delete` simultaneously.."
+          },
+          {
+            "depth": 1,
+            "name": "keyword_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `keyword_info_to_delete` is specified.\n\nThe ID of the negative keyword that you want to delete.\n\nTo obtain IDs and match types for negative keywords, use [/search_ad/negative_word/get/](https://business-api.tiktok.com/portal/docs/get-negative-keywords/v1.3)."
+          },
+          {
+            "depth": 1,
+            "name": "match_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `keyword_info_to_delete` is specified.\n\nThe match type of the negative keyword that you want to delete.\n\nTo obtain IDs and match types for negative keywords, use [/search_ad/negative_word/get/](https://business-api.tiktok.com/portal/docs/get-negative-keywords/v1.3)."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "deleted_keyword_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The IDs of successfully deleted negative keywords."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

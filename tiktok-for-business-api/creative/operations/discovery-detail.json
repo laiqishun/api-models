@@ -1,0 +1,412 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get details of a popular hashtag",
+    "version": "v1.3",
+    "description": "Use this endpoint to get detailed information about a popular hashtag, such as audience insights and hashtag status.\nIf the returned `hashtag_status` is `ONLINE`, you can use the [/adgroup/create/](https://business-api.tiktok.com/portal/docs?id=1739499616346114) endpoint and pass the returned `hashtag_id` to the `action_category_ids` field. This will set the hashtag as a targeting action category for the ad group."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/discovery/detail/": {
+      "get": {
+        "tags": [
+          "creative"
+        ],
+        "operationId": "discovery_detail",
+        "summary": "Get details of a popular hashtag.",
+        "description": "Use this endpoint to get detailed information about a popular hashtag, such as audience insights and hashtag status.\nIf the returned `hashtag_status` is `ONLINE`, you can use the [/adgroup/create/](https://business-api.tiktok.com/portal/docs?id=1739499616346114) endpoint and pass the returned `hashtag_id` to the `action_category_ids` field. This will set the hashtag as a targeting action category for the ad group.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID.\n\nPass one of the advertiser IDs returned via `advertiser_ids` from [/oauth2/access_token/](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "discovery_type",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The type of discovery item.\n\nCurrently, we only support `HASHTAG`."
+          },
+          {
+            "name": "hashtag_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Hashtag ID.\n\nPass in a hashtag ID that is returned via the [/discovery/trending_list/](https://business-api.tiktok.com/portal/docs?id=1825119032526849) endpoint.\n If the hashtag you provide isn't included in the list returned by the `/discovery/trending_list/` endpoint, you will receive an empty list in response.\n\nExample: `4268426520694`."
+          },
+          {
+            "name": "country_code",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Location code.\n\nSpecify the same `country_code` as the one you input in the `/discovery/trending_list/` endpoint. \nIf the `country_code` you provide is not associated with the hashtag, we will return an error.\n\nSee [Location code](https://business-api.tiktok.com/portal/docs?id=1737585867307010) for the supported values.\n\nExample: `DE`."
+          },
+          {
+            "name": "date_range",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The timeframe in which the items have been popular.\n\nSpecify the same `date_range` as the one you input in the `/discovery/trending_list/` endpoint. \nIf the `date_range` you provide is not associated with the hashtag, we will return an error.\n\nEnum values:- `1DAY`: last 1 day.\n- `7DAY`: last 7 days.\n- `30DAY`: last 30 days.\n- `120DAY`: last 120 days."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "hashtag_id": {
+                      "type": "string",
+                      "description": "Hashtag ID.\n\nExample: `4268426520694`."
+                    },
+                    "hashtag_name": {
+                      "type": "string",
+                      "description": "Hashtag name.\n\nExample: `yummy`."
+                    },
+                    "views": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "The number of views for related videos that feature this hashtag in the selected region and timeframe.\n\nExample: 134333716."
+                    },
+                    "views_global_lifetime": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "The number of views for related videos that feature this hashtag, globally and across their whole lifetime.\n\nExample: 91639649280."
+                    },
+                    "posts": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "The number of posts for related videos that feature this hashtag in the selected region and timeframe.\n\nExample: 21856."
+                    },
+                    "posts_global_lifetime": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "The number of posts for related videos that feature this hashtag, globally and across their whole lifetime.\n\nExample: 7846729."
+                    },
+                    "top_country_list": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The location codes of the top five locations in the world where this hashtag is most popular.\n\nTo learn about the location that a location code represents, see [Location code](https://business-api.tiktok.com/portal/docs?id=1737585867307010).\n\nExample: `[\"US\", \"GB\", \"PH\", \"CA\", \"DE\"]`."
+                    },
+                    "hashtag_status": {
+                      "type": "string",
+                      "description": "The status of the hashtag. \n\nEnum values:- `ONLINE`: available for ad creation.\n- `OFFLINE`: unavailable for ad creation."
+                    },
+                    "trending_history": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string",
+                            "description": "Date, in the format of `YYYY-MM-DD`.\n\nExample: `2024-01-01`."
+                          },
+                          "rank_position_daily": {
+                            "type": "string",
+                            "description": "The rank position of the hashtag among hashtags across all categories or industries in the selected region (`country_code`) on the date.\n\nExample: `73`.\n\nNote: If the hashtag does not perform well compared to the last time period, the hashtag will not be considered a trending hashtag and the value of this field will be null."
+                          },
+                          "views_daily": {
+                            "type": "integer",
+                            "format": "int32",
+                            "description": "The number of views for related videos that feature this hashtag in the selected region (`country_code`) on the date.\n\nExample: 39409290.\n\nNote: If the daily views are less than 1,000, the value of this field will be null."
+                          }
+                        }
+                      },
+                      "description": "The historical ranking data for the hashtag, spanning up to the past 30 days."
+                    },
+                    "audience_insights": {
+                      "type": "object",
+                      "properties": {
+                        "audience_ages": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "age": {
+                                "type": "string",
+                                "description": "Age group. \n\nEnum values:`18-24`,`25-34`,`35+`."
+                              },
+                              "percentage": {
+                                "type": "number",
+                                "description": "The approximate percentage of viewers associated with different age groups."
+                              }
+                            }
+                          },
+                          "description": "Information about viewers' age."
+                        }
+                      },
+                      "description": "Information about viewers that watch videos associated with this hashtag.\n\nNote: If `hashtag_status` is `OFFLINE` or the expected audience size for the hashtag is less than 1,000, `audience_insights` will be returned as empty."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/discovery/detail/",
+        "x-tiktok-business-permission": "Creative Management > Discovery",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1825119047070721",
+          "docKind": "doc_id",
+          "docKey": "1825119047070721"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID.\n\nPass one of the advertiser IDs returned via `advertiser_ids` from [/oauth2/access_token/](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "discovery_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The type of discovery item.\n\nCurrently, we only support `HASHTAG`."
+          },
+          {
+            "depth": 0,
+            "name": "hashtag_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Hashtag ID.\n\nPass in a hashtag ID that is returned via the [/discovery/trending_list/](https://business-api.tiktok.com/portal/docs?id=1825119032526849) endpoint.\n If the hashtag you provide isn't included in the list returned by the `/discovery/trending_list/` endpoint, you will receive an empty list in response.\n\nExample: `4268426520694`."
+          },
+          {
+            "depth": 0,
+            "name": "country_code",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Location code.\n\nSpecify the same `country_code` as the one you input in the `/discovery/trending_list/` endpoint. \nIf the `country_code` you provide is not associated with the hashtag, we will return an error.\n\nSee [Location code](https://business-api.tiktok.com/portal/docs?id=1737585867307010) for the supported values.\n\nExample: `DE`."
+          },
+          {
+            "depth": 0,
+            "name": "date_range",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The timeframe in which the items have been popular.\n\nSpecify the same `date_range` as the one you input in the `/discovery/trending_list/` endpoint. \nIf the `date_range` you provide is not associated with the hashtag, we will return an error.\n\nEnum values:- `1DAY`: last 1 day.\n- `7DAY`: last 7 days.\n- `30DAY`: last 30 days.\n- `120DAY`: last 120 days."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "hashtag_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Hashtag ID.\n\nExample: `4268426520694`."
+          },
+          {
+            "depth": 1,
+            "name": "hashtag_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Hashtag name.\n\nExample: `yummy`."
+          },
+          {
+            "depth": 1,
+            "name": "views",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of views for related videos that feature this hashtag in the selected region and timeframe.\n\nExample: 134333716."
+          },
+          {
+            "depth": 1,
+            "name": "views_global_lifetime",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of views for related videos that feature this hashtag, globally and across their whole lifetime.\n\nExample: 91639649280."
+          },
+          {
+            "depth": 1,
+            "name": "posts",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of posts for related videos that feature this hashtag in the selected region and timeframe.\n\nExample: 21856."
+          },
+          {
+            "depth": 1,
+            "name": "posts_global_lifetime",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of posts for related videos that feature this hashtag, globally and across their whole lifetime.\n\nExample: 7846729."
+          },
+          {
+            "depth": 1,
+            "name": "top_country_list",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The location codes of the top five locations in the world where this hashtag is most popular.\n\nTo learn about the location that a location code represents, see [Location code](https://business-api.tiktok.com/portal/docs?id=1737585867307010).\n\nExample: `[\"US\", \"GB\", \"PH\", \"CA\", \"DE\"]`."
+          },
+          {
+            "depth": 1,
+            "name": "hashtag_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the hashtag. \n\nEnum values:- `ONLINE`: available for ad creation.\n- `OFFLINE`: unavailable for ad creation."
+          },
+          {
+            "depth": 1,
+            "name": "trending_history",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The historical ranking data for the hashtag, spanning up to the past 30 days."
+          },
+          {
+            "depth": 2,
+            "name": "date",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Date, in the format of `YYYY-MM-DD`.\n\nExample: `2024-01-01`."
+          },
+          {
+            "depth": 2,
+            "name": "rank_position_daily",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The rank position of the hashtag among hashtags across all categories or industries in the selected region (`country_code`) on the date.\n\nExample: `73`.\n\nNote: If the hashtag does not perform well compared to the last time period, the hashtag will not be considered a trending hashtag and the value of this field will be null."
+          },
+          {
+            "depth": 2,
+            "name": "views_daily",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of views for related videos that feature this hashtag in the selected region (`country_code`) on the date.\n\nExample: 39409290.\n\nNote: If the daily views are less than 1,000, the value of this field will be null."
+          },
+          {
+            "depth": 1,
+            "name": "audience_insights",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about viewers that watch videos associated with this hashtag.\n\nNote: If `hashtag_status` is `OFFLINE` or the expected audience size for the hashtag is less than 1,000, `audience_insights` will be returned as empty."
+          },
+          {
+            "depth": 2,
+            "name": "audience_ages",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about viewers' age."
+          },
+          {
+            "depth": 3,
+            "name": "age",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Age group. \n\nEnum values:`18-24`,`25-34`,`35+`."
+          },
+          {
+            "depth": 3,
+            "name": "percentage",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The approximate percentage of viewers associated with different age groups."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "creative",
+  "x-tiktok-business-version": "v1.3"
+}

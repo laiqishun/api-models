@@ -1,0 +1,770 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get posts under an identity",
+    "version": "v1.3",
+    "description": "Use this endpoint to get all posts under an identity."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/identity/video/get/": {
+      "get": {
+        "tags": [
+          "creative"
+        ],
+        "operationId": "identity_video_get",
+        "summary": "Get videos under an identity.",
+        "description": "Use this endpoint to get all posts under an identity.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "identity_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Identity ID."
+          },
+          {
+            "name": "identity_type",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Identity type. Enum values: `AUTH_CODE`, `TT_USER`, `BC_AUTH_TT`. See [Identities](https://ads.tiktok.com/marketing_api/docs?id=1738958351620097) for details."
+          },
+          {
+            "name": "identity_authorized_bc_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "ID of the Business Center that a TikTok Account User in Business Center identity is associated with. Required when `identity_type` is `BC_AUTH_TT`."
+          },
+          {
+            "name": "item_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The type of TikTok posts that you want to retrieve. \n\nEnum values: -  `VIDEO`: video post. \n- `CAROUSEL`: photo post. \n\nDefault value: `VIDEO`."
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Valid only when `identity_type` is set to `AUTH_CODE`. Otherwise, an error will occur.\n\nThe text or TikTok post ID as a keyword to search TikTok posts by.\n\n- If you want to search for TikTok posts based on text, provide a text string with a maximum length of 500 characters. This search type supports searching in multiple languages and fuzzy matches.\n Example: \"summer\".\n-  If you want to search for TikTok posts based on `item_id`, provide a numeric string with a minimum length of 19 characters. This search type supports exact matches.\n  Example: \"1234567891234567891\""
+          },
+          {
+            "name": "exclude_adsonly",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "description": "Whether to exclude ads only posts from the results.\nAds-only posts are those you publish from a TikTok account as ads, which remain hidden from the public on the account's profile page.\n\nSupported values:- `false`: To retrieve both organic and ads only posts.\n- `true`: To retrieve a maximum of 500 most recent organic posts.\n\nDefault value: `false`."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "description": "Cursor for pagination."
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Number of TikTok posts you want to get. \n\nValue range: 1-20.\nIf you specify a value greater than 20, this field will be ignored and a maximum of 20 TikTok posts associated with the identity will be returned."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "cursor": {
+                      "type": "string",
+                      "description": "Timestamp cursor or cursor for pagination.- If `identity_type` is `TT_USER` or `BC_AUTH_TT` :- When `exclude_adsonly` is `false` in the request, `cursor` is the time value of the last item returned according to the current request. You need to use this cursor value in your subsequent request to get the next posts.\n- When `exclude_adsonly` is `true` in the request, `cursor` is the cursor for pagination. If `has_more` in the response is `true`, you need to use the returned `cursor` in the subsequent request to receive the next page of results.\n\n- If `identity_type` is `AUTH_CODE`, `cursor` is the cursor for pagination. If `has_more` in the response is `true`, you need to use the returned `cursor` in the subsequent request to receive the next page of results."
+                    },
+                    "has_more": {
+                      "type": "boolean",
+                      "description": "Whether more data is available."
+                    },
+                    "video_list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "item_type": {
+                            "type": "string",
+                            "description": "The type of TikTok post. \n\nEnum values: -  `VIDEO`: video post. \n- `CAROUSEL`: photo post."
+                          },
+                          "item_id": {
+                            "type": "string",
+                            "description": "TikTok post ID."
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "Status of the TikTok post. \n\nEnum values:-  `ITEM_STATUS_HESITATE_RECOMMEND`: visible to all. \n- `STATUS_ONLY_FRIEND_SEE`: visible to friends.\n- `ITEM_STATUS_ONLY_AUTHOR_SEE`: private."
+                          },
+                          "text": {
+                            "type": "string",
+                            "description": "Text for the TikTok post."
+                          },
+                          "title": {
+                            "type": "string",
+                            "description": "Returned only when `item_type` is `CAROUSEL`.\n\nThe title of the TikTok photo post."
+                          },
+                          "auth_info": {
+                            "type": "object",
+                            "properties": {
+                              "ad_auth_status": {
+                                "type": "string",
+                                "description": "Authorization status."
+                              },
+                              "auth_end_time": {
+                                "type": "string",
+                                "description": "Time when the authorization code is valid from (UTC+0), in the format of 2017-01-01 00:00:00."
+                              },
+                              "auth_start_time": {
+                                "type": "string",
+                                "description": "Time when the authorization code is valid from (time zone: UTC+0), in the format of 2017-01-01 00:00:00."
+                              },
+                              "invite_start_time": {
+                                "type": "string",
+                                "description": "The time when the authorization starts (UTC+0), in the format of 2017-01-01 00:00:00."
+                              }
+                            },
+                            "description": "Authorization Information."
+                          },
+                          "anchor_list": {
+                            "type": "object",
+                            "properties": {
+                              "anchor_id": {
+                                "type": "string",
+                                "description": "Anchor ID."
+                              },
+                              "title": {
+                                "type": "string",
+                                "description": "Anchor title."
+                              },
+                              "status": {
+                                "type": "string",
+                                "description": "Anchor status. Enum values: `CHECK_ING`, `CHECK_FAILED`, `CHECK_SUCCESS`."
+                              },
+                              "url": {
+                                "type": "string",
+                                "description": "Anchor URL."
+                              },
+                              "product_regions": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "Regions that the ad can be delivered to. This is a list of country or region codes. For example, `[\"DE\"]`."
+                              }
+                            },
+                            "description": "Information about anchors."
+                          },
+                          "video_info": {
+                            "type": "object",
+                            "properties": {
+                              "bit_rate": {
+                                "type": "integer",
+                                "format": "int32",
+                                "description": "Bit rates, in bps."
+                              },
+                              "duration": {
+                                "type": "number",
+                                "description": "Duration of the video, in seconds."
+                              },
+                              "size": {
+                                "type": "integer",
+                                "format": "int32",
+                                "description": "Video size, in bytes."
+                              },
+                              "height": {
+                                "type": "integer",
+                                "format": "int32",
+                                "description": "Video height."
+                              },
+                              "width": {
+                                "type": "integer",
+                                "format": "int32",
+                                "description": "Video width."
+                              },
+                              "poster_url": {
+                                "type": "string",
+                                "description": "URL to the video poster. \nThe expiration time is included in the URL after the `x-expires` parameter, in the format of an Epoch/Unix timestamp in seconds.  \nWhen it expires, you need to call this endpoint to get a new URL."
+                              },
+                              "signature": {
+                                "type": "string",
+                                "description": "MD5 for the video file."
+                              },
+                              "url": {
+                                "type": "string",
+                                "description": "Video preview link. \n It is valid for an hour.  \nWhen it expires, you need to call the endpoint again to get a new URL."
+                              },
+                              "format": {
+                                "type": "string",
+                                "description": "Format of the video."
+                              }
+                            },
+                            "description": "Information about the video post.\n\nNote: When `item_type` is `CAROUSEL`, the value of this field will be null."
+                          },
+                          "carousel_info": {
+                            "type": "object",
+                            "properties": {
+                              "image_info": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "image_id": {
+                                      "type": "string",
+                                      "description": "Image ID."
+                                    },
+                                    "image_url": {
+                                      "type": "string",
+                                      "description": "The URL of the image. \n \nValidity period: 90 days."
+                                    },
+                                    "image_height": {
+                                      "type": "integer",
+                                      "format": "int32",
+                                      "description": "The height of the image, measured in pixels."
+                                    },
+                                    "image_width": {
+                                      "type": "integer",
+                                      "format": "int32",
+                                      "description": "The width of the image, measured in pixels."
+                                    }
+                                  }
+                                },
+                                "description": "Information about the images used in the photo post. \n \nThe images are returned in the same order as they are shown in the photo post."
+                              },
+                              "music_info": {
+                                "type": "object",
+                                "properties": {
+                                  "music_id": {
+                                    "type": "string",
+                                    "description": "Music ID."
+                                  },
+                                  "music_url": {
+                                    "type": "string",
+                                    "description": "The URL of the music. \n \nValidity period: 90 days."
+                                  },
+                                  "music_duration": {
+                                    "type": "integer",
+                                    "format": "int32",
+                                    "description": "The duration of the music, in seconds."
+                                  }
+                                },
+                                "description": "Information about the music used in the photo post. \n \nNote: If the photo post is directly published in the TikTok App without music, the value of this field will be null."
+                              }
+                            },
+                            "description": "Information about the photo post. \n \nNote: When `item_type` is `VIDEO`, the value of this field will be null."
+                          },
+                          "is_ai_generated": {
+                            "type": "boolean",
+                            "description": "Whether the AI-generated content toggle is enabled for the video post.\n\nIf this field is `true`, the video post is labeled as Creator labeled as AI-generated once posted and this label cannot be changed. The \"Creator labeled as AI-generated\" label indicates that the content was completely AI-generated or significantly edited with AI.\n\n Supported values: `true`, `null`."
+                          }
+                        }
+                      },
+                      "description": "List of posts."
+                    }
+                  },
+                  "description": "Returned data."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log id of the request, which uniquely identifies a request."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/identity/video/get/",
+        "x-tiktok-business-permission": "Creative Management > TikTok Posts Management > Query Identity",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1740218475032577",
+          "docKind": "doc_id",
+          "docKey": "1740218475032577"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "identity_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Identity ID."
+          },
+          {
+            "depth": 0,
+            "name": "identity_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Identity type. Enum values: `AUTH_CODE`, `TT_USER`, `BC_AUTH_TT`. See [Identities](https://ads.tiktok.com/marketing_api/docs?id=1738958351620097) for details."
+          },
+          {
+            "depth": 0,
+            "name": "identity_authorized_bc_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "ID of the Business Center that a TikTok Account User in Business Center identity is associated with. Required when `identity_type` is `BC_AUTH_TT`."
+          },
+          {
+            "depth": 0,
+            "name": "item_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The type of TikTok posts that you want to retrieve. \n\nEnum values: -  `VIDEO`: video post. \n- `CAROUSEL`: photo post. \n\nDefault value: `VIDEO`."
+          },
+          {
+            "depth": 0,
+            "name": "keyword",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when `identity_type` is set to `AUTH_CODE`. Otherwise, an error will occur.\n\nThe text or TikTok post ID as a keyword to search TikTok posts by.\n\n- If you want to search for TikTok posts based on text, provide a text string with a maximum length of 500 characters. This search type supports searching in multiple languages and fuzzy matches.\n Example: \"summer\".\n-  If you want to search for TikTok posts based on `item_id`, provide a numeric string with a minimum length of 19 characters. This search type supports exact matches.\n  Example: \"1234567891234567891\""
+          },
+          {
+            "depth": 0,
+            "name": "exclude_adsonly",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to exclude ads only posts from the results.\nAds-only posts are those you publish from a TikTok account as ads, which remain hidden from the public on the account's profile page.\n\nSupported values:- `false`: To retrieve both organic and ads only posts.\n- `true`: To retrieve a maximum of 500 most recent organic posts.\n\nDefault value: `false`."
+          },
+          {
+            "depth": 0,
+            "name": "cursor",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Cursor for pagination."
+          },
+          {
+            "depth": 0,
+            "name": "count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Number of TikTok posts you want to get. \n\nValue range: 1-20.\nIf you specify a value greater than 20, this field will be ignored and a maximum of 20 TikTok posts associated with the identity will be returned."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "cursor",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Timestamp cursor or cursor for pagination.- If `identity_type` is `TT_USER` or `BC_AUTH_TT` :- When `exclude_adsonly` is `false` in the request, `cursor` is the time value of the last item returned according to the current request. You need to use this cursor value in your subsequent request to get the next posts.\n- When `exclude_adsonly` is `true` in the request, `cursor` is the cursor for pagination. If `has_more` in the response is `true`, you need to use the returned `cursor` in the subsequent request to receive the next page of results.\n\n- If `identity_type` is `AUTH_CODE`, `cursor` is the cursor for pagination. If `has_more` in the response is `true`, you need to use the returned `cursor` in the subsequent request to receive the next page of results."
+          },
+          {
+            "depth": 1,
+            "name": "has_more",
+            "type": "bool",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether more data is available."
+          },
+          {
+            "depth": 1,
+            "name": "video_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of posts."
+          },
+          {
+            "depth": 2,
+            "name": "item_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The type of TikTok post. \n\nEnum values: -  `VIDEO`: video post. \n- `CAROUSEL`: photo post."
+          },
+          {
+            "depth": 2,
+            "name": "item_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "TikTok post ID."
+          },
+          {
+            "depth": 2,
+            "name": "status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Status of the TikTok post. \n\nEnum values:-  `ITEM_STATUS_HESITATE_RECOMMEND`: visible to all. \n- `STATUS_ONLY_FRIEND_SEE`: visible to friends.\n- `ITEM_STATUS_ONLY_AUTHOR_SEE`: private."
+          },
+          {
+            "depth": 2,
+            "name": "text",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Text for the TikTok post."
+          },
+          {
+            "depth": 2,
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `item_type` is `CAROUSEL`.\n\nThe title of the TikTok photo post."
+          },
+          {
+            "depth": 2,
+            "name": "auth_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Authorization Information."
+          },
+          {
+            "depth": 3,
+            "name": "ad_auth_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Authorization status."
+          },
+          {
+            "depth": 3,
+            "name": "auth_end_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Time when the authorization code is valid from (UTC+0), in the format of 2017-01-01 00:00:00."
+          },
+          {
+            "depth": 3,
+            "name": "auth_start_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Time when the authorization code is valid from (time zone: UTC+0), in the format of 2017-01-01 00:00:00."
+          },
+          {
+            "depth": 3,
+            "name": "invite_start_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The time when the authorization starts (UTC+0), in the format of 2017-01-01 00:00:00."
+          },
+          {
+            "depth": 2,
+            "name": "anchor_list",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about anchors."
+          },
+          {
+            "depth": 3,
+            "name": "anchor_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Anchor ID."
+          },
+          {
+            "depth": 3,
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Anchor title."
+          },
+          {
+            "depth": 3,
+            "name": "status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Anchor status. Enum values: `CHECK_ING`, `CHECK_FAILED`, `CHECK_SUCCESS`."
+          },
+          {
+            "depth": 3,
+            "name": "url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Anchor URL."
+          },
+          {
+            "depth": 3,
+            "name": "product_regions",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Regions that the ad can be delivered to. This is a list of country or region codes. For example, `[\"DE\"]`."
+          },
+          {
+            "depth": 2,
+            "name": "video_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the video post.\n\nNote: When `item_type` is `CAROUSEL`, the value of this field will be null."
+          },
+          {
+            "depth": 3,
+            "name": "bit_rate",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Bit rates, in bps."
+          },
+          {
+            "depth": 3,
+            "name": "duration",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "Duration of the video, in seconds."
+          },
+          {
+            "depth": 3,
+            "name": "size",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Video size, in bytes."
+          },
+          {
+            "depth": 3,
+            "name": "height",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Video height."
+          },
+          {
+            "depth": 3,
+            "name": "width",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Video width."
+          },
+          {
+            "depth": 3,
+            "name": "poster_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "URL to the video poster. \nThe expiration time is included in the URL after the `x-expires` parameter, in the format of an Epoch/Unix timestamp in seconds.  \nWhen it expires, you need to call this endpoint to get a new URL."
+          },
+          {
+            "depth": 3,
+            "name": "signature",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "MD5 for the video file."
+          },
+          {
+            "depth": 3,
+            "name": "url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video preview link. \n It is valid for an hour.  \nWhen it expires, you need to call the endpoint again to get a new URL."
+          },
+          {
+            "depth": 3,
+            "name": "format",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Format of the video."
+          },
+          {
+            "depth": 2,
+            "name": "carousel_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the photo post. \n \nNote: When `item_type` is `VIDEO`, the value of this field will be null."
+          },
+          {
+            "depth": 3,
+            "name": "image_info",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the images used in the photo post. \n \nThe images are returned in the same order as they are shown in the photo post."
+          },
+          {
+            "depth": 4,
+            "name": "image_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Image ID."
+          },
+          {
+            "depth": 4,
+            "name": "image_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The URL of the image. \n \nValidity period: 90 days."
+          },
+          {
+            "depth": 4,
+            "name": "image_height",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The height of the image, measured in pixels."
+          },
+          {
+            "depth": 4,
+            "name": "image_width",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The width of the image, measured in pixels."
+          },
+          {
+            "depth": 3,
+            "name": "music_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the music used in the photo post. \n \nNote: If the photo post is directly published in the TikTok App without music, the value of this field will be null."
+          },
+          {
+            "depth": 4,
+            "name": "music_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Music ID."
+          },
+          {
+            "depth": 4,
+            "name": "music_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The URL of the music. \n \nValidity period: 90 days."
+          },
+          {
+            "depth": 4,
+            "name": "music_duration",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The duration of the music, in seconds."
+          },
+          {
+            "depth": 2,
+            "name": "is_ai_generated",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the AI-generated content toggle is enabled for the video post.\n\nIf this field is `true`, the video post is labeled as Creator labeled as AI-generated once posted and this label cannot be changed. The \"Creator labeled as AI-generated\" label indicates that the content was completely AI-generated or significantly edited with AI.\n\n Supported values: `true`, `null`."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log id of the request, which uniquely identifies a request."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "creative",
+  "x-tiktok-business-version": "v1.3"
+}

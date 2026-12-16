@@ -1,0 +1,613 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get the review info of Upgraded Smart+ Ad creatives",
+    "version": "v1.3",
+    "description": "Use this endpoint to retrieve the review results of creatives within Upgraded Smart+ Ads.\nA creative needs to be approved before it can be delivered, and it may get rejected due to various reasons, such as incorrect placement or targeting selections. Based on the rejection reasons and suggestions you get, you can modify your creative accordingly using [/smart_plus/ad/update/](https://business-api.tiktok.com/portal/docs?id=1843317411665921)."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/smart_plus/material/review_info/": {
+      "get": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "smart_plus_material_review_info",
+        "summary": "Get the review info of Upgraded Smart+ Ad creatives.",
+        "description": "Use this endpoint to retrieve the review results of creatives within Upgraded Smart+ Ads.\nA creative needs to be approved before it can be delivered, and it may get rejected due to various reasons, such as incorrect placement or targeting selections. Based on the rejection reasons and suggestions you get, you can modify your creative accordingly using [/smart_plus/ad/update/](https://business-api.tiktok.com/portal/docs?id=1843317411665921).",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "ad_material_ids",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "A list of ad material IDs for creatives to operate on.\n\nAn ad material ID is an ad-specific material ID generated when a particular creative is used in an ad.\n\nThis ID differs from the creative ID you receive when uploading the creative to your ad account’s Creative Library.\n\nMax size: 100.\n\nTo obtain ad material IDs associated with an ad, use [/smart_plus/ad/get/](https://business-api.tiktok.com/portal/docs?id=1843317378982914).\n\nNote: For images within a carousel, you need to provide the `ad_material_id` from [/smart_plus/ad/review_info/](https://business-api.tiktok.com/portal/docs?id=1843317465695233), not the one from [/smart_plus/ad/get/](https://business-api.tiktok.com/portal/docs?id=1843317378982914) which identifies the entire carousel. (JSON-encoded)"
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The code of the language for the returned `reasons`,`suggestion`, and `specification` within the `reject_info` object array.\n\nFor enum values, see <a href=\"#item-link-List of values for lang\">List of values for `lang`</a>.\n\nDefault value: `en`."
+          },
+          {
+            "name": "extra_info_setting",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Additional settings. (JSON-encoded)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "material_review_infos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "ad_material_id": {
+                            "type": "string",
+                            "description": "An ad-specific material ID generated when a particular creative is used in an ad.\n\nThis ID differs from the creative ID you receive when uploading the creative to your ad account’s Creative Library."
+                          },
+                          "smart_plus_ad_id": {
+                            "type": "string",
+                            "description": "Ad ID."
+                          },
+                          "passed_locations": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "The targeted regions that passed the review."
+                          },
+                          "review_status": {
+                            "type": "string",
+                            "description": "The review status of the creative.\n\nEnum values:- `ALL_AVAILABLE`: The creative has been reviewed and can be delivered to all specified targeting countries.\n- `PART_AVAILABLE`: The creative has been reviewed and can only be delivered to some of the specified targeting countries.\n- `UNAVAILABLE`: The creative has been reviewed and cannot be delivered."
+                          },
+                          "reject_info": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "reasons": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "The reasons for failing the ad review."
+                                },
+                                "suggestion": {
+                                  "type": "string",
+                                  "description": "The review suggestion."
+                                },
+                                "forbidden_ages": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "The age groups that failed the review.\n\nFor enum values, see [Enumeration - Age Group](https://business-api.tiktok.com/portal/docs?id=1737174886619138#item-link-Age%20Group)."
+                                },
+                                "forbidden_locations": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "The codes of the targeted regions that failed the review.\n\nFor enum values, see [Appendix - Location codes](https://business-api.tiktok.com/portal/docs?id=1737585867307010)."
+                                },
+                                "forbidden_placements": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "The placements that failed the review.\n\nFor enum values, see [Enumeration - Placement](https://business-api.tiktok.com/portal/docs?id=1737174886619138#item-link-Placement)."
+                                },
+                                "content_info": {
+                                  "type": "object",
+                                  "properties": {
+                                    "content_type": {
+                                      "type": "string",
+                                      "description": "Content type.\n\nEnum values:- `ModeString`: string.\n- `ModeImage`: image.\n- `ModeVideo`: video.\n- `ModeMusic`: music to be used in a carousel.\n- `LandingPage`: landing page.\n- `ModeCollection`: series collection.\n- `ModePhotoPost:` TikTok photo post."
+                                    },
+                                    "text_content": {
+                                      "type": "string",
+                                      "description": "The text that was rejected."
+                                    },
+                                    "image_content": {
+                                      "type": "object",
+                                      "properties": {
+                                        "image_id": {
+                                          "type": "string",
+                                          "description": "The ID of the image."
+                                        }
+                                      },
+                                      "description": "The image content that was rejected."
+                                    },
+                                    "video_content": {
+                                      "type": "object",
+                                      "properties": {
+                                        "video_id": {
+                                          "type": "string",
+                                          "description": "The ID of the video."
+                                        }
+                                      },
+                                      "description": "The video content that was rejected."
+                                    },
+                                    "carousel_music_info": {
+                                      "type": "object",
+                                      "properties": {
+                                        "music_id": {
+                                          "type": "string",
+                                          "description": "The ID of the music."
+                                        }
+                                      },
+                                      "description": "The music content in a carousel that was rejected."
+                                    }
+                                  },
+                                  "description": "Details of the content that was rejected."
+                                },
+                                "violation_frames": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "description": "The type of frame."
+                                      },
+                                      "video_id": {
+                                        "type": "string",
+                                        "description": "Video ID."
+                                      },
+                                      "web_url_list": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        },
+                                        "description": "A list of image URLs or landing page URLs flagged for violations."
+                                      },
+                                      "violation_frame_material_type": {
+                                        "type": "string",
+                                        "description": "The type of creative that was considered a violative item in the frame.\n\nEnum values:- `DOWNLOAD URL`: Download URL.\n- `EXTERNAL_URL`: Landing page URL.\n- `INSTANT_PAGE`: TikTok Instant Page.\n- `LEAD_GENERATION`: Instant Form.\n- `OPEN_URL`: Deeplink.\n- `VIDEO`: Video.\n- `UNSET`: Other."
+                                      }
+                                    }
+                                  },
+                                  "description": "Returned only when `include_violation_frame` is set to `true` in the request.\n\nDetails of the video frames that have been flagged for violations."
+                                },
+                                "specification": {
+                                  "type": "string",
+                                  "description": "An auto-generated summary for the rejection reason."
+                                },
+                                "video_violation_frames": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "web_url": {
+                                        "type": "string",
+                                        "description": "The URL of the image of a specific frame where a violation has occurred."
+                                      },
+                                      "hover_periods": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        },
+                                        "description": "A list of time periods when violations occur in hover images."
+                                      },
+                                      "thumbnail_periods": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        },
+                                        "description": "A list of time periods when violations occur in thumbnail images."
+                                      }
+                                    }
+                                  },
+                                  "description": "Details of images flagged for violations."
+                                }
+                              }
+                            },
+                            "description": "Details of the rejection."
+                          }
+                        }
+                      },
+                      "description": "Information about the review result for the creatives."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/smart_plus/material/review_info/",
+        "x-tiktok-business-permission": "Ads Management > Ad > Read Ads",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1843317474334722",
+          "docKind": "doc_id",
+          "docKey": "1843317474334722"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "ad_material_ids",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "A list of ad material IDs for creatives to operate on.\n\nAn ad material ID is an ad-specific material ID generated when a particular creative is used in an ad.\n\nThis ID differs from the creative ID you receive when uploading the creative to your ad account’s Creative Library.\n\nMax size: 100.\n\nTo obtain ad material IDs associated with an ad, use [/smart_plus/ad/get/](https://business-api.tiktok.com/portal/docs?id=1843317378982914).\n\nNote: For images within a carousel, you need to provide the `ad_material_id` from [/smart_plus/ad/review_info/](https://business-api.tiktok.com/portal/docs?id=1843317465695233), not the one from [/smart_plus/ad/get/](https://business-api.tiktok.com/portal/docs?id=1843317378982914) which identifies the entire carousel."
+          },
+          {
+            "depth": 0,
+            "name": "lang",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The code of the language for the returned `reasons`,`suggestion`, and `specification` within the `reject_info` object array.\n\nFor enum values, see <a href=\"#item-link-List of values for lang\">List of values for `lang`</a>.\n\nDefault value: `en`."
+          },
+          {
+            "depth": 0,
+            "name": "extra_info_setting",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Additional settings."
+          },
+          {
+            "depth": 1,
+            "name": "include_reject_info",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to include the reason for rejection.\n\nSupported values: `true`, `false`.\n\nDefault value: `false`."
+          },
+          {
+            "depth": 1,
+            "name": "include_violation_frame",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to include the video frames that have been flagged for violations.\n\nSupported values: `true`, `false`.\n\nDefault value: `false`.\n\nNote: You can only set this field to `true` when `include_reject_info` is `true`."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "material_review_infos",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the review result for the creatives."
+          },
+          {
+            "depth": 2,
+            "name": "ad_material_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "An ad-specific material ID generated when a particular creative is used in an ad.\n\nThis ID differs from the creative ID you receive when uploading the creative to your ad account’s Creative Library."
+          },
+          {
+            "depth": 2,
+            "name": "smart_plus_ad_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad ID."
+          },
+          {
+            "depth": 2,
+            "name": "passed_locations",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The targeted regions that passed the review."
+          },
+          {
+            "depth": 2,
+            "name": "review_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The review status of the creative.\n\nEnum values:- `ALL_AVAILABLE`: The creative has been reviewed and can be delivered to all specified targeting countries.\n- `PART_AVAILABLE`: The creative has been reviewed and can only be delivered to some of the specified targeting countries.\n- `UNAVAILABLE`: The creative has been reviewed and cannot be delivered."
+          },
+          {
+            "depth": 2,
+            "name": "reject_info",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Details of the rejection."
+          },
+          {
+            "depth": 3,
+            "name": "reasons",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The reasons for failing the ad review."
+          },
+          {
+            "depth": 3,
+            "name": "suggestion",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The review suggestion."
+          },
+          {
+            "depth": 3,
+            "name": "forbidden_ages",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The age groups that failed the review.\n\nFor enum values, see [Enumeration - Age Group](https://business-api.tiktok.com/portal/docs?id=1737174886619138#item-link-Age%20Group)."
+          },
+          {
+            "depth": 3,
+            "name": "forbidden_locations",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The codes of the targeted regions that failed the review.\n\nFor enum values, see [Appendix - Location codes](https://business-api.tiktok.com/portal/docs?id=1737585867307010)."
+          },
+          {
+            "depth": 3,
+            "name": "forbidden_placements",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The placements that failed the review.\n\nFor enum values, see [Enumeration - Placement](https://business-api.tiktok.com/portal/docs?id=1737174886619138#item-link-Placement)."
+          },
+          {
+            "depth": 3,
+            "name": "content_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Details of the content that was rejected."
+          },
+          {
+            "depth": 4,
+            "name": "content_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Content type.\n\nEnum values:- `ModeString`: string.\n- `ModeImage`: image.\n- `ModeVideo`: video.\n- `ModeMusic`: music to be used in a carousel.\n- `LandingPage`: landing page.\n- `ModeCollection`: series collection.\n- `ModePhotoPost:` TikTok photo post."
+          },
+          {
+            "depth": 4,
+            "name": "text_content",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The text that was rejected."
+          },
+          {
+            "depth": 4,
+            "name": "image_content",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The image content that was rejected."
+          },
+          {
+            "depth": 5,
+            "name": "image_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the image."
+          },
+          {
+            "depth": 4,
+            "name": "video_content",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The video content that was rejected."
+          },
+          {
+            "depth": 5,
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the video."
+          },
+          {
+            "depth": 4,
+            "name": "carousel_music_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The music content in a carousel that was rejected."
+          },
+          {
+            "depth": 5,
+            "name": "music_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the music."
+          },
+          {
+            "depth": 3,
+            "name": "violation_frames",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `include_violation_frame` is set to `true` in the request.\n\nDetails of the video frames that have been flagged for violations."
+          },
+          {
+            "depth": 4,
+            "name": "type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The type of frame."
+          },
+          {
+            "depth": 4,
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video ID."
+          },
+          {
+            "depth": 4,
+            "name": "web_url_list",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of image URLs or landing page URLs flagged for violations."
+          },
+          {
+            "depth": 4,
+            "name": "violation_frame_material_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The type of creative that was considered a violative item in the frame.\n\nEnum values:- `DOWNLOAD URL`: Download URL.\n- `EXTERNAL_URL`: Landing page URL.\n- `INSTANT_PAGE`: TikTok Instant Page.\n- `LEAD_GENERATION`: Instant Form.\n- `OPEN_URL`: Deeplink.\n- `VIDEO`: Video.\n- `UNSET`: Other."
+          },
+          {
+            "depth": 3,
+            "name": "specification",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "An auto-generated summary for the rejection reason."
+          },
+          {
+            "depth": 3,
+            "name": "video_violation_frames",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Details of images flagged for violations."
+          },
+          {
+            "depth": 4,
+            "name": "web_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The URL of the image of a specific frame where a violation has occurred."
+          },
+          {
+            "depth": 4,
+            "name": "hover_periods",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of time periods when violations occur in hover images."
+          },
+          {
+            "depth": 4,
+            "name": "thumbnail_periods",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of time periods when violations occur in thumbnail images."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

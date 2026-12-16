@@ -1,0 +1,745 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get info about a Spark Ad post",
+    "version": "v1.3",
+    "description": "Use this endpoint to get information about the Spark Ads post that you have been authorized to use as an ad. You need to pass in the authorization code from the post owner."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/tt_video/info/": {
+      "get": {
+        "tags": [
+          "creative"
+        ],
+        "operationId": "tt_video_info",
+        "summary": "Get Spark Ad post.",
+        "description": "Use this endpoint to get information about the Spark Ads post that you have been authorized to use as an ad. You need to pass in the authorization code from the post owner.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "The content type of the request.\nAllowed value: `\"application/json\"` ."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "auth_code",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The authorization code for the Spark Ads post. \n\nNote: Replace \"+\" in your authorization code with \"%2B\". Otherwise, you may get an invalid authorization code error. For example, you can replace the \"+\" in the code \"#XtjblzbEuOGK/BvHj4V/K0i71JL3Wu2fgRtOJrZSSf4SrPAedegtn+IH+UXr3f4=\" and specify \"#XtjblzbEuOGK/BvHj4V/K0i71JL3Wu2fgRtOJrZSSf4SrPAedegtn%2BIH%2BUXr3f4=\"."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "description": "The return message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "code": {
+                  "type": "number",
+                  "description": "The return code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "auth_info": {
+                      "type": "object",
+                      "properties": {
+                        "auth_end_time": {
+                          "type": "string",
+                          "description": "The time when the authorization code expires (UTC+0), in the format of 2017-01-01 00:00:00."
+                        },
+                        "auth_start_time": {
+                          "type": "string",
+                          "description": "The time when the authorization code becomes valid (UTC+0), in the format of 2017-01-01 00:00:00."
+                        }
+                      },
+                      "description": "Information about the authorization."
+                    },
+                    "item_info": {
+                      "type": "object",
+                      "properties": {
+                        "auth_code": {
+                          "type": "string",
+                          "description": "The authorization code for the Spark Ads post."
+                        },
+                        "item_id": {
+                          "type": "string",
+                          "description": "The ID of the Spark Ads post."
+                        },
+                        "item_type": {
+                          "type": "string",
+                          "description": "The type of Spark Ads post.\n\n Enum values: - `VIDEO`: video post.\n- `CAROUSEL`: photo post."
+                        },
+                        "text": {
+                          "type": "string",
+                          "description": "The description of the Spark Ads post."
+                        },
+                        "status": {
+                          "type": "string",
+                          "description": "The status of the Spark Ads post. \n\nFor enum values, see [Enumerations-TikTok Post Item Status](https://business-api.tiktok.com/portal/docs?id=1737174886619138#item-link-TikTok%20Post%20Item%20Status)."
+                        },
+                        "carousel_info": {
+                          "type": "object",
+                          "properties": {
+                            "image_info": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "image_url": {
+                                    "type": "string",
+                                    "description": "The URL of the image. \n\nValidity period: 90 days."
+                                  },
+                                  "image_height": {
+                                    "type": "integer",
+                                    "format": "int32",
+                                    "description": "The height of the image, measured in pixels."
+                                  },
+                                  "image_width": {
+                                    "type": "integer",
+                                    "format": "int32",
+                                    "description": "The width of the image, measured in pixels."
+                                  }
+                                }
+                              },
+                              "description": "Information about the images used in the photo post. \n The images are returned in the same order as they are shown in the photo post."
+                            },
+                            "music_info": {
+                              "type": "object",
+                              "properties": {
+                                "music_url": {
+                                  "type": "string",
+                                  "description": "The URL of the music.\n\nValidity period: 90 days."
+                                },
+                                "music_duration": {
+                                  "type": "integer",
+                                  "format": "int32",
+                                  "description": "The duration of the music, in seconds."
+                                }
+                              },
+                              "description": "Information about the music used in the photo post. \n\nNote: If the photo post is directly published in the TikTok App without music, the value of this field will be null."
+                            }
+                          },
+                          "description": "Information about the photo post. \n \nNote: When `item_type` is `VIDEO`, the value of this field will be null."
+                        },
+                        "stitch_original_item_id": {
+                          "type": "string",
+                          "description": "If the post is a stitch from another post, the item ID of the original post."
+                        },
+                        "duet_original_item_id": {
+                          "type": "string",
+                          "description": "If the post is a duet from another post, the item ID of the original post."
+                        },
+                        "is_multi_duet_stitch": {
+                          "type": "boolean",
+                          "description": "Whether this is a duet or stitch post that is created based on another duet or stitch post."
+                        },
+                        "mentioned_item_ids": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "If the post mentions another video, the item IDs of the original posts. \nNote: The post can only mention at most one video."
+                        },
+                        "anchor_list": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "Anchor ID."
+                              },
+                              "title": {
+                                "type": "string",
+                                "description": "Anchor title."
+                              },
+                              "status": {
+                                "type": "string",
+                                "description": "Anchor status. \n\nEnum values: `CHECK_ING` (anchor review in progress), `CHECK_FAILED` (anchor review failed), `CHECK_SUCCESS` (anchor review successful)."
+                              },
+                              "product_regions": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "Regions where the ad can be deployed."
+                              },
+                              "url": {
+                                "type": "string",
+                                "description": "Item URL."
+                              },
+                              "spu_id": {
+                                "type": "string",
+                                "description": "Returned only when the post contains a product anchor link \n\n The SPU ID of the product that the post is associated with."
+                              },
+                              "spu_name": {
+                                "type": "string",
+                                "description": "Returned only when the post contains a product anchor link \n\n The name of the product that the post is associated with."
+                              },
+                              "store_id": {
+                                "type": "string",
+                                "description": "Returned only when the post contains a product anchor link \n\n The ID of the TikTok Shop that the product belongs to."
+                              }
+                            }
+                          },
+                          "description": "Information about anchors in the post (video)."
+                        }
+                      },
+                      "description": "Information about the Spark Ads post."
+                    },
+                    "user_info": {
+                      "type": "object",
+                      "properties": {
+                        "tiktok_name": {
+                          "type": "string",
+                          "description": "The user name of the TikTok account."
+                        },
+                        "identity_id": {
+                          "type": "string",
+                          "description": "Identity ID."
+                        },
+                        "identity_type": {
+                          "type": "string",
+                          "description": "Identity Type."
+                        }
+                      },
+                      "description": "Information about the TikTok account."
+                    },
+                    "video_info": {
+                      "type": "object",
+                      "properties": {
+                        "bit_rate": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "Video bit rate, in bps."
+                        },
+                        "duration": {
+                          "type": "number",
+                          "description": "The duration of the video, in seconds."
+                        },
+                        "size": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The size of the video, in bytes."
+                        },
+                        "width": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The width of the video."
+                        },
+                        "height": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The height of the video."
+                        },
+                        "video_id": {
+                          "type": "string",
+                          "description": "Video ID."
+                        },
+                        "file_name": {
+                          "type": "string",
+                          "description": "Video name."
+                        },
+                        "poster_url": {
+                          "type": "string",
+                          "description": "The URL to the video poster. It is valid for an hour. When it expires, you need to call the endpoint again to get a new URL."
+                        },
+                        "preview_url": {
+                          "type": "string",
+                          "description": "The preview URL for the video. It is valid for an hour. When it expires, you need to call the endpoint again to get a new URL."
+                        },
+                        "signature": {
+                          "type": "string",
+                          "description": "MD5 for the video."
+                        }
+                      },
+                      "description": "Information about the video post.\n\nNote: When `item_type` is `CAROUSEL`, the values for the parameters within the `video_info` object will be null."
+                    }
+                  },
+                  "description": "The returned data."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The unique log ID for the request."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/tt_video/info/",
+        "x-tiktok-business-permission": "Creative Management > TikTok Posts Management > Query TikTok Posts",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1738376324021250",
+          "docKind": "doc_id",
+          "docKey": "1738376324021250"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The content type of the request.\nAllowed value: `\"application/json\"` ."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "auth_code",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The authorization code for the Spark Ads post. \n\nNote: Replace \"+\" in your authorization code with \"%2B\". Otherwise, you may get an invalid authorization code error. For example, you can replace the \"+\" in the code \"#XtjblzbEuOGK/BvHj4V/K0i71JL3Wu2fgRtOJrZSSf4SrPAedegtn+IH+UXr3f4=\" and specify \"#XtjblzbEuOGK/BvHj4V/K0i71JL3Wu2fgRtOJrZSSf4SrPAedegtn%2BIH%2BUXr3f4=\"."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The return message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The return code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The returned data."
+          },
+          {
+            "depth": 1,
+            "name": "auth_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the authorization."
+          },
+          {
+            "depth": 2,
+            "name": "auth_end_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The time when the authorization code expires (UTC+0), in the format of 2017-01-01 00:00:00."
+          },
+          {
+            "depth": 2,
+            "name": "auth_start_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The time when the authorization code becomes valid (UTC+0), in the format of 2017-01-01 00:00:00."
+          },
+          {
+            "depth": 1,
+            "name": "item_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the Spark Ads post."
+          },
+          {
+            "depth": 2,
+            "name": "auth_code",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The authorization code for the Spark Ads post."
+          },
+          {
+            "depth": 2,
+            "name": "item_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the Spark Ads post."
+          },
+          {
+            "depth": 2,
+            "name": "item_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The type of Spark Ads post.\n\n Enum values: - `VIDEO`: video post.\n- `CAROUSEL`: photo post."
+          },
+          {
+            "depth": 2,
+            "name": "text",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The description of the Spark Ads post."
+          },
+          {
+            "depth": 2,
+            "name": "status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the Spark Ads post. \n\nFor enum values, see [Enumerations-TikTok Post Item Status](https://business-api.tiktok.com/portal/docs?id=1737174886619138#item-link-TikTok%20Post%20Item%20Status)."
+          },
+          {
+            "depth": 2,
+            "name": "carousel_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the photo post. \n \nNote: When `item_type` is `VIDEO`, the value of this field will be null."
+          },
+          {
+            "depth": 3,
+            "name": "image_info",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the images used in the photo post. \n The images are returned in the same order as they are shown in the photo post."
+          },
+          {
+            "depth": 4,
+            "name": "image_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The URL of the image. \n\nValidity period: 90 days."
+          },
+          {
+            "depth": 4,
+            "name": "image_height",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The height of the image, measured in pixels."
+          },
+          {
+            "depth": 4,
+            "name": "image_width",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The width of the image, measured in pixels."
+          },
+          {
+            "depth": 3,
+            "name": "music_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the music used in the photo post. \n\nNote: If the photo post is directly published in the TikTok App without music, the value of this field will be null."
+          },
+          {
+            "depth": 4,
+            "name": "music_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The URL of the music.\n\nValidity period: 90 days."
+          },
+          {
+            "depth": 4,
+            "name": "music_duration",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The duration of the music, in seconds."
+          },
+          {
+            "depth": 2,
+            "name": "stitch_original_item_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "If the post is a stitch from another post, the item ID of the original post."
+          },
+          {
+            "depth": 2,
+            "name": "duet_original_item_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "If the post is a duet from another post, the item ID of the original post."
+          },
+          {
+            "depth": 2,
+            "name": "is_multi_duet_stitch",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether this is a duet or stitch post that is created based on another duet or stitch post."
+          },
+          {
+            "depth": 2,
+            "name": "mentioned_item_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "If the post mentions another video, the item IDs of the original posts. \nNote: The post can only mention at most one video."
+          },
+          {
+            "depth": 2,
+            "name": "anchor_list",
+            "type": "object []",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about anchors in the post (video)."
+          },
+          {
+            "depth": 3,
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Anchor ID."
+          },
+          {
+            "depth": 3,
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Anchor title."
+          },
+          {
+            "depth": 3,
+            "name": "status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Anchor status. \n\nEnum values: `CHECK_ING` (anchor review in progress), `CHECK_FAILED` (anchor review failed), `CHECK_SUCCESS` (anchor review successful)."
+          },
+          {
+            "depth": 3,
+            "name": "product_regions",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Regions where the ad can be deployed."
+          },
+          {
+            "depth": 3,
+            "name": "url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Item URL."
+          },
+          {
+            "depth": 3,
+            "name": "spu_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when the post contains a product anchor link \n\n The SPU ID of the product that the post is associated with."
+          },
+          {
+            "depth": 3,
+            "name": "spu_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when the post contains a product anchor link \n\n The name of the product that the post is associated with."
+          },
+          {
+            "depth": 3,
+            "name": "store_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when the post contains a product anchor link \n\n The ID of the TikTok Shop that the product belongs to."
+          },
+          {
+            "depth": 1,
+            "name": "user_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the TikTok account."
+          },
+          {
+            "depth": 2,
+            "name": "tiktok_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The user name of the TikTok account."
+          },
+          {
+            "depth": 2,
+            "name": "identity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity ID."
+          },
+          {
+            "depth": 2,
+            "name": "identity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity Type."
+          },
+          {
+            "depth": 1,
+            "name": "video_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the video post.\n\nNote: When `item_type` is `CAROUSEL`, the values for the parameters within the `video_info` object will be null."
+          },
+          {
+            "depth": 2,
+            "name": "bit_rate",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Video bit rate, in bps."
+          },
+          {
+            "depth": 2,
+            "name": "duration",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The duration of the video, in seconds."
+          },
+          {
+            "depth": 2,
+            "name": "size",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The size of the video, in bytes."
+          },
+          {
+            "depth": 2,
+            "name": "width",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The width of the video."
+          },
+          {
+            "depth": 2,
+            "name": "height",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The height of the video."
+          },
+          {
+            "depth": 2,
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video ID."
+          },
+          {
+            "depth": 2,
+            "name": "file_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video name."
+          },
+          {
+            "depth": 2,
+            "name": "poster_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The URL to the video poster. It is valid for an hour. When it expires, you need to call the endpoint again to get a new URL."
+          },
+          {
+            "depth": 2,
+            "name": "preview_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The preview URL for the video. It is valid for an hour. When it expires, you need to call the endpoint again to get a new URL."
+          },
+          {
+            "depth": 2,
+            "name": "signature",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "MD5 for the video."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The unique log ID for the request."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "creative",
+  "x-tiktok-business-version": "v1.3"
+}

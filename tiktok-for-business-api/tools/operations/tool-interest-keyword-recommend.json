@@ -1,0 +1,307 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Search for additional interest categories",
+    "version": "v1.3",
+    "description": "Use this endpoint to search for additional interest categories. You need to specify one or more seed keywords and the seed keyword or keywords will be used to search for related additional interest categories.\nThe returned additional interest categories (`keyword_id`) with `status` as `EFFECTIVE` can be passed to the `interest_keyword_ids` field when calling [/adgroup/create/](https://business-api.tiktok.com/portal/docs?id=1739499616346114). Then the additional interest categories will be used in the ad group to target audience."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/tool/interest_keyword/recommend/": {
+      "get": {
+        "tags": [
+          "tools"
+        ],
+        "operationId": "tool_interest_keyword_recommend",
+        "summary": "Search for additional interest categories.",
+        "description": "Use this endpoint to search for additional interest categories. You need to specify one or more seed keywords and the seed keyword or keywords will be used to search for related additional interest categories.\nThe returned additional interest categories (`keyword_id`) with `status` as `EFFECTIVE` can be passed to the `interest_keyword_ids` field when calling [/adgroup/create/](https://business-api.tiktok.com/portal/docs?id=1739499616346114). Then the additional interest categories will be used in the ad group to target audience.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "keywords",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "-  Either `keywords` or `keyword` has to be set. \n-  If `keywords` and `keyword` are passed simultaneously, `keyword` will be ignored.\n \n A list of seed keywords that you provide to search for additional interest categories. \nEach seed keyword will be used separately to generate corresponding additional interest categories. \n\n Max size: 10. (JSON-encoded)"
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "-  Either `keywords` or `keyword` has to be set. \n-  If `keywords` and `keyword` are passed simultaneously, `keyword` will be ignored.\n \nOne seed keyword that you provide to search for additional interest categories."
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Search mode.\n\n Enum values: `FUZZ_MATCH`, `SEMANTIC_RECOMMEND`. \nDefault value: `FUZZ_MATCH`."
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Keyword language. \n\n  Enum values: `fr`, `id`, `it`, `ja`, `ms`, `ar`, `vi`, `en`, `ru`, `es`, `th`, `tr`, `hi`, `zh`, `de`, `ko`.  \nDefault value: `en`. \n\nNote that target audience languages are not limited by keyword languages. You can use English categories to target audience that do not speak English."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Number of additional interest categories you want to get.  \n \nDefault value: 50. \n Value range: 1-50."
+          },
+          {
+            "name": "audience_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Audience type.  \n \nEnum values: -  `GENERAL_INTEREST`:  General interest. The audiences have a general, long-term interest in a video category.\n-  `PURCHASE_INTENTION` (deprecated): Purchase intent. The audiences' recent behavior suggests they may buy something related to a content category. \n\nDefault value: `GENERAL_INTEREST`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "The return code. For the complete list of error codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "The return message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "recommended_keywords": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "input_keyword": {
+                            "type": "string",
+                            "description": "Returned only when `keywords` is included in the request and contains more than one keyword. \n\n The specific seed keyword for which the additional interest category is generated. \n\nFor instance, if the additional interest category \"Tester\" is generated for the seed keyword \"test\", the returned `input_keyword` will be `\"test\"`, and `keyword` will be `\"Tester\"`."
+                          },
+                          "keyword": {
+                            "type": "string",
+                            "description": "Additional interest category."
+                          },
+                          "keyword_id": {
+                            "type": "string",
+                            "description": "ID of the additional interest category."
+                          },
+                          "language": {
+                            "type": "string",
+                            "description": "Language of the additional interest category.\n\nEnum values: `fr`, `id`, `it`, `ja`, `ms`, `ar`, `vi`, `en`, `ru`, `es`, `th`, `tr`, `hi`, `zh`, `de`, `ko`."
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "Whether the additional interest category will be effective. \n\n Enum values:-  `EFFECTIVE`: effective. An additional interest category is effective if using it can reach a reasonable number of people. \n- `INEFFECTIVE`: ineffective. An additional interest category is ineffective if the estimated audience size is too small.\n \nNote: Only effective additional interest categories can be used in ad groups to target audiences."
+                          }
+                        }
+                      },
+                      "description": "A list of additional interest categories."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/tool/interest_keyword/recommend/",
+        "x-tiktok-business-permission": "No permission needed.",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1763590884474882",
+          "docKind": "doc_id",
+          "docKey": "1763590884474882"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "keywords",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "-  Either `keywords` or `keyword` has to be set. \n-  If `keywords` and `keyword` are passed simultaneously, `keyword` will be ignored.\n \n A list of seed keywords that you provide to search for additional interest categories. \nEach seed keyword will be used separately to generate corresponding additional interest categories. \n\n Max size: 10."
+          },
+          {
+            "depth": 0,
+            "name": "keyword",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "-  Either `keywords` or `keyword` has to be set. \n-  If `keywords` and `keyword` are passed simultaneously, `keyword` will be ignored.\n \nOne seed keyword that you provide to search for additional interest categories."
+          },
+          {
+            "depth": 0,
+            "name": "mode",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Search mode.\n\n Enum values: `FUZZ_MATCH`, `SEMANTIC_RECOMMEND`. \nDefault value: `FUZZ_MATCH`."
+          },
+          {
+            "depth": 0,
+            "name": "language",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Keyword language. \n\n  Enum values: `fr`, `id`, `it`, `ja`, `ms`, `ar`, `vi`, `en`, `ru`, `es`, `th`, `tr`, `hi`, `zh`, `de`, `ko`.  \nDefault value: `en`. \n\nNote that target audience languages are not limited by keyword languages. You can use English categories to target audience that do not speak English."
+          },
+          {
+            "depth": 0,
+            "name": "limit",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Number of additional interest categories you want to get.  \n \nDefault value: 50. \n Value range: 1-50."
+          },
+          {
+            "depth": 0,
+            "name": "audience_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Audience type.  \n \nEnum values: -  `GENERAL_INTEREST`:  General interest. The audiences have a general, long-term interest in a video category.\n-  `PURCHASE_INTENTION` (deprecated): Purchase intent. The audiences' recent behavior suggests they may buy something related to a content category. \n\nDefault value: `GENERAL_INTEREST`."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The return code. For the complete list of error codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The return message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "recommended_keywords",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of additional interest categories."
+          },
+          {
+            "depth": 2,
+            "name": "input_keyword",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `keywords` is included in the request and contains more than one keyword. \n\n The specific seed keyword for which the additional interest category is generated. \n\nFor instance, if the additional interest category \"Tester\" is generated for the seed keyword \"test\", the returned `input_keyword` will be `\"test\"`, and `keyword` will be `\"Tester\"`."
+          },
+          {
+            "depth": 2,
+            "name": "keyword",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Additional interest category."
+          },
+          {
+            "depth": 2,
+            "name": "keyword_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "ID of the additional interest category."
+          },
+          {
+            "depth": 2,
+            "name": "language",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Language of the additional interest category.\n\nEnum values: `fr`, `id`, `it`, `ja`, `ms`, `ar`, `vi`, `en`, `ru`, `es`, `th`, `tr`, `hi`, `zh`, `de`, `ko`."
+          },
+          {
+            "depth": 2,
+            "name": "status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the additional interest category will be effective. \n\n Enum values:-  `EFFECTIVE`: effective. An additional interest category is effective if using it can reach a reasonable number of people. \n- `INEFFECTIVE`: ineffective. An additional interest category is ineffective if the estimated audience size is too small.\n \nNote: Only effective additional interest categories can be used in ad groups to target audiences."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "tools",
+  "x-tiktok-business-version": "v1.3"
+}

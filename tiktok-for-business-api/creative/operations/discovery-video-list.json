@@ -1,0 +1,294 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get trending videos related to hashtags",
+    "version": "v1.3",
+    "description": "Use this endpoint to retrieve the top 20 trending videos that use a popular hashtag in the selected top country of the hashtag and timeframe. These videos are ranked by a score that combines views, comments, likes, and shares."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/discovery/video_list/": {
+      "get": {
+        "tags": [
+          "creative"
+        ],
+        "operationId": "discovery_video_list",
+        "summary": "Get trending videos related to hashtags.",
+        "description": "Use this endpoint to retrieve the top 20 trending videos that use a popular hashtag in the selected top country of the hashtag and timeframe. These videos are ranked by a score that combines views, comments, likes, and shares.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID.\n\nPass one of the advertiser IDs returned via `advertiser_ids` from [/oauth2/access_token/](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "discovery_type",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The type of discovery item.\n\nEnum values:- `HASHTAG`: hashtag-related videos."
+          },
+          {
+            "name": "hashtag_ids",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "A list of hashtag IDs.\n\nMax size: 10.\n\nPass one or more popular hashtag IDs obtained via `hashtag_id` from [/discovery/trending_list/](https://business-api.tiktok.com/portal/docs?id=1825119032526849). \n\nExample: `[\"4268426520694\"]`. (JSON-encoded)"
+          },
+          {
+            "name": "country_code",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Location code.\n\nDefault value: `US`.\n\nPass one of the location codes returned via `top_country_list` from `/discovery/trending_list/`."
+          },
+          {
+            "name": "date_range",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "The timeframe in which the videos have been popular.\n\nEnum values:- `1DAY`: last 1 day.\n- `7DAY`: last 7 days.\n- `30DAY`: last 30 days.\n- `120DAY`: last 120 days.\n\nDefault value: `7DAY`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "hashtag_id": {
+                            "type": "string",
+                            "description": "Hashtag ID.\n\nExample: `4268426520694`."
+                          },
+                          "hashtag_name": {
+                            "type": "string",
+                            "description": "Hashtag name.\n\nExample: `yummy`."
+                          },
+                          "top_video_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "video_id": {
+                                  "type": "string",
+                                  "description": "Unique identifier for the TikTok video."
+                                },
+                                "embed_url": {
+                                  "type": "string",
+                                  "description": "An embeddable link for the TikTok video.\n\nThis URL can be used to embed the TikTok video in external websites or applications.\n\nIf the privacy setting of the post is \"Friends\" or \"Only you\", the video will not be viewable through this link."
+                                },
+                                "share_url": {
+                                  "type": "string",
+                                  "description": "A shareable URL for the TikTok video."
+                                }
+                              }
+                            },
+                            "description": "The list of trending videos for the hashtag."
+                          }
+                        }
+                      },
+                      "description": "The list of trending videos using popular hashtags.\n\nThis object array returns the top 20 videos related to each popular hashtag in the selected region and timeframe."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/discovery/video_list/",
+        "x-tiktok-business-permission": "Creative Management > Discovery",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1825119056527362",
+          "docKind": "doc_id",
+          "docKey": "1825119056527362"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID.\n\nPass one of the advertiser IDs returned via `advertiser_ids` from [/oauth2/access_token/](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "discovery_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The type of discovery item.\n\nEnum values:- `HASHTAG`: hashtag-related videos."
+          },
+          {
+            "depth": 0,
+            "name": "hashtag_ids",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "A list of hashtag IDs.\n\nMax size: 10.\n\nPass one or more popular hashtag IDs obtained via `hashtag_id` from [/discovery/trending_list/](https://business-api.tiktok.com/portal/docs?id=1825119032526849). \n\nExample: `[\"4268426520694\"]`."
+          },
+          {
+            "depth": 0,
+            "name": "country_code",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Location code.\n\nDefault value: `US`.\n\nPass one of the location codes returned via `top_country_list` from `/discovery/trending_list/`."
+          },
+          {
+            "depth": 0,
+            "name": "date_range",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The timeframe in which the videos have been popular.\n\nEnum values:- `1DAY`: last 1 day.\n- `7DAY`: last 7 days.\n- `30DAY`: last 30 days.\n- `120DAY`: last 120 days.\n\nDefault value: `7DAY`."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of trending videos using popular hashtags.\n\nThis object array returns the top 20 videos related to each popular hashtag in the selected region and timeframe."
+          },
+          {
+            "depth": 2,
+            "name": "hashtag_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Hashtag ID.\n\nExample: `4268426520694`."
+          },
+          {
+            "depth": 2,
+            "name": "hashtag_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Hashtag name.\n\nExample: `yummy`."
+          },
+          {
+            "depth": 2,
+            "name": "top_video_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of trending videos for the hashtag."
+          },
+          {
+            "depth": 3,
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Unique identifier for the TikTok video."
+          },
+          {
+            "depth": 3,
+            "name": "embed_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "An embeddable link for the TikTok video.\n\nThis URL can be used to embed the TikTok video in external websites or applications.\n\nIf the privacy setting of the post is \"Friends\" or \"Only you\", the video will not be viewable through this link."
+          },
+          {
+            "depth": 3,
+            "name": "share_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "A shareable URL for the TikTok video."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "creative",
+  "x-tiktok-business-version": "v1.3"
+}

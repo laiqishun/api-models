@@ -1,0 +1,353 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get the results of a split test",
+    "version": "v1.3",
+    "description": "Use this endpoint at least 24 hours after the test ends to get test results, including p-values for each metric."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/split_test/result/get/": {
+      "get": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "split_test_result_get",
+        "summary": "Get split test results.",
+        "description": "Use this endpoint at least 24 hours after the test ends to get test results, including p-values for each metric.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "split_test_group_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Split test group ID."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "split_test_status": {
+                      "type": "string",
+                      "description": "Status of the split test. \nEnum values: -  `UNKNOWN`: The status of the split test is unavailable. \n-  `NOT_STARTED`: The split test has not started because the `start_time` of the split test has not arrived yet.\n-  `IN_PROGRESS`: The split test is running.\n-  `REPORTING_GENERATING`: The `end_time` of the split test has passed and a report is being generated. \n-  `COMPLETED`: The split test either ends automatically, or is manually stopped via [/split_test/end/](https://ads.tiktok.com/marketing_api/docs?id=1742666522399746).\n- `CANCELLED`: The split test was canceled before the `start_time`. This enum value is only available for campaign level split test."
+                    },
+                    "split_test_level": {
+                      "type": "string",
+                      "description": "Split test level. \nEnum values: - `ADGROUP`(Ad group level split test.)\n- `CAMPAIGN`(Campaign level split test.)"
+                    },
+                    "object_info": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "adgroup_id": {
+                            "type": "string",
+                            "description": "Ad group ID."
+                          },
+                          "adgroup_name": {
+                            "type": "string",
+                            "description": "Ad group name."
+                          },
+                          "optimization_goal": {
+                            "type": "string",
+                            "description": "Optimization goal of the ad group. \nFor enum values, see [Enumeration - Optimization Goal](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138#item-link-Optimization%20Goal)."
+                          }
+                        }
+                      },
+                      "description": "Information about the two ad groups that are associated with the split test."
+                    },
+                    "cells": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "object_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "List of `campaign_id` or `adgroup_id` in the cell that are associated with the split test."
+                          }
+                        }
+                      },
+                      "description": "Cell list of the split test."
+                    },
+                    "test_variable": {
+                      "type": "string",
+                      "description": "Split test variable. \nEnum values: - `BIDDING_OPTIMIZATION`: Set different optimization values for bidding & optimization fields to compare how optimization methods impact your ad performance. \n- `TARGTING`: Set different targeting values at the ad group level for comparing how effective your ad groups are at reaching different audiences or demographics. \n- `CREATIVE`: Set different creatives to compare how different creatives impact your ad performance.\n- `CUSTOM`: Set multiple variables to compare how these variables impact your ad performance. This enum value is only available for campaign level split test."
+                    },
+                    "key_metric": {
+                      "type": "string",
+                      "description": "The key metric when you created this split test. \nIf no value is specified for this field, the following default values will be used: - For ad group level split test, if both ad groups use `REACH` optimization goal, the default key metric will be `COST_PER_REACH`. Otherwise, the default key metric will be `COST_PER_SHOW`. \n- For campaign level split test, the default key metric is `UNSET`."
+                    },
+                    "start_time": {
+                      "type": "string",
+                      "description": "The start time of this split test, in the format of `YYYY-MM-DD HH:MM:SS` (ad account time zone).\nExample: `2022-01-01 00:00:00`."
+                    },
+                    "end_time": {
+                      "type": "string",
+                      "description": "The end time of this split test, in the format of `YYYY-MM-DD HH:MM:SS` (ad account time zone). \nExample: `2022-01-01 00:00:00`."
+                    },
+                    "p_value_info": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "metric": {
+                            "type": "string",
+                            "description": "Metric name.\n\n - `UNSET`: Unset.\n- `CONVERT_RATE`: CVR (Conversion rate).\n-  `CLICK_THROUGH_RATE`: Click through rate (CTR).\n- `COST_PER_SHOW`: Cost per mille (CPM). \n-  `COST_PER_CONVERT`: Cost per conversion. \n-  `COST_PER_REACH`: Cost per reach. \n-  `COST_PER_CLICK`: Cost per click. \n-  `COST_PER_FOCUSED_VIEW`: Cost per focused view. \n- `FOCUSED_VIEW_RATE`: Focused view rate. \n- `COMPLETE_PAYMENT_ROAS`: Complete Payment ROAS.\n- `COST_PER_LANDING_PAGE_VIEW`: Cost per landing page view.\n- `LANDING_PAGE_VIEW_RATE`: Landing page view rate.\n- `CLICK`: Click.\n- `REACH`: Reach.\n-  `SHOW`: Impression. \n-  `CONVERT`: Conversion. \n-  `COST`: Cost."
+                          },
+                          "p_value": {
+                            "type": "number",
+                            "description": "P value of each metric. There will be a winning ad group or campaign when the p value <= 0.1."
+                          }
+                        }
+                      },
+                      "description": "Test result information."
+                    }
+                  },
+                  "description": "Returned data."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log id of the request, which uniquely identifies a request."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/split_test/result/get/",
+        "x-tiktok-business-permission": "Ads Management >Split Test > Split Test",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1742666557045761",
+          "docKind": "doc_id",
+          "docKey": "1742666557045761"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "split_test_group_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Split test group ID."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "split_test_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Status of the split test. \nEnum values: -  `UNKNOWN`: The status of the split test is unavailable. \n-  `NOT_STARTED`: The split test has not started because the `start_time` of the split test has not arrived yet.\n-  `IN_PROGRESS`: The split test is running.\n-  `REPORTING_GENERATING`: The `end_time` of the split test has passed and a report is being generated. \n-  `COMPLETED`: The split test either ends automatically, or is manually stopped via [/split_test/end/](https://ads.tiktok.com/marketing_api/docs?id=1742666522399746).\n- `CANCELLED`: The split test was canceled before the `start_time`. This enum value is only available for campaign level split test."
+          },
+          {
+            "depth": 1,
+            "name": "split_test_level",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Split test level. \nEnum values: - `ADGROUP`(Ad group level split test.)\n- `CAMPAIGN`(Campaign level split test.)"
+          },
+          {
+            "depth": 1,
+            "name": "object_info",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the two ad groups that are associated with the split test."
+          },
+          {
+            "depth": 2,
+            "name": "adgroup_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad group ID."
+          },
+          {
+            "depth": 2,
+            "name": "adgroup_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad group name."
+          },
+          {
+            "depth": 2,
+            "name": "optimization_goal",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Optimization goal of the ad group. \nFor enum values, see [Enumeration - Optimization Goal](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138#item-link-Optimization%20Goal)."
+          },
+          {
+            "depth": 1,
+            "name": "cells",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Cell list of the split test."
+          },
+          {
+            "depth": 2,
+            "name": "object_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of `campaign_id` or `adgroup_id` in the cell that are associated with the split test."
+          },
+          {
+            "depth": 1,
+            "name": "test_variable",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Split test variable. \nEnum values: - `BIDDING_OPTIMIZATION`: Set different optimization values for bidding & optimization fields to compare how optimization methods impact your ad performance. \n- `TARGTING`: Set different targeting values at the ad group level for comparing how effective your ad groups are at reaching different audiences or demographics. \n- `CREATIVE`: Set different creatives to compare how different creatives impact your ad performance.\n- `CUSTOM`: Set multiple variables to compare how these variables impact your ad performance. This enum value is only available for campaign level split test."
+          },
+          {
+            "depth": 1,
+            "name": "key_metric",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The key metric when you created this split test. \nIf no value is specified for this field, the following default values will be used: - For ad group level split test, if both ad groups use `REACH` optimization goal, the default key metric will be `COST_PER_REACH`. Otherwise, the default key metric will be `COST_PER_SHOW`. \n- For campaign level split test, the default key metric is `UNSET`."
+          },
+          {
+            "depth": 1,
+            "name": "start_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The start time of this split test, in the format of `YYYY-MM-DD HH:MM:SS` (ad account time zone).\nExample: `2022-01-01 00:00:00`."
+          },
+          {
+            "depth": 1,
+            "name": "end_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The end time of this split test, in the format of `YYYY-MM-DD HH:MM:SS` (ad account time zone). \nExample: `2022-01-01 00:00:00`."
+          },
+          {
+            "depth": 1,
+            "name": "p_value_info",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Test result information."
+          },
+          {
+            "depth": 2,
+            "name": "metric",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Metric name.\n\n - `UNSET`: Unset.\n- `CONVERT_RATE`: CVR (Conversion rate).\n-  `CLICK_THROUGH_RATE`: Click through rate (CTR).\n- `COST_PER_SHOW`: Cost per mille (CPM). \n-  `COST_PER_CONVERT`: Cost per conversion. \n-  `COST_PER_REACH`: Cost per reach. \n-  `COST_PER_CLICK`: Cost per click. \n-  `COST_PER_FOCUSED_VIEW`: Cost per focused view. \n- `FOCUSED_VIEW_RATE`: Focused view rate. \n- `COMPLETE_PAYMENT_ROAS`: Complete Payment ROAS.\n- `COST_PER_LANDING_PAGE_VIEW`: Cost per landing page view.\n- `LANDING_PAGE_VIEW_RATE`: Landing page view rate.\n- `CLICK`: Click.\n- `REACH`: Reach.\n-  `SHOW`: Impression. \n-  `CONVERT`: Conversion. \n-  `COST`: Cost."
+          },
+          {
+            "depth": 2,
+            "name": "p_value",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "P value of each metric. There will be a winning ad group or campaign when the p value <= 0.1."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log id of the request, which uniquely identifies a request."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

@@ -1,0 +1,1811 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Update a GMV Max Campaign",
+    "version": "v1.3",
+    "description": "Use this endpoint to update a GMV Max Campaign.\nThis endpoint supports incremental updates.\n> **Note**\n> If you want to update the on/off status of a GMV Max Campaign, use [/campaign/status/update/](https://business-api.tiktok.com/portal/docs?id=1739320994354178)."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/campaign/gmv_max/update/": {
+      "post": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "campaign_gmv_max_update",
+        "summary": "Update a GMV Max Campaign.",
+        "description": "Use this endpoint to update a GMV Max Campaign.\nThis endpoint supports incremental updates.\n> **Note**\n> If you want to update the on/off status of a GMV Max Campaign, use [/campaign/status/update/](https://business-api.tiktok.com/portal/docs?id=1739320994354178).",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. \nFor details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type.\nAllowed format: `application/json`."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "advertiser_id": {
+                  "type": "string",
+                  "description": "Advertiser ID. \n\nTo ensure that the ad account has exclusive GMV Max authorization for the TikTok Shop that you want to promote, call [/gmv_max/store/list/](https://business-api.tiktok.com/portal/docs?id=1822001044479041) and confirm that the returned `advertiser_id` within `exclusive_authorized_advertiser_info` is the same as the ad account that you want to use to create GMV Max Campaigns.- If the returned `advertiser_id` is not the same as the ad account that you want to use to create GMV Max Campaigns, use [/gmv_max/exclusive_authorization/create/](https://business-api.tiktok.com/portal/docs?id=1822001200356354) to grant the ad account exclusive GMV Max authorization for the TikTok Shop.\n\nNote: - Starting November 21st, 2026, all ad accounts targeting Singapore are required to complete business verification. If the advertiser’s business verification is incomplete or fails, the ad group creation, modification, and copy requests that target Singapore will be blocked. For GMV Max Campaigns, this rule applies if the TikTok Shop targets Singapore.- To retrieve the targeting region of a TikTok Shop, use [/gmv_max/store/list/](https://business-api.tiktok.com/portal/docs/get-tiktok-shops-for-gmv-max-campaigns/v1.3) and check the returned `targeting_region_codes`.\n- To confirm whether an ad account is verified, use [/account/verification/status/](https://business-api.tiktok.com/portal/docs/check-the-verification-status-of-your-account/v1.3) and pass `advertiser_id`.\n- To verify an ad account, see [Verify your Business Center account or ad account on TikTok](https://business-api.tiktok.com/portal/docs/verify-your-business-center-account-or-ad-account-on-tiktok/v1.3)."
+                },
+                "campaign_id": {
+                  "type": "string",
+                  "description": "The ID of a GMV Max Campaign.\n\n- To create a GMV Max Campaign and obtain the campaign ID, use [/campaign/gmv_max/create/](https://business-api.tiktok.com/portal/docs?id=1822000988713089).\n- To filter existing GMV Max Campaigns within your ad account, use [/gmv_max/campaign/get/](https://business-api.tiktok.com/portal/docs?id=1826463372290177)."
+                },
+                "roas_bid": {
+                  "type": "number",
+                  "description": "Valid only when `deep_bid_type` of the campaign is `VO_MIN_ROAS`.\n\n ROI target, kept to up to one decimal place. \n\nExamples: 3.2, 3.\n\nTo obtain the recommended ROI target, use [/gmv_max/bid/recommend/](https://business-api.tiktok.com/portal/docs?id=1822001024720897) and check the returned `roas_bid`."
+                },
+                "budget": {
+                  "type": "number",
+                  "description": "Daily budget. \n\n To obtain the recommended budget, use [/gmv_max/bid/recommend/](https://business-api.tiktok.com/portal/docs?id=1822001024720897) and check the returned `budget`."
+                },
+                "promotion_days": {
+                  "type": "object",
+                  "properties": {
+                    "is_enabled": {
+                      "type": "boolean",
+                      "description": "Whether to enable promotion days to automatically optimize your campaign for higher GMV during high-intent shopping dates in regions where your ads are delivering. \n\nSupported values: `true`, `false`.\n\nWhen `promotion_days` is specified, this field will be automatically set to `true`."
+                    },
+                    "auto_schedule_enabled": {
+                      "type": "boolean",
+                      "description": "Valid only when `is_enabled` is `true`.\n\nWhether to use TikTok Shop promotion days schedule.\n\nSupported values: `true`, `false`.\n\nWhen`is_enabled` is `true`, this field will be automatically set to `true`."
+                    },
+                    "custom_schedule_list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "start_date": {
+                            "type": "string",
+                            "description": "The start date of the custom promotion day schedule, in the format of `YYYY-MM-DD`(ad account time zone).\n\nNote: - The start date cannot be after the `end_date`.\n- The start date cannot be earlier than the current date.\n- The start date must be on the same day as or after the `schedule_start_time` of the campaign.\n- The custom promotion days schedule will automatically start at 00:00:00 of the start date in the ad account time zone."
+                          },
+                          "end_date": {
+                            "type": "string",
+                            "description": "The end date of the custom promotion day schedule, in the format of `YYYY-MM-DD` (ad account time zone) .\n\nNote: - The end date cannot be earlier than the current time.\n- The custom promotion days schedule will automatically end at 00:00:00 of the end date in the ad account time zone."
+                          }
+                        }
+                      },
+                      "description": "Details of the custom promotion day schedules.\n\n- If `auto_schedule_enabled` is `false`, specify at least one set of `start_date` and `end_date` in `custom_schedule_list`.\n- If `auto_schedule_enabled` is `true`, `custom_schedule_list` is optional.\nMax size: 50."
+                    },
+                    "roas_bid_multiplier": {
+                      "type": "number",
+                      "description": "The target ROI index.\nChanges to your target ROI will be in effect during promotion days and may drive higher GMV for this campaign.\n\nEnum values:- `90`: -10%. To decrease your target ROI by 10% during promotion days.\n- `80`: -20%. To decrease your target ROI by 20% during promotion days.\n- `70`: -30%. To decrease your target ROI by 30% during promotion days.\n \nNote: We will be updating the way ROI goals are calculated during promotions to improve performance accuracy and ensure fairness across campaigns. Instead of using just the value you manually specify, the system will calculate your promotional ROI goal based on the lower of your recent campaign performance (last 7 non-promotion days) or your entered ROI, and then apply the selected reduction (10%, 20%, or 30%). This will be an allowlist-only feature. You might not need to make code changes, but the returned value of ROI goal will be different."
+                    },
+                    "budget_increase_percentage": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "The increase percentage for the budget during promotion days.\n\nValue range: 50-300.\nA value of 50 means a 50% budget increase when the automatic budget increase is triggered."
+                    },
+                    "increase_limit": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "The increase limit for the daily budget during promotion days.\n\nValue range: 1-10.\nA value of 10 means allows up to 10 budget increases per day when the automatic budget increases are triggered."
+                    }
+                  },
+                  "description": "The promotion days setting details.\n\nNote: To customize the percentage and the maximum times the budget can increase per day within your promotion days settings, use `budget_increase_percentage` and `increase_limit`within this object."
+                },
+                "auto_budget": {
+                  "type": "object",
+                  "properties": {
+                    "auto_budget_enabled": {
+                      "type": "boolean",
+                      "description": "Whether to enable automatic budget increase during non-promotion days.\nEnabling automatic budget increase will allow your daily budget to be automatically increased to optimize your campaign for more sales on days when your campaign has reached at least 90% of your ROI target and at least 80% of your budget has been used. Your daily budget will reset to its original amount each day.\n\nSupported values: `true`, `false`."
+                    },
+                    "budget_increase_percentage": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "The increase percentage for the budget during non-promotion days.\n\nValue range: 50-300.\nA value of 50 means a 50% budget increase when the automatic budget increase is triggered."
+                    },
+                    "increase_limit": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "The increase limit for the budget during non-promotion days.\n\nValue range: 1-10.\nA value of 10 means allows up to 10 budget increases per day when the automatic budget increases are triggered."
+                    }
+                  },
+                  "description": "The details of the automatic budget settings during non-promotion days."
+                },
+                "auto_budget_enabled": {
+                  "type": "boolean",
+                  "description": "Whether to enable automatic budget increase.\nWhen your achieved ROI reaches at least 90% of the target and 80% or more of your budget has been used, your daily campaign budget may automatically increase by up to 10 times to capture more sales. Your budget will reset to its original amount each day.\n\n- When `is_enabled` within the object `promotion_days` is `true` and`auto_budget_enabled` is `false`, your ROI target will decrease and your daily budget will automatically increase during TikTok Shop promotion days (when `auto_schedule_enabled` is `true`) and custom promotion days as defined by `custom_schedule_list`. Your daily budget will reset to its original amount every day. During standard days, your ROI target and budget won't change.\n- When `is_enabled` within the object `promotion_days` is `true` and`auto_budget_enabled` is `true`, auto budget increase will be turned on during TikTok Shop promotion days (when `auto_schedule_enabled` is `true`), custom promotion days as defined by `custom_schedule_list`,and standard days. Your daily budget will reset to its original amount every day. During TikTok Shop promotion days and custom promotion days as defined by `custom_schedule_list`, your ROI target will decrease. During standard days, your ROI target won't change.\n- When `is_enabled` within the object `promotion_days` is `false` and`auto_budget_enabled` is `true`, your ROI won't change, your daily campaign budget may automatically increase up to 10 times to optimize gross revenue. Your daily budget will reset to its original amount every day.- However, if you specify `auto_budget_enabled` and `auto_budget` at the same time, `auto_budget_enabled` will be ignored.\n\nSupported values: `true`, `false`.\n\nNote: When you use this parameter, the automatic budget increase settings for GMV Max Campaigns are fixed in terms of percentage and maximum frequency. If you want to customize the percentage and the maximum times the budget can increase per day during non-promotion days, use `auto_budget` instead.",
+                  "x-deprecated": true
+                },
+                "item_group_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Valid when `shopping_ads_type` is `PRODUCT` and `product_specific_type` is `CUSTOMIZED_PRODUCTS`. \n\nProduct SPU (standard product unit) IDs. \n\n Max size: 50.\n\nTo obtain the list of SPU IDs for products within a TikTok Shop, use [/store/product/get/](https://business-api.tiktok.com/portal/docs?id=1793482248880130). Set `ad_creation_eligible` to `GMV_MAX` and select `item_group_id` values where `status` is `AVAILABLE` and `gmv_max_ads_status` is `UNOCCUPIED`."
+                },
+                "schedule_type": {
+                  "type": "string",
+                  "description": "Schedule type.\n\nEnum values:- `SCHEDULE_FROM_NOW`: To run the campaign continuously after the scheduled start time.\n- `SCHEDULE_START_END`: To run the campaign between the scheduled start time and end time."
+                },
+                "schedule_end_time": {
+                  "type": "string",
+                  "description": "- Required when `schedule_type` is `SCHEDULE_START_END`. \n- Not supported when `schedule_type` is `SCHEDULE_FROM_NOW`. \n\nCampaign delivery end time, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0)."
+                },
+                "affiliate_posts_enabled": {
+                  "type": "boolean",
+                  "description": "Valid only when the following conditions are both met:- `shopping_ads_type` is `PRODUCT`\n- `product_video_specific_type` is `AUTO_SELECTION`\nWhether to enable affiliate posts for your Product GMV Max Campaign.\nAffiliate posts are TikTok posts created by affiliates (creators participating in the TikTok Shop Affiliate Program) and authorized for use in TikTok Shop Ads. Learn more [about affiliate creatives for TikTok Shop Ads](https://ads.tiktok.com/help/article/about-affiliate-creatives-for-tiktok-shop-ads).\n\nSupported values: `true`, `false`."
+                },
+                "item_list": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "item_id": {
+                        "type": "string",
+                        "description": "Required when `item_list` is passed.\n\n The ID of the TikTok post."
+                      },
+                      "spu_id_list": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Required when `item_list` is passed. \n\n Product SPU IDs associated with the TikTok post."
+                      },
+                      "identity_info": {
+                        "type": "object",
+                        "properties": {
+                          "identity_id": {
+                            "type": "string",
+                            "description": "Required when `item_list` is passed.\n\n Identity ID."
+                          },
+                          "identity_type": {
+                            "type": "string",
+                            "description": "Required when `item_list` is passed.\n\nIdentity type. \n\nEnum values: - `AUTH_CODE`: Authorized User. This type of identity is created when you use the authorization code to access a TikTok account or a TikTok post.\n- `TT_USER`: TikTok User. This type of identity is created when you bind your TikTok For Business account with your TikTok Business Account, or when you bind your TikTok For Business account with your regular TikTok account and then upgrade the account to Business Account.\n- `BC_AUTH_TT`: TikTok Account User in Business Center. This type of identity is created when you add a TikTok account to your Business Center, and the TikTok account owner approves your request. \n- `TTS_TT`: TikTok Account User for TikTok Shop. This type of identity is created when you set an official TikTok account for the TikTok Shop."
+                          },
+                          "identity_authorized_bc_id": {
+                            "type": "string",
+                            "description": "Required when `identity_type` is `BC_AUTH_TT`. \n\n The ID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+                          },
+                          "identity_authorized_shop_id": {
+                            "type": "string",
+                            "description": "Required only when `dentity_type` is `BC_AUTH_TT` and `identity_authorized_shop_id` is returned for the identity from [/gmv_max/identity/get/](https://business-api.tiktok.com/portal/docs?id=1822001101474882). \n\n The ID of the TikTok Shop that a TikTok Account User in Business Center identity is associated with."
+                          },
+                          "store_id": {
+                            "type": "string",
+                            "description": "Required when `identity_type` is `TTS_TT`. \n\nThe ID of the TikTok Shop that a TikTok Account User for TikTok Shop identity is associated with."
+                          }
+                        },
+                        "description": "Required when `item_list` is passed. \n\nInformation about the identity associated with the TikTok post."
+                      },
+                      "video_info": {
+                        "type": "object",
+                        "properties": {
+                          "video_id": {
+                            "type": "string",
+                            "description": "Required when `item_list` is passed. \n\n The ID of the video."
+                          }
+                        },
+                        "description": "Required when `item_list` is passed. \n\nDetails of the video in the post."
+                      }
+                    }
+                  },
+                  "description": "Valid when `shopping_ads_type` is `PRODUCT` and `product_video_specific_type` is `CUSTOM_SELECTION`. \n\nThe list of authorized TikTok posts or customized TikTok posts to associate with the Product GMV Max campaign.- Authorized TikTok posts are existing posts featuring your selected products from your TikTok accounts or authorized using video codes.- If you want to manually select authorized TikTok posts only for the Product GMV Max campaign, include their details using `item_list` and do not specify `custom_anchor_video_list`.\n\n- Customized TikTok posts are posts built by adding customized product links to videos. Two types are supported: campaign-level customized posts and shop-level customized posts.- Campaign-level customized TikTok posts are newly created posts for the campaign, built by adding customized product links to your selected videos at the campaign level. These posts will be exclusive to this Product GMV Max campaign.- If you want to manually select campaign-level customized TikTok posts for the Product GMV Max campaign, include details of the videos to be used in customized posts using `item_list` and specify `custom_anchor_video_list` simultaneously.\n\n- Shop-level customized TikTok posts are newly created posts for the TikTok Shop, built by adding customized product links to your selected videos at the TikTok Shop level. These posts will be automatically added to this Product GMV Max campaign if the linked products are included in the campaign.- If you want to manually select shop-level customized TikTok posts for the Product GMV Max campaign, include their details using `item_list` and do not specify `custom_anchor_video_list`.\n- To obtain shop-level customized TikTok posts, use [/gmv_max/creation/custom_anchor_video_list/get/](https://business-api.tiktok.com/portal/docs/get-customized-tiktok-posts/v1.3) with the `campaign_id` filter unspecified.\n\nMax size: 50.\n\nTo obtain a list of TikTok posts available for a Product GMV Max Campaign using the same TikTok Shop, use [/gmv_max/video/get/](https://business-api.tiktok.com/portal/docs?id=1822001168512129). \n\nImportant: The campaign-level customized posts feature will be deprecated by January 15th, 2027. To ensure a seamless integration, create shop-level customized posts using [/gmv_max/creation/custom_anchor_video_list/create/](https://business-api.tiktok.com/portal/docs/create-shop-level-customized-tiktok-posts/v1.3) and retrieve the details of videos used in customized posts using [/gmv_max/creation/custom_anchor_video_list/get/](https://business-api.tiktok.com/portal/docs/get-customized-tiktok-posts/v1.3) and [/gmv_max/creation/shop_video/video_anchors/](https://business-api.tiktok.com/portal/docs/get-product-linkage-details-of-videos-in-customized-posts/v1.3)."
+                },
+                "custom_anchor_video_list": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "item_id": {
+                        "type": "string",
+                        "description": "Required when `custom_anchor_video_list` is passed.\n\nThe ID of a TikTok video to be used in a customized post.\n\nTo retrieve eligible videos, use [/gmv_max/video/get/](https://business-api.tiktok.com/portal/docs?id=1822001168512129) with `custom_posts_eligible` set to true."
+                      },
+                      "spu_id_list": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Required when `custom_anchor_video_list` is passed.\n\nThe SPU IDs of the products to associate with the customized product anchor link in the TikTok post.\n\nMax size: 1."
+                      },
+                      "identity_info": {
+                        "type": "object",
+                        "properties": {
+                          "identity_id": {
+                            "type": "string",
+                            "description": "Required when `custom_anchor_video_list` is passed.\n\nIdentity ID.\n\nTo obtain a list of identities available for GMV Max Campaigns, use [/gmv_max/identity/get/](https://business-api.tiktok.com/portal/docs?id=1822001101474882)."
+                          },
+                          "identity_type": {
+                            "type": "string",
+                            "description": "Required when `custom_anchor_video_list` is passed.\n\nIdentity type.\n\nEnum values:- `AUTH_CODE`: Authorized User. This type of identity is created when you use the authorization code to access a TikTok account or a TikTok post.\n- `TT_USER`: TikTok User. This type of identity is created when you bind your TikTok For Business account with your TikTok Business Account, or when you bind your TikTok For Business account with your regular TikTok account and then upgrade the account to Business Account.\n- `BC_AUTH_TT`: TikTok Account User in Business Center. This type of identity is created when you add a TikTok account to your Business Center, and the TikTok account owner approves your request.\n- `TTS_TT`: TikTok Account User for TikTok Shop. This type of identity is created when you set an official TikTok account for the TikTok Shop."
+                          },
+                          "identity_authorized_bc_id": {
+                            "type": "string",
+                            "description": "Required when `identity_type` is `BC_AUTH_TT`.\n\nThe ID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+                          },
+                          "identity_authorized_shop_id": {
+                            "type": "string",
+                            "description": "Required only when `identity_type` is `BC_AUTH_TT` and `identity_authorized_shop_id` is returned for the identity from [/gmv_max/identity/get/](https://business-api.tiktok.com/portal/docs?id=1822001101474882).\n\nThe ID of the TikTok Shop that a TikTok Account User in Business Center identity is associated with."
+                          },
+                          "store_id": {
+                            "type": "string",
+                            "description": "Required when `identity_type` is `TTS_TT`.\n\nThe ID of the TikTok Shop that a TikTok Account User for TikTok Shop identity is associated with."
+                          }
+                        },
+                        "description": "Required when `custom_anchor_video_list` is passed.\n\nInformation about the identity to associate with the post."
+                      }
+                    }
+                  },
+                  "description": "The list of customized TikTok posts to associate with the Product GMV Max campaign.\nCustomized TikTok posts are posts created during campaign setup by adding customized product links for your products (`spu_id_list` within `custom_anchor_video_list`) to specified videos (`item_id` within `custom_anchor_video_list`). These posts will be exclusive to this Product GMV Max campaign.- For manual selection: When `shopping_ads_type` is `PRODUCT` and `product_video_specific_type` is `CUSTOM_SELECTION`, specify the videos to be used in customized posts using this field.\n- For auto selection: When `shopping_ads_type` is `PRODUCT` and `product_video_specific_type` is `AUTO_SELECTION`, specify the videos to be auto-selected for customized posts using this field.\n\nMax size: 2,000.\n\nImportant: This field will be deprecated along with the campaign-level customized posts feature by January 15th, 2027. To ensure a seamless integration, create shop-level customized posts using [/gmv_max/creation/custom_anchor_video_list/create/](https://business-api.tiktok.com/portal/docs/create-shop-level-customized-tiktok-posts/v1.3) and retrieve the details of videos used in customized posts using [/gmv_max/creation/custom_anchor_video_list/get/](https://business-api.tiktok.com/portal/docs/get-customized-tiktok-posts/v1.3) and [/gmv_max/creation/shop_video/video_anchors/](https://business-api.tiktok.com/portal/docs/get-product-linkage-details-of-videos-in-customized-posts/v1.3).\n\nNote: - If you want to specify more than 200 customized posts for a Product GMV Max Campaign, you can update the `custom_anchor_video_list` of the campaign incrementally, with updates limited to 200 additional posts per request. - For example, if you created the campaign with 200 customized posts and want to increase the post count to 400, specify 400 customized posts including the original 200 and the additional 200 ones through this field. \n\n- If you want to remove certain customized posts from the Product GMV Max Campaign, make sure to remove the posts from both `custom_anchor_video_list` and `item_list` simultaneously.",
+                  "x-deprecated": true
+                },
+                "campaign_name": {
+                  "type": "string",
+                  "description": "The name of the GMV Max Campaign."
+                }
+              },
+              "required": [
+                "advertiser_id",
+                "campaign_id"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "advertiser_id": {
+                      "type": "string",
+                      "description": "Advertiser ID."
+                    },
+                    "operation_status": {
+                      "type": "string",
+                      "description": "The status of the GMV Max Campaign.\n\nEnum values:- `DISABLE`: Disabled.\n- `ENABLE`: Enabled."
+                    },
+                    "campaign_id": {
+                      "type": "string",
+                      "description": "The ID of the GMV Max Campaign."
+                    },
+                    "campaign_name": {
+                      "type": "string",
+                      "description": "The name of the GMV Max Campaign."
+                    },
+                    "store_id": {
+                      "type": "string",
+                      "description": "The ID of the TikTok Shop."
+                    },
+                    "store_authorized_bc_id": {
+                      "type": "string",
+                      "description": "ID of the Business Center that is authorized to access the TikTok Shop (`store_id`)."
+                    },
+                    "shopping_ads_type": {
+                      "type": "string",
+                      "description": "The type of the GMV Max Campaign.\n\nEnum values:- `PRODUCT`: Product GMV Max Campaign.\n- `LIVE`: Live GMV Max Campaign."
+                    },
+                    "product_specific_type": {
+                      "type": "string",
+                      "description": "Different dimensions to choose products. \n\nEnum values:- `ALL`: Allow TikTok to dynamically choose from all products within the TikTok Shop.\n- `CUSTOMIZED_PRODUCTS`: Specify a customized number of products within the TikTok Shop.\n- `UNSET`: Unset."
+                    },
+                    "item_group_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Returned only when `shopping_ads_type` is `PRODUCT` and `product_specific_type` is `CUSTOMIZED_PRODUCTS`. \n\nProduct SPU (standard product unit) IDs."
+                    },
+                    "optimization_goal": {
+                      "type": "string",
+                      "description": "Optimization goal. \n\nEnum value:- `VALUE`: Gross revenue."
+                    },
+                    "roi_protection_enabled": {
+                      "type": "boolean",
+                      "description": "Whether the campaign is eligible for ROI protection. \nROI protection is a feature that automatically issues ad credits when the return on investment (ROI) for your campaign falls below a certain threshold despite following GMV Max guidelines and best practices. To learn about the eligibility criteria for ROI protection and scenarios where the campaign is ineligible for ROI protection, see [About ROI protection for GMV Max campaigns](https://ads.tiktok.com/help/article/about-roi-protection-for-gmv-max-campaigns).\n\nSupported values: `true`, `false`."
+                    },
+                    "deep_bid_type": {
+                      "type": "string",
+                      "description": "Bid strategy. \n\nEnum value:- `VO_MIN_ROAS`: Minimum ROAS. Bid with an ROI target."
+                    },
+                    "roas_bid": {
+                      "type": "number",
+                      "description": "Returned only when `deep_bid_type` is `VO_MIN_ROAS`.\n\nROI target."
+                    },
+                    "budget": {
+                      "type": "number",
+                      "description": "Daily budget."
+                    },
+                    "promotion_days": {
+                      "type": "object",
+                      "properties": {
+                        "is_enabled": {
+                          "type": "boolean",
+                          "description": "Whether to enable promotion days to automatically optimize your campaign for higher GMV during high-intent shopping dates in regions where your ads are delivering. \nWhen promotion days are active for this campaign, your ad credits will be calculated for your promotion days target ROI setting.\n\nSupported values: `true`, `false`."
+                        },
+                        "auto_schedule_enabled": {
+                          "type": "boolean",
+                          "description": "Whether to use TikTok Shop promotion days schedule.\n\nSupported values: `true`, `false`."
+                        },
+                        "custom_schedule_list": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "start_time": {
+                                "type": "string",
+                                "description": "The start time of the custom promotion day schedule, in the format of `YYYY-MM-DD` (ad account time zone)."
+                              },
+                              "end_time": {
+                                "type": "string",
+                                "description": "The end time of the custom promotion day schedule, in the format of `YYYY-MM-DD`  (ad account time zone)."
+                              }
+                            }
+                          },
+                          "description": "Details of the custom promotion day schedules."
+                        },
+                        "roas_bid_multiplier": {
+                          "type": "number",
+                          "description": "The target ROI index.\nChanges to your target ROI will be in effect during promotion days and may drive higher GMV for this campaign.\n\nEnum values:- `90`: -10%. To decrease your target ROI by 10% during promotion days.\n- `80`: -20%. To decrease your target ROI by 20% during promotion days.\n- `70`: -30%. To decrease your target ROI by 30% during promotion days."
+                        },
+                        "adjusted_roas_bid": {
+                          "type": "number",
+                          "description": "Promotion days target ROI."
+                        },
+                        "budget_increase_percentage": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The increase percentage for the budget during promotion days.\n\nA value of 50 means a 50% budget increase when the automatic budget increase is triggered."
+                        },
+                        "increase_limit": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The increase limit for the daily budget during promotion days.\n\nA value of 10 means allows up to 10 budget increases per day when the automatic budget increases are triggered."
+                        },
+                        "current_budget": {
+                          "type": "number",
+                          "description": "The specified campaign daily budget (`budget`)."
+                        },
+                        "next_increase": {
+                          "type": "number",
+                          "description": "The increase in budget compared with your specified campaign daily budget (`budget`).\n\nFormula: `next_increase` = `current_budget` x `budget_increase_percentage`.\n\nFor example, if `budget` is 300 USD and `budget_increase_percentage` is 50, `next_increase` will be 150 USD, indicating a daily budget increase of 150 USD."
+                        },
+                        "remained_times": {
+                          "type": "number",
+                          "description": "The remaining times of automatic budget increases."
+                        },
+                        "maximum_budget": {
+                          "type": "number",
+                          "description": "The maximum possible budget.\n\nFormula: `maximum_budget` = `current_budget` + `current_budget` x `budget_increase_percentage` x `remained_times`.\n\nFor example, if `current_budget` is 200 USD, `budget_increase_percentage` is 50, and `remained_times` is 10,  your `maximum_budget` will be 1200 USD, as the increase can occur up to 10 times daily."
+                        },
+                        "estimated_gross_revenue_increase": {
+                          "type": "string",
+                          "description": "The estimated percentage increase in gross revenue due to the ROI change during promotion days. \n\nExample: `24%`."
+                        }
+                      },
+                      "description": "The promotion days setting details."
+                    },
+                    "auto_budget": {
+                      "type": "object",
+                      "properties": {
+                        "auto_budget_enabled": {
+                          "type": "boolean",
+                          "description": "Whether to enable automatic budget increase during non-promotion days.\n\nEnabling automatic budget increase will allow your daily budget to be automatically increased to optimize your campaign for more sales on days when your campaign has reached at least 90% of your ROI target and at least 80% of your budget has been used. Your daily budget will reset to its original amount each day.\n\nSupported values: `true`, `false`."
+                        },
+                        "budget_increase_percentage": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The increase percentage for the budget during non-promotion days.\n\nA value of 50 means a 50% budget increase when the automatic budget increase is triggered."
+                        },
+                        "increase_limit": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The increase limit for the daily budget during non-promotion days.\n\nA value of 10 means allows up to 10 budget increases per day when the automatic budget increases are triggered."
+                        },
+                        "current_budget": {
+                          "type": "number",
+                          "description": "The specified campaign daily budget (`budget`)."
+                        },
+                        "next_increase": {
+                          "type": "number",
+                          "description": "The increase in budget compared with your specified campaign daily budget (`budget`).\n\nFormula: `next_increase` = `current_budget` x `budget_increase_percentage`.\n\nFor example, if `budget` is 300 USD and `budget_increase_percentage` is 50, `next_increase` will be 150 USD, indicating a daily budget increase of 150 USD."
+                        },
+                        "remained_times": {
+                          "type": "number",
+                          "description": "The remaining times of automatic budget increases."
+                        },
+                        "maximum_budget": {
+                          "type": "number",
+                          "description": "The maximum possible budget.\n\nFormula: `maximum_budget` = `current_budget` + `current_budget` x `budget_increase_percentage` x `remained_times`.\n\nFor example, if `current_budget` is 200 USD, `budget_increase_percentage` is 50, and `remained_times` is 10,  your `maximum_budget` will be 1200 USD, as the increase can occur up to 10 times daily."
+                        }
+                      },
+                      "description": "The details of the automatic budget settings during non-promotion days."
+                    },
+                    "auto_budget_enabled": {
+                      "type": "boolean",
+                      "description": "Whether to enable automatic budget increase.\nWhen your achieved ROI reaches at least 90% of the target and 80% or more of your budget has been used, your daily campaign budget may automatically increase by up to 10 times to capture more sales. Your budget will reset to its original amount each day.\n\n- When `is_enabled` within the object `promotion_days` is `true` and`auto_budget_enabled` is `false`, your ROI target will decrease and your daily budget will automatically increase during TikTok Shop promotion days (when `auto_schedule_enabled` is `true`) and custom promotion days as defined by `custom_schedule_list`. Your daily budget will reset to its original amount every day. During standard days, your ROI target and budget won't change.\n- When `is_enabled` within the object `promotion_days` is `true` and`auto_budget_enabled` is `true`, auto budget increase will be turned on during TikTok Shop promotion days (when `auto_schedule_enabled` is `true`), custom promotion days as defined by `custom_schedule_list`,and standard days. Your daily budget will reset to its original amount every day. During TikTok Shop promotion days and custom promotion days as defined by `custom_schedule_list`, your ROI target will decrease. During standard days, your ROI target won't change.\n- When `is_enabled` within the object `promotion_days` is `false` and`auto_budget_enabled` is `true`, your ROI won't change, your daily campaign budget may automatically increase up to 10 times to optimize gross revenue. Your daily budget will reset to its original amount every day.\n\nSupported values: `true`, `false`.",
+                      "x-deprecated": true
+                    },
+                    "schedule_type": {
+                      "type": "string",
+                      "description": "Schedule type.\n\nEnum values:- `SCHEDULE_FROM_NOW`: To run the campaign continuously after the scheduled start time.\n- `SCHEDULE_START_END`: To run the campaign between the scheduled start time and end time."
+                    },
+                    "schedule_start_time": {
+                      "type": "string",
+                      "description": "Campaign delivery start time, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0)."
+                    },
+                    "schedule_end_time": {
+                      "type": "string",
+                      "description": "Campaign delivery end time, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0)."
+                    },
+                    "placements": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Placements.\nThe apps where you want to deliver your campaign. \n\n Enum values: - `PLACEMENT_TIKTOK`: TikTok.\n- `PLACEMENT_PANGLE`: Pangle.\n\nNote:  - Product GMV Max Campaigns automatically explore and choose from the most extensive audience scope across TikTok and Pangle. Learn more [about Pangle](https://ads.tiktok.com/help/article/pangle-placement).\n- If you want to opt out of the Pangle placement for your Product GMV Max Campaigns, contact your TikTok representative."
+                    },
+                    "location_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The IDs of the targeted locations. \n\n To learn about the corresponding location for a location ID, see [Location IDs](https://business-api.tiktok.com/portal/docs?id=1739311040498689)."
+                    },
+                    "age_groups": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The targeted age groups.\n\n For enum values, see [Enumeration - Age Group](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138#item-link-Age%20Group)."
+                    },
+                    "product_video_specific_type": {
+                      "type": "string",
+                      "description": "The video selection mode. \n\nEnum values:- `AUTO_SELECTION`: To autoselect videos.\n- `CUSTOM_SELECTION`: To manually select videos. \n- `UNSET`: Unset."
+                    },
+                    "identity_list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "identity_id": {
+                            "type": "string",
+                            "description": "Identity ID."
+                          },
+                          "identity_type": {
+                            "type": "string",
+                            "description": "Identity type. \n\nEnum values: - `AUTH_CODE`: Authorized User. This type of identity is created when you use the authorization code to access a TikTok account or a TikTok post.\n- `TT_USER`: TikTok User. This type of identity is created when you bind your TikTok For Business account with your TikTok Business Account, or when you bind your TikTok For Business account with your regular TikTok account and then upgrade the account to Business Account.\n- `BC_AUTH_TT`: TikTok Account User in Business Center. This type of identity is created when you add a TikTok account to your Business Center, and the TikTok account owner approves your request. \n- `TTS_TT`: TikTok Account User for TikTok Shop. This type of identity is created when you set an official TikTok account for the TikTok Shop."
+                          },
+                          "identity_authorized_bc_id": {
+                            "type": "string",
+                            "description": "Returned only when `identity_type` is `BC_AUTH_TT`. \n\nThe ID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+                          },
+                          "identity_authorized_shop_id": {
+                            "type": "string",
+                            "description": "Returned for some `BC_AUTH_TT` identities. \n\nThe ID of the TikTok Shop that the TikTok Account User in Business Center identity is associated with."
+                          },
+                          "store_id": {
+                            "type": "string",
+                            "description": "Returned only when `identity_type` is `TTS_TT`. \n\nThe ID of the TikTok Shop that a TikTok Account User for TikTok Shop identity is associated with."
+                          }
+                        }
+                      },
+                      "description": "The list of identities (TikTok accounts) associated with the GMV Max Campaign."
+                    },
+                    "affiliate_posts_enabled": {
+                      "type": "boolean",
+                      "description": "Whether to enable affiliate posts for your Product GMV Max Campaign.\nAffiliate posts are TikTok posts created by affiliates (creators participating in the TikTok Shop Affiliate Program) and authorized for use in TikTok Shop Ads. Learn more [about affiliate creatives for TikTok Shop Ads](https://ads.tiktok.com/help/article/about-affiliate-creatives-for-tiktok-shop-ads).\n\nSupported values: `true`, `false`."
+                    },
+                    "item_list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "item_id": {
+                            "type": "string",
+                            "description": "The ID of the TikTok post."
+                          },
+                          "text": {
+                            "type": "string",
+                            "description": "The caption of the TikTok post."
+                          },
+                          "spu_id_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "The list of Product SPU IDs that the TikTok post is associated with."
+                          },
+                          "identity_info": {
+                            "type": "object",
+                            "properties": {
+                              "identity_id": {
+                                "type": "string",
+                                "description": "Identity ID."
+                              },
+                              "identity_type": {
+                                "type": "string",
+                                "description": "Identity type. \n\nEnum values: - `AUTH_CODE`: Authorized User. This type of identity is created when you use the authorization code to access a TikTok account or a TikTok post.\n- `TT_USER`: TikTok User. This type of identity is created when you bind your TikTok For Business account with your TikTok Business Account, or when you bind your TikTok For Business account with your regular TikTok account and then upgrade the account to Business Account.\n- `BC_AUTH_TT`: TikTok Account User in Business Center. This type of identity is created when you add a TikTok account to your Business Center, and the TikTok account owner approves your request. \n- `TTS_TT`: TikTok Account User for TikTok Shop. This type of identity is created when you set an official TikTok account for the TikTok Shop."
+                              },
+                              "identity_authorized_bc_id": {
+                                "type": "string",
+                                "description": "Returned only when `identity_type` is `BC_AUTH_TT`. \n\nThe ID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+                              },
+                              "identity_authorized_shop_id": {
+                                "type": "string",
+                                "description": "Returned for some `BC_AUTH_TT` identities. \n\nThe ID of the TikTok Shop that the TikTok Account User in Business Center identity is associated with."
+                              },
+                              "store_id": {
+                                "type": "string",
+                                "description": "Returned only when `identity_type` is `TTS_TT`. \n\nThe ID of the TikTok Shop that a TikTok Account User for TikTok Shop identity is associated with."
+                              },
+                              "profile_image": {
+                                "type": "string",
+                                "description": "Temporary profile image URL for the TikTok account that is associated with the identity. \n\nValidity period: around 48 hours. The expiration time is included in the URL after the `x-expires` parameter, in the format of an Epoch/Unix timestamp in seconds.\n\nOnce the URL expires, you need to call [/campaign/gmv_max/info/](https://business-api.tiktok.com/portal/docs?id=1822000968821762) to obtain a new URL."
+                              },
+                              "user_name": {
+                                "type": "string",
+                                "description": "The username of the TikTok account that is associated with the identity."
+                              }
+                            },
+                            "description": "Information about the identity associated with the TikTok post."
+                          },
+                          "video_info": {
+                            "type": "object",
+                            "properties": {
+                              "video_id": {
+                                "type": "string",
+                                "description": "The ID of the video."
+                              },
+                              "video_cover_url": {
+                                "type": "string",
+                                "description": "Temporary URL for the video cover.\n\nValidity period: around 24 hours. The expiration time is included in the URL after the `x-expires` parameter, in the format of an Epoch/Unix timestamp in seconds. \n\nOnce the URL expires, you need to call [/campaign/gmv_max/info/](https://business-api.tiktok.com/portal/docs?id=1822000968821762) to obtain a new URL."
+                              },
+                              "preview_url": {
+                                "type": "string",
+                                "description": "Temporary preview URL for the video. \n\nValidity period: six hours.\n\nOnce the URL expires, you need to call [/campaign/gmv_max/info/](https://business-api.tiktok.com/portal/docs?id=1822000968821762) to obtain a new URL."
+                              },
+                              "height": {
+                                "type": "number",
+                                "description": "The height of the video in pixels. \n\n Example: 1920."
+                              },
+                              "width": {
+                                "type": "number",
+                                "description": "The width of the video in pixels.\n\nExample: 1080."
+                              },
+                              "bit_rate": {
+                                "type": "number",
+                                "description": "The bit rate of the video in bps. \n\nExample: 8500323."
+                              },
+                              "duration": {
+                                "type": "number",
+                                "description": "The duration of the video in seconds. \n\nExample: 3.669."
+                              },
+                              "size": {
+                                "type": "number",
+                                "description": "The size of the video in bytes. \n\nExample: 3898461."
+                              },
+                              "signature": {
+                                "type": "string",
+                                "description": "The MD5 of the video. \n\nExample: `ab1cd2345e678fghi91jkl23b456m7no`."
+                              },
+                              "format": {
+                                "type": "string",
+                                "description": "The format of the video.\n\nExample: `mp4`."
+                              },
+                              "definition": {
+                                "type": "string",
+                                "description": "The definition of the video.\n\n Example: `1080p`."
+                              },
+                              "fps": {
+                                "type": "number",
+                                "description": "The frames per second (FPS) of the video. \n\nExample: 27."
+                              }
+                            },
+                            "description": "Details of the video in the post."
+                          }
+                        }
+                      },
+                      "description": "The list of authorized TikTok posts associated with the GMV Max campaign. \nAuthorized TikTok posts are existing posts featuring your selected products from your TikTok accounts or authorized using video codes."
+                    },
+                    "campaign_custom_anchor_video_id": {
+                      "type": "string",
+                      "description": "The ID of the collection of customized posts created in the Product GMV Max Campaign.\n\nYou can pass this field to [/gmv_max/custom_anchor_video_list/get/](https://business-api.tiktok.com/portal/docs?id=1830215925061633) to obtain the details of the customized posts within the collection.\n\nImportant: This field will be deprecated by January 15th, 2027. To ensure a seamless integration, retrieve the details of videos used in customized posts using [/gmv_max/creation/custom_anchor_video_list/get/](https://business-api.tiktok.com/portal/docs/get-customized-tiktok-posts/v1.3) and [/gmv_max/creation/shop_video/video_anchors/](https://business-api.tiktok.com/portal/docs/get-product-linkage-details-of-videos-in-customized-posts/v1.3).",
+                      "x-deprecated": true
+                    },
+                    "custom_anchor_video_list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "item_id": {
+                            "type": "string",
+                            "description": "The ID of the TikTok post."
+                          },
+                          "spu_id_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "The list of Product SPU IDs that the TikTok post is associated with."
+                          },
+                          "identity_info": {
+                            "type": "object",
+                            "properties": {
+                              "identity_id": {
+                                "type": "string",
+                                "description": "Identity ID."
+                              },
+                              "identity_type": {
+                                "type": "string",
+                                "description": "Identity type. \n\nEnum values: - `AUTH_CODE`: Authorized User. This type of identity is created when you use the authorization code to access a TikTok account or a TikTok post.\n- `TT_USER`: TikTok User. This type of identity is created when you bind your TikTok For Business account with your TikTok Business Account, or when you bind your TikTok For Business account with your regular TikTok account and then upgrade the account to Business Account.\n- `BC_AUTH_TT`: TikTok Account User in Business Center. This type of identity is created when you add a TikTok account to your Business Center, and the TikTok account owner approves your request. \n- `TTS_TT`: TikTok Account User for TikTok Shop. This type of identity is created when you set an official TikTok account for the TikTok Shop."
+                              },
+                              "identity_authorized_bc_id": {
+                                "type": "string",
+                                "description": "Returned only when `identity_type` is `BC_AUTH_TT`. \n\nThe ID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+                              },
+                              "identity_authorized_shop_id": {
+                                "type": "string",
+                                "description": "Returned for some `BC_AUTH_TT` identities. \n\nThe ID of the TikTok Shop that the TikTok Account User in Business Center identity is associated with."
+                              },
+                              "store_id": {
+                                "type": "string",
+                                "description": "Returned only when `identity_type` is `TTS_TT`. \n\nThe ID of the TikTok Shop that a TikTok Account User for TikTok Shop identity is associated with."
+                              }
+                            },
+                            "description": "Information about the identity associated with the TikTok post."
+                          }
+                        }
+                      },
+                      "description": "The list of customized TikTok posts associated with the GMV Max campaign. \nCustomized TikTok posts are posts with custom product links. \n\nImportant: This field will be deprecated by January 15th, 2027. To ensure a seamless integration, retrieve the details of videos used in customized posts using [/gmv_max/creation/custom_anchor_video_list/get/](https://business-api.tiktok.com/portal/docs/get-customized-tiktok-posts/v1.3) and [/gmv_max/creation/shop_video/video_anchors/](https://business-api.tiktok.com/portal/docs/get-product-linkage-details-of-videos-in-customized-posts/v1.3).",
+                      "x-deprecated": true
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/campaign/gmv_max/update/",
+        "x-tiktok-business-permission": "Ads Management > Campaign > Create and Update Campaigns",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1822001009002497",
+          "docKind": "doc_id",
+          "docKey": "1822001009002497"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. \nFor details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type.\nAllowed format: `application/json`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID. \n\nTo ensure that the ad account has exclusive GMV Max authorization for the TikTok Shop that you want to promote, call [/gmv_max/store/list/](https://business-api.tiktok.com/portal/docs?id=1822001044479041) and confirm that the returned `advertiser_id` within `exclusive_authorized_advertiser_info` is the same as the ad account that you want to use to create GMV Max Campaigns.- If the returned `advertiser_id` is not the same as the ad account that you want to use to create GMV Max Campaigns, use [/gmv_max/exclusive_authorization/create/](https://business-api.tiktok.com/portal/docs?id=1822001200356354) to grant the ad account exclusive GMV Max authorization for the TikTok Shop.\n\nNote: - Starting November 21st, 2026, all ad accounts targeting Singapore are required to complete business verification. If the advertiser’s business verification is incomplete or fails, the ad group creation, modification, and copy requests that target Singapore will be blocked. For GMV Max Campaigns, this rule applies if the TikTok Shop targets Singapore.- To retrieve the targeting region of a TikTok Shop, use [/gmv_max/store/list/](https://business-api.tiktok.com/portal/docs/get-tiktok-shops-for-gmv-max-campaigns/v1.3) and check the returned `targeting_region_codes`.\n- To confirm whether an ad account is verified, use [/account/verification/status/](https://business-api.tiktok.com/portal/docs/check-the-verification-status-of-your-account/v1.3) and pass `advertiser_id`.\n- To verify an ad account, see [Verify your Business Center account or ad account on TikTok](https://business-api.tiktok.com/portal/docs/verify-your-business-center-account-or-ad-account-on-tiktok/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "campaign_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The ID of a GMV Max Campaign.\n\n- To create a GMV Max Campaign and obtain the campaign ID, use [/campaign/gmv_max/create/](https://business-api.tiktok.com/portal/docs?id=1822000988713089).\n- To filter existing GMV Max Campaigns within your ad account, use [/gmv_max/campaign/get/](https://business-api.tiktok.com/portal/docs?id=1826463372290177)."
+          },
+          {
+            "depth": 0,
+            "name": "roas_bid",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when `deep_bid_type` of the campaign is `VO_MIN_ROAS`.\n\n ROI target, kept to up to one decimal place. \n\nExamples: 3.2, 3.\n\nTo obtain the recommended ROI target, use [/gmv_max/bid/recommend/](https://business-api.tiktok.com/portal/docs?id=1822001024720897) and check the returned `roas_bid`."
+          },
+          {
+            "depth": 0,
+            "name": "budget",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Daily budget. \n\n To obtain the recommended budget, use [/gmv_max/bid/recommend/](https://business-api.tiktok.com/portal/docs?id=1822001024720897) and check the returned `budget`."
+          },
+          {
+            "depth": 0,
+            "name": "promotion_days",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The promotion days setting details.\n\nNote: To customize the percentage and the maximum times the budget can increase per day within your promotion days settings, use `budget_increase_percentage` and `increase_limit`within this object."
+          },
+          {
+            "depth": 1,
+            "name": "is_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to enable promotion days to automatically optimize your campaign for higher GMV during high-intent shopping dates in regions where your ads are delivering. \n\nSupported values: `true`, `false`.\n\nWhen `promotion_days` is specified, this field will be automatically set to `true`."
+          },
+          {
+            "depth": 1,
+            "name": "auto_schedule_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when `is_enabled` is `true`.\n\nWhether to use TikTok Shop promotion days schedule.\n\nSupported values: `true`, `false`.\n\nWhen`is_enabled` is `true`, this field will be automatically set to `true`."
+          },
+          {
+            "depth": 1,
+            "name": "custom_schedule_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Details of the custom promotion day schedules.\n\n- If `auto_schedule_enabled` is `false`, specify at least one set of `start_date` and `end_date` in `custom_schedule_list`.\n- If `auto_schedule_enabled` is `true`, `custom_schedule_list` is optional.\nMax size: 50."
+          },
+          {
+            "depth": 2,
+            "name": "start_date",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The start date of the custom promotion day schedule, in the format of `YYYY-MM-DD`(ad account time zone).\n\nNote: - The start date cannot be after the `end_date`.\n- The start date cannot be earlier than the current date.\n- The start date must be on the same day as or after the `schedule_start_time` of the campaign.\n- The custom promotion days schedule will automatically start at 00:00:00 of the start date in the ad account time zone."
+          },
+          {
+            "depth": 2,
+            "name": "end_date",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The end date of the custom promotion day schedule, in the format of `YYYY-MM-DD` (ad account time zone) .\n\nNote: - The end date cannot be earlier than the current time.\n- The custom promotion days schedule will automatically end at 00:00:00 of the end date in the ad account time zone."
+          },
+          {
+            "depth": 1,
+            "name": "roas_bid_multiplier",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The target ROI index.\nChanges to your target ROI will be in effect during promotion days and may drive higher GMV for this campaign.\n\nEnum values:- `90`: -10%. To decrease your target ROI by 10% during promotion days.\n- `80`: -20%. To decrease your target ROI by 20% during promotion days.\n- `70`: -30%. To decrease your target ROI by 30% during promotion days.\n \nNote: We will be updating the way ROI goals are calculated during promotions to improve performance accuracy and ensure fairness across campaigns. Instead of using just the value you manually specify, the system will calculate your promotional ROI goal based on the lower of your recent campaign performance (last 7 non-promotion days) or your entered ROI, and then apply the selected reduction (10%, 20%, or 30%). This will be an allowlist-only feature. You might not need to make code changes, but the returned value of ROI goal will be different."
+          },
+          {
+            "depth": 1,
+            "name": "budget_increase_percentage",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The increase percentage for the budget during promotion days.\n\nValue range: 50-300.\nA value of 50 means a 50% budget increase when the automatic budget increase is triggered."
+          },
+          {
+            "depth": 1,
+            "name": "increase_limit",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The increase limit for the daily budget during promotion days.\n\nValue range: 1-10.\nA value of 10 means allows up to 10 budget increases per day when the automatic budget increases are triggered."
+          },
+          {
+            "depth": 0,
+            "name": "auto_budget",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The details of the automatic budget settings during non-promotion days."
+          },
+          {
+            "depth": 1,
+            "name": "auto_budget_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to enable automatic budget increase during non-promotion days.\nEnabling automatic budget increase will allow your daily budget to be automatically increased to optimize your campaign for more sales on days when your campaign has reached at least 90% of your ROI target and at least 80% of your budget has been used. Your daily budget will reset to its original amount each day.\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 1,
+            "name": "budget_increase_percentage",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The increase percentage for the budget during non-promotion days.\n\nValue range: 50-300.\nA value of 50 means a 50% budget increase when the automatic budget increase is triggered."
+          },
+          {
+            "depth": 1,
+            "name": "increase_limit",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The increase limit for the budget during non-promotion days.\n\nValue range: 1-10.\nA value of 10 means allows up to 10 budget increases per day when the automatic budget increases are triggered."
+          },
+          {
+            "depth": 0,
+            "name": "auto_budget_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": true,
+            "description": "Whether to enable automatic budget increase.\nWhen your achieved ROI reaches at least 90% of the target and 80% or more of your budget has been used, your daily campaign budget may automatically increase by up to 10 times to capture more sales. Your budget will reset to its original amount each day.\n\n- When `is_enabled` within the object `promotion_days` is `true` and`auto_budget_enabled` is `false`, your ROI target will decrease and your daily budget will automatically increase during TikTok Shop promotion days (when `auto_schedule_enabled` is `true`) and custom promotion days as defined by `custom_schedule_list`. Your daily budget will reset to its original amount every day. During standard days, your ROI target and budget won't change.\n- When `is_enabled` within the object `promotion_days` is `true` and`auto_budget_enabled` is `true`, auto budget increase will be turned on during TikTok Shop promotion days (when `auto_schedule_enabled` is `true`), custom promotion days as defined by `custom_schedule_list`,and standard days. Your daily budget will reset to its original amount every day. During TikTok Shop promotion days and custom promotion days as defined by `custom_schedule_list`, your ROI target will decrease. During standard days, your ROI target won't change.\n- When `is_enabled` within the object `promotion_days` is `false` and`auto_budget_enabled` is `true`, your ROI won't change, your daily campaign budget may automatically increase up to 10 times to optimize gross revenue. Your daily budget will reset to its original amount every day.- However, if you specify `auto_budget_enabled` and `auto_budget` at the same time, `auto_budget_enabled` will be ignored.\n\nSupported values: `true`, `false`.\n\nNote: When you use this parameter, the automatic budget increase settings for GMV Max Campaigns are fixed in terms of percentage and maximum frequency. If you want to customize the percentage and the maximum times the budget can increase per day during non-promotion days, use `auto_budget` instead."
+          },
+          {
+            "depth": 0,
+            "name": "item_group_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid when `shopping_ads_type` is `PRODUCT` and `product_specific_type` is `CUSTOMIZED_PRODUCTS`. \n\nProduct SPU (standard product unit) IDs. \n\n Max size: 50.\n\nTo obtain the list of SPU IDs for products within a TikTok Shop, use [/store/product/get/](https://business-api.tiktok.com/portal/docs?id=1793482248880130). Set `ad_creation_eligible` to `GMV_MAX` and select `item_group_id` values where `status` is `AVAILABLE` and `gmv_max_ads_status` is `UNOCCUPIED`."
+          },
+          {
+            "depth": 0,
+            "name": "schedule_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Schedule type.\n\nEnum values:- `SCHEDULE_FROM_NOW`: To run the campaign continuously after the scheduled start time.\n- `SCHEDULE_START_END`: To run the campaign between the scheduled start time and end time."
+          },
+          {
+            "depth": 0,
+            "name": "schedule_end_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "- Required when `schedule_type` is `SCHEDULE_START_END`. \n- Not supported when `schedule_type` is `SCHEDULE_FROM_NOW`. \n\nCampaign delivery end time, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0)."
+          },
+          {
+            "depth": 0,
+            "name": "affiliate_posts_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when the following conditions are both met:- `shopping_ads_type` is `PRODUCT`\n- `product_video_specific_type` is `AUTO_SELECTION`\nWhether to enable affiliate posts for your Product GMV Max Campaign.\nAffiliate posts are TikTok posts created by affiliates (creators participating in the TikTok Shop Affiliate Program) and authorized for use in TikTok Shop Ads. Learn more [about affiliate creatives for TikTok Shop Ads](https://ads.tiktok.com/help/article/about-affiliate-creatives-for-tiktok-shop-ads).\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 0,
+            "name": "item_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid when `shopping_ads_type` is `PRODUCT` and `product_video_specific_type` is `CUSTOM_SELECTION`. \n\nThe list of authorized TikTok posts or customized TikTok posts to associate with the Product GMV Max campaign.- Authorized TikTok posts are existing posts featuring your selected products from your TikTok accounts or authorized using video codes.- If you want to manually select authorized TikTok posts only for the Product GMV Max campaign, include their details using `item_list` and do not specify `custom_anchor_video_list`.\n\n- Customized TikTok posts are posts built by adding customized product links to videos. Two types are supported: campaign-level customized posts and shop-level customized posts.- Campaign-level customized TikTok posts are newly created posts for the campaign, built by adding customized product links to your selected videos at the campaign level. These posts will be exclusive to this Product GMV Max campaign.- If you want to manually select campaign-level customized TikTok posts for the Product GMV Max campaign, include details of the videos to be used in customized posts using `item_list` and specify `custom_anchor_video_list` simultaneously.\n\n- Shop-level customized TikTok posts are newly created posts for the TikTok Shop, built by adding customized product links to your selected videos at the TikTok Shop level. These posts will be automatically added to this Product GMV Max campaign if the linked products are included in the campaign.- If you want to manually select shop-level customized TikTok posts for the Product GMV Max campaign, include their details using `item_list` and do not specify `custom_anchor_video_list`.\n- To obtain shop-level customized TikTok posts, use [/gmv_max/creation/custom_anchor_video_list/get/](https://business-api.tiktok.com/portal/docs/get-customized-tiktok-posts/v1.3) with the `campaign_id` filter unspecified.\n\nMax size: 50.\n\nTo obtain a list of TikTok posts available for a Product GMV Max Campaign using the same TikTok Shop, use [/gmv_max/video/get/](https://business-api.tiktok.com/portal/docs?id=1822001168512129). \n\nImportant: The campaign-level customized posts feature will be deprecated by January 15th, 2027. To ensure a seamless integration, create shop-level customized posts using [/gmv_max/creation/custom_anchor_video_list/create/](https://business-api.tiktok.com/portal/docs/create-shop-level-customized-tiktok-posts/v1.3) and retrieve the details of videos used in customized posts using [/gmv_max/creation/custom_anchor_video_list/get/](https://business-api.tiktok.com/portal/docs/get-customized-tiktok-posts/v1.3) and [/gmv_max/creation/shop_video/video_anchors/](https://business-api.tiktok.com/portal/docs/get-product-linkage-details-of-videos-in-customized-posts/v1.3)."
+          },
+          {
+            "depth": 1,
+            "name": "item_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `item_list` is passed.\n\n The ID of the TikTok post."
+          },
+          {
+            "depth": 1,
+            "name": "spu_id_list",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `item_list` is passed. \n\n Product SPU IDs associated with the TikTok post."
+          },
+          {
+            "depth": 1,
+            "name": "identity_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `item_list` is passed. \n\nInformation about the identity associated with the TikTok post."
+          },
+          {
+            "depth": 2,
+            "name": "identity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `item_list` is passed.\n\n Identity ID."
+          },
+          {
+            "depth": 2,
+            "name": "identity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `item_list` is passed.\n\nIdentity type. \n\nEnum values: - `AUTH_CODE`: Authorized User. This type of identity is created when you use the authorization code to access a TikTok account or a TikTok post.\n- `TT_USER`: TikTok User. This type of identity is created when you bind your TikTok For Business account with your TikTok Business Account, or when you bind your TikTok For Business account with your regular TikTok account and then upgrade the account to Business Account.\n- `BC_AUTH_TT`: TikTok Account User in Business Center. This type of identity is created when you add a TikTok account to your Business Center, and the TikTok account owner approves your request. \n- `TTS_TT`: TikTok Account User for TikTok Shop. This type of identity is created when you set an official TikTok account for the TikTok Shop."
+          },
+          {
+            "depth": 2,
+            "name": "identity_authorized_bc_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `identity_type` is `BC_AUTH_TT`. \n\n The ID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+          },
+          {
+            "depth": 2,
+            "name": "identity_authorized_shop_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required only when `dentity_type` is `BC_AUTH_TT` and `identity_authorized_shop_id` is returned for the identity from [/gmv_max/identity/get/](https://business-api.tiktok.com/portal/docs?id=1822001101474882). \n\n The ID of the TikTok Shop that a TikTok Account User in Business Center identity is associated with."
+          },
+          {
+            "depth": 2,
+            "name": "store_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `identity_type` is `TTS_TT`. \n\nThe ID of the TikTok Shop that a TikTok Account User for TikTok Shop identity is associated with."
+          },
+          {
+            "depth": 1,
+            "name": "video_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `item_list` is passed. \n\nDetails of the video in the post."
+          },
+          {
+            "depth": 2,
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `item_list` is passed. \n\n The ID of the video."
+          },
+          {
+            "depth": 0,
+            "name": "custom_anchor_video_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": true,
+            "description": "The list of customized TikTok posts to associate with the Product GMV Max campaign.\nCustomized TikTok posts are posts created during campaign setup by adding customized product links for your products (`spu_id_list` within `custom_anchor_video_list`) to specified videos (`item_id` within `custom_anchor_video_list`). These posts will be exclusive to this Product GMV Max campaign.- For manual selection: When `shopping_ads_type` is `PRODUCT` and `product_video_specific_type` is `CUSTOM_SELECTION`, specify the videos to be used in customized posts using this field.\n- For auto selection: When `shopping_ads_type` is `PRODUCT` and `product_video_specific_type` is `AUTO_SELECTION`, specify the videos to be auto-selected for customized posts using this field.\n\nMax size: 2,000.\n\nImportant: This field will be deprecated along with the campaign-level customized posts feature by January 15th, 2027. To ensure a seamless integration, create shop-level customized posts using [/gmv_max/creation/custom_anchor_video_list/create/](https://business-api.tiktok.com/portal/docs/create-shop-level-customized-tiktok-posts/v1.3) and retrieve the details of videos used in customized posts using [/gmv_max/creation/custom_anchor_video_list/get/](https://business-api.tiktok.com/portal/docs/get-customized-tiktok-posts/v1.3) and [/gmv_max/creation/shop_video/video_anchors/](https://business-api.tiktok.com/portal/docs/get-product-linkage-details-of-videos-in-customized-posts/v1.3).\n\nNote: - If you want to specify more than 200 customized posts for a Product GMV Max Campaign, you can update the `custom_anchor_video_list` of the campaign incrementally, with updates limited to 200 additional posts per request. - For example, if you created the campaign with 200 customized posts and want to increase the post count to 400, specify 400 customized posts including the original 200 and the additional 200 ones through this field. \n\n- If you want to remove certain customized posts from the Product GMV Max Campaign, make sure to remove the posts from both `custom_anchor_video_list` and `item_list` simultaneously."
+          },
+          {
+            "depth": 1,
+            "name": "item_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `custom_anchor_video_list` is passed.\n\nThe ID of a TikTok video to be used in a customized post.\n\nTo retrieve eligible videos, use [/gmv_max/video/get/](https://business-api.tiktok.com/portal/docs?id=1822001168512129) with `custom_posts_eligible` set to true."
+          },
+          {
+            "depth": 1,
+            "name": "spu_id_list",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `custom_anchor_video_list` is passed.\n\nThe SPU IDs of the products to associate with the customized product anchor link in the TikTok post.\n\nMax size: 1."
+          },
+          {
+            "depth": 1,
+            "name": "identity_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `custom_anchor_video_list` is passed.\n\nInformation about the identity to associate with the post."
+          },
+          {
+            "depth": 2,
+            "name": "identity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `custom_anchor_video_list` is passed.\n\nIdentity ID.\n\nTo obtain a list of identities available for GMV Max Campaigns, use [/gmv_max/identity/get/](https://business-api.tiktok.com/portal/docs?id=1822001101474882)."
+          },
+          {
+            "depth": 2,
+            "name": "identity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `custom_anchor_video_list` is passed.\n\nIdentity type.\n\nEnum values:- `AUTH_CODE`: Authorized User. This type of identity is created when you use the authorization code to access a TikTok account or a TikTok post.\n- `TT_USER`: TikTok User. This type of identity is created when you bind your TikTok For Business account with your TikTok Business Account, or when you bind your TikTok For Business account with your regular TikTok account and then upgrade the account to Business Account.\n- `BC_AUTH_TT`: TikTok Account User in Business Center. This type of identity is created when you add a TikTok account to your Business Center, and the TikTok account owner approves your request.\n- `TTS_TT`: TikTok Account User for TikTok Shop. This type of identity is created when you set an official TikTok account for the TikTok Shop."
+          },
+          {
+            "depth": 2,
+            "name": "identity_authorized_bc_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `identity_type` is `BC_AUTH_TT`.\n\nThe ID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+          },
+          {
+            "depth": 2,
+            "name": "identity_authorized_shop_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required only when `identity_type` is `BC_AUTH_TT` and `identity_authorized_shop_id` is returned for the identity from [/gmv_max/identity/get/](https://business-api.tiktok.com/portal/docs?id=1822001101474882).\n\nThe ID of the TikTok Shop that a TikTok Account User in Business Center identity is associated with."
+          },
+          {
+            "depth": 2,
+            "name": "store_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `identity_type` is `TTS_TT`.\n\nThe ID of the TikTok Shop that a TikTok Account User for TikTok Shop identity is associated with."
+          },
+          {
+            "depth": 0,
+            "name": "campaign_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the GMV Max Campaign."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 1,
+            "name": "operation_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the GMV Max Campaign.\n\nEnum values:- `DISABLE`: Disabled.\n- `ENABLE`: Enabled."
+          },
+          {
+            "depth": 1,
+            "name": "campaign_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the GMV Max Campaign."
+          },
+          {
+            "depth": 1,
+            "name": "campaign_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the GMV Max Campaign."
+          },
+          {
+            "depth": 1,
+            "name": "store_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the TikTok Shop."
+          },
+          {
+            "depth": 1,
+            "name": "store_authorized_bc_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "ID of the Business Center that is authorized to access the TikTok Shop (`store_id`)."
+          },
+          {
+            "depth": 1,
+            "name": "shopping_ads_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The type of the GMV Max Campaign.\n\nEnum values:- `PRODUCT`: Product GMV Max Campaign.\n- `LIVE`: Live GMV Max Campaign."
+          },
+          {
+            "depth": 1,
+            "name": "product_specific_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Different dimensions to choose products. \n\nEnum values:- `ALL`: Allow TikTok to dynamically choose from all products within the TikTok Shop.\n- `CUSTOMIZED_PRODUCTS`: Specify a customized number of products within the TikTok Shop.\n- `UNSET`: Unset."
+          },
+          {
+            "depth": 1,
+            "name": "item_group_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `shopping_ads_type` is `PRODUCT` and `product_specific_type` is `CUSTOMIZED_PRODUCTS`. \n\nProduct SPU (standard product unit) IDs."
+          },
+          {
+            "depth": 1,
+            "name": "optimization_goal",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Optimization goal. \n\nEnum value:- `VALUE`: Gross revenue."
+          },
+          {
+            "depth": 1,
+            "name": "roi_protection_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the campaign is eligible for ROI protection. \nROI protection is a feature that automatically issues ad credits when the return on investment (ROI) for your campaign falls below a certain threshold despite following GMV Max guidelines and best practices. To learn about the eligibility criteria for ROI protection and scenarios where the campaign is ineligible for ROI protection, see [About ROI protection for GMV Max campaigns](https://ads.tiktok.com/help/article/about-roi-protection-for-gmv-max-campaigns).\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 1,
+            "name": "deep_bid_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Bid strategy. \n\nEnum value:- `VO_MIN_ROAS`: Minimum ROAS. Bid with an ROI target."
+          },
+          {
+            "depth": 1,
+            "name": "roas_bid",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `deep_bid_type` is `VO_MIN_ROAS`.\n\nROI target."
+          },
+          {
+            "depth": 1,
+            "name": "budget",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Daily budget."
+          },
+          {
+            "depth": 1,
+            "name": "promotion_days",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The promotion days setting details."
+          },
+          {
+            "depth": 2,
+            "name": "is_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to enable promotion days to automatically optimize your campaign for higher GMV during high-intent shopping dates in regions where your ads are delivering. \nWhen promotion days are active for this campaign, your ad credits will be calculated for your promotion days target ROI setting.\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 2,
+            "name": "auto_schedule_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to use TikTok Shop promotion days schedule.\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 2,
+            "name": "custom_schedule_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Details of the custom promotion day schedules."
+          },
+          {
+            "depth": 3,
+            "name": "start_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The start time of the custom promotion day schedule, in the format of `YYYY-MM-DD` (ad account time zone)."
+          },
+          {
+            "depth": 3,
+            "name": "end_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The end time of the custom promotion day schedule, in the format of `YYYY-MM-DD`  (ad account time zone)."
+          },
+          {
+            "depth": 2,
+            "name": "roas_bid_multiplier",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The target ROI index.\nChanges to your target ROI will be in effect during promotion days and may drive higher GMV for this campaign.\n\nEnum values:- `90`: -10%. To decrease your target ROI by 10% during promotion days.\n- `80`: -20%. To decrease your target ROI by 20% during promotion days.\n- `70`: -30%. To decrease your target ROI by 30% during promotion days."
+          },
+          {
+            "depth": 2,
+            "name": "adjusted_roas_bid",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Promotion days target ROI."
+          },
+          {
+            "depth": 2,
+            "name": "budget_increase_percentage",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The increase percentage for the budget during promotion days.\n\nA value of 50 means a 50% budget increase when the automatic budget increase is triggered."
+          },
+          {
+            "depth": 2,
+            "name": "increase_limit",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The increase limit for the daily budget during promotion days.\n\nA value of 10 means allows up to 10 budget increases per day when the automatic budget increases are triggered."
+          },
+          {
+            "depth": 2,
+            "name": "current_budget",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The specified campaign daily budget (`budget`)."
+          },
+          {
+            "depth": 2,
+            "name": "next_increase",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The increase in budget compared with your specified campaign daily budget (`budget`).\n\nFormula: `next_increase` = `current_budget` x `budget_increase_percentage`.\n\nFor example, if `budget` is 300 USD and `budget_increase_percentage` is 50, `next_increase` will be 150 USD, indicating a daily budget increase of 150 USD."
+          },
+          {
+            "depth": 2,
+            "name": "remained_times",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The remaining times of automatic budget increases."
+          },
+          {
+            "depth": 2,
+            "name": "maximum_budget",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The maximum possible budget.\n\nFormula: `maximum_budget` = `current_budget` + `current_budget` x `budget_increase_percentage` x `remained_times`.\n\nFor example, if `current_budget` is 200 USD, `budget_increase_percentage` is 50, and `remained_times` is 10,  your `maximum_budget` will be 1200 USD, as the increase can occur up to 10 times daily."
+          },
+          {
+            "depth": 2,
+            "name": "estimated_gross_revenue_increase",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The estimated percentage increase in gross revenue due to the ROI change during promotion days. \n\nExample: `24%`."
+          },
+          {
+            "depth": 1,
+            "name": "auto_budget",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "The details of the automatic budget settings during non-promotion days."
+          },
+          {
+            "depth": 2,
+            "name": "auto_budget_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to enable automatic budget increase during non-promotion days.\n\nEnabling automatic budget increase will allow your daily budget to be automatically increased to optimize your campaign for more sales on days when your campaign has reached at least 90% of your ROI target and at least 80% of your budget has been used. Your daily budget will reset to its original amount each day.\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 2,
+            "name": "budget_increase_percentage",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The increase percentage for the budget during non-promotion days.\n\nA value of 50 means a 50% budget increase when the automatic budget increase is triggered."
+          },
+          {
+            "depth": 2,
+            "name": "increase_limit",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The increase limit for the daily budget during non-promotion days.\n\nA value of 10 means allows up to 10 budget increases per day when the automatic budget increases are triggered."
+          },
+          {
+            "depth": 2,
+            "name": "current_budget",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The specified campaign daily budget (`budget`)."
+          },
+          {
+            "depth": 2,
+            "name": "next_increase",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The increase in budget compared with your specified campaign daily budget (`budget`).\n\nFormula: `next_increase` = `current_budget` x `budget_increase_percentage`.\n\nFor example, if `budget` is 300 USD and `budget_increase_percentage` is 50, `next_increase` will be 150 USD, indicating a daily budget increase of 150 USD."
+          },
+          {
+            "depth": 2,
+            "name": "remained_times",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The remaining times of automatic budget increases."
+          },
+          {
+            "depth": 2,
+            "name": "maximum_budget",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The maximum possible budget.\n\nFormula: `maximum_budget` = `current_budget` + `current_budget` x `budget_increase_percentage` x `remained_times`.\n\nFor example, if `current_budget` is 200 USD, `budget_increase_percentage` is 50, and `remained_times` is 10,  your `maximum_budget` will be 1200 USD, as the increase can occur up to 10 times daily."
+          },
+          {
+            "depth": 1,
+            "name": "auto_budget_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": true,
+            "description": "Whether to enable automatic budget increase.\nWhen your achieved ROI reaches at least 90% of the target and 80% or more of your budget has been used, your daily campaign budget may automatically increase by up to 10 times to capture more sales. Your budget will reset to its original amount each day.\n\n- When `is_enabled` within the object `promotion_days` is `true` and`auto_budget_enabled` is `false`, your ROI target will decrease and your daily budget will automatically increase during TikTok Shop promotion days (when `auto_schedule_enabled` is `true`) and custom promotion days as defined by `custom_schedule_list`. Your daily budget will reset to its original amount every day. During standard days, your ROI target and budget won't change.\n- When `is_enabled` within the object `promotion_days` is `true` and`auto_budget_enabled` is `true`, auto budget increase will be turned on during TikTok Shop promotion days (when `auto_schedule_enabled` is `true`), custom promotion days as defined by `custom_schedule_list`,and standard days. Your daily budget will reset to its original amount every day. During TikTok Shop promotion days and custom promotion days as defined by `custom_schedule_list`, your ROI target will decrease. During standard days, your ROI target won't change.\n- When `is_enabled` within the object `promotion_days` is `false` and`auto_budget_enabled` is `true`, your ROI won't change, your daily campaign budget may automatically increase up to 10 times to optimize gross revenue. Your daily budget will reset to its original amount every day.\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 1,
+            "name": "schedule_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Schedule type.\n\nEnum values:- `SCHEDULE_FROM_NOW`: To run the campaign continuously after the scheduled start time.\n- `SCHEDULE_START_END`: To run the campaign between the scheduled start time and end time."
+          },
+          {
+            "depth": 1,
+            "name": "schedule_start_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign delivery start time, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0)."
+          },
+          {
+            "depth": 1,
+            "name": "schedule_end_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign delivery end time, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0)."
+          },
+          {
+            "depth": 1,
+            "name": "placements",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Placements.\nThe apps where you want to deliver your campaign. \n\n Enum values: - `PLACEMENT_TIKTOK`: TikTok.\n- `PLACEMENT_PANGLE`: Pangle.\n\nNote:  - Product GMV Max Campaigns automatically explore and choose from the most extensive audience scope across TikTok and Pangle. Learn more [about Pangle](https://ads.tiktok.com/help/article/pangle-placement).\n- If you want to opt out of the Pangle placement for your Product GMV Max Campaigns, contact your TikTok representative."
+          },
+          {
+            "depth": 1,
+            "name": "location_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The IDs of the targeted locations. \n\n To learn about the corresponding location for a location ID, see [Location IDs](https://business-api.tiktok.com/portal/docs?id=1739311040498689)."
+          },
+          {
+            "depth": 1,
+            "name": "age_groups",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The targeted age groups.\n\n For enum values, see [Enumeration - Age Group](https://ads.tiktok.com/marketing_api/docs?id=1737174886619138#item-link-Age%20Group)."
+          },
+          {
+            "depth": 1,
+            "name": "product_video_specific_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The video selection mode. \n\nEnum values:- `AUTO_SELECTION`: To autoselect videos.\n- `CUSTOM_SELECTION`: To manually select videos. \n- `UNSET`: Unset."
+          },
+          {
+            "depth": 1,
+            "name": "identity_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of identities (TikTok accounts) associated with the GMV Max Campaign."
+          },
+          {
+            "depth": 2,
+            "name": "identity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity ID."
+          },
+          {
+            "depth": 2,
+            "name": "identity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity type. \n\nEnum values: - `AUTH_CODE`: Authorized User. This type of identity is created when you use the authorization code to access a TikTok account or a TikTok post.\n- `TT_USER`: TikTok User. This type of identity is created when you bind your TikTok For Business account with your TikTok Business Account, or when you bind your TikTok For Business account with your regular TikTok account and then upgrade the account to Business Account.\n- `BC_AUTH_TT`: TikTok Account User in Business Center. This type of identity is created when you add a TikTok account to your Business Center, and the TikTok account owner approves your request. \n- `TTS_TT`: TikTok Account User for TikTok Shop. This type of identity is created when you set an official TikTok account for the TikTok Shop."
+          },
+          {
+            "depth": 2,
+            "name": "identity_authorized_bc_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `identity_type` is `BC_AUTH_TT`. \n\nThe ID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+          },
+          {
+            "depth": 2,
+            "name": "identity_authorized_shop_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned for some `BC_AUTH_TT` identities. \n\nThe ID of the TikTok Shop that the TikTok Account User in Business Center identity is associated with."
+          },
+          {
+            "depth": 2,
+            "name": "store_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `identity_type` is `TTS_TT`. \n\nThe ID of the TikTok Shop that a TikTok Account User for TikTok Shop identity is associated with."
+          },
+          {
+            "depth": 1,
+            "name": "affiliate_posts_enabled",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether to enable affiliate posts for your Product GMV Max Campaign.\nAffiliate posts are TikTok posts created by affiliates (creators participating in the TikTok Shop Affiliate Program) and authorized for use in TikTok Shop Ads. Learn more [about affiliate creatives for TikTok Shop Ads](https://ads.tiktok.com/help/article/about-affiliate-creatives-for-tiktok-shop-ads).\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 1,
+            "name": "item_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of authorized TikTok posts associated with the GMV Max campaign. \nAuthorized TikTok posts are existing posts featuring your selected products from your TikTok accounts or authorized using video codes."
+          },
+          {
+            "depth": 2,
+            "name": "item_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the TikTok post."
+          },
+          {
+            "depth": 2,
+            "name": "text",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The caption of the TikTok post."
+          },
+          {
+            "depth": 2,
+            "name": "spu_id_list",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of Product SPU IDs that the TikTok post is associated with."
+          },
+          {
+            "depth": 2,
+            "name": "identity_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the identity associated with the TikTok post."
+          },
+          {
+            "depth": 3,
+            "name": "identity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity ID."
+          },
+          {
+            "depth": 3,
+            "name": "identity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity type. \n\nEnum values: - `AUTH_CODE`: Authorized User. This type of identity is created when you use the authorization code to access a TikTok account or a TikTok post.\n- `TT_USER`: TikTok User. This type of identity is created when you bind your TikTok For Business account with your TikTok Business Account, or when you bind your TikTok For Business account with your regular TikTok account and then upgrade the account to Business Account.\n- `BC_AUTH_TT`: TikTok Account User in Business Center. This type of identity is created when you add a TikTok account to your Business Center, and the TikTok account owner approves your request. \n- `TTS_TT`: TikTok Account User for TikTok Shop. This type of identity is created when you set an official TikTok account for the TikTok Shop."
+          },
+          {
+            "depth": 3,
+            "name": "identity_authorized_bc_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `identity_type` is `BC_AUTH_TT`. \n\nThe ID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+          },
+          {
+            "depth": 3,
+            "name": "identity_authorized_shop_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned for some `BC_AUTH_TT` identities. \n\nThe ID of the TikTok Shop that the TikTok Account User in Business Center identity is associated with."
+          },
+          {
+            "depth": 3,
+            "name": "store_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `identity_type` is `TTS_TT`. \n\nThe ID of the TikTok Shop that a TikTok Account User for TikTok Shop identity is associated with."
+          },
+          {
+            "depth": 3,
+            "name": "profile_image",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Temporary profile image URL for the TikTok account that is associated with the identity. \n\nValidity period: around 48 hours. The expiration time is included in the URL after the `x-expires` parameter, in the format of an Epoch/Unix timestamp in seconds.\n\nOnce the URL expires, you need to call [/campaign/gmv_max/info/](https://business-api.tiktok.com/portal/docs?id=1822000968821762) to obtain a new URL."
+          },
+          {
+            "depth": 3,
+            "name": "user_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The username of the TikTok account that is associated with the identity."
+          },
+          {
+            "depth": 2,
+            "name": "video_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Details of the video in the post."
+          },
+          {
+            "depth": 3,
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the video."
+          },
+          {
+            "depth": 3,
+            "name": "video_cover_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Temporary URL for the video cover.\n\nValidity period: around 24 hours. The expiration time is included in the URL after the `x-expires` parameter, in the format of an Epoch/Unix timestamp in seconds. \n\nOnce the URL expires, you need to call [/campaign/gmv_max/info/](https://business-api.tiktok.com/portal/docs?id=1822000968821762) to obtain a new URL."
+          },
+          {
+            "depth": 3,
+            "name": "preview_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Temporary preview URL for the video. \n\nValidity period: six hours.\n\nOnce the URL expires, you need to call [/campaign/gmv_max/info/](https://business-api.tiktok.com/portal/docs?id=1822000968821762) to obtain a new URL."
+          },
+          {
+            "depth": 3,
+            "name": "height",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The height of the video in pixels. \n\n Example: 1920."
+          },
+          {
+            "depth": 3,
+            "name": "width",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The width of the video in pixels.\n\nExample: 1080."
+          },
+          {
+            "depth": 3,
+            "name": "bit_rate",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The bit rate of the video in bps. \n\nExample: 8500323."
+          },
+          {
+            "depth": 3,
+            "name": "duration",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The duration of the video in seconds. \n\nExample: 3.669."
+          },
+          {
+            "depth": 3,
+            "name": "size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The size of the video in bytes. \n\nExample: 3898461."
+          },
+          {
+            "depth": 3,
+            "name": "signature",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The MD5 of the video. \n\nExample: `ab1cd2345e678fghi91jkl23b456m7no`."
+          },
+          {
+            "depth": 3,
+            "name": "format",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The format of the video.\n\nExample: `mp4`."
+          },
+          {
+            "depth": 3,
+            "name": "definition",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The definition of the video.\n\n Example: `1080p`."
+          },
+          {
+            "depth": 3,
+            "name": "fps",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The frames per second (FPS) of the video. \n\nExample: 27."
+          },
+          {
+            "depth": 1,
+            "name": "campaign_custom_anchor_video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": true,
+            "description": "The ID of the collection of customized posts created in the Product GMV Max Campaign.\n\nYou can pass this field to [/gmv_max/custom_anchor_video_list/get/](https://business-api.tiktok.com/portal/docs?id=1830215925061633) to obtain the details of the customized posts within the collection.\n\nImportant: This field will be deprecated by January 15th, 2027. To ensure a seamless integration, retrieve the details of videos used in customized posts using [/gmv_max/creation/custom_anchor_video_list/get/](https://business-api.tiktok.com/portal/docs/get-customized-tiktok-posts/v1.3) and [/gmv_max/creation/shop_video/video_anchors/](https://business-api.tiktok.com/portal/docs/get-product-linkage-details-of-videos-in-customized-posts/v1.3)."
+          },
+          {
+            "depth": 1,
+            "name": "custom_anchor_video_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": true,
+            "description": "The list of customized TikTok posts associated with the GMV Max campaign. \nCustomized TikTok posts are posts with custom product links. \n\nImportant: This field will be deprecated by January 15th, 2027. To ensure a seamless integration, retrieve the details of videos used in customized posts using [/gmv_max/creation/custom_anchor_video_list/get/](https://business-api.tiktok.com/portal/docs/get-customized-tiktok-posts/v1.3) and [/gmv_max/creation/shop_video/video_anchors/](https://business-api.tiktok.com/portal/docs/get-product-linkage-details-of-videos-in-customized-posts/v1.3)."
+          },
+          {
+            "depth": 2,
+            "name": "item_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the TikTok post."
+          },
+          {
+            "depth": 2,
+            "name": "spu_id_list",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of Product SPU IDs that the TikTok post is associated with."
+          },
+          {
+            "depth": 2,
+            "name": "identity_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the identity associated with the TikTok post."
+          },
+          {
+            "depth": 3,
+            "name": "identity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity ID."
+          },
+          {
+            "depth": 3,
+            "name": "identity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity type. \n\nEnum values: - `AUTH_CODE`: Authorized User. This type of identity is created when you use the authorization code to access a TikTok account or a TikTok post.\n- `TT_USER`: TikTok User. This type of identity is created when you bind your TikTok For Business account with your TikTok Business Account, or when you bind your TikTok For Business account with your regular TikTok account and then upgrade the account to Business Account.\n- `BC_AUTH_TT`: TikTok Account User in Business Center. This type of identity is created when you add a TikTok account to your Business Center, and the TikTok account owner approves your request. \n- `TTS_TT`: TikTok Account User for TikTok Shop. This type of identity is created when you set an official TikTok account for the TikTok Shop."
+          },
+          {
+            "depth": 3,
+            "name": "identity_authorized_bc_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `identity_type` is `BC_AUTH_TT`. \n\nThe ID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+          },
+          {
+            "depth": 3,
+            "name": "identity_authorized_shop_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned for some `BC_AUTH_TT` identities. \n\nThe ID of the TikTok Shop that the TikTok Account User in Business Center identity is associated with."
+          },
+          {
+            "depth": 3,
+            "name": "store_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `identity_type` is `TTS_TT`. \n\nThe ID of the TikTok Shop that a TikTok Account User for TikTok Shop identity is associated with."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

@@ -1,0 +1,509 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Create a campaign, an ad group, and a Spark Ad in one step",
+    "version": "v1.3",
+    "description": "Use this endpoint to simultaneously set up a campaign, an ad group on the TikTok placement, and a single video Spark Ad within the ad group."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/business/spark_ad/create/": {
+      "post": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "business_spark_ad_create",
+        "summary": "Create a campaign, an ad group, and a Spark Ad in one step.",
+        "description": "Use this endpoint to simultaneously set up a campaign, an ad group on the TikTok placement, and a single video Spark Ad within the ad group.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type.\nAllowed format: `application/json`."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "advertiser_id": {
+                  "type": "string",
+                  "description": "Advertiser ID."
+                },
+                "campaign_name": {
+                  "type": "string",
+                  "description": "Campaign name.\n\nLength limit: 512 characters. Emojis are not supported.\n\nNote: Each English letter counts as one character while each Chinese or Japanese word counts as two."
+                },
+                "objective_type": {
+                  "type": "string",
+                  "description": "Advertising objective.\n\nEnum values:- `REACH`: Reach.\n- `TRAFFIC`: Traffic.\n- `VIDEO_VIEWS`: Video views.\n- `ENGAGEMENT`: Community interaction.\n\nFor detailed descriptions of each objective, see [Advertising objective](https://business-api.tiktok.com/portal/docs?id=1737585562434561)."
+                },
+                "adgroup_name": {
+                  "type": "string",
+                  "description": "Ad group name.\n\nLength limit: 512 characters. Emojis are not supported.\n\nNote: Each English letter counts as one character while each Chinese or Japanese word counts as two."
+                },
+                "saved_audience_id": {
+                  "type": "string",
+                  "description": "Either `saved_audience_id` or `location_ids` is required.\n\nSaved Audience ID.\n\nBefore using this field, call [/dmp/saved_audience/create/](https://business-api.tiktok.com/portal/docs?id=1780154541898754) to create a Saved Audience and get the Saved Audience ID in response.\nTo find out the detailed workflow and code examples, see [Create a Saved Audience](https://business-api.tiktok.com/portal/docs?id=1780156510696449)."
+                },
+                "location_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "-  Either `saved_audience_id` or `location_ids` is required.\n- Ignored when `saved_audience_id` is specified.\n\nIDs of the locations that you want to target.\n\nMax size: 3,000.\n\nTo get the available locations and corresponding IDs based on your placement and objective, use [/tool/targeting/search/](https://ads.tiktok.com/marketing_api/docs?id=1761236883355649) or [/tool/region/](https://ads.tiktok.com/marketing_api/docs?id=1737189539571713).\nTo get the list of location IDs, see [Location IDs](https://ads.tiktok.com/marketing_api/docs?id=1739311040498689)."
+                },
+                "gender": {
+                  "type": "string",
+                  "description": "Ignored when `saved_audience_id` is specified.\n\nGender that you want to target.\n\nEnum values: - `GENDER_FEMALE`\n- `GENDER_MALE`\n- `GENDER_UNLIMITED`"
+                },
+                "age_groups": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Ignored when `saved_audience_id` is specified.\n\nAge groups you want to target.\n\nFor enum values, see [Enumeration - Age Group](https://business-api.tiktok.com/portal/docs?id=1737174886619138#item-link-Age%20Group)."
+                },
+                "budget_mode": {
+                  "type": "string",
+                  "description": "Ad group budget mode.\n\nEnum values:- `BUDGET_MODE_TOTAL`: Lifetime budget.\n- `BUDGET_MODE_DAY`: Daily budget.\n\nTo learn about how to set budget modes, see [Budget](https://business-api.tiktok.com/portal/docs?id=1739381246298114).\n\nNote:- If this field is set to `BUDGET_MODE_DAY`, then `schedule_type` can be either `SCHEDULE_START_END` or `SCHEDULE_FROM_NOW`.\n- If this field is set to `BUDGET_MODE_TOTAL`, then `schedule_type` must be `SCHEDULE_START_END`, which requires an end date (`schedule_end_time`)."
+                },
+                "budget": {
+                  "type": "number",
+                  "description": "Ad group budget.\n\nTo learn about how to set budget modes, see [Budget](https://business-api.tiktok.com/portal/docs?id=1739381246298114)."
+                },
+                "schedule_type": {
+                  "type": "string",
+                  "description": "Schedule type.\n\nEnum values:- `SCHEDULE_START_END`: To run the campaign between the scheduled start time and end time. You need to specify a start time and an end time.- If `budget_mode` is `BUDGET_MODE_TOTAL`, this field must be set to `SCHEDULE_START_END`.\n\n- `SCHEDULE_FROM_NOW`: To run the campaign continuously after the scheduled start time. You only need to specify a start time and the end time will be automatically set to 10 years later than the start time."
+                },
+                "schedule_start_time": {
+                  "type": "string",
+                  "description": "Schedule start time (UTC+0), in the format of `YYYY-MM-DD HH:MM:SS`.\n\nThe start time can be up to 12 hours earlier than the current time, but cannot be later than `2028-01-01 00:00:00`."
+                },
+                "schedule_end_time": {
+                  "type": "string",
+                  "description": "Required when `schedule_type` is `SCHEDULE_START_END`.\n\nSchedule end time (UTC+0), in the format of `YYYY-MM-DD HH:MM:SS`.\n\nThe end time cannot be later than `2038-01-01 00:00:00`."
+                },
+                "optimization_goal": {
+                  "type": "string",
+                  "description": "The measurable results you'd like to drive with your ads.\n\nThe available enum values vary by `objective_type`:- When `objective_type` is `REACH`: `REACH`.\n- When `objective_type` is `TRAFFIC`: `CLICK` or `TRAFFIC_LANDING_PAGE_VIEW`.\n- When `objective_type` is `VIDEO_VIEWS`: `ENGAGED_VIEW`.\n- When `objective_type` is `ENGAGEMENT`: `FOLLOWERS` or `PAGE_VISIT`.\n\nFor detailed descriptions of each optimization goal, see [Enumeration - Optimization Goal](https://business-api.tiktok.com/portal/docs?id=1737174886619138#item-link-Optimization%20Goal)."
+                },
+                "frequency": {
+                  "type": "number",
+                  "description": "Required when `objective_type` is `REACH`.\n\nFrequency, the maximum number of times a user can see your ad within a given period.\n`frequency` and `frequency_schedule` define how often people see your ad.\n\nThe following conditions should be both met:- `frequency` range: 1–1,000.\n- `frequency_schedule`: 1–30 (days).\nFor instance, `frequency = 2` and `frequency_schedule = 3` ensure ads are shown no more than twice every three days."
+                },
+                "frequency_schedule": {
+                  "type": "number",
+                  "description": "Required when `objective_type` is `REACH`.\n\nFrequency schedule, the duration (in days) over which the frequency cap is applied.\n`frequency` and `frequency_schedule` define how often people see your ad.\n\nThe following conditions should be both met:- `frequency` range: 1–1,000.\n- `frequency_schedule`: 1–30 (days).\nFor instance, `frequency = 2` and `frequency_schedule = 3` ensure ads are shown no more than twice every three days."
+                },
+                "bid_type": {
+                  "type": "string",
+                  "description": "The bidding strategy for your ad group.\n\nEnum values:- `BID_TYPE_CUSTOM`: Cost Cap.- When `optimization_goal` is `REACH`, `CLICK`, `PAGE_VISIT`, or `ENGAGED_VIEW` and `bid_type` is `BID_TYPE_CUSTOM`, you need to specify `bid_price` simultaneously.\n- When `optimization_goal` is `TRAFFIC_LANDING_PAGE_VIEW`, or `FOLLOWERS` and `bid_type` is `BID_TYPE_CUSTOM`, you need to specify `conversion_bid_price` simultaneously.\n\n- `BID_TYPE_NO_BID`: Maximum Delivery.\n\nDefault value: `BID_TYPE_NO_BID`."
+                },
+                "bid_price": {
+                  "type": "number",
+                  "description": "Required when the following conditions are both met:- `optimization_goal` is `REACH`, `CLICK`, `PAGE_VISIT`, or `ENGAGED_VIEW`.\n- `bid_type` is `BID_TYPE_CUSTOM`.\n\nThe average cost per result that you want to achieve."
+                },
+                "conversion_bid_price": {
+                  "type": "number",
+                  "description": "Required when the following conditions are both met:- `optimization_goal` is `TRAFFIC_LANDING_PAGE_VIEW`, or `FOLLOWERS`.\n- `bid_type` is `BID_TYPE_CUSTOM`.\n\nThe target cost per conversion for oCPM (Optimized Cost per Mille)."
+                },
+                "ad_name": {
+                  "type": "string",
+                  "description": "Ad name.\n\nTo make the ad name automatically generated, set this field to `\"\"` (empty string). The format of the auto-generated ad name is ad ID (`ad_id`).\n\nLength limit: 512 characters. Emojis are not supported.\n\nNote: Each English letter counts as one character while each Chinese or Japanese word counts as two."
+                },
+                "identity_type": {
+                  "type": "string",
+                  "description": "Identity type.\n\nEnum values: `AUTH_CODE`, `TT_USER`, `BC_AUTH_TT`.\n\nFor details about identities, see [Identities](https://ads.tiktok.com/marketing_api/docs?id=1738958351620097)."
+                },
+                "identity_id": {
+                  "type": "string",
+                  "description": "Identity ID."
+                },
+                "identity_authorized_bc_id": {
+                  "type": "string",
+                  "description": "Required when `identity_type` is `BC_AUTH_TT`.\n\nID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+                },
+                "tiktok_item_id": {
+                  "type": "string",
+                  "description": "The ID of the TikTok post to be used as a Spark Ad.\n\nTo learn more about Spark Ads, see [Create Spark Ads](https://business-api.tiktok.com/portal/docs?id=1739470744631298).\n\nTo obtain the post ID, use [/identity/video/get/](https://ads.tiktok.com/marketing_api/docs?id=1740218475032577) or [/tt_video/info/](https://ads.tiktok.com/marketing_api/docs?id=1738376324021250) and check the returned `item_id`.\n\nNote: By using Spark Ads, you confirm that you have the rights to use the music in the videos for commercial purposes."
+                },
+                "call_to_action": {
+                  "type": "string",
+                  "description": "- Required when `optimization_goal` is `CLICK`, `TRAFFIC_LANDING_PAGE_VIEW`, or `PAGE_VISIT`.\n- Optional when `optimization_goal` is `REACH` or `ENGAGED_VIEW`.\n\nCall-to-action text.\n\nFor enum values, see [Enumeration - Call-to-Action](https://business-api.tiktok.com/portal/docs?id=1737174886619138#item-link-Call-to-action)."
+                },
+                "landing_page_url": {
+                  "type": "string",
+                  "description": "- Required in any of the following conditions:- `optimization_goal` is `CLICK`, `TRAFFIC_LANDING_PAGE_VIEW`, or `PAGE_VISIT`.\n- `optimization_goal` is `REACH` or `ENGAGED_VIEW` and `call_to_action` is specified.\n\n- Not supported when `optimization_goal` is `FOLLOWERS` or `PAGE_VISIT`.\n\nThe landing page that users will be redirected to."
+                }
+              },
+              "required": [
+                "advertiser_id"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "campaign_id": {
+                      "type": "string",
+                      "description": "The ID of the created campaign.\n\nTo obtain the details of the campaign, use [/campaign/get/](https://business-api.tiktok.com/portal/docs?id=1739315828649986)."
+                    },
+                    "adgroup_id": {
+                      "type": "string",
+                      "description": "The ID of the ad group created within the campaign.\n\nTo obtain the details of the ad group, use [/adgroup/get/](https://business-api.tiktok.com/portal/docs?id=1739314558673922)."
+                    },
+                    "ad_id": {
+                      "type": "string",
+                      "description": "The ID of the Spark Ad created within the ad group.\n\nTo obtain the details of the ad, use [/ad/get/](https://business-api.tiktok.com/portal/docs?id=1735735588640770)."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/business/spark_ad/create/",
+        "x-tiktok-business-permission": "Ads Management > Campaign > Create and Update Campaigns",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1829744071179330",
+          "docKind": "doc_id",
+          "docKey": "1829744071179330"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type.\nAllowed format: `application/json`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "campaign_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Campaign name.\n\nLength limit: 512 characters. Emojis are not supported.\n\nNote: Each English letter counts as one character while each Chinese or Japanese word counts as two."
+          },
+          {
+            "depth": 0,
+            "name": "objective_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Advertising objective.\n\nEnum values:- `REACH`: Reach.\n- `TRAFFIC`: Traffic.\n- `VIDEO_VIEWS`: Video views.\n- `ENGAGEMENT`: Community interaction.\n\nFor detailed descriptions of each objective, see [Advertising objective](https://business-api.tiktok.com/portal/docs?id=1737585562434561)."
+          },
+          {
+            "depth": 0,
+            "name": "adgroup_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad group name.\n\nLength limit: 512 characters. Emojis are not supported.\n\nNote: Each English letter counts as one character while each Chinese or Japanese word counts as two."
+          },
+          {
+            "depth": 0,
+            "name": "saved_audience_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Either `saved_audience_id` or `location_ids` is required.\n\nSaved Audience ID.\n\nBefore using this field, call [/dmp/saved_audience/create/](https://business-api.tiktok.com/portal/docs?id=1780154541898754) to create a Saved Audience and get the Saved Audience ID in response.\nTo find out the detailed workflow and code examples, see [Create a Saved Audience](https://business-api.tiktok.com/portal/docs?id=1780156510696449)."
+          },
+          {
+            "depth": 0,
+            "name": "location_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "-  Either `saved_audience_id` or `location_ids` is required.\n- Ignored when `saved_audience_id` is specified.\n\nIDs of the locations that you want to target.\n\nMax size: 3,000.\n\nTo get the available locations and corresponding IDs based on your placement and objective, use [/tool/targeting/search/](https://ads.tiktok.com/marketing_api/docs?id=1761236883355649) or [/tool/region/](https://ads.tiktok.com/marketing_api/docs?id=1737189539571713).\nTo get the list of location IDs, see [Location IDs](https://ads.tiktok.com/marketing_api/docs?id=1739311040498689)."
+          },
+          {
+            "depth": 0,
+            "name": "gender",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ignored when `saved_audience_id` is specified.\n\nGender that you want to target.\n\nEnum values: - `GENDER_FEMALE`\n- `GENDER_MALE`\n- `GENDER_UNLIMITED`"
+          },
+          {
+            "depth": 0,
+            "name": "age_groups",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Ignored when `saved_audience_id` is specified.\n\nAge groups you want to target.\n\nFor enum values, see [Enumeration - Age Group](https://business-api.tiktok.com/portal/docs?id=1737174886619138#item-link-Age%20Group)."
+          },
+          {
+            "depth": 0,
+            "name": "budget_mode",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad group budget mode.\n\nEnum values:- `BUDGET_MODE_TOTAL`: Lifetime budget.\n- `BUDGET_MODE_DAY`: Daily budget.\n\nTo learn about how to set budget modes, see [Budget](https://business-api.tiktok.com/portal/docs?id=1739381246298114).\n\nNote:- If this field is set to `BUDGET_MODE_DAY`, then `schedule_type` can be either `SCHEDULE_START_END` or `SCHEDULE_FROM_NOW`.\n- If this field is set to `BUDGET_MODE_TOTAL`, then `schedule_type` must be `SCHEDULE_START_END`, which requires an end date (`schedule_end_time`)."
+          },
+          {
+            "depth": 0,
+            "name": "budget",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad group budget.\n\nTo learn about how to set budget modes, see [Budget](https://business-api.tiktok.com/portal/docs?id=1739381246298114)."
+          },
+          {
+            "depth": 0,
+            "name": "schedule_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Schedule type.\n\nEnum values:- `SCHEDULE_START_END`: To run the campaign between the scheduled start time and end time. You need to specify a start time and an end time.- If `budget_mode` is `BUDGET_MODE_TOTAL`, this field must be set to `SCHEDULE_START_END`.\n\n- `SCHEDULE_FROM_NOW`: To run the campaign continuously after the scheduled start time. You only need to specify a start time and the end time will be automatically set to 10 years later than the start time."
+          },
+          {
+            "depth": 0,
+            "name": "schedule_start_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Schedule start time (UTC+0), in the format of `YYYY-MM-DD HH:MM:SS`.\n\nThe start time can be up to 12 hours earlier than the current time, but cannot be later than `2028-01-01 00:00:00`."
+          },
+          {
+            "depth": 0,
+            "name": "schedule_end_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `schedule_type` is `SCHEDULE_START_END`.\n\nSchedule end time (UTC+0), in the format of `YYYY-MM-DD HH:MM:SS`.\n\nThe end time cannot be later than `2038-01-01 00:00:00`."
+          },
+          {
+            "depth": 0,
+            "name": "optimization_goal",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The measurable results you'd like to drive with your ads.\n\nThe available enum values vary by `objective_type`:- When `objective_type` is `REACH`: `REACH`.\n- When `objective_type` is `TRAFFIC`: `CLICK` or `TRAFFIC_LANDING_PAGE_VIEW`.\n- When `objective_type` is `VIDEO_VIEWS`: `ENGAGED_VIEW`.\n- When `objective_type` is `ENGAGEMENT`: `FOLLOWERS` or `PAGE_VISIT`.\n\nFor detailed descriptions of each optimization goal, see [Enumeration - Optimization Goal](https://business-api.tiktok.com/portal/docs?id=1737174886619138#item-link-Optimization%20Goal)."
+          },
+          {
+            "depth": 0,
+            "name": "frequency",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `objective_type` is `REACH`.\n\nFrequency, the maximum number of times a user can see your ad within a given period.\n`frequency` and `frequency_schedule` define how often people see your ad.\n\nThe following conditions should be both met:- `frequency` range: 1–1,000.\n- `frequency_schedule`: 1–30 (days).\nFor instance, `frequency = 2` and `frequency_schedule = 3` ensure ads are shown no more than twice every three days."
+          },
+          {
+            "depth": 0,
+            "name": "frequency_schedule",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `objective_type` is `REACH`.\n\nFrequency schedule, the duration (in days) over which the frequency cap is applied.\n`frequency` and `frequency_schedule` define how often people see your ad.\n\nThe following conditions should be both met:- `frequency` range: 1–1,000.\n- `frequency_schedule`: 1–30 (days).\nFor instance, `frequency = 2` and `frequency_schedule = 3` ensure ads are shown no more than twice every three days."
+          },
+          {
+            "depth": 0,
+            "name": "bid_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The bidding strategy for your ad group.\n\nEnum values:- `BID_TYPE_CUSTOM`: Cost Cap.- When `optimization_goal` is `REACH`, `CLICK`, `PAGE_VISIT`, or `ENGAGED_VIEW` and `bid_type` is `BID_TYPE_CUSTOM`, you need to specify `bid_price` simultaneously.\n- When `optimization_goal` is `TRAFFIC_LANDING_PAGE_VIEW`, or `FOLLOWERS` and `bid_type` is `BID_TYPE_CUSTOM`, you need to specify `conversion_bid_price` simultaneously.\n\n- `BID_TYPE_NO_BID`: Maximum Delivery.\n\nDefault value: `BID_TYPE_NO_BID`."
+          },
+          {
+            "depth": 0,
+            "name": "bid_price",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when the following conditions are both met:- `optimization_goal` is `REACH`, `CLICK`, `PAGE_VISIT`, or `ENGAGED_VIEW`.\n- `bid_type` is `BID_TYPE_CUSTOM`.\n\nThe average cost per result that you want to achieve."
+          },
+          {
+            "depth": 0,
+            "name": "conversion_bid_price",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when the following conditions are both met:- `optimization_goal` is `TRAFFIC_LANDING_PAGE_VIEW`, or `FOLLOWERS`.\n- `bid_type` is `BID_TYPE_CUSTOM`.\n\nThe target cost per conversion for oCPM (Optimized Cost per Mille)."
+          },
+          {
+            "depth": 0,
+            "name": "ad_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad name.\n\nTo make the ad name automatically generated, set this field to `\"\"` (empty string). The format of the auto-generated ad name is ad ID (`ad_id`).\n\nLength limit: 512 characters. Emojis are not supported.\n\nNote: Each English letter counts as one character while each Chinese or Japanese word counts as two."
+          },
+          {
+            "depth": 0,
+            "name": "identity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity type.\n\nEnum values: `AUTH_CODE`, `TT_USER`, `BC_AUTH_TT`.\n\nFor details about identities, see [Identities](https://ads.tiktok.com/marketing_api/docs?id=1738958351620097)."
+          },
+          {
+            "depth": 0,
+            "name": "identity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity ID."
+          },
+          {
+            "depth": 0,
+            "name": "identity_authorized_bc_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `identity_type` is `BC_AUTH_TT`.\n\nID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+          },
+          {
+            "depth": 0,
+            "name": "tiktok_item_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the TikTok post to be used as a Spark Ad.\n\nTo learn more about Spark Ads, see [Create Spark Ads](https://business-api.tiktok.com/portal/docs?id=1739470744631298).\n\nTo obtain the post ID, use [/identity/video/get/](https://ads.tiktok.com/marketing_api/docs?id=1740218475032577) or [/tt_video/info/](https://ads.tiktok.com/marketing_api/docs?id=1738376324021250) and check the returned `item_id`.\n\nNote: By using Spark Ads, you confirm that you have the rights to use the music in the videos for commercial purposes."
+          },
+          {
+            "depth": 0,
+            "name": "call_to_action",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "- Required when `optimization_goal` is `CLICK`, `TRAFFIC_LANDING_PAGE_VIEW`, or `PAGE_VISIT`.\n- Optional when `optimization_goal` is `REACH` or `ENGAGED_VIEW`.\n\nCall-to-action text.\n\nFor enum values, see [Enumeration - Call-to-Action](https://business-api.tiktok.com/portal/docs?id=1737174886619138#item-link-Call-to-action)."
+          },
+          {
+            "depth": 0,
+            "name": "landing_page_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "- Required in any of the following conditions:- `optimization_goal` is `CLICK`, `TRAFFIC_LANDING_PAGE_VIEW`, or `PAGE_VISIT`.\n- `optimization_goal` is `REACH` or `ENGAGED_VIEW` and `call_to_action` is specified.\n\n- Not supported when `optimization_goal` is `FOLLOWERS` or `PAGE_VISIT`.\n\nThe landing page that users will be redirected to."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "campaign_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the created campaign.\n\nTo obtain the details of the campaign, use [/campaign/get/](https://business-api.tiktok.com/portal/docs?id=1739315828649986)."
+          },
+          {
+            "depth": 1,
+            "name": "adgroup_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the ad group created within the campaign.\n\nTo obtain the details of the ad group, use [/adgroup/get/](https://business-api.tiktok.com/portal/docs?id=1739314558673922)."
+          },
+          {
+            "depth": 1,
+            "name": "ad_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the Spark Ad created within the ad group.\n\nTo obtain the details of the ad, use [/ad/get/](https://business-api.tiktok.com/portal/docs?id=1735735588640770)."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

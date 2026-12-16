@@ -1,0 +1,286 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Create a catalog",
+    "version": "v1.3",
+    "description": "Use this endpoint to create and set up your catalog using information such as name, targeted locations, and currency."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/catalog/create/": {
+      "post": {
+        "tags": [
+          "dpa-catalog"
+        ],
+        "operationId": "catalog_create",
+        "summary": "Create a catalog by specifying information such as name, targeted locations, and currency.",
+        "description": "Use this endpoint to create and set up your catalog using information such as name, targeted locations, and currency.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request content type. \nAccepted Value: `application/json`."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "bc_id": {
+                  "type": "string",
+                  "description": "Business Center ID."
+                },
+                "catalog_type": {
+                  "type": "string",
+                  "description": "Catalog type. \nEnum values: - `ECOM`: E-commerce catalog. \n-  `HOTEL`: hotel catalog.\n- `FLIGHT`: flight catalog.\n-  `DESTINATION`: destination catalog.\n-  `ENTERTAINMENT`: entertainment catalog.\n- `AUTO_VEHICLE`: Auto-Inventory catalog.- When `catalog_type` is `AUTO_MODEL`, see [List of region codes and currencies for Auto-Inventory and Auto-Model catalogs](https://business-api.tiktok.com/portal/docs/create-a-catalog/v1.3#anchor-0-2-1) to find out the supported `region_code` and `currency` values.\n\n- `AUTO_MODEL`: Auto-Model catalog.- When `catalog_type` is `AUTO_MODEL`, see [List of region codes and currencies for Auto-Inventory and Auto-Model catalogs](https://business-api.tiktok.com/portal/docs/create-a-catalog/v1.3#anchor-0-2-1) to find out the supported `region_code` and `currency` values.\n\n- `MINI_SERIES`: mini series catalog.\n- `GENERIC`: generic catalog.\n- `ONLINE_TO_OFFLINE`: online-to-offline catalog.- When `catalog_type` is `ONLINE_TO_OFFLINE`, see [List of region codes and currencies for online-to-offline catalogs](https://business-api.tiktok.com/portal/docs/create-a-catalog/v1.3#anchor-0-2-2) to find out the supported `region_code` and `currency` values.\n\nNote: - The entertainment catalog is currently an allowlist-only feature and is invitation-only because this catalog type is under Alpha Testing. If you would like to access it, please contact your TikTok representative. However, acceptance into the Alpha Test is not guaranteed.\n- The mini series catalog is currently an allowlist-only feature and is invitation-only because the catalog type is under testing. If you would like to access it, please contact your TikTok representative. However, acceptance into the test is not guaranteed."
+                },
+                "catalog_conf": {
+                  "type": "object",
+                  "properties": {
+                    "is_multi_country": {
+                      "type": "boolean",
+                      "description": "Valid only when `catalog_type` is `ECOM`, `HOTEL`, `FLIGHT`, or `DESTINATION`.\n\nWhether to create a multi-country catalog.\nA multi-country catalog is a catalog that allows you to include country-specific product information. Within a multi-country catalog, you upload the data feed that contains the full SKU set and serves as the default source of product information across all markets first and then upload country feeds that override specific product attributes (such as price, availability, title, and description) for individual markets.\n\nSupported values: `true`, `false`.\nDefault value: `false`.\n\nTo learn about how to create a multi-country E-commerce, hotel, flight, or destination catalog, see [Steps for creating a multi-country E-commerce, hotel, flight, or destination catalog](https://business-api.tiktok.com/portal/docs/create-a-multi-country-catalog/v1.3#anchor-3-1).\n\nNote: - Creating a multi-country hotel, flight, or destination catalog is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative.\n- Once set, this field cannot be modified."
+                    },
+                    "region_code": {
+                      "type": "string",
+                      "description": "- Required when `is_multi_country` is `false` or not specified.\n- Not supported when `is_multi_country` is `true`.\n\nThe region code of the primary targeting region.\n\n To get a list of available countries and regions, use [/catalog/available_country/get/](https://ads.tiktok.com/marketing_api/docs?id=1740491257516034). Select a region code from the region codes returned in `region_codes`.\n\nTo find out the corresponding region for a region code, refer to [Appendix - Location code](https://ads.tiktok.com/marketing_api/docs?id=1737585867307010).\n\nExample: `US`.\n\nNote: Once set, this field cannot be updated."
+                    },
+                    "currency": {
+                      "type": "string",
+                      "description": "Currency for the primary targeting region. \n\nFor supported currencies, see the Code column in [Budget verification ratio and precision of each currency](https://business-api.tiktok.com/portal/docs/budget-verification-ratio-and-value-range-for-each-currency/v1.3#anchor-0-1).\n\nNote: Once set, this field cannot be updated."
+                    },
+                    "channel": {
+                      "type": "string",
+                      "description": "Channel for creating the catalog.\n\n Enum values: - `PARTNER`: Partners.\n- `CLIENT`: Direct advertisers.\n\nNote: Once set, this field cannot be updated."
+                    },
+                    "additional_config_list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "region_code": {
+                            "type": "string",
+                            "description": "Required when `additional_config_list` is specified.\n\nThe region code of the additional targeting region.\n\nTo get a list of available countries and regions, use [/catalog/available_country/get/](https://business-api.tiktok.com/portal/docs?id=1740491257516034). Select a region code from the region codes returned in `region_codes`.\n\nTo find out the corresponding region for a region code, refer to [Appendix - Location code](https://business-api.tiktok.com/portal/docs?id=1737585867307010).\n\nExample: `GB`.\n\nNote: - Once set, this field cannot be updated.\n- Duplicate region codes are not supported."
+                          },
+                          "currency": {
+                            "type": "string",
+                            "description": "Required when `additional_config_list` is specified.\n\nCurrency for the additional targeting region.\n\nFor supported currencies, see the Code column in [Budget verification ratio and precision of each currency](https://business-api.tiktok.com/portal/docs/budget-verification-ratio-and-value-range-for-each-currency/v1.3#anchor-0-1).\n\nExample: `GBP`.\n\nNote: - Once set, this field cannot be updated.\n- You can only specify up to one currency for each additional targeting region."
+                          }
+                        }
+                      },
+                      "description": "Valid only when `catalog_type` is `MINI_SERIES`.\n\nDetails of additional targeting regions.\n\nNo max size.\n\nTo learn about how to create a multi-country mini series catalog, see [Steps for creating a multi-country mini series catalog](https://business-api.tiktok.com/portal/docs/create-a-multi-country-catalog/v1.3#anchor-3-2).\n\nNote: - Once set, this field cannot be updated.\n- If you want to target multiple regions through mini series catalogs, specify the additional targeting regions through `additional_config_list` during catalog creation. Then upload short drama series that target multiple regions."
+                    }
+                  },
+                  "description": "Catalog configuration information.",
+                  "required": [
+                    "currency"
+                  ]
+                }
+              },
+              "required": [
+                "bc_id",
+                "catalog_type",
+                "catalog_conf"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Return code. For the complete list of response codes and descriptions, see [Appendix - Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Return message. For details, see [Appendix-Return message](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {},
+                  "description": "Returned data."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log id of a request, which uniquely identifies the request."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/catalog/create/",
+        "x-tiktok-business-permission": "DPA Catalog Management > Catalog Management > Create and Update Catalogs",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1740306481704961",
+          "docKind": "doc_id",
+          "docKey": "1740306481704961"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request content type. \nAccepted Value: `application/json`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "bc_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Business Center ID."
+          },
+          {
+            "depth": 0,
+            "name": "catalog_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Catalog type. \nEnum values: - `ECOM`: E-commerce catalog. \n-  `HOTEL`: hotel catalog.\n- `FLIGHT`: flight catalog.\n-  `DESTINATION`: destination catalog.\n-  `ENTERTAINMENT`: entertainment catalog.\n- `AUTO_VEHICLE`: Auto-Inventory catalog.- When `catalog_type` is `AUTO_MODEL`, see [List of region codes and currencies for Auto-Inventory and Auto-Model catalogs](https://business-api.tiktok.com/portal/docs/create-a-catalog/v1.3#anchor-0-2-1) to find out the supported `region_code` and `currency` values.\n\n- `AUTO_MODEL`: Auto-Model catalog.- When `catalog_type` is `AUTO_MODEL`, see [List of region codes and currencies for Auto-Inventory and Auto-Model catalogs](https://business-api.tiktok.com/portal/docs/create-a-catalog/v1.3#anchor-0-2-1) to find out the supported `region_code` and `currency` values.\n\n- `MINI_SERIES`: mini series catalog.\n- `GENERIC`: generic catalog.\n- `ONLINE_TO_OFFLINE`: online-to-offline catalog.- When `catalog_type` is `ONLINE_TO_OFFLINE`, see [List of region codes and currencies for online-to-offline catalogs](https://business-api.tiktok.com/portal/docs/create-a-catalog/v1.3#anchor-0-2-2) to find out the supported `region_code` and `currency` values.\n\nNote: - The entertainment catalog is currently an allowlist-only feature and is invitation-only because this catalog type is under Alpha Testing. If you would like to access it, please contact your TikTok representative. However, acceptance into the Alpha Test is not guaranteed.\n- The mini series catalog is currently an allowlist-only feature and is invitation-only because the catalog type is under testing. If you would like to access it, please contact your TikTok representative. However, acceptance into the test is not guaranteed."
+          },
+          {
+            "depth": 0,
+            "name": "catalog_conf",
+            "type": "object",
+            "required": true,
+            "deprecated": false,
+            "description": "Catalog configuration information."
+          },
+          {
+            "depth": 1,
+            "name": "is_multi_country",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when `catalog_type` is `ECOM`, `HOTEL`, `FLIGHT`, or `DESTINATION`.\n\nWhether to create a multi-country catalog.\nA multi-country catalog is a catalog that allows you to include country-specific product information. Within a multi-country catalog, you upload the data feed that contains the full SKU set and serves as the default source of product information across all markets first and then upload country feeds that override specific product attributes (such as price, availability, title, and description) for individual markets.\n\nSupported values: `true`, `false`.\nDefault value: `false`.\n\nTo learn about how to create a multi-country E-commerce, hotel, flight, or destination catalog, see [Steps for creating a multi-country E-commerce, hotel, flight, or destination catalog](https://business-api.tiktok.com/portal/docs/create-a-multi-country-catalog/v1.3#anchor-3-1).\n\nNote: - Creating a multi-country hotel, flight, or destination catalog is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative.\n- Once set, this field cannot be modified."
+          },
+          {
+            "depth": 1,
+            "name": "region_code",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "- Required when `is_multi_country` is `false` or not specified.\n- Not supported when `is_multi_country` is `true`.\n\nThe region code of the primary targeting region.\n\n To get a list of available countries and regions, use [/catalog/available_country/get/](https://ads.tiktok.com/marketing_api/docs?id=1740491257516034). Select a region code from the region codes returned in `region_codes`.\n\nTo find out the corresponding region for a region code, refer to [Appendix - Location code](https://ads.tiktok.com/marketing_api/docs?id=1737585867307010).\n\nExample: `US`.\n\nNote: Once set, this field cannot be updated."
+          },
+          {
+            "depth": 1,
+            "name": "currency",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Currency for the primary targeting region. \n\nFor supported currencies, see the Code column in [Budget verification ratio and precision of each currency](https://business-api.tiktok.com/portal/docs/budget-verification-ratio-and-value-range-for-each-currency/v1.3#anchor-0-1).\n\nNote: Once set, this field cannot be updated."
+          },
+          {
+            "depth": 1,
+            "name": "channel",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Channel for creating the catalog.\n\n Enum values: - `PARTNER`: Partners.\n- `CLIENT`: Direct advertisers.\n\nNote: Once set, this field cannot be updated."
+          },
+          {
+            "depth": 1,
+            "name": "additional_config_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when `catalog_type` is `MINI_SERIES`.\n\nDetails of additional targeting regions.\n\nNo max size.\n\nTo learn about how to create a multi-country mini series catalog, see [Steps for creating a multi-country mini series catalog](https://business-api.tiktok.com/portal/docs/create-a-multi-country-catalog/v1.3#anchor-3-2).\n\nNote: - Once set, this field cannot be updated.\n- If you want to target multiple regions through mini series catalogs, specify the additional targeting regions through `additional_config_list` during catalog creation. Then upload short drama series that target multiple regions."
+          },
+          {
+            "depth": 2,
+            "name": "region_code",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `additional_config_list` is specified.\n\nThe region code of the additional targeting region.\n\nTo get a list of available countries and regions, use [/catalog/available_country/get/](https://business-api.tiktok.com/portal/docs?id=1740491257516034). Select a region code from the region codes returned in `region_codes`.\n\nTo find out the corresponding region for a region code, refer to [Appendix - Location code](https://business-api.tiktok.com/portal/docs?id=1737585867307010).\n\nExample: `GB`.\n\nNote: - Once set, this field cannot be updated.\n- Duplicate region codes are not supported."
+          },
+          {
+            "depth": 2,
+            "name": "currency",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `additional_config_list` is specified.\n\nCurrency for the additional targeting region.\n\nFor supported currencies, see the Code column in [Budget verification ratio and precision of each currency](https://business-api.tiktok.com/portal/docs/budget-verification-ratio-and-value-range-for-each-currency/v1.3#anchor-0-1).\n\nExample: `GBP`.\n\nNote: - Once set, this field cannot be updated.\n- You can only specify up to one currency for each additional targeting region."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Return code. For the complete list of response codes and descriptions, see [Appendix - Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Return message. For details, see [Appendix-Return message](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log id of a request, which uniquely identifies the request."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "dpa-catalog",
+  "x-tiktok-business-version": "v1.3"
+}

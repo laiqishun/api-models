@@ -1,0 +1,379 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get recommended search keywords",
+    "version": "v1.3",
+    "description": "Use this endpoint to obtain a list of recommended search keywords with predicted monthly searches for Search Ads Campaigns."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/tool/search_keyword/recommend/": {
+      "get": {
+        "tags": [
+          "tools"
+        ],
+        "operationId": "tool_search_keyword_recommend",
+        "summary": "Get recommended search keywords.",
+        "description": "Use this endpoint to obtain a list of recommended search keywords with predicted monthly searches for Search Ads Campaigns.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "search_queries",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Required when you want to obtain suggested search keywords based on search queries.\nYou can only specify one among `search_queries`, `ad_ids` and `landing_page_urls`.\n\nA list of search queries.\n\nYou can specify products, services, or brands as search queries.\n\nMax size: 5.\nLength limit for each query: 80 characters.\n\n- Only English words are supported.\n- Emojis and special symbols such as # are not supported. (JSON-encoded)"
+          },
+          {
+            "name": "ad_ids",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Required when you want to obtain suggested search keywords based on specific ads.\nYou can only specify one among `search_queries`, `ad_ids` and `landing_page_urls`.\n\nA list of ad IDs.\n\nMax size: 1.\n\nNote: Obtaining suggested search keywords based on specific ads is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative. (JSON-encoded)"
+          },
+          {
+            "name": "landing_page_urls",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Required when you want to obtain suggested search keywords based on URLs.\nYou can only specify one among `search_queries`, `ad_ids` and `landing_page_urls`.\n\nA list of landing page URLs.\n\nMax size: 5.\nNo length limit for each landing page URL.\n\nNote: Obtaining suggested search keywords based on URLs is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative. (JSON-encoded)"
+          },
+          {
+            "name": "regions",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "A list of country or region codes.\n\nCurrently, the only supported value is `US`. (JSON-encoded)"
+          },
+          {
+            "name": "order_field",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Sorting logic.\n\nEnum values:- `RELEVANCE`: Sort the results by relevance.\n- `MONTHLY_SEARCHES`: Sort the results by the response parameter `monthly_searches`.\n\nDefault value when `search_queries` is specified: `RELEVANCE`.\n\nNote: When `ad_ids` or `landing_page_urls` is specified, you can only set this field to `MONTHLY_SEARCHES`."
+          },
+          {
+            "name": "order_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Valid only when `order_field` is `MONTHLY_SEARCHES`.\n\nSorting order.\n\nEnum values:- `ASC`: ascending.\n- `DESC`: descending.\n\nDefault value: `DESC`.\n\nNote: When `ad_ids` or `landing_page_urls` is specified, you can only set this field to `DESC`."
+          },
+          {
+            "name": "total_size",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "The total number of recommended keywords to return.\n\nValue range: 1-1,000.\nDefault value: 1,000."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Current page number.\n\nValue range: ≥1.\nDefault value: 1."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Page size.\n\nValue range: 1-1,000.\nDefault value: 50."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "recommended_keywords": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "recommended_keyword": {
+                            "type": "string",
+                            "description": "Recommended search keyword."
+                          },
+                          "monthly_searches": {
+                            "type": "integer",
+                            "format": "int32",
+                            "description": "Predicted monthly searches.\nPrediction is based on historical data for your reference."
+                          }
+                        }
+                      },
+                      "description": "A list of recommended search keywords."
+                    },
+                    "page_info": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "number",
+                          "description": "Current page number."
+                        },
+                        "page_size": {
+                          "type": "number",
+                          "description": "Page size."
+                        },
+                        "total_number": {
+                          "type": "number",
+                          "description": "Total number of results."
+                        },
+                        "total_page": {
+                          "type": "number",
+                          "description": "Total pages of results."
+                        }
+                      },
+                      "description": "Pagination information."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/tool/search_keyword/recommend/",
+        "x-tiktok-business-permission": "No permission needed.",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1838630375757825",
+          "docKind": "doc_id",
+          "docKey": "1838630375757825"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "search_queries",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when you want to obtain suggested search keywords based on search queries.\nYou can only specify one among `search_queries`, `ad_ids` and `landing_page_urls`.\n\nA list of search queries.\n\nYou can specify products, services, or brands as search queries.\n\nMax size: 5.\nLength limit for each query: 80 characters.\n\n- Only English words are supported.\n- Emojis and special symbols such as # are not supported."
+          },
+          {
+            "depth": 0,
+            "name": "ad_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when you want to obtain suggested search keywords based on specific ads.\nYou can only specify one among `search_queries`, `ad_ids` and `landing_page_urls`.\n\nA list of ad IDs.\n\nMax size: 1.\n\nNote: Obtaining suggested search keywords based on specific ads is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 0,
+            "name": "landing_page_urls",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when you want to obtain suggested search keywords based on URLs.\nYou can only specify one among `search_queries`, `ad_ids` and `landing_page_urls`.\n\nA list of landing page URLs.\n\nMax size: 5.\nNo length limit for each landing page URL.\n\nNote: Obtaining suggested search keywords based on URLs is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative."
+          },
+          {
+            "depth": 0,
+            "name": "regions",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "A list of country or region codes.\n\nCurrently, the only supported value is `US`."
+          },
+          {
+            "depth": 0,
+            "name": "order_field",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Sorting logic.\n\nEnum values:- `RELEVANCE`: Sort the results by relevance.\n- `MONTHLY_SEARCHES`: Sort the results by the response parameter `monthly_searches`.\n\nDefault value when `search_queries` is specified: `RELEVANCE`.\n\nNote: When `ad_ids` or `landing_page_urls` is specified, you can only set this field to `MONTHLY_SEARCHES`."
+          },
+          {
+            "depth": 0,
+            "name": "order_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when `order_field` is `MONTHLY_SEARCHES`.\n\nSorting order.\n\nEnum values:- `ASC`: ascending.\n- `DESC`: descending.\n\nDefault value: `DESC`.\n\nNote: When `ad_ids` or `landing_page_urls` is specified, you can only set this field to `DESC`."
+          },
+          {
+            "depth": 0,
+            "name": "total_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "The total number of recommended keywords to return.\n\nValue range: 1-1,000.\nDefault value: 1,000."
+          },
+          {
+            "depth": 0,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number.\n\nValue range: ≥1.\nDefault value: 1."
+          },
+          {
+            "depth": 0,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size.\n\nValue range: 1-1,000.\nDefault value: 50."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "recommended_keywords",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of recommended search keywords."
+          },
+          {
+            "depth": 2,
+            "name": "recommended_keyword",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Recommended search keyword."
+          },
+          {
+            "depth": 2,
+            "name": "monthly_searches",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "Predicted monthly searches.\nPrediction is based on historical data for your reference."
+          },
+          {
+            "depth": 1,
+            "name": "page_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Pagination information."
+          },
+          {
+            "depth": 2,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number."
+          },
+          {
+            "depth": 2,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size."
+          },
+          {
+            "depth": 2,
+            "name": "total_number",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of results."
+          },
+          {
+            "depth": 2,
+            "name": "total_page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total pages of results."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "tools",
+  "x-tiktok-business-version": "v1.3"
+}

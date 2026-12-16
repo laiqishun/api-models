@@ -1,0 +1,285 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Create a split test",
+    "version": "v1.3",
+    "description": "Use this endpoint to create a split test group.\nBefore you start, see [here](https://ads.tiktok.com/marketing_api/docs?id=1742668394531842&rid=hsya9xzyz74) to find out the prerequisites of creating a split test and [here](https://ads.tiktok.com/marketing_api/docs?id=1742668948278274&rid=hsya9xzyz74) to find out how to create a split test.\nCurrently, we support split test at ad group level and campaign level. For ad group level split test, the total budget will be evenly distributed to each group. For campaign level split test, the budget will follow the existing budget amount set for each campaign."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/split_test/create/": {
+      "post": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "split_test_create",
+        "summary": "Create a split test.",
+        "description": "Use this endpoint to create a split test group.\nBefore you start, see [here](https://ads.tiktok.com/marketing_api/docs?id=1742668394531842&rid=hsya9xzyz74) to find out the prerequisites of creating a split test and [here](https://ads.tiktok.com/marketing_api/docs?id=1742668948278274&rid=hsya9xzyz74) to find out how to create a split test.\nCurrently, we support split test at ad group level and campaign level. For ad group level split test, the total budget will be evenly distributed to each group. For campaign level split test, the budget will follow the existing budget amount set for each campaign.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "advertiser_id": {
+                  "type": "string",
+                  "description": "Advertiser ID."
+                },
+                "split_test_level": {
+                  "type": "string",
+                  "description": "Split test level. \n\nEnum values: - `ADGROUP`(Ad group level split test.)\n- `CAMPAIGN`(Campaign level split test.)\nDefault value: `ADGROUP`.\n\nNote:- Campaign-level split tests are currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative.\n- Comparing two ad groups from different campaigns in a split test is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative. The campaigns can have different advertising objectives."
+                },
+                "object_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "`adgroup_ids` bound to this split-test. \n- For ad group level split test, input either this field or `cells`.\n- For campaign level split test, input `cells` instead of this field."
+                },
+                "cells": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "object_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "If you select `ADGROUP` in `split_test_level`, pass `adgroup_id` to this field. The length of each cell must be 1.\nIf you select `CAMPAIGN` in `split_test_level`, pass `campaign_id` to this field. Length range: [1,10]."
+                      }
+                    }
+                  },
+                  "description": "Required when `split_test_level` is set to `CAMPAIGN`.\n\nList of cells in split test. The length must be 2."
+                },
+                "test_variable": {
+                  "type": "string",
+                  "description": "Split test variable. It will NOT affect your test results. \n\nEnum values: - `BIDDING_OPTIMIZATION`: Set different optimization values for bidding & optimization fields to compare how optimization methods impact your ad performance. \n- `TARGTING`: Set different targeting values at the ad group level for comparing how effective your ad groups are at reaching different audiences or demographics. \n- `CREATIVE`: Set different creatives to compare how different creatives impact your ad performance. \n- `CUSTOM`: Set multiple variables to compare how these variables impact your ad performance. This enum value is only available for campaign level split test.\nDefault value: - For ad group level split test, the default value is `BIDDING_OPTIMIZATION`. \n- For campaign level split test, the default value is `CUSTOM`.\n\nNote: The `test_variable` cannot be updated once specified."
+                },
+                "key_metric": {
+                  "type": "string",
+                  "description": "The key metric you want to monitor. \n\nEnum values: - `UNSET`: Unset.\n- `CONVERT_RATE`: CVR (Conversion rate).\n-  `CLICK_THROUGH_RATE`: Click through rate (CTR).\n- `COST_PER_SHOW`: Cost per mille (CPM). \n-  `COST_PER_CONVERT`: Cost per conversion. \n-  `COST_PER_REACH`: Cost per reach. \n-  `COST_PER_CLICK`: Cost per click. \n-  `COST_PER_FOCUSED_VIEW`: Cost per focused view. \n- `FOCUSED_VIEW_RATE`: Focused view rate. \n- `COMPLETE_PAYMENT_ROAS`: Complete Payment ROAS.\n- `COST_PER_LANDING_PAGE_VIEW`: Cost per landing page view.\n- `LANDING_PAGE_VIEW_RATE`: Landing page view rate.\n- `CLICK`(deprecated): Click.\n- `REACH`(deprecated): Reach.\n-  `SHOW`(deprecated): Impression. \n-  `CONVERT`(deprecated): Conversion. \n-  `COST`(deprecated): Cost.\n \nSee [Super Split Test - Supported optimization goals](https://ads.tiktok.com/marketing_api/docs?id=1742668394531842&rid=2xb5zgugmdy) to find out the key metrics  supported under different optimization goals. \nIf no value is specified for this field, the following default values will be used: - For ad group level split test, if both ad groups use `REACH` optimization goal, the default key metric will be `COST_PER_REACH`. Otherwise, the default key metric will be `COST_PER_SHOW`. \n- For campaign level split test, the default key metric is `UNSET`."
+                },
+                "budget": {
+                  "type": "number",
+                  "description": "- Required when `split_test_level` is set to `ADGROUP`. \n- Do not specify this field when `split_test_level` is set to `CAMPAIGN`. Otherwise, an error will occur.\n\nThe total split test budget. \n\n- For ad group level split test, the budget will be distributed to each group evenly. This budget specified here will overwrite the existing budgets in the two ad groups. If you want to change the total budget after the test has started, we recommend you update the budgets in the two ad groups to the same value. \n- For campaign level split test, the budget will follow the existing budget amount set for each campaign."
+                },
+                "start_time": {
+                  "type": "string",
+                  "description": "The start time of this split test, in the format of YYYY-MM-DD HH:MM:SS (UTC+0). Example: 2022-01-01 00:00:00. \n\nNote:- The time of campaign level split test can only be set to hour level. Thus, any MM and SS input will default to 00. \n- The start time set for campaign level split test will not overwrite the start time of campaigns and ad groups in this test."
+                },
+                "end_time": {
+                  "type": "string",
+                  "description": "The end time of this split test, in the format of YYYY-MM-DD HH:MM:SS (UTC+0). Example: 2022-01-01 00:00:00. \n\nNote:- The time of campaign level split test can only be set to hour level. Thus, any MM and SS input will default to 00. \n- The end time set for campaign level split test will not overwrite the end time of campaigns and ad groups in this test."
+                }
+              },
+              "required": [
+                "advertiser_id",
+                "start_time",
+                "end_time"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "split_test_group_id": {
+                      "type": "string",
+                      "description": "Split test group ID."
+                    }
+                  },
+                  "description": "Returned data."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log id of a request, which uniquely identifies the request."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/split_test/create/",
+        "x-tiktok-business-permission": "Ads Management >Split Test > Split Test",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1742666471475201",
+          "docKind": "doc_id",
+          "docKey": "1742666471475201"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "split_test_level",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Split test level. \n\nEnum values: - `ADGROUP`(Ad group level split test.)\n- `CAMPAIGN`(Campaign level split test.)\nDefault value: `ADGROUP`.\n\nNote:- Campaign-level split tests are currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative.\n- Comparing two ad groups from different campaigns in a split test is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative. The campaigns can have different advertising objectives."
+          },
+          {
+            "depth": 0,
+            "name": "object_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "`adgroup_ids` bound to this split-test. \n- For ad group level split test, input either this field or `cells`.\n- For campaign level split test, input `cells` instead of this field."
+          },
+          {
+            "depth": 0,
+            "name": "cells",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `split_test_level` is set to `CAMPAIGN`.\n\nList of cells in split test. The length must be 2."
+          },
+          {
+            "depth": 1,
+            "name": "object_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "If you select `ADGROUP` in `split_test_level`, pass `adgroup_id` to this field. The length of each cell must be 1.\nIf you select `CAMPAIGN` in `split_test_level`, pass `campaign_id` to this field. Length range: [1,10]."
+          },
+          {
+            "depth": 0,
+            "name": "test_variable",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Split test variable. It will NOT affect your test results. \n\nEnum values: - `BIDDING_OPTIMIZATION`: Set different optimization values for bidding & optimization fields to compare how optimization methods impact your ad performance. \n- `TARGTING`: Set different targeting values at the ad group level for comparing how effective your ad groups are at reaching different audiences or demographics. \n- `CREATIVE`: Set different creatives to compare how different creatives impact your ad performance. \n- `CUSTOM`: Set multiple variables to compare how these variables impact your ad performance. This enum value is only available for campaign level split test.\nDefault value: - For ad group level split test, the default value is `BIDDING_OPTIMIZATION`. \n- For campaign level split test, the default value is `CUSTOM`.\n\nNote: The `test_variable` cannot be updated once specified."
+          },
+          {
+            "depth": 0,
+            "name": "key_metric",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The key metric you want to monitor. \n\nEnum values: - `UNSET`: Unset.\n- `CONVERT_RATE`: CVR (Conversion rate).\n-  `CLICK_THROUGH_RATE`: Click through rate (CTR).\n- `COST_PER_SHOW`: Cost per mille (CPM). \n-  `COST_PER_CONVERT`: Cost per conversion. \n-  `COST_PER_REACH`: Cost per reach. \n-  `COST_PER_CLICK`: Cost per click. \n-  `COST_PER_FOCUSED_VIEW`: Cost per focused view. \n- `FOCUSED_VIEW_RATE`: Focused view rate. \n- `COMPLETE_PAYMENT_ROAS`: Complete Payment ROAS.\n- `COST_PER_LANDING_PAGE_VIEW`: Cost per landing page view.\n- `LANDING_PAGE_VIEW_RATE`: Landing page view rate.\n- `CLICK`(deprecated): Click.\n- `REACH`(deprecated): Reach.\n-  `SHOW`(deprecated): Impression. \n-  `CONVERT`(deprecated): Conversion. \n-  `COST`(deprecated): Cost.\n \nSee [Super Split Test - Supported optimization goals](https://ads.tiktok.com/marketing_api/docs?id=1742668394531842&rid=2xb5zgugmdy) to find out the key metrics  supported under different optimization goals. \nIf no value is specified for this field, the following default values will be used: - For ad group level split test, if both ad groups use `REACH` optimization goal, the default key metric will be `COST_PER_REACH`. Otherwise, the default key metric will be `COST_PER_SHOW`. \n- For campaign level split test, the default key metric is `UNSET`."
+          },
+          {
+            "depth": 0,
+            "name": "budget",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "- Required when `split_test_level` is set to `ADGROUP`. \n- Do not specify this field when `split_test_level` is set to `CAMPAIGN`. Otherwise, an error will occur.\n\nThe total split test budget. \n\n- For ad group level split test, the budget will be distributed to each group evenly. This budget specified here will overwrite the existing budgets in the two ad groups. If you want to change the total budget after the test has started, we recommend you update the budgets in the two ad groups to the same value. \n- For campaign level split test, the budget will follow the existing budget amount set for each campaign."
+          },
+          {
+            "depth": 0,
+            "name": "start_time",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The start time of this split test, in the format of YYYY-MM-DD HH:MM:SS (UTC+0). Example: 2022-01-01 00:00:00. \n\nNote:- The time of campaign level split test can only be set to hour level. Thus, any MM and SS input will default to 00. \n- The start time set for campaign level split test will not overwrite the start time of campaigns and ad groups in this test."
+          },
+          {
+            "depth": 0,
+            "name": "end_time",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The end time of this split test, in the format of YYYY-MM-DD HH:MM:SS (UTC+0). Example: 2022-01-01 00:00:00. \n\nNote:- The time of campaign level split test can only be set to hour level. Thus, any MM and SS input will default to 00. \n- The end time set for campaign level split test will not overwrite the end time of campaigns and ad groups in this test."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "split_test_group_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Split test group ID."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log id of a request, which uniquely identifies the request."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

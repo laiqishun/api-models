@@ -1,0 +1,314 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get trending catalog product categories",
+    "version": "v1.3",
+    "description": "Use this endpoint to retrieve the number of products in your E-commerce catalog that match the top 50 trending product categories based on user engagement on TikTok, along with the product availability percentage.\n>**Note**\n> - Catalog Product Insights become available 24 hours after you have uploaded a minimum of 20 products to your E-commerce catalog.\n-  The insights are refreshed daily at around 4:00 AM UTC time."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/catalog/insight/category/get/": {
+      "get": {
+        "tags": [
+          "dpa-catalog"
+        ],
+        "operationId": "catalog_insight_category_get",
+        "summary": "Get trending catalog product categories.",
+        "description": "Use this endpoint to retrieve the number of products in your E-commerce catalog that match the top 50 trending product categories based on user engagement on TikTok, along with the product availability percentage.\n>**Note**\n> - Catalog Product Insights become available 24 hours after you have uploaded a minimum of 20 products to your E-commerce catalog.\n-  The insights are refreshed daily at around 4:00 AM UTC time.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "bc_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Business Center ID.\n\nTo obtain the list of Business Centers that you have access to, use [/bc/get/](https://business-api.tiktok.com/portal/docs?id=1737115687501826)."
+          },
+          {
+            "name": "catalog_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Catalog ID. \nThe catalog needs to be an E-commerce catalog that contains at least 20 products. \n\nTo obtain the list of E-commerce catalogs within a Business Center, use [/catalog/get/](https://business-api.tiktok.com/portal/docs?id=1740315452868610) and retrieve `catalog_id` values with `catalog_type` as `ECOM`. \nTo verify that the catalog contains at least 20 products, use [/catalog/overview/](https://business-api.tiktok.com/portal/docs?id=1740492470201345) and check whether the sum of the values of the returned `approved`, `rejected`, and `processing` fields is equal to or greater than 20."
+          },
+          {
+            "name": "filtering",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Filtering conditions. (JSON-encoded)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "category_insights": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "category_id": {
+                            "type": "string",
+                            "description": "The TikTok product category ID assigned to the product, consisting of three levels separated by the number sign (#), in the format of `\"level_id_1#level_id_2#level_id_3\"`. \n\n Example: `601152#842248#601302`."
+                          },
+                          "level_info": {
+                            "type": "object",
+                            "properties": {
+                              "level_id_1": {
+                                "type": "string",
+                                "description": "The ID of the level-1 TikTok product category."
+                              },
+                              "level_name_1": {
+                                "type": "string",
+                                "description": "The name of the level-1 TikTok product category."
+                              },
+                              "level_id_2": {
+                                "type": "string",
+                                "description": "The ID of the level-2 TikTok product category."
+                              },
+                              "level_name_3": {
+                                "type": "string",
+                                "description": "The name of the level-3 TikTok product category."
+                              },
+                              "level_id_3": {
+                                "type": "string",
+                                "description": "The ID of the level-3 TikTok product category."
+                              }
+                            },
+                            "description": "Details of the levels that the category belongs to."
+                          },
+                          "total_product_count": {
+                            "type": "integer",
+                            "format": "int32",
+                            "description": "The number of products in the catalog (`catalog_id`) that match the product category (`category_id`)."
+                          },
+                          "product_availability_rate": {
+                            "type": "number",
+                            "description": "The total percentage of matching products in this category that are currently in stock in the catalog. \n\n If the value is too low, you can use [/catalog/product/update/](https://business-api.tiktok.com/portal/docs?id=1740562287852546) to update the `availability` of the relevant products to `IN_STOCK`."
+                          }
+                        }
+                      },
+                      "description": "The list of the top 50 trending product categories on TikTok, sorted in descending order by popularity. \n\nFor instance, the first item in the list is ranked 1st, indicating the most popular product category, and the second item is ranked 2nd, indicating the second most popular product category."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/catalog/insight/category/get/",
+        "x-tiktok-business-permission": "DPA Catalog Management > Catalog Insight > Catalog Insight",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1805640900563969",
+          "docKind": "doc_id",
+          "docKey": "1805640900563969"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "bc_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Business Center ID.\n\nTo obtain the list of Business Centers that you have access to, use [/bc/get/](https://business-api.tiktok.com/portal/docs?id=1737115687501826)."
+          },
+          {
+            "depth": 0,
+            "name": "catalog_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Catalog ID. \nThe catalog needs to be an E-commerce catalog that contains at least 20 products. \n\nTo obtain the list of E-commerce catalogs within a Business Center, use [/catalog/get/](https://business-api.tiktok.com/portal/docs?id=1740315452868610) and retrieve `catalog_id` values with `catalog_type` as `ECOM`. \nTo verify that the catalog contains at least 20 products, use [/catalog/overview/](https://business-api.tiktok.com/portal/docs?id=1740492470201345) and check whether the sum of the values of the returned `approved`, `rejected`, and `processing` fields is equal to or greater than 20."
+          },
+          {
+            "depth": 0,
+            "name": "filtering",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Filtering conditions."
+          },
+          {
+            "depth": 1,
+            "name": "category_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "When `filtering` is specified, this field is required.  \n\n A list of product category IDs to filter the results by.  \n\nMax size: 50.  \n\n To get filtered insights, call `/catalog/insight/filter/get/` first to obtain the top 50 trending product categories on TikTok. Then, select the desired category IDs from the `category_id` field in the response and pass them to this field."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "category_insights",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of the top 50 trending product categories on TikTok, sorted in descending order by popularity. \n\nFor instance, the first item in the list is ranked 1st, indicating the most popular product category, and the second item is ranked 2nd, indicating the second most popular product category."
+          },
+          {
+            "depth": 2,
+            "name": "category_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The TikTok product category ID assigned to the product, consisting of three levels separated by the number sign (#), in the format of `\"level_id_1#level_id_2#level_id_3\"`. \n\n Example: `601152#842248#601302`."
+          },
+          {
+            "depth": 2,
+            "name": "level_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Details of the levels that the category belongs to."
+          },
+          {
+            "depth": 3,
+            "name": "level_id_1",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the level-1 TikTok product category."
+          },
+          {
+            "depth": 3,
+            "name": "level_name_1",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the level-1 TikTok product category."
+          },
+          {
+            "depth": 3,
+            "name": "level_id_2",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the level-2 TikTok product category."
+          },
+          {
+            "depth": 3,
+            "name": "level_name_3",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the level-2 TikTok product category."
+          },
+          {
+            "depth": 3,
+            "name": "level_id_3",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID of the level-3 TikTok product category."
+          },
+          {
+            "depth": 3,
+            "name": "level_name_3",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The name of the level-3 TikTok product category."
+          },
+          {
+            "depth": 2,
+            "name": "total_product_count",
+            "type": "integer",
+            "required": false,
+            "deprecated": false,
+            "description": "The number of products in the catalog (`catalog_id`) that match the product category (`category_id`)."
+          },
+          {
+            "depth": 2,
+            "name": "product_availability_rate",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "The total percentage of matching products in this category that are currently in stock in the catalog. \n\n If the value is too low, you can use [/catalog/product/update/](https://business-api.tiktok.com/portal/docs?id=1740562287852546) to update the `availability` of the relevant products to `IN_STOCK`."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "dpa-catalog",
+  "x-tiktok-business-version": "v1.3"
+}

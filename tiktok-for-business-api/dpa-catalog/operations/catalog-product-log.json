@@ -1,0 +1,810 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get the product handling log",
+    "version": "v1.3",
+    "description": "Use this endpoint to check if the products are uploaded or deleted successfully, and what to do if the upload or deletion fails."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/catalog/product/log/": {
+      "get": {
+        "tags": [
+          "dpa-catalog"
+        ],
+        "operationId": "catalog_product_log",
+        "summary": "Use this endpoint to find out  if a product was uploaded or deleted successfully, and what to do if it failed.",
+        "description": "Use this endpoint to check if the products are uploaded or deleted successfully, and what to do if the upload or deletion fails.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "bc_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Business Center ID."
+          },
+          {
+            "name": "catalog_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Catalog ID."
+          },
+          {
+            "name": "feed_log_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Product handling ID."
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Supported languages.- `en`: English\n- `zh-CN`: Chinese\n- `ja-JP`: Japanese\n- `de`: German\n- `es`: Spanish\n- `fr`: French\n- `hi-IN`: Hindi (India)\n- `id`: Indonesian\n- `it`: Italian\n- `ko`: Korean\n- `ms`: Malay\n-  `ru`: Russian\n- `th`: Thai\n- `tr`: Turkish\n- `vi`: Vietnamese\n\nDefault value: `en`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Return code, see [Appendix - Return code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Return message, see [Appendix-Return message](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log id of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "product_feed_log": {
+                      "type": "object",
+                      "properties": {
+                        "catalog_id": {
+                          "type": "string",
+                          "description": "Catalog ID."
+                        },
+                        "feed_id": {
+                          "type": "string",
+                          "description": "Feeds ID."
+                        },
+                        "add_count": {
+                          "type": "number",
+                          "description": "Total number of new items."
+                        },
+                        "update_count": {
+                          "type": "number",
+                          "description": "Total number of items modified."
+                        },
+                        "delete_count": {
+                          "type": "number",
+                          "description": "Total number of items deleted."
+                        },
+                        "error_count": {
+                          "type": "number",
+                          "description": "Number of errors."
+                        },
+                        "warn_count": {
+                          "type": "number",
+                          "description": "Number of warnings."
+                        },
+                        "process_status": {
+                          "type": "string",
+                          "description": "Processing status.\n\nEnum values:- `WAITING`: On hold and waiting for other tasks to complete. \n- `PROCESSING`: In progress. \n-  `SUCCESS`: Succeeded.\n- `FAILED`: Failed."
+                        },
+                        "update_mode": {
+                          "type": "number",
+                          "description": "Update mode.\n\nEnum values:- `INCREASE`: incremental.\n- `REPLACE`: full replacement."
+                        },
+                        "start_time": {
+                          "type": "string",
+                          "description": "Start time."
+                        },
+                        "end_time": {
+                          "type": "string",
+                          "description": "End time."
+                        },
+                        "feed_log_data": {
+                          "type": "object",
+                          "properties": {
+                            "download_path": {
+                              "type": "object",
+                              "properties": {},
+                              "description": "File download address with all error/warning messages, key is language, value is file address."
+                            },
+                            "error_affected_products": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "affected_product_count": {
+                                    "type": "number",
+                                    "description": "Number of products affected."
+                                  },
+                                  "affected_product_item_list": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "index": {
+                                          "type": "number",
+                                          "description": "Index that identifies the position of the product among the products you uploaded.\nFor example, an index of `2` represents the first product you uploaded through [/catalog/product/file/](https://business-api.tiktok.com/portal/docs?id=1740496787164161) or [/catalog/product/upload/](https://business-api.tiktok.com/portal/docs?id=1740497429681153)."
+                                        },
+                                        "title": {
+                                          "type": "string",
+                                          "description": "Returned only for products in E-commerce catalogs, entertainment catalogs, Auto-Inventory catalogs, Auto-Model catalogs, or mini series catalogs.\n\nThe title of the E-commerce, entertainment, Auto-Inventory catalogs, or Auto-Model product, or the name of the short drama series."
+                                        },
+                                        "sku_id": {
+                                          "type": "string",
+                                          "description": "Returned only for products in E-commerce catalogs.\n\nA unique ID for the product, such as a SKU."
+                                        },
+                                        "hotel_id": {
+                                          "type": "string",
+                                          "description": "Returned only for products in hotel catalogs.\n\n A unique ID for the hotel."
+                                        },
+                                        "flight_id": {
+                                          "type": "string",
+                                          "description": "Returned only for products in flight catalogs.\n\nThe unique ID specified for the flight."
+                                        },
+                                        "airline_company": {
+                                          "type": "string",
+                                          "description": "Returned only for products in flight catalogs.\n\nThe name of the airline company operating the flight."
+                                        },
+                                        "media_title_id": {
+                                          "type": "string",
+                                          "description": "Returned only for products in entertainment catalogs.\n\nA unique ID for the media title item."
+                                        },
+                                        "vehicle_id": {
+                                          "type": "string",
+                                          "description": "Returned only for products in Auto-Inventory or Auto-Model catalogs.\n\nA unique ID for the vehicle."
+                                        },
+                                        "series_id": {
+                                          "type": "string",
+                                          "description": "Returned only for products in mini series catalogs.\n\nA unique self-defined ID for the short drama series."
+                                        },
+                                        "make": {
+                                          "type": "string",
+                                          "description": "Returned only for products in Auto-Inventory or Auto-Model catalogs.\n\n The make (brand) of the vehicle."
+                                        },
+                                        "product_url": {
+                                          "type": "string",
+                                          "description": "Product link."
+                                        },
+                                        "description": {
+                                          "type": "string",
+                                          "description": "Product description."
+                                        },
+                                        "value": {
+                                          "type": "string",
+                                          "description": "Field value."
+                                        }
+                                      }
+                                    },
+                                    "description": "List of affected items, showing only the first five items."
+                                  },
+                                  "issue": {
+                                    "type": "string",
+                                    "description": "Issue details."
+                                  },
+                                  "suggestion": {
+                                    "type": "string",
+                                    "description": "Suggestions for solving the issue."
+                                  }
+                                }
+                              },
+                              "description": "Error message."
+                            },
+                            "warn_affected_products": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "affected_product_count": {
+                                    "type": "number",
+                                    "description": "Number of products affected."
+                                  },
+                                  "affected_product_item_list": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "index": {
+                                          "type": "number",
+                                          "description": "Index that identifies the position of the product among the products you uploaded.\nFor example, an index of `2` represents the first product you uploaded through [/catalog/product/file/](https://business-api.tiktok.com/portal/docs?id=1740496787164161) or [/catalog/product/upload/](https://business-api.tiktok.com/portal/docs?id=1740497429681153)."
+                                        },
+                                        "title": {
+                                          "type": "string",
+                                          "description": "Returned only for products in E-commerce catalogs, entertainment catalogs, Auto-Inventory catalogs, Auto-Model catalogs, or mini series catalogs.\n\nThe title of the E-commerce, entertainment, Auto-Inventory catalogs, or Auto-Model product, or the name of the short drama series."
+                                        },
+                                        "sku_id": {
+                                          "type": "string",
+                                          "description": "Returned only for products in E-commerce catalogs.\n\nA unique ID for the product, such as a SKU."
+                                        },
+                                        "hotel_id": {
+                                          "type": "string",
+                                          "description": "Returned only for products in hotel catalogs.\n\n A unique ID for the hotel."
+                                        },
+                                        "flight_id": {
+                                          "type": "string",
+                                          "description": "Returned only for products in flight catalogs.\n\nThe unique ID specified for the flight."
+                                        },
+                                        "airline_company": {
+                                          "type": "string",
+                                          "description": "Returned only for products in flight catalogs.\n\nThe name of the airline company operating the flight."
+                                        },
+                                        "media_title_id": {
+                                          "type": "string",
+                                          "description": "Returned only for products in entertainment catalogs.\n\nA unique ID for the media title item."
+                                        },
+                                        "description": {
+                                          "type": "string",
+                                          "description": "Product description."
+                                        },
+                                        "vehicle_id": {
+                                          "type": "string",
+                                          "description": "Returned only for products in Auto-Inventory or Auto-Model catalogs.\n\nA unique ID for the vehicle."
+                                        },
+                                        "series_id": {
+                                          "type": "string",
+                                          "description": "Returned only for products in mini series catalogs.\n\nA unique self-defined ID for the short drama series."
+                                        },
+                                        "make": {
+                                          "type": "string",
+                                          "description": "Returned only for products in Auto-Inventory or Auto-Model catalogs.\n\n The make (brand) of the vehicle."
+                                        },
+                                        "product_url": {
+                                          "type": "string",
+                                          "description": "Product link."
+                                        },
+                                        "value": {
+                                          "type": "string",
+                                          "description": "Field value."
+                                        }
+                                      }
+                                    },
+                                    "description": "List of affected items, showing only the first five items."
+                                  },
+                                  "issue": {
+                                    "type": "string",
+                                    "description": "Issue details."
+                                  },
+                                  "suggestion": {
+                                    "type": "string",
+                                    "description": "Suggestions for solving the issue."
+                                  }
+                                }
+                              },
+                              "description": "Warning message."
+                            }
+                          },
+                          "description": "Detailed processing information."
+                        }
+                      },
+                      "description": "Product handling results."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/catalog/product/log/",
+        "x-tiktok-business-permission": "DPA Catalog Management > Product Management > Read Products",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1740570027173889",
+          "docKind": "doc_id",
+          "docKey": "1740570027173889"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "bc_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Business Center ID."
+          },
+          {
+            "depth": 0,
+            "name": "catalog_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Catalog ID."
+          },
+          {
+            "depth": 0,
+            "name": "feed_log_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Product handling ID."
+          },
+          {
+            "depth": 0,
+            "name": "language",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Supported languages.- `en`: English\n- `zh-CN`: Chinese\n- `ja-JP`: Japanese\n- `de`: German\n- `es`: Spanish\n- `fr`: French\n- `hi-IN`: Hindi (India)\n- `id`: Indonesian\n- `it`: Italian\n- `ko`: Korean\n- `ms`: Malay\n-  `ru`: Russian\n- `th`: Thai\n- `tr`: Turkish\n- `vi`: Vietnamese\n\nDefault value: `en`."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Return code, see [Appendix - Return code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Return message, see [Appendix-Return message](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log id of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "product_feed_log",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Product handling results."
+          },
+          {
+            "depth": 2,
+            "name": "catalog_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Catalog ID."
+          },
+          {
+            "depth": 2,
+            "name": "feed_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Feeds ID."
+          },
+          {
+            "depth": 2,
+            "name": "add_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of new items."
+          },
+          {
+            "depth": 2,
+            "name": "update_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of items modified."
+          },
+          {
+            "depth": 2,
+            "name": "delete_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of items deleted."
+          },
+          {
+            "depth": 2,
+            "name": "error_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Number of errors."
+          },
+          {
+            "depth": 2,
+            "name": "warn_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Number of warnings."
+          },
+          {
+            "depth": 2,
+            "name": "process_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Processing status.\n\nEnum values:- `WAITING`: On hold and waiting for other tasks to complete. \n- `PROCESSING`: In progress. \n-  `SUCCESS`: Succeeded.\n- `FAILED`: Failed."
+          },
+          {
+            "depth": 2,
+            "name": "update_mode",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Update mode.\n\nEnum values:- `INCREASE`: incremental.\n- `REPLACE`: full replacement."
+          },
+          {
+            "depth": 2,
+            "name": "start_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Start time."
+          },
+          {
+            "depth": 2,
+            "name": "end_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "End time."
+          },
+          {
+            "depth": 2,
+            "name": "feed_log_data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Detailed processing information."
+          },
+          {
+            "depth": 3,
+            "name": "download_path",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "File download address with all error/warning messages, key is language, value is file address."
+          },
+          {
+            "depth": 3,
+            "name": "error_affected_products",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Error message."
+          },
+          {
+            "depth": 4,
+            "name": "affected_product_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Number of products affected."
+          },
+          {
+            "depth": 4,
+            "name": "affected_product_item_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of affected items, showing only the first five items."
+          },
+          {
+            "depth": 5,
+            "name": "index",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Index that identifies the position of the product among the products you uploaded.\nFor example, an index of `2` represents the first product you uploaded through [/catalog/product/file/](https://business-api.tiktok.com/portal/docs?id=1740496787164161) or [/catalog/product/upload/](https://business-api.tiktok.com/portal/docs?id=1740497429681153)."
+          },
+          {
+            "depth": 5,
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for products in E-commerce catalogs, entertainment catalogs, Auto-Inventory catalogs, Auto-Model catalogs, or mini series catalogs.\n\nThe title of the E-commerce, entertainment, Auto-Inventory catalogs, or Auto-Model product, or the name of the short drama series."
+          },
+          {
+            "depth": 5,
+            "name": "sku_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for products in E-commerce catalogs.\n\nA unique ID for the product, such as a SKU."
+          },
+          {
+            "depth": 5,
+            "name": "hotel_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for products in hotel catalogs.\n\n A unique ID for the hotel."
+          },
+          {
+            "depth": 5,
+            "name": "flight_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for products in flight catalogs.\n\nThe unique ID specified for the flight."
+          },
+          {
+            "depth": 5,
+            "name": "airline_company",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for products in flight catalogs.\n\nThe name of the airline company operating the flight."
+          },
+          {
+            "depth": 5,
+            "name": "media_title_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for products in entertainment catalogs.\n\nA unique ID for the media title item."
+          },
+          {
+            "depth": 5,
+            "name": "vehicle_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for products in Auto-Inventory or Auto-Model catalogs.\n\nA unique ID for the vehicle."
+          },
+          {
+            "depth": 5,
+            "name": "series_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for products in mini series catalogs.\n\nA unique self-defined ID for the short drama series."
+          },
+          {
+            "depth": 5,
+            "name": "make",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for products in Auto-Inventory or Auto-Model catalogs.\n\n The make (brand) of the vehicle."
+          },
+          {
+            "depth": 5,
+            "name": "product_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Product link."
+          },
+          {
+            "depth": 5,
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Product description."
+          },
+          {
+            "depth": 5,
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Field value."
+          },
+          {
+            "depth": 4,
+            "name": "issue",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Issue details."
+          },
+          {
+            "depth": 4,
+            "name": "suggestion",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Suggestions for solving the issue."
+          },
+          {
+            "depth": 3,
+            "name": "warn_affected_products",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Warning message."
+          },
+          {
+            "depth": 4,
+            "name": "affected_product_count",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Number of products affected."
+          },
+          {
+            "depth": 4,
+            "name": "affected_product_item_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "List of affected items, showing only the first five items."
+          },
+          {
+            "depth": 5,
+            "name": "index",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Index that identifies the position of the product among the products you uploaded.\nFor example, an index of `2` represents the first product you uploaded through [/catalog/product/file/](https://business-api.tiktok.com/portal/docs?id=1740496787164161) or [/catalog/product/upload/](https://business-api.tiktok.com/portal/docs?id=1740497429681153)."
+          },
+          {
+            "depth": 5,
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for products in E-commerce catalogs, entertainment catalogs, Auto-Inventory catalogs, Auto-Model catalogs, or mini series catalogs.\n\nThe title of the E-commerce, entertainment, Auto-Inventory catalogs, or Auto-Model product, or the name of the short drama series."
+          },
+          {
+            "depth": 5,
+            "name": "sku_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for products in E-commerce catalogs.\n\nA unique ID for the product, such as a SKU."
+          },
+          {
+            "depth": 5,
+            "name": "hotel_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for products in hotel catalogs.\n\n A unique ID for the hotel."
+          },
+          {
+            "depth": 5,
+            "name": "flight_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for products in flight catalogs.\n\nThe unique ID specified for the flight."
+          },
+          {
+            "depth": 5,
+            "name": "airline_company",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for products in flight catalogs.\n\nThe name of the airline company operating the flight."
+          },
+          {
+            "depth": 5,
+            "name": "media_title_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for products in entertainment catalogs.\n\nA unique ID for the media title item."
+          },
+          {
+            "depth": 5,
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Product description."
+          },
+          {
+            "depth": 5,
+            "name": "vehicle_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for products in Auto-Inventory or Auto-Model catalogs.\n\nA unique ID for the vehicle."
+          },
+          {
+            "depth": 5,
+            "name": "series_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for products in mini series catalogs.\n\nA unique self-defined ID for the short drama series."
+          },
+          {
+            "depth": 5,
+            "name": "make",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for products in Auto-Inventory or Auto-Model catalogs.\n\n The make (brand) of the vehicle."
+          },
+          {
+            "depth": 5,
+            "name": "product_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Product link."
+          },
+          {
+            "depth": 5,
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Field value."
+          },
+          {
+            "depth": 4,
+            "name": "issue",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Issue details."
+          },
+          {
+            "depth": 4,
+            "name": "suggestion",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Suggestions for solving the issue."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "dpa-catalog",
+  "x-tiktok-business-version": "v1.3"
+}

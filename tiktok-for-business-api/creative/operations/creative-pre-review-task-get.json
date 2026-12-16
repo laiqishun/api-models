@@ -1,0 +1,309 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get the result of a creative pre-review task",
+    "version": "v1.3",
+    "description": "Use this endpoint to retrieve the result of a pre-review task for creatives.\n# Request\n**Endpoint** https://business-api.tiktok.com/open_api/v1.3/creative/pre_review/task/get/\n**Method** GET\n**Header**"
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/creative/pre_review/task/get/": {
+      "get": {
+        "tags": [
+          "creative"
+        ],
+        "operationId": "creative_pre_review_task_get",
+        "summary": "Get the result of a creative pre-review task.",
+        "description": "Use this endpoint to retrieve the result of a pre-review task for creatives.\n# Request\n**Endpoint** https://business-api.tiktok.com/open_api/v1.3/creative/pre_review/task/get/\n**Method** GET\n**Header**",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "task_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The ID of the pre-review task.\n\nTo create a pre-review task and obtain the task ID, use any of the following endpoints:- [/creative/pre_review/task/create/](https://business-api.tiktok.com/portal/docs/create-a-creative-pre-review-task/v1.3)\n- [/file/video/ad/upload/](https://business-api.tiktok.com/portal/docs/upload-a-video/v1.3)\n- [/file/image/ad/upload/](https://business-api.tiktok.com/portal/docs/upload-an-image-reference/v1.3)\n\nNote: If the `task_id` doesn't match the `advertiser_id`, an error will occur."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of the request, which uniquely identifies a request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "task_status": {
+                      "type": "string",
+                      "description": "The status of the pre-review task.\n\nEnum values:- `PROCESSING`: The task is being processed.\n- `SUCCESS`: The task has been completed.\n- `FAIL`: The task has failed."
+                    },
+                    "pre_review_result_list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pre_review_status": {
+                            "type": "string",
+                            "description": "The result of the pre-review for the creative.\n\nEnum values:- `APPROVED`: Approved by the pre-review.\n- `REJECTED`: Rejected during pre-review.\n- `UNSURE`: Result cannot be determined.\n- `UNAVAILABLE`: Result unavailable."
+                          },
+                          "material_type": {
+                            "type": "string",
+                            "description": "The material type of the creative.\n\nEnum values:- `VIDEO`: video.\n- `IMAGE`: image.\n- `AD_TEXT`: ad text.\n- `LANDING_PAGE_URL`: landing page URL."
+                          },
+                          "material_id": {
+                            "type": "string",
+                            "description": "The ID or content of the creative.- When `material_type` is `VIDEO`, this field represents the video ID of the video.\n- When `material_type` is `IMAGE`, this field represents the image ID of the image.\n- When `material_type` is `AD_TEXT`, this field represents the ad text.\n- When `material_type` is `LANDING_PAGE_URL`, this field represents the landing page URL."
+                          },
+                          "result_creation_time": {
+                            "type": "string",
+                            "description": "The time when the pre-review result was generated, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0).\n\nExample: `2025-01-01 00:00:01`."
+                          },
+                          "result_expiration_time": {
+                            "type": "string",
+                            "description": "The time when the pre-review result will expire, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0).\n\nExample: `2025-01-01 00:00:01`.\n\nEach pre-review result is valid for 180 days."
+                          },
+                          "location_code": {
+                            "type": "string",
+                            "description": "The code of the location to target.\n\nFor enum values, see [List of values for `location_codes` or `location_code`](https://business-api.tiktok.com/portal/docs/get-the-result-of-a-creative-pre-review-task/v1.3#anchor-2-1).\n\nExample: `US`."
+                          },
+                          "is_ecommerce": {
+                            "type": "boolean",
+                            "description": "Whether the creatives will be used in E-commerce ads including [GMV Max Campaigns](https://business-api.tiktok.com/portal/docs/create-gmv-max-campaigns/v1.3) and Catalog Ads.\n\nSupported values: `true`, `false`."
+                          },
+                          "reject_info_list": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "reason": {
+                                  "type": "string",
+                                  "description": "The specific reason provided for the rejection of the creative."
+                                },
+                                "suggestion": {
+                                  "type": "string",
+                                  "description": "The suggestion for resolving the rejection issues."
+                                }
+                              }
+                            },
+                            "description": "The list of reasons for the rejection of the creatives."
+                          }
+                        }
+                      },
+                      "description": "The list of results for the pre-reviews of the creatives."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/creative/pre_review/task/get/",
+        "x-tiktok-business-permission": "Creative Management > Creative Pre-review",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs/get-the-result-of-a-creative-pre-review-task/v1.3",
+          "docKind": "content_slug",
+          "docKey": "get-the-result-of-a-creative-pre-review-task"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "task_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The ID of the pre-review task.\n\nTo create a pre-review task and obtain the task ID, use any of the following endpoints:- [/creative/pre_review/task/create/](https://business-api.tiktok.com/portal/docs/create-a-creative-pre-review-task/v1.3)\n- [/file/video/ad/upload/](https://business-api.tiktok.com/portal/docs/upload-a-video/v1.3)\n- [/file/image/ad/upload/](https://business-api.tiktok.com/portal/docs/upload-an-image-reference/v1.3)\n\nNote: If the `task_id` doesn't match the `advertiser_id`, an error will occur."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of the request, which uniquely identifies a request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "task_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The status of the pre-review task.\n\nEnum values:- `PROCESSING`: The task is being processed.\n- `SUCCESS`: The task has been completed.\n- `FAIL`: The task has failed."
+          },
+          {
+            "depth": 1,
+            "name": "pre_review_result_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of results for the pre-reviews of the creatives."
+          },
+          {
+            "depth": 2,
+            "name": "pre_review_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The result of the pre-review for the creative.\n\nEnum values:- `APPROVED`: Approved by the pre-review.\n- `REJECTED`: Rejected during pre-review.\n- `UNSURE`: Result cannot be determined.\n- `UNAVAILABLE`: Result unavailable."
+          },
+          {
+            "depth": 2,
+            "name": "material_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The material type of the creative.\n\nEnum values:- `VIDEO`: video.\n- `IMAGE`: image.\n- `AD_TEXT`: ad text.\n- `LANDING_PAGE_URL`: landing page URL."
+          },
+          {
+            "depth": 2,
+            "name": "material_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The ID or content of the creative.- When `material_type` is `VIDEO`, this field represents the video ID of the video.\n- When `material_type` is `IMAGE`, this field represents the image ID of the image.\n- When `material_type` is `AD_TEXT`, this field represents the ad text.\n- When `material_type` is `LANDING_PAGE_URL`, this field represents the landing page URL."
+          },
+          {
+            "depth": 2,
+            "name": "result_creation_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The time when the pre-review result was generated, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0).\n\nExample: `2025-01-01 00:00:01`."
+          },
+          {
+            "depth": 2,
+            "name": "result_expiration_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The time when the pre-review result will expire, in the format of `YYYY-MM-DD HH:MM:SS` (UTC+0).\n\nExample: `2025-01-01 00:00:01`.\n\nEach pre-review result is valid for 180 days."
+          },
+          {
+            "depth": 2,
+            "name": "location_code",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The code of the location to target.\n\nFor enum values, see [List of values for `location_codes` or `location_code`](https://business-api.tiktok.com/portal/docs/get-the-result-of-a-creative-pre-review-task/v1.3#anchor-2-1).\n\nExample: `US`."
+          },
+          {
+            "depth": 2,
+            "name": "is_ecommerce",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the creatives will be used in E-commerce ads including [GMV Max Campaigns](https://business-api.tiktok.com/portal/docs/create-gmv-max-campaigns/v1.3) and Catalog Ads.\n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 2,
+            "name": "reject_info_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of reasons for the rejection of the creatives."
+          },
+          {
+            "depth": 3,
+            "name": "reason",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The specific reason provided for the rejection of the creative."
+          },
+          {
+            "depth": 3,
+            "name": "suggestion",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The suggestion for resolving the rejection issues."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "creative",
+  "x-tiktok-business-version": "v1.3"
+}

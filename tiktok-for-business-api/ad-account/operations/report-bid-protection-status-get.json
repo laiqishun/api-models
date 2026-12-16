@@ -1,0 +1,235 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get bid protection statuses",
+    "version": "v1.3",
+    "description": "Use this endpoint to retrieve the current bid protection statuses for a list of Upgraded Smart+ Campaigns or Upgraded Smart+ Ad Groups.\n# Request\n**Endpoint** https://business-api.tiktok.com/open_api/v1.3/report/bid_protection/status/get/\n**Method** GET\n**Header**"
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/report/bid_protection/status/get/": {
+      "get": {
+        "tags": [
+          "ad-account"
+        ],
+        "operationId": "report_bid_protection_status_get",
+        "summary": "Get bid protection statuses.",
+        "description": "Use this endpoint to retrieve the current bid protection statuses for a list of Upgraded Smart+ Campaigns or Upgraded Smart+ Ad Groups.\n# Request\n**Endpoint** https://business-api.tiktok.com/open_api/v1.3/report/bid_protection/status/get/\n**Method** GET\n**Header**",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "data_level",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The data level you want to query.\n\nEnum values:- `CAMPAIGN`: Campaign level.\n- `ADGROUP`: Ad group level."
+          },
+          {
+            "name": "query_ids",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The list of IDs you want to query.\n\nMax size: 200.- When `data_level` is `CAMPAIGN`, specify a list of Upgraded Smart+ Campaign IDs.- To retrieve these IDs, use [/smart_plus/campaign/get/](https://business-api.tiktok.com/portal/docs/get-upgraded-smart-campaigns/v1.3).\n\n- When `data_level` is `ADGROUP`, specify a list of Upgraded Smart+ Ad Group IDs.- To retrieve these IDs, use [/smart_plus/adgroup/get/](https://business-api.tiktok.com/portal/docs/get-upgraded-smart-ad-groups/v1.3).\n\nAll IDs must belong to the same advertiser. (JSON-encoded)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of the request, which uniquely identifies a request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "data_level": {
+                            "type": "string",
+                            "description": "The data level.\n\nEnum values:- `CAMPAIGN`: Campaign level.\n- `ADGROUP`: Ad group level."
+                          },
+                          "query_id": {
+                            "type": "string",
+                            "description": "The specific ID you queried.- When `data_level` is `CAMPAIGN`, this field represents an Upgraded Smart+ Campaign ID.\n- When `data_level` is `ADGROUP`, this field represents an Upgraded Smart+ Ad Group ID."
+                          },
+                          "bid_protection_status": {
+                            "type": "string",
+                            "description": "The current bid protection status for the campaign or ad group.\n\nEnum values:- `ACTIVE`: Bid protection is active for the campaign or ad group. You’re eligible for ad credits when costs exceed your bid. You can query historical records through [/report/bid_protection/detail/get/](https://business-api.tiktok.com/portal/docs/get-bid-protection-history/v1.3).\n- `INVALID`: Bid protection is temporarily ineligible for the campaign or ad group because the campaign or ad group was paused or deleted within the first 3 days after creation.\n- `INACTIVE`: Bid protection is permanently ineligible for the campaign or ad group."
+                          },
+                          "compensation_category": {
+                            "type": "string",
+                            "description": "The bid protection compensation category.\n\nEnum values:- `FULL_LIFE_CYCLE`: Full lifecycle compensation.[Bid Protection (Full Lifecycle)](https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection) is the default solution, covering the campaign's entire duration.\n- `THREE_DAY`: Three-day compensation. Only bidding strategies that are currently unsupported in the Full Lifecycle version will use [Bid Protection (Learning Phase)](https://ads.tiktok.com/help/article/incentive-offer). This covers the first three full consecutive days from the day you activate the campaign."
+                          }
+                        }
+                      },
+                      "description": "The bid protection status information for your queried campaigns or ad groups."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/report/bid_protection/status/get/",
+        "x-tiktok-business-permission": "Ad Account Management > bid protection report",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs/get-bid-protection-statuses/v1.3",
+          "docKind": "content_slug",
+          "docKey": "get-bid-protection-statuses"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "data_level",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The data level you want to query.\n\nEnum values:- `CAMPAIGN`: Campaign level.\n- `ADGROUP`: Ad group level."
+          },
+          {
+            "depth": 0,
+            "name": "query_ids",
+            "type": "string[]",
+            "required": true,
+            "deprecated": false,
+            "description": "The list of IDs you want to query.\n\nMax size: 200.- When `data_level` is `CAMPAIGN`, specify a list of Upgraded Smart+ Campaign IDs.- To retrieve these IDs, use [/smart_plus/campaign/get/](https://business-api.tiktok.com/portal/docs/get-upgraded-smart-campaigns/v1.3).\n\n- When `data_level` is `ADGROUP`, specify a list of Upgraded Smart+ Ad Group IDs.- To retrieve these IDs, use [/smart_plus/adgroup/get/](https://business-api.tiktok.com/portal/docs/get-upgraded-smart-ad-groups/v1.3).\n\nAll IDs must belong to the same advertiser."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of the request, which uniquely identifies a request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The bid protection status information for your queried campaigns or ad groups."
+          },
+          {
+            "depth": 2,
+            "name": "data_level",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The data level.\n\nEnum values:- `CAMPAIGN`: Campaign level.\n- `ADGROUP`: Ad group level."
+          },
+          {
+            "depth": 2,
+            "name": "query_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The specific ID you queried.- When `data_level` is `CAMPAIGN`, this field represents an Upgraded Smart+ Campaign ID.\n- When `data_level` is `ADGROUP`, this field represents an Upgraded Smart+ Ad Group ID."
+          },
+          {
+            "depth": 2,
+            "name": "bid_protection_status",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The current bid protection status for the campaign or ad group.\n\nEnum values:- `ACTIVE`: Bid protection is active for the campaign or ad group. You’re eligible for ad credits when costs exceed your bid. You can query historical records through [/report/bid_protection/detail/get/](https://business-api.tiktok.com/portal/docs/get-bid-protection-history/v1.3).\n- `INVALID`: Bid protection is temporarily ineligible for the campaign or ad group because the campaign or ad group was paused or deleted within the first 3 days after creation.\n- `INACTIVE`: Bid protection is permanently ineligible for the campaign or ad group."
+          },
+          {
+            "depth": 2,
+            "name": "compensation_category",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The bid protection compensation category.\n\nEnum values:- `FULL_LIFE_CYCLE`: Full lifecycle compensation.[Bid Protection (Full Lifecycle)](https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection) is the default solution, covering the campaign's entire duration.\n- `THREE_DAY`: Three-day compensation. Only bidding strategies that are currently unsupported in the Full Lifecycle version will use [Bid Protection (Learning Phase)](https://ads.tiktok.com/help/article/incentive-offer). This covers the first three full consecutive days from the day you activate the campaign."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ad-account",
+  "x-tiktok-business-version": "v1.3"
+}

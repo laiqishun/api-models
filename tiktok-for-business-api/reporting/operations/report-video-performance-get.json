@@ -1,0 +1,464 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get in-second performance",
+    "version": "v1.3",
+    "description": "Use this endpoint to get in-second performance data about  ads, or Video Insights data about a video.\nTo find out about how Video Insights data can be used, see [Creative insights-Video insights data](https://ads.tiktok.com/marketing_api/docs?id=1749023065231362).\n> **Note**\n> - Generally an ad video's duration is not longer than 60 seconds, and a video normally has the best performance within 60 seconds, so the performance data are provided for the first 60 seconds of a video. If a video is longer than 60 seconds, which may be the case for Pangle videos, all data after the 60th second will be attributed (added on) to the 60th second."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/report/video_performance/get/": {
+      "get": {
+        "tags": [
+          "reporting"
+        ],
+        "operationId": "report_video_performance_get",
+        "summary": "Get in-second performance data about a video.",
+        "description": "Use this endpoint to get in-second performance data about  ads, or Video Insights data about a video.\nTo find out about how Video Insights data can be used, see [Creative insights-Video insights data](https://ads.tiktok.com/marketing_api/docs?id=1749023065231362).\n> **Note**\n> - Generally an ad video's duration is not longer than 60 seconds, and a video normally has the best performance within 60 seconds, so the performance data are provided for the first 60 seconds of a video. If a video is longer than 60 seconds, which may be the case for Pangle videos, all data after the 60th second will be attributed (added on) to the 60th second.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID"
+          },
+          {
+            "name": "report_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Report type. \nEnum values:  - `AD` to-be-deprecated: A report that provides in-seconds performance data on ads. \n- `VIDEO`: A Video Insights report on a video. \n Default value: `AD`.  \n\nNote: The enum value `AD` will be deprecated in the next API version. We recommend that you use `VIDEO` instead."
+          },
+          {
+            "name": "metrics_fields",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Metrics that you want to get. By default, all metrics supported for the `report_type` that you specify will be returned. See the Supported metrics section for supported metrics. (JSON-encoded)"
+          },
+          {
+            "name": "filtering",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Filtering conditions. -  When `report_type` is set to `AD` or not passed, you need to specify `ad_ids`, `adgroup_ids`, or `campaign_ids`. \n-  When `report_type` is set to `VIDEO`, you need to specify either `material_ids` or `video_ids`. (JSON-encoded)"
+          },
+          {
+            "name": "sort_field",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Field to sort by. By default, results will be sorted by `CREATE_TIME`."
+          },
+          {
+            "name": "sort_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Sorting type. Enum values: `ASC` (starting from the one that was created earliest), `DES` (starting from the one that was created latest)."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Page number. Default value: 1."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Page size. Value range: 1-500. Default value: 10."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of error codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "Unique ID of the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "object",
+                      "properties": {
+                        "info": {
+                          "type": "object",
+                          "properties": {
+                            "ad_id": {
+                              "type": "string",
+                              "description": "Ad ID."
+                            },
+                            "video_id": {
+                              "type": "string",
+                              "description": "Video ID."
+                            },
+                            "duration": {
+                              "type": "number",
+                              "description": "Video duration, in seconds."
+                            }
+                          },
+                          "description": "Information about the subject to get benchmark data for."
+                        },
+                        "metrics": {
+                          "type": "object",
+                          "properties": {
+                            "metric_name": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "description": "Metric name and the sequential in-seconds values. \nFor instance, `\"share_count\": [0, 0, 0, 1]` means the ad receives 0 shares in the first two seconds, and one share in the third second. Note the first value is for the 0th second. \nSee the Supported metrics section for the supported metrics."
+                            }
+                          },
+                          "description": "Metrics and values."
+                        }
+                      },
+                      "description": "List of results."
+                    },
+                    "page_info": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "number",
+                          "description": "Current page number."
+                        },
+                        "total_page": {
+                          "type": "number",
+                          "description": "Total number of pages."
+                        },
+                        "page_size": {
+                          "type": "number",
+                          "description": "Page size. Default: 10."
+                        },
+                        "total_number": {
+                          "type": "number",
+                          "description": "Total number of results."
+                        }
+                      },
+                      "description": "Pagination information."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/report/video_performance/get/",
+        "x-tiktok-business-permission": "Reporting > Ad Insight Report",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1738825259075586",
+          "docKind": "doc_id",
+          "docKey": "1738825259075586"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID"
+          },
+          {
+            "depth": 0,
+            "name": "report_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Report type. \nEnum values:  - `AD` to-be-deprecated: A report that provides in-seconds performance data on ads. \n- `VIDEO`: A Video Insights report on a video. \n Default value: `AD`.  \n\nNote: The enum value `AD` will be deprecated in the next API version. We recommend that you use `VIDEO` instead."
+          },
+          {
+            "depth": 0,
+            "name": "metrics_fields",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Metrics that you want to get. By default, all metrics supported for the `report_type` that you specify will be returned. See the Supported metrics section for supported metrics."
+          },
+          {
+            "depth": 0,
+            "name": "filtering",
+            "type": "object",
+            "required": true,
+            "deprecated": false,
+            "description": "Filtering conditions. -  When `report_type` is set to `AD` or not passed, you need to specify `ad_ids`, `adgroup_ids`, or `campaign_ids`. \n-  When `report_type` is set to `VIDEO`, you need to specify either `material_ids` or `video_ids`."
+          },
+          {
+            "depth": 1,
+            "name": "ad_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "When `report_type` is set to `AD` or not passed, you  need to specify `ad_ids`, `adgroup_ids`, or `campaign_ids`. \n IDs of the ads that you want to get in-second performance data for.\nNote: Currently, the limit of the `ad_ids` you pass is 200."
+          },
+          {
+            "depth": 1,
+            "name": "adgroup_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "When `report_type` is set to `AD` or not passed, you  need to specify `ad_ids`, `adgroup_ids`, or `campaign_ids`. \n  IDs of the ad groups that you want to get in-second performance data for."
+          },
+          {
+            "depth": 1,
+            "name": "campaign_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "When `report_type` is set to `AD` or not passed, you  need to specify `ad_ids`, `adgroup_ids`, or `campaign_ids`. \n IDs of the campaigns that you want to get in-second performance data for."
+          },
+          {
+            "depth": 1,
+            "name": "material_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "When `report_type` is set to `VIDEO`, you need to specify either `material_ids` or `video_ids`. \nMaterial IDs of the videos that you want to get Video Insights data on.  \nMax size: 1."
+          },
+          {
+            "depth": 1,
+            "name": "video_ids",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "When `report_type` is set to `VIDEO`, you need to specify either `material_ids` or `video_ids`. \nIDs of the videos that you want to get Video Insights data on.  \nMax size: 1."
+          },
+          {
+            "depth": 1,
+            "name": "start_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when `report_type` is set to `VIDEO`. \nIf you want to specify a time range for Video Insights data, you need to pass in both `start_time` and `end_time`, and specify `lifetime` as `false`.  \nQuery start time (closed interval) in the format of `YYYY-MM-DD hh:mm:ss` (UTC+0 Time)."
+          },
+          {
+            "depth": 1,
+            "name": "end_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when `report_type` is set to `VIDEO`.  \n If you want to specify a time range for Video Insights data, you need to pass in both `start_time` and `end_time`, and specify `lifetime` as `false`.  \nQuery end time (closed interval) in the format of `YYYY-MM-DD hh:mm:ss`(UTC+0 Time)."
+          },
+          {
+            "depth": 1,
+            "name": "lifetime",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when `report_type` is set to `VIDEO`.  \nIf you want to specify a time range for Video Insights data, you need to pass in both `start_time` and `end_time`, and specify `lifetime` as `false`.  \nWhether to request lifetime data for metrics.  \n Default value: `true`."
+          },
+          {
+            "depth": 0,
+            "name": "sort_field",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Field to sort by. By default, results will be sorted by `CREATE_TIME`."
+          },
+          {
+            "depth": 0,
+            "name": "sort_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Sorting type. Enum values: `ASC` (starting from the one that was created earliest), `DES` (starting from the one that was created latest)."
+          },
+          {
+            "depth": 0,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page number. Default value: 1."
+          },
+          {
+            "depth": 0,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size. Value range: 1-500. Default value: 10."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of error codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Unique ID of the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "list",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "List of results."
+          },
+          {
+            "depth": 2,
+            "name": "info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Information about the subject to get benchmark data for."
+          },
+          {
+            "depth": 3,
+            "name": "ad_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Ad ID."
+          },
+          {
+            "depth": 3,
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Video ID."
+          },
+          {
+            "depth": 3,
+            "name": "duration",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Video duration, in seconds."
+          },
+          {
+            "depth": 2,
+            "name": "metrics",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Metrics and values."
+          },
+          {
+            "depth": 3,
+            "name": "metric_name",
+            "type": "number[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Metric name and the sequential in-seconds values. \nFor instance, `\"share_count\": [0, 0, 0, 1]` means the ad receives 0 shares in the first two seconds, and one share in the third second. Note the first value is for the 0th second. \nSee the Supported metrics section for the supported metrics."
+          },
+          {
+            "depth": 1,
+            "name": "page_info",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Pagination information."
+          },
+          {
+            "depth": 2,
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Current page number."
+          },
+          {
+            "depth": 2,
+            "name": "total_page",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of pages."
+          },
+          {
+            "depth": 2,
+            "name": "page_size",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Page size. Default: 10."
+          },
+          {
+            "depth": 2,
+            "name": "total_number",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Total number of results."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "reporting",
+  "x-tiktok-business-version": "v1.3"
+}

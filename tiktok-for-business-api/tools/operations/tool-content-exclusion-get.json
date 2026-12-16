@@ -1,0 +1,330 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get available content exclusion categories",
+    "version": "v1.3",
+    "description": "Use this endpoint to get [content categories](https://ads.tiktok.com/marketing_api/docs?rid=7xusz43oh3h&id=1739381752981505#item-link-Category%20exclusion) or [vertical sensitivity categories](https://ads.tiktok.com/marketing_api/docs?rid=7xusz43oh3h&id=1739381752981505#item-link-Vertical%20sensitivity) that can be excluded from appearing next to your ads."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/tool/content_exclusion/get/": {
+      "get": {
+        "tags": [
+          "tools"
+        ],
+        "operationId": "tool_content_exclusion_get",
+        "summary": "Get available content exclusion categories.",
+        "description": "Use this endpoint to get [content categories](https://ads.tiktok.com/marketing_api/docs?rid=7xusz43oh3h&id=1739381752981505#item-link-Category%20exclusion) or [vertical sensitivity categories](https://ads.tiktok.com/marketing_api/docs?rid=7xusz43oh3h&id=1739381752981505#item-link-Vertical%20sensitivity) that can be excluded from appearing next to your ads.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "objective_type",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertising objective. Only supports `REACH`, `VIDEO_VIEWS` and `ENGAGEMENT`."
+          },
+          {
+            "name": "brand_safety_type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Brand safety type. Default value: `NO_BRAND_SAFETY`. Enum values:- `NO_BRAND_SAFETY`: To not use any brand safety solution. Full inventory, which means your ads may appear next to some content featuring mature themes.\n- `EXPANDED_INVENTORY`: Use TikTok's brand safety solution. Expanded inventory means that your ads will appear next to content where most inappropriate content has been removed, and that does not contain mature themes. In the next API version, `EXPANDED_INVENTORY` will replace `NO_BRAND_SAFETY` and will be the default brand safety option.\nNote:`EXPANDED_INVENTORY` is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative.\n- `STANDARD_INVENTORY`: Use TikTok's brand safety solution. Standard inventory means that ads will appear next to content that is appropriate for most brands.\n- `LIMITED_INVENTORY`: Use TikTok's brand safety solution. Limited inventory means that your ads will not appear next to content that contains mature themes.\nNote: - If you want to retrieve vertical sensitivity category IDs(`vertical_sensitivity_list`), you can only use `STANDARD_INVENTORY` or `LIMITED_INVENTORY`.\n- If you are not on the allowlist for vertical sensitivity, the `vertical_sensitivity_list` will be null in the response."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of error codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "excluded_category_list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "category_id": {
+                            "type": "string",
+                            "description": "Category ID."
+                          },
+                          "category_name": {
+                            "type": "string",
+                            "description": "Category name."
+                          },
+                          "supported_regions": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "The country or region codes that the category supports."
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "Category description."
+                          },
+                          "category_type": {
+                            "type": "string",
+                            "description": "Category type.  For `excluded_category_list`,`CATEGORY_TYPE_EXCLUSION`(content exclusion category ) will be returned ."
+                          }
+                        }
+                      },
+                      "description": "A list of content exclusion categories."
+                    },
+                    "vertical_sensitivity_list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "category_id": {
+                            "type": "string",
+                            "description": "Category ID."
+                          },
+                          "category_name": {
+                            "type": "string",
+                            "description": "Category name."
+                          },
+                          "supported_regions": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "The country or region codes that the category supports."
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "Category description."
+                          },
+                          "category_type": {
+                            "type": "string",
+                            "description": "Category type. For `vertical_sensitivity_list`,`CATEGORY_TYPE_VERTICAL`(vertical sensitivity category) will be returned."
+                          }
+                        }
+                      },
+                      "description": "A list of vertical categories containing sensitive content."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/tool/content_exclusion/get/",
+        "x-tiktok-business-permission": "No permission needed.",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1769738074686465",
+          "docKind": "doc_id",
+          "docKey": "1769738074686465"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "objective_type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertising objective. Only supports `REACH`, `VIDEO_VIEWS` and `ENGAGEMENT`."
+          },
+          {
+            "depth": 0,
+            "name": "brand_safety_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Brand safety type. Default value: `NO_BRAND_SAFETY`. Enum values:- `NO_BRAND_SAFETY`: To not use any brand safety solution. Full inventory, which means your ads may appear next to some content featuring mature themes.\n- `EXPANDED_INVENTORY`: Use TikTok's brand safety solution. Expanded inventory means that your ads will appear next to content where most inappropriate content has been removed, and that does not contain mature themes. In the next API version, `EXPANDED_INVENTORY` will replace `NO_BRAND_SAFETY` and will be the default brand safety option.\nNote:`EXPANDED_INVENTORY` is currently an allowlist-only feature. If you would like to access it, please contact your TikTok representative.\n- `STANDARD_INVENTORY`: Use TikTok's brand safety solution. Standard inventory means that ads will appear next to content that is appropriate for most brands.\n- `LIMITED_INVENTORY`: Use TikTok's brand safety solution. Limited inventory means that your ads will not appear next to content that contains mature themes.\nNote: - If you want to retrieve vertical sensitivity category IDs(`vertical_sensitivity_list`), you can only use `STANDARD_INVENTORY` or `LIMITED_INVENTORY`.\n- If you are not on the allowlist for vertical sensitivity, the `vertical_sensitivity_list` will be null in the response."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of error codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "excluded_category_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of content exclusion categories."
+          },
+          {
+            "depth": 2,
+            "name": "category_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Category ID."
+          },
+          {
+            "depth": 2,
+            "name": "category_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Category name."
+          },
+          {
+            "depth": 2,
+            "name": "supported_regions",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The country or region codes that the category supports."
+          },
+          {
+            "depth": 2,
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Category description."
+          },
+          {
+            "depth": 2,
+            "name": "category_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Category type.  For `excluded_category_list`,`CATEGORY_TYPE_EXCLUSION`(content exclusion category ) will be returned ."
+          },
+          {
+            "depth": 1,
+            "name": "vertical_sensitivity_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "A list of vertical categories containing sensitive content."
+          },
+          {
+            "depth": 2,
+            "name": "category_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Category ID."
+          },
+          {
+            "depth": 2,
+            "name": "category_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Category name."
+          },
+          {
+            "depth": 2,
+            "name": "supported_regions",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The country or region codes that the category supports."
+          },
+          {
+            "depth": 2,
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Category description."
+          },
+          {
+            "depth": 2,
+            "name": "category_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Category type. For `vertical_sensitivity_list`,`CATEGORY_TYPE_VERTICAL`(vertical sensitivity category) will be returned."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "tools",
+  "x-tiktok-business-version": "v1.3"
+}

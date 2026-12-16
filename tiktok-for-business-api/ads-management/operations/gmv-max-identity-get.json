@@ -1,0 +1,343 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get identities for GMV Max Campaigns",
+    "version": "v1.3",
+    "description": "Use this endpoint to obtain a list of identities that are associated with a TikTok Shop and whether the identities are available for GMV Max Campaigns."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/gmv_max/identity/get/": {
+      "get": {
+        "tags": [
+          "ads-management"
+        ],
+        "operationId": "gmv_max_identity_get",
+        "summary": "Get identities for GMV Max Campaigns.",
+        "description": "Use this endpoint to obtain a list of identities that are associated with a TikTok Shop and whether the identities are available for GMV Max Campaigns.",
+        "consumes": [],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. \nFor details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "store_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "The ID of the TikTok Shop.\n\n To obtain a TikTok Shop that is available for GMV Max Campaigns, use [/gmv_max/store/list/](https://business-api.tiktok.com/portal/docs?id=1822001044479041) and confirm that the returned `is_gmv_max_available` is `true`."
+          },
+          {
+            "name": "store_authorized_bc_id",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "ID of the Business Center that is authorized to access the TikTok Shop (`store_id`)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log ID of a request, which uniquely identifies the request."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "identity_list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "identity_id": {
+                            "type": "string",
+                            "description": "Identity ID."
+                          },
+                          "identity_type": {
+                            "type": "string",
+                            "description": "Identity type. \n\nEnum values: - `AUTH_CODE`: Authorized User. This type of identity is created when you use the authorization code to access a TikTok account or a TikTok post.\n- `TT_USER`: TikTok User. This type of identity is created when you bind your TikTok For Business account with your TikTok Business Account, or when you bind your TikTok For Business account with your regular TikTok account and then upgrade the account to Business Account.\n- `BC_AUTH_TT`: TikTok Account User in Business Center. This type of identity is created when you add a TikTok account to your Business Center, and the TikTok account owner approves your request. \n- `TTS_TT`: TikTok Account User for TikTok Shop. This type of identity is created when you set an official TikTok account for the TikTok Shop."
+                          },
+                          "tts_tt_identity_source": {
+                            "type": "string",
+                            "description": "Returned only when `identity_type` is `TTS_TT`.\n\nThe identity source for the TikTok account linked to your TikTok Shop.\n\nEnum values: - `TT_OFFICIAL`: Official TikTok account.\n- `TT_MARKETING`: Marketing TikTok account."
+                          },
+                          "identity_authorized_bc_id": {
+                            "type": "string",
+                            "description": "Returned only when `identity_type` is `BC_AUTH_TT`. \n\nThe ID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+                          },
+                          "identity_authorized_shop_id": {
+                            "type": "string",
+                            "description": "Returned for some `BC_AUTH_TT` identities. \n\nThe ID of the TikTok Shop that the TikTok Account User in Business Center identity is associated with."
+                          },
+                          "store_id": {
+                            "type": "string",
+                            "description": "Returned only when `identity_type` is `TTS_TT`. \n\nThe ID of the TikTok Shop that a TikTok Account User for TikTok Shop identity is associated with."
+                          },
+                          "profile_image": {
+                            "type": "string",
+                            "description": "Temporary profile image URL for the TikTok account that is associated with the identity. \n\nValidity period: around 48 hours. The expiration time is included in the URL after the `x-expires` parameter, in the format of an Epoch/Unix timestamp in seconds. \n\nOnce the URL expires, you need to call [/gmv_max/identity/get/](https://business-api.tiktok.com/portal/docs?id=1822001101474882) to obtain a new URL."
+                          },
+                          "display_name": {
+                            "type": "string",
+                            "description": "The display name of the TikTok account that is associated with the identity."
+                          },
+                          "user_name": {
+                            "type": "string",
+                            "description": "The username of the TikTok account that is associated with the identity."
+                          },
+                          "is_running_custom_shop_ads": {
+                            "type": "boolean",
+                            "description": "Whether the identity is being used in enabled Video Shopping Ads, Product Shopping Ads or Live Shopping Ads. \n\nSupported values: `true`, `false`."
+                          },
+                          "product_gmv_max_available": {
+                            "type": "boolean",
+                            "description": "Whether the identity is available for use in Product GMV Max Campaigns. \n\nSupported values: `true`, `false`."
+                          },
+                          "live_gmv_max_available": {
+                            "type": "boolean",
+                            "description": "Whether the identity is available for use in LIVE GMV Max Campaigns. \n\nSupported values: `true`, `false`."
+                          },
+                          "unavailable_reason": {
+                            "type": "string",
+                            "description": "Returned only when `live_gmv_max_available` is `false`.\n\nThe reason why the identity is not available for LIVE GMV Max Campaigns. \n\nEnum values: - `OCCUPIED`: The identity has been occupied by an enabled LIVE GMV Max Campaign.\n- `UNAUTHORIZED`: The identity is not authorized for use in LIVE GMV Max Campaigns."
+                          }
+                        }
+                      },
+                      "description": "The list of identities associated with the TikTok Shop."
+                    }
+                  },
+                  "description": "Returned data."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/gmv_max/identity/get/",
+        "x-tiktok-business-permission": "Ads Management > GMV MAX > Identity And Video",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1822001101474882",
+          "docKind": "doc_id",
+          "docKey": "1822001101474882"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. \nFor details, see [Authentication](https://business-api.tiktok.com/portal/docs?id=1738373164380162)."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "store_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "The ID of the TikTok Shop.\n\n To obtain a TikTok Shop that is available for GMV Max Campaigns, use [/gmv_max/store/list/](https://business-api.tiktok.com/portal/docs?id=1822001044479041) and confirm that the returned `is_gmv_max_available` is `true`."
+          },
+          {
+            "depth": 0,
+            "name": "store_authorized_bc_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "ID of the Business Center that is authorized to access the TikTok Shop (`store_id`)."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix-Return Code](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log ID of a request, which uniquely identifies the request."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "identity_list",
+            "type": "object[]",
+            "required": false,
+            "deprecated": false,
+            "description": "The list of identities associated with the TikTok Shop."
+          },
+          {
+            "depth": 2,
+            "name": "identity_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity ID."
+          },
+          {
+            "depth": 2,
+            "name": "identity_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Identity type. \n\nEnum values: - `AUTH_CODE`: Authorized User. This type of identity is created when you use the authorization code to access a TikTok account or a TikTok post.\n- `TT_USER`: TikTok User. This type of identity is created when you bind your TikTok For Business account with your TikTok Business Account, or when you bind your TikTok For Business account with your regular TikTok account and then upgrade the account to Business Account.\n- `BC_AUTH_TT`: TikTok Account User in Business Center. This type of identity is created when you add a TikTok account to your Business Center, and the TikTok account owner approves your request. \n- `TTS_TT`: TikTok Account User for TikTok Shop. This type of identity is created when you set an official TikTok account for the TikTok Shop."
+          },
+          {
+            "depth": 2,
+            "name": "tts_tt_identity_source",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `identity_type` is `TTS_TT`.\n\nThe identity source for the TikTok account linked to your TikTok Shop.\n\nEnum values: - `TT_OFFICIAL`: Official TikTok account.\n- `TT_MARKETING`: Marketing TikTok account."
+          },
+          {
+            "depth": 2,
+            "name": "identity_authorized_bc_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `identity_type` is `BC_AUTH_TT`. \n\nThe ID of the Business Center that a TikTok Account User in Business Center identity is associated with."
+          },
+          {
+            "depth": 2,
+            "name": "identity_authorized_shop_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned for some `BC_AUTH_TT` identities. \n\nThe ID of the TikTok Shop that the TikTok Account User in Business Center identity is associated with."
+          },
+          {
+            "depth": 2,
+            "name": "store_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `identity_type` is `TTS_TT`. \n\nThe ID of the TikTok Shop that a TikTok Account User for TikTok Shop identity is associated with."
+          },
+          {
+            "depth": 2,
+            "name": "profile_image",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Temporary profile image URL for the TikTok account that is associated with the identity. \n\nValidity period: around 48 hours. The expiration time is included in the URL after the `x-expires` parameter, in the format of an Epoch/Unix timestamp in seconds. \n\nOnce the URL expires, you need to call [/gmv_max/identity/get/](https://business-api.tiktok.com/portal/docs?id=1822001101474882) to obtain a new URL."
+          },
+          {
+            "depth": 2,
+            "name": "display_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The display name of the TikTok account that is associated with the identity."
+          },
+          {
+            "depth": 2,
+            "name": "user_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The username of the TikTok account that is associated with the identity."
+          },
+          {
+            "depth": 2,
+            "name": "is_running_custom_shop_ads",
+            "type": "bool",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the identity is being used in enabled Video Shopping Ads, Product Shopping Ads or Live Shopping Ads. \n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 2,
+            "name": "product_gmv_max_available",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the identity is available for use in Product GMV Max Campaigns. \n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 2,
+            "name": "live_gmv_max_available",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Whether the identity is available for use in LIVE GMV Max Campaigns. \n\nSupported values: `true`, `false`."
+          },
+          {
+            "depth": 2,
+            "name": "unavailable_reason",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only when `live_gmv_max_available` is `false`.\n\nThe reason why the identity is not available for LIVE GMV Max Campaigns. \n\nEnum values: - `OCCUPIED`: The identity has been occupied by an enabled LIVE GMV Max Campaign.\n- `UNAUTHORIZED`: The identity is not authorized for use in LIVE GMV Max Campaigns."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "ads-management",
+  "x-tiktok-business-version": "v1.3"
+}

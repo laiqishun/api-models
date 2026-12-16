@@ -1,0 +1,448 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Upload a piece of music",
+    "version": "v1.3",
+    "description": "Use this endpoint to upload music and get the music ID, to add music to the Liked list or History list, or to remove music from the Liked list.\n>  **Copyright Notice**\nPlease make sure you have the right to use the music. If you infringe the copyright of the author, all responsibilities will be carried by you.\n## Comparing v1.2 and v1.3\nThe following table outlines the differences between v1.2 and v1.3 endpoints."
+  },
+  "host": "business-api.tiktok.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/open_api/v1.3",
+  "paths": {
+    "/file/music/upload/": {
+      "post": {
+        "tags": [
+          "creative"
+        ],
+        "operationId": "file_music_upload",
+        "summary": "Upload music.",
+        "description": "Use this endpoint to upload music and get the music ID, to add music to the Liked list or History list, or to remove music from the Liked list.\n>  **Copyright Notice**\nPlease make sure you have the right to use the music. If you infringe the copyright of the author, all responsibilities will be carried by you.\n## Comparing v1.2 and v1.3\nThe following table outlines the differences between v1.2 and v1.3 endpoints.",
+        "consumes": [
+          "multipart/form-data"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Access-Token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Request message type. If `upload_type` is `UPLOAD_BY_FILE`, use `multipart/form-data`. If `upload_type` is `UPLOAD_BY_FILE_ID`, use `application/json`."
+          },
+          {
+            "name": "advertiser_id",
+            "in": "formData",
+            "required": true,
+            "type": "string",
+            "description": "Advertiser ID."
+          },
+          {
+            "name": "music_scene",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "The scenario where the piece of music is used. \nEnum values:   - `CREATIVE_ASSET`: Creative Tools. \n- `CAROUSEL_ADS`: Non-Shopping Ads - Carousel format.\n- `CATALOG_CAROUSEL`: Shopping Ads (VSA) - Carousel format.\nDefault value: `CREATIVE_ASSET`."
+          },
+          {
+            "name": "upload_type",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "When `music_scene` is set to `CAROUSEL_ADS` or `CATALOG_CAROUSEL`, you need to pass in either `upload_type` or `material_action`. \n When `music_scene` is set to `CREATIVE_ASSET` or not passed, this field is optional and defaults to `UPLOAD_BY_FILE`.\n\n The way you upload your music.  \n Enum values:  - `UPLOAD_BY_FILE`: To upload a piece of music via file. \n-  `UPLOAD_BY_FILE_ID`: To upload a piece of music via file ID."
+          },
+          {
+            "name": "material_action",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "When `music_scene` is set to `CAROUSEL_ADS` or `CATALOG_CAROUSEL`, you need to pass in either `upload_type` or `material_action`.  \nNot supported when `music_scene` is set to `CREATIVE_ASSET` or not passed.  \nThe type of operation you want to perform on a piece of music. You need to pass in `material_id` as well.  \n Enum values:  - `ADD_TO_LIKED`: To add a piece of music to the Liked list.\n- `ADD_TO_HISTORY`: To add a piece of music to the History list. \n- `REMOVE_FROM_LIKED`: To remove a piece of music from the Liked list.  \n Note:  The Liked list of an ad account can have up to 1,000 pieces of music. When the limit is reached, you cannot set this field to `ADD_TO_LIKED` to add more music to the Liked list."
+          },
+          {
+            "name": "music_file",
+            "in": "formData",
+            "required": false,
+            "type": "file",
+            "description": "Required when `upload_type` is `UPLOAD_BY_FILE` or not specified.\nMusic file. \nNote: When `music_scene` is set to `CAROUSEL_ADS`  or `CATALOG_CAROUSEL`, the customized music file that you specify through this field should meet the following specifications requirements:- File Type: MP3.\n- File Size: no greater than 10 MB."
+          },
+          {
+            "name": "music_signature",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Required when `upload_type` is `UPLOAD_BY_FILE` or not specified. \n Music MD5 (used for server verification)."
+          },
+          {
+            "name": "file_name",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Valid only when `upload_type` is passed.  \nMusic name. \nLength limit: 1-100 characters. \nThe default is the local file name."
+          },
+          {
+            "name": "file_id",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Required when `upload_type` is `UPLOAD_BY_FILE_ID`.\n The `file_id` of the file that you want to upload. \nThis field is for files that are uploaded to the file repository. You can get `file_id` via the [Upload Files](https://ads.tiktok.com/marketing_api/docs?id=1737719988918274) endpoints.\nNote: When `music_scene` is set to `CAROUSEL_ADS` or `CATALOG_CAROUSEL`, the ID that you specify through this field should correspond to a customized music file that meets the following specifications requirements:- File Type: MP3.\n- File Size: no greater than 10 MB."
+          },
+          {
+            "name": "material_id",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description": "Required when `music_scene` is set to `CAROUSEL_ADS`  or `CATALOG_CAROUSEL` and `material_action` is passed.\nNot supported when `music_scene` is set to `CREATIVE_ASSET` or not passed.   \n\nMaterial ID for the piece of music, which is used for adding music to the Liked list or History list, or for removing music from the Liked list.  \nTo obtain a valid material ID , you can:- upload a piece of customized music for Carousel Ads through this endpoint, \n- OR retrieve the material IDs of music for Carousel Ads under an ad account via `material_id` returned by [/file/music/get/](https://ads.tiktok.com/marketing_api/docs?id=1740053909509122)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See offline-docs/return-codes.md for return code definitions.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "music_id": {
+                      "type": "string",
+                      "description": "Music ID."
+                    },
+                    "material_id": {
+                      "type": "string",
+                      "description": "Material ID."
+                    },
+                    "sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Music source. `USER` means the advertiser's uploaded music; `SYSTEM` means the system music."
+                    },
+                    "author": {
+                      "type": "string",
+                      "description": "Returned only for music that can be used in Carousel Ads.  \nAuthor of the piece of music."
+                    },
+                    "liked": {
+                      "type": "boolean",
+                      "description": "Returned only for music that can be used in Carousel Ads.  \nWhether the piece of music is added to the Liked list."
+                    },
+                    "cover_url": {
+                      "type": "string",
+                      "description": "Returned only for music that can be used in Carousel Ads.  \nURL of the cover for the piece of music."
+                    },
+                    "url": {
+                      "type": "string",
+                      "description": "Music link. Effective duration: 12h."
+                    },
+                    "duration": {
+                      "type": "number",
+                      "description": "Music duration (in seconds). Only returned for system music."
+                    },
+                    "style": {
+                      "type": "string",
+                      "description": "Music style. Only returned for system music."
+                    },
+                    "signature": {
+                      "type": "string",
+                      "description": "Music file MD5."
+                    },
+                    "file_name": {
+                      "type": "string",
+                      "description": "File Name."
+                    },
+                    "copyright": {
+                      "type": "string",
+                      "description": "Copyright information. Enum values: - `MUSIC_FORBID_VIDEO_ALLOW` : Music is not allowed to download, but the generated video is allowed to download.\n- `MUSIC_FORBID_VIDEO_FORBID` : Both music and the generated video are not allowed to download."
+                    },
+                    "create_time": {
+                      "type": "string",
+                      "description": "Creation time. Only returned for advertiser's music. UTC Time. Format: 2020-06-10 T07: 39: 14Z."
+                    },
+                    "modify_time": {
+                      "type": "string",
+                      "description": "Modified time. Only returned for advertiser's music. Custom Soundtracks return this field, system music does not return this field. UTC Time. Format: 2020-06-10 T07: 39: 14Z."
+                    }
+                  },
+                  "description": "Returned data."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "The log id of a request, which uniquely identifies the request."
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-business-endpoint": "https://business-api.tiktok.com/open_api/v1.3/file/music/upload/",
+        "x-tiktok-business-permission": "Creative Management > Music management > Upload music file",
+        "x-tiktok-business-source": {
+          "officialPage": "https://business-api.tiktok.com/portal/docs?id=1740052650395650",
+          "docKind": "doc_id",
+          "docKey": "1740052650395650"
+        },
+        "x-tiktok-business-request-headers": [
+          {
+            "depth": 0,
+            "name": "Access-Token",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Authorized access token. For details, see [Authentication](https://ads.tiktok.com/marketing_api/docs?id=1738373164380162)."
+          },
+          {
+            "depth": 0,
+            "name": "Content-Type",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Request message type. If `upload_type` is `UPLOAD_BY_FILE`, use `multipart/form-data`. If `upload_type` is `UPLOAD_BY_FILE_ID`, use `application/json`."
+          }
+        ],
+        "x-tiktok-business-request-parameters": [
+          {
+            "depth": 0,
+            "name": "advertiser_id",
+            "type": "string",
+            "required": true,
+            "deprecated": false,
+            "description": "Advertiser ID."
+          },
+          {
+            "depth": 0,
+            "name": "music_scene",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The scenario where the piece of music is used. \nEnum values:   - `CREATIVE_ASSET`: Creative Tools. \n- `CAROUSEL_ADS`: Non-Shopping Ads - Carousel format.\n- `CATALOG_CAROUSEL`: Shopping Ads (VSA) - Carousel format.\nDefault value: `CREATIVE_ASSET`."
+          },
+          {
+            "depth": 0,
+            "name": "upload_type",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "When `music_scene` is set to `CAROUSEL_ADS` or `CATALOG_CAROUSEL`, you need to pass in either `upload_type` or `material_action`. \n When `music_scene` is set to `CREATIVE_ASSET` or not passed, this field is optional and defaults to `UPLOAD_BY_FILE`.\n\n The way you upload your music.  \n Enum values:  - `UPLOAD_BY_FILE`: To upload a piece of music via file. \n-  `UPLOAD_BY_FILE_ID`: To upload a piece of music via file ID."
+          },
+          {
+            "depth": 0,
+            "name": "material_action",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "When `music_scene` is set to `CAROUSEL_ADS` or `CATALOG_CAROUSEL`, you need to pass in either `upload_type` or `material_action`.  \nNot supported when `music_scene` is set to `CREATIVE_ASSET` or not passed.  \nThe type of operation you want to perform on a piece of music. You need to pass in `material_id` as well.  \n Enum values:  - `ADD_TO_LIKED`: To add a piece of music to the Liked list.\n- `ADD_TO_HISTORY`: To add a piece of music to the History list. \n- `REMOVE_FROM_LIKED`: To remove a piece of music from the Liked list.  \n Note:  The Liked list of an ad account can have up to 1,000 pieces of music. When the limit is reached, you cannot set this field to `ADD_TO_LIKED` to add more music to the Liked list."
+          },
+          {
+            "depth": 0,
+            "name": "music_file",
+            "type": "file",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `upload_type` is `UPLOAD_BY_FILE` or not specified.\nMusic file. \nNote: When `music_scene` is set to `CAROUSEL_ADS`  or `CATALOG_CAROUSEL`, the customized music file that you specify through this field should meet the following specifications requirements:- File Type: MP3.\n- File Size: no greater than 10 MB."
+          },
+          {
+            "depth": 0,
+            "name": "music_signature",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `upload_type` is `UPLOAD_BY_FILE` or not specified. \n Music MD5 (used for server verification)."
+          },
+          {
+            "depth": 0,
+            "name": "file_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Valid only when `upload_type` is passed.  \nMusic name. \nLength limit: 1-100 characters. \nThe default is the local file name."
+          },
+          {
+            "depth": 0,
+            "name": "file_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `upload_type` is `UPLOAD_BY_FILE_ID`.\n The `file_id` of the file that you want to upload. \nThis field is for files that are uploaded to the file repository. You can get `file_id` via the [Upload Files](https://ads.tiktok.com/marketing_api/docs?id=1737719988918274) endpoints.\nNote: When `music_scene` is set to `CAROUSEL_ADS` or `CATALOG_CAROUSEL`, the ID that you specify through this field should correspond to a customized music file that meets the following specifications requirements:- File Type: MP3.\n- File Size: no greater than 10 MB."
+          },
+          {
+            "depth": 0,
+            "name": "material_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Required when `music_scene` is set to `CAROUSEL_ADS`  or `CATALOG_CAROUSEL` and `material_action` is passed.\nNot supported when `music_scene` is set to `CREATIVE_ASSET` or not passed.   \n\nMaterial ID for the piece of music, which is used for adding music to the Liked list or History list, or for removing music from the Liked list.  \nTo obtain a valid material ID , you can:- upload a piece of customized music for Carousel Ads through this endpoint, \n- OR retrieve the material IDs of music for Carousel Ads under an ad account via `material_id` returned by [/file/music/get/](https://ads.tiktok.com/marketing_api/docs?id=1740053909509122)."
+          }
+        ],
+        "x-tiktok-business-response-parameters": [
+          {
+            "depth": 0,
+            "name": "code",
+            "type": "number",
+            "required": false,
+            "deprecated": false,
+            "description": "Response code. For the complete list of response codes and descriptions, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Response message. For details, see [Appendix - Return Codes](https://ads.tiktok.com/marketing_api/docs?id=1737172488964097)."
+          },
+          {
+            "depth": 0,
+            "name": "data",
+            "type": "object",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned data."
+          },
+          {
+            "depth": 1,
+            "name": "music_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Music ID."
+          },
+          {
+            "depth": 1,
+            "name": "material_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Material ID."
+          },
+          {
+            "depth": 1,
+            "name": "sources",
+            "type": "string[]",
+            "required": false,
+            "deprecated": false,
+            "description": "Music source. `USER` means the advertiser's uploaded music; `SYSTEM` means the system music."
+          },
+          {
+            "depth": 1,
+            "name": "author",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for music that can be used in Carousel Ads.  \nAuthor of the piece of music."
+          },
+          {
+            "depth": 1,
+            "name": "liked",
+            "type": "boolean",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for music that can be used in Carousel Ads.  \nWhether the piece of music is added to the Liked list."
+          },
+          {
+            "depth": 1,
+            "name": "cover_url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Returned only for music that can be used in Carousel Ads.  \nURL of the cover for the piece of music."
+          },
+          {
+            "depth": 1,
+            "name": "url",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Music link. Effective duration: 12h."
+          },
+          {
+            "depth": 1,
+            "name": "duration",
+            "type": "float",
+            "required": false,
+            "deprecated": false,
+            "description": "Music duration (in seconds). Only returned for system music."
+          },
+          {
+            "depth": 1,
+            "name": "style",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Music style. Only returned for system music."
+          },
+          {
+            "depth": 1,
+            "name": "signature",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Music file MD5."
+          },
+          {
+            "depth": 1,
+            "name": "file_name",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "File Name."
+          },
+          {
+            "depth": 1,
+            "name": "copyright",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Copyright information. Enum values: - `MUSIC_FORBID_VIDEO_ALLOW` : Music is not allowed to download, but the generated video is allowed to download.\n- `MUSIC_FORBID_VIDEO_FORBID` : Both music and the generated video are not allowed to download."
+          },
+          {
+            "depth": 1,
+            "name": "create_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Creation time. Only returned for advertiser's music. UTC Time. Format: 2020-06-10 T07: 39: 14Z."
+          },
+          {
+            "depth": 1,
+            "name": "modify_time",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "Modified time. Only returned for advertiser's music. Custom Soundtracks return this field, system music does not return this field. UTC Time. Format: 2020-06-10 T07: 39: 14Z."
+          },
+          {
+            "depth": 0,
+            "name": "request_id",
+            "type": "string",
+            "required": false,
+            "deprecated": false,
+            "description": "The log id of a request, which uniquely identifies the request."
+          }
+        ],
+        "x-tiktok-business-examples": {
+          "request": "",
+          "response": ""
+        }
+      }
+    }
+  },
+  "x-tiktok-business-module": "creative",
+  "x-tiktok-business-version": "v1.3"
+}
