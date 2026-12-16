@@ -1,0 +1,399 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Register Seller Partner Campaign Products",
+    "version": "202612",
+    "description": "Submits 1 to 200 products belonging to the authorized shop to one partner campaign. Campaign registration windows, shop eligibility, product ownership, samples and commission rules remain applicable. All *_commission_percentage values are decimal percentage strings: \"15\" means 15%. Provide an authorized EMAIL contact; WHATSAPP is optional and requires a supported country_code and calling_code pair. The same sample_quota applies to each submitted product. product_ads_commissions can cover a subset of product_ids; omitted products have no Shop Ads commission supplied by this request. Successful processing returns data: {} and does not return individual product results. Among the documented campaign types, this endpoint supports AGENCY_INITIATED and OPS_CAMPAIGN. New submissions for these types enter PENDING; approval changes them to ONGOING and rejection changes them to REJECTED. For AGENCY_INITIATED campaigns, REJECTED registrations that permit resubmission and CLOSED registrations can be submitted again, subject to current campaign rules; accepted resubmissions return to PENDING. OPS_CAMPAIGN rejects products with an existing registration. Query registered products to inspect resulting status. This API submits registrations and does not provide a commission-edit operation. No idempotency-key guarantee is provided. A failure response can follow partial registration writes; this response does not identify individual product outcomes. After a failure or ambiguous result, query all registration statuses for the same campaign, authorized shop and submitted product IDs before deciding the next action. Do not automatically replay the whole batch; an empty query result is not proof that nothing was written. When a registration submission has been attempted but an internal or downstream failure leaves its outcome uncertain, the error message keeps its public error prefix and adds guidance to check existing registrations. Failures detected before submission and explicit business rejections retain their original reasons. The response remains an overall error with the original error code; it does not identify which products succeeded or failed. If the outcome remains unclear after checking registration statuses, contact support with the request_id."
+  },
+  "host": "open-api.tiktokglobalshop.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/",
+  "paths": {
+    "/affiliate_seller/202612/partner_campaigns/{campaign_id}/products": {
+      "post": {
+        "tags": [
+          "creator-collaboration"
+        ],
+        "operationId": "register_seller_partner_campaign_products_202612",
+        "summary": "Register Seller Partner Campaign Products",
+        "description": "Submits 1 to 200 products belonging to the authorized shop to one partner campaign. Campaign registration windows, shop eligibility, product ownership, samples and commission rules remain applicable. All *_commission_percentage values are decimal percentage strings: \"15\" means 15%. Provide an authorized EMAIL contact; WHATSAPP is optional and requires a supported country_code and calling_code pair. The same sample_quota applies to each submitted product. product_ads_commissions can cover a subset of product_ids; omitted products have no Shop Ads commission supplied by this request. Successful processing returns data: {} and does not return individual product results. Among the documented campaign types, this endpoint supports AGENCY_INITIATED and OPS_CAMPAIGN. New submissions for these types enter PENDING; approval changes them to ONGOING and rejection changes them to REJECTED. For AGENCY_INITIATED campaigns, REJECTED registrations that permit resubmission and CLOSED registrations can be submitted again, subject to current campaign rules; accepted resubmissions return to PENDING. OPS_CAMPAIGN rejects products with an existing registration. Query registered products to inspect resulting status. This API submits registrations and does not provide a commission-edit operation. No idempotency-key guarantee is provided. A failure response can follow partial registration writes; this response does not identify individual product outcomes. After a failure or ambiguous result, query all registration statuses for the same campaign, authorized shop and submitted product IDs before deciding the next action. Do not automatically replay the whole batch; an empty query result is not proof that nothing was written. When a registration submission has been attempted but an internal or downstream failure leaves its outcome uncertain, the error message keeps its public error prefix and adds guidance to check existing registrations. Failures detected before submission and explicit business rejections retain their original reasons. The response remains an overall error with the original error code; it does not identify which products succeeded or failed. If the outcome remains unclear after checking registration statuses, contact support with the request_id.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "campaign_id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Path parameter: campaign_id"
+          },
+          {
+            "name": "x-tts-access-token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "The seller access_token value from [Get Access Token](https://partner.tiktokshop.com/docv2/page/678e3a3292b0f40314a92d75#Get%20Access%20Token%20API), when user_type = 0. Follow this [guide](https://partner.tiktokshop.com/docv2/page/678e3a344ddec3030b238fa0) to get seller access_token."
+          },
+          {
+            "name": "content-type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Allowed type: application/json"
+          },
+          {
+            "name": "app_key",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Every single app will have a unique key. Please use the specific key assigned to your app."
+          },
+          {
+            "name": "sign",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Signature generated by gen algorithm. When you send API requests to TTS, you must sign them so that TTS can identify the senders."
+          },
+          {
+            "name": "timestamp",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "description": "Unix timestamp GMT (UTC+00:00). This timestamp is used across all API requests. Developers can use this convert to local time."
+          },
+          {
+            "name": "shop_cipher",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Cipher identifying the authorized shop, obtained from the authorized-shops API."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "campaign_contacts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "calling_code": {
+                        "type": "string",
+                        "description": "Country calling code as digits without +. Required for WHATSAPP and ignored for EMAIL. Use a supported pair from campaign_contacts; codes for a country are not interchangeable."
+                      },
+                      "country_code": {
+                        "type": "string",
+                        "description": "Country or territory code for a WHATSAPP contact; required for WHATSAPP, ignored for EMAIL. The complete allowed country_code/calling_code pairs are listed in the campaign_contacts description. Codes are the listed service-supported codes, including UK, XK and DG. GB and UK are both supported with calling_code 44."
+                      },
+                      "type": {
+                        "type": "string",
+                        "description": "Contact method. EMAIL is an email address and is required once per request. WHATSAPP is a phone contact and may be supplied once."
+                      },
+                      "value": {
+                        "type": "string",
+                        "description": "@redact For EMAIL, a plain email address without a display name or Markdown. For WHATSAPP, 1-30 digits optionally preceded by a plus sign. Do not include this sensitive value in client logs."
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  },
+                  "description": "@redact Authorized contact details for this registration. Exactly one EMAIL entry is required; at most one additional WHATSAPP entry is allowed. For WHATSAPP, country_code and calling_code must be supplied together and match one of the following supported pairs (COUNTRY#calling-code; # is documentation notation and is not included in either field): AD#376, AE#971, AF#93, AG#1268, AI#1264, AL#355, AM#374, AO#244, AR#54, AS#1684, AT#43, AU#61, AW#297, AX#35818, AZ#994, BA#387, BB#1246, BD#880, BE#32, BF#226, BG#359, BH#973, BI#257, BJ#229, BL#590, BM#1441, BN#673, BO#591, BQ#5997, BR#55, BS#1242, BT#975, BW#267, BY#375, BZ#501, CA#1, CC#61, CD#243, CF#236, CG#242, CH#41, CI#225, CK#682, CL#56, CM#237, CN#86, CO#57, CR#506, CV#238, CW#5999, CX#61, CY#357, CZ#420, DE#49, DG#246, DJ#253, DK#45, DM#1767, DO#1, DZ#213, EC#593, EE#372, EG#20, EH#212, ER#291, ES#34, ET#251, FI#358, FJ#679, FK#500, FM#691, FO#298, FR#33, GA#241, GB#44, GD#1473, GE#995, GF#594, GG#44, GH#233, GI#350, GL#299, GM#220, GN#224, GP#590, GQ#240, GR#30, GS#500, GT#502, GU#1671, GW#245, GY#592, HK#852, HN#504, HR#385, HT#509, HU#36, ID#62, IE#353, IL#972, IM#44, IN#91, IO#246, IQ#964, IS#354, IT#39, JE#44, JM#1876, JO#962, JP#81, KE#254, KG#996, KH#855, KI#686, KM#269, KN#1869, KR#82, KW#965, KY#1345, KZ#76, KZ#77, LA#856, LB#961, LC#1758, LI#423, LK#94, LR#231, LS#266, LT#370, LU#352, LV#371, LY#218, MA#212, MC#377, MD#373, ME#382, MF#590, MG#261, MH#692, MK#389, ML#223, MM#95, MN#976, MO#853, MP#1670, MQ#596, MR#222, MS#1664, MT#356, MU#230, MV#960, MW#265, MX#52, MY#60, MZ#258, NA#264, NC#687, NE#227, NF#672, NG#234, NI#505, NL#31, NO#47, NP#977, NR#674, NU#683, NZ#64, OM#968, PA#507, PE#51, PF#689, PG#675, PH#63, PK#92, PL#48, PM#508, PN#64, PR#1787, PR#1939, PS#970, PT#351, PW#680, PY#595, QA#974, RE#262, RO#40, RS#381, RU#7, RW#250, SA#966, SB#677, SC#248, SD#249, SE#46, SG#65, SH#247, SH#290, SI#386, SJ#4779, SK#421, SL#232, SM#378, SN#221, SO#252, SR#597, SS#211, ST#239, SV#503, SX#1721, SZ#268, TC#1649, TD#235, TG#228, TH#66, TJ#992, TK#690, TL#670, TM#993, TN#216, TO#676, TR#90, TT#1868, TV#688, TW#886, TZ#255, UA#380, UG#256, UK#44, US#1, UY#598, UZ#998, VA#379, VA#3906698, VC#1784, VE#58, VG#1284, VI#1340, VN#84, VU#678, WF#681, WS#685, XK#383, YE#967, YT#262, ZA#27, ZM#260, ZW#263. Phone ownership and WhatsApp account availability are not verified. These contacts are not returned in the response."
+                },
+                "creator_commission_percentage": {
+                  "type": "string",
+                  "description": "Creator commission percentage for the legacy commission model. Use a decimal percentage with at most two fractional digits, from 1 to 79 inclusive; \"9\" means 9%. When campaign_detail.version from the 202612 campaign detail API is MVP or omitted, creator_commission_percentage and partner_commission_percentage are both required. MULTI_CREATOR_COMMISSION permits total_commission_percentage alone. If either split is supplied, both must be supplied and their sum must equal total_commission_percentage."
+                },
+                "partner_commission_percentage": {
+                  "type": "string",
+                  "description": "Partner commission percentage for the legacy commission model. Use a decimal percentage with at most two fractional digits, from 1 to 79 inclusive; \"6\" means 6%. When campaign_detail.version from the 202612 campaign detail API is MVP or omitted, creator_commission_percentage and partner_commission_percentage are both required. MULTI_CREATOR_COMMISSION permits total_commission_percentage alone. If either split is supplied, both must be supplied and their sum must equal total_commission_percentage."
+                },
+                "product_ads_commissions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "commission_percentage": {
+                        "type": "string",
+                        "description": "Shop Ads commission as a decimal percentage from 1 to 80 inclusive with at most two fractional digits. \"5\" means 5%."
+                      },
+                      "product_id": {
+                        "type": "string",
+                        "description": "Positive decimal product ID from product_ids, within the signed 64-bit range."
+                      }
+                    },
+                    "required": [
+                      "commission_percentage",
+                      "product_id"
+                    ]
+                  },
+                  "description": "Optional per-product Shop Ads commission percentages. Each product_id must occur in product_ids and may appear only once, including numeric-equivalent IDs. A subset is allowed; omission does not supply an ads commission for that product. Shop feature permissions and campaign/Open Plan thresholds still apply."
+                },
+                "product_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Required. 1-200 unique positive product IDs for one campaign; all products must belong to the authorized shop. IDs must fit a signed 64-bit integer."
+                },
+                "sample_quota": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "Free-sample quota for each product in the batch, not a per-product map. Optional integer from 0 to 100000000; omission preserves the existing default and 0 is allowed."
+                },
+                "total_commission_percentage": {
+                  "type": "string",
+                  "description": "Total commission percentage applied to every submitted product. Required. Use a decimal percentage with at most two fractional digits, from 1 to 80 inclusive; \"15\" means 15%. When campaign_detail.version from the 202612 campaign detail API is MVP or omitted, creator_commission_percentage and partner_commission_percentage are both required. MULTI_CREATOR_COMMISSION permits total_commission_percentage alone. If either split is supplied, both must be supplied and their sum must equal total_commission_percentage."
+                }
+              },
+              "required": [
+                "campaign_contacts",
+                "product_ids",
+                "total_commission_percentage"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "The success or failure status code returned in API response.",
+                  "example": "0"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {},
+                  "description": "Specific return information.",
+                  "example": "{}"
+                },
+                "message": {
+                  "type": "string",
+                  "description": "The success or failure messages returned in API response. Reasons of failure will be described in the message.",
+                  "example": "Success"
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "Request log.",
+                  "example": "2026120100000000000000000000000000"
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-api-name": "Register Seller Partner Campaign Products",
+        "x-tiktok-version": "202612",
+        "x-tiktok-request-samples": {
+          "query": "https://open-api.tiktokglobalshop.com/affiliate_seller/202612/partner_campaigns/7702356308406863629/products?app_key=38abcd&shop_cipher=TTP_SHOP_CIPHER_EXAMPLE&sign=5361235029d141222525e303d742f9e38aea052d10896d3197ab9d6233730b8c&timestamp=1623812664",
+          "body": "{\"campaign_contacts\":[{\"type\":\"EMAIL\",\"value\":\"seller@example.com\"}],\"creator_commission_percentage\":\"9\",\"partner_commission_percentage\":\"6\",\"product_ads_commissions\":[{\"commission_percentage\":\"5\",\"product_id\":\"1732218641706554139\"}],\"product_ids\":[\"1732218641706554139\"],\"sample_quota\":1,\"total_commission_percentage\":\"15\"}"
+        },
+        "x-tiktok-response-sample": "{\"code\":0,\"data\":{},\"message\":\"Success\",\"request_id\":\"2026120100000000000000000000000000\"}",
+        "x-tiktok-common-parameters": [
+          {
+            "Properties": "x-tts-access-token",
+            "Type": "string",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "The seller access_token value from [Get Access Token](https://partner.tiktokshop.com/docv2/page/678e3a3292b0f40314a92d75#Get%20Access%20Token%20API), when user_type = 0. Follow this [guide](https://partner.tiktokshop.com/docv2/page/678e3a344ddec3030b238fa0) to get seller access_token.",
+            "Location": "header"
+          },
+          {
+            "Properties": "Content-Type",
+            "Type": "string",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "Allowed type: application/json",
+            "Location": "header"
+          }
+        ],
+        "x-tiktok-request-query-parameters": [
+          {
+            "Properties": "app_key",
+            "Type": "string",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "Every single app will have a unique key. Please use the specific key assigned to your app."
+          },
+          {
+            "Properties": "sign",
+            "Type": "string",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "Signature generated by gen algorithm. When you send API requests to TTS, you must sign them so that TTS can identify the senders."
+          },
+          {
+            "Properties": "timestamp",
+            "Type": "int",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "Unix timestamp GMT (UTC+00:00). This timestamp is used across all API requests. Developers can use this convert to local time."
+          },
+          {
+            "Properties": "shop_cipher",
+            "Type": "string",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "Cipher identifying the authorized shop, obtained from the authorized-shops API."
+          }
+        ],
+        "x-tiktok-request-body-parameters": [
+          {
+            "Properties": "campaign_contacts",
+            "Type": "[]object",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "@redact Authorized contact details for this registration. Exactly one EMAIL entry is required; at most one additional WHATSAPP entry is allowed. For WHATSAPP, country_code and calling_code must be supplied together and match one of the following supported pairs (COUNTRY#calling-code; # is documentation notation and is not included in either field): AD#376, AE#971, AF#93, AG#1268, AI#1264, AL#355, AM#374, AO#244, AR#54, AS#1684, AT#43, AU#61, AW#297, AX#35818, AZ#994, BA#387, BB#1246, BD#880, BE#32, BF#226, BG#359, BH#973, BI#257, BJ#229, BL#590, BM#1441, BN#673, BO#591, BQ#5997, BR#55, BS#1242, BT#975, BW#267, BY#375, BZ#501, CA#1, CC#61, CD#243, CF#236, CG#242, CH#41, CI#225, CK#682, CL#56, CM#237, CN#86, CO#57, CR#506, CV#238, CW#5999, CX#61, CY#357, CZ#420, DE#49, DG#246, DJ#253, DK#45, DM#1767, DO#1, DZ#213, EC#593, EE#372, EG#20, EH#212, ER#291, ES#34, ET#251, FI#358, FJ#679, FK#500, FM#691, FO#298, FR#33, GA#241, GB#44, GD#1473, GE#995, GF#594, GG#44, GH#233, GI#350, GL#299, GM#220, GN#224, GP#590, GQ#240, GR#30, GS#500, GT#502, GU#1671, GW#245, GY#592, HK#852, HN#504, HR#385, HT#509, HU#36, ID#62, IE#353, IL#972, IM#44, IN#91, IO#246, IQ#964, IS#354, IT#39, JE#44, JM#1876, JO#962, JP#81, KE#254, KG#996, KH#855, KI#686, KM#269, KN#1869, KR#82, KW#965, KY#1345, KZ#76, KZ#77, LA#856, LB#961, LC#1758, LI#423, LK#94, LR#231, LS#266, LT#370, LU#352, LV#371, LY#218, MA#212, MC#377, MD#373, ME#382, MF#590, MG#261, MH#692, MK#389, ML#223, MM#95, MN#976, MO#853, MP#1670, MQ#596, MR#222, MS#1664, MT#356, MU#230, MV#960, MW#265, MX#52, MY#60, MZ#258, NA#264, NC#687, NE#227, NF#672, NG#234, NI#505, NL#31, NO#47, NP#977, NR#674, NU#683, NZ#64, OM#968, PA#507, PE#51, PF#689, PG#675, PH#63, PK#92, PL#48, PM#508, PN#64, PR#1787, PR#1939, PS#970, PT#351, PW#680, PY#595, QA#974, RE#262, RO#40, RS#381, RU#7, RW#250, SA#966, SB#677, SC#248, SD#249, SE#46, SG#65, SH#247, SH#290, SI#386, SJ#4779, SK#421, SL#232, SM#378, SN#221, SO#252, SR#597, SS#211, ST#239, SV#503, SX#1721, SZ#268, TC#1649, TD#235, TG#228, TH#66, TJ#992, TK#690, TL#670, TM#993, TN#216, TO#676, TR#90, TT#1868, TV#688, TW#886, TZ#255, UA#380, UG#256, UK#44, US#1, UY#598, UZ#998, VA#379, VA#3906698, VC#1784, VE#58, VG#1284, VI#1340, VN#84, VU#678, WF#681, WS#685, XK#383, YE#967, YT#262, ZA#27, ZM#260, ZW#263. Phone ownership and WhatsApp account availability are not verified. These contacts are not returned in the response."
+          },
+          {
+            "Properties": "^calling_code",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "",
+            "Properties description": "Country calling code as digits without +. Required for WHATSAPP and ignored for EMAIL. Use a supported pair from campaign_contacts; codes for a country are not interchangeable."
+          },
+          {
+            "Properties": "^country_code",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "",
+            "Properties description": "Country or territory code for a WHATSAPP contact; required for WHATSAPP, ignored for EMAIL. The complete allowed country_code/calling_code pairs are listed in the campaign_contacts description. Codes are the listed service-supported codes, including UK, XK and DG. GB and UK are both supported with calling_code 44."
+          },
+          {
+            "Properties": "^type",
+            "Type": "string",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "Contact method. EMAIL is an email address and is required once per request. WHATSAPP is a phone contact and may be supplied once."
+          },
+          {
+            "Properties": "^value",
+            "Type": "string",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "@redact For EMAIL, a plain email address without a display name or Markdown. For WHATSAPP, 1-30 digits optionally preceded by a plus sign. Do not include this sensitive value in client logs."
+          },
+          {
+            "Properties": "creator_commission_percentage",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "",
+            "Properties description": "Creator commission percentage for the legacy commission model. Use a decimal percentage with at most two fractional digits, from 1 to 79 inclusive; \"9\" means 9%. When campaign_detail.version from the 202612 campaign detail API is MVP or omitted, creator_commission_percentage and partner_commission_percentage are both required. MULTI_CREATOR_COMMISSION permits total_commission_percentage alone. If either split is supplied, both must be supplied and their sum must equal total_commission_percentage."
+          },
+          {
+            "Properties": "partner_commission_percentage",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "",
+            "Properties description": "Partner commission percentage for the legacy commission model. Use a decimal percentage with at most two fractional digits, from 1 to 79 inclusive; \"6\" means 6%. When campaign_detail.version from the 202612 campaign detail API is MVP or omitted, creator_commission_percentage and partner_commission_percentage are both required. MULTI_CREATOR_COMMISSION permits total_commission_percentage alone. If either split is supplied, both must be supplied and their sum must equal total_commission_percentage."
+          },
+          {
+            "Properties": "product_ads_commissions",
+            "Type": "[]object",
+            "Require": "N",
+            "Sample": "",
+            "Properties description": "Optional per-product Shop Ads commission percentages. Each product_id must occur in product_ids and may appear only once, including numeric-equivalent IDs. A subset is allowed; omission does not supply an ads commission for that product. Shop feature permissions and campaign/Open Plan thresholds still apply."
+          },
+          {
+            "Properties": "^commission_percentage",
+            "Type": "string",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "Shop Ads commission as a decimal percentage from 1 to 80 inclusive with at most two fractional digits. \"5\" means 5%."
+          },
+          {
+            "Properties": "^product_id",
+            "Type": "string",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "Positive decimal product ID from product_ids, within the signed 64-bit range."
+          },
+          {
+            "Properties": "product_ids",
+            "Type": "[]string",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "Required. 1-200 unique positive product IDs for one campaign; all products must belong to the authorized shop. IDs must fit a signed 64-bit integer."
+          },
+          {
+            "Properties": "sample_quota",
+            "Type": "int",
+            "Require": "N",
+            "Sample": "",
+            "Properties description": "Free-sample quota for each product in the batch, not a per-product map. Optional integer from 0 to 100000000; omission preserves the existing default and 0 is allowed."
+          },
+          {
+            "Properties": "total_commission_percentage",
+            "Type": "string",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "Total commission percentage applied to every submitted product. Required. Use a decimal percentage with at most two fractional digits, from 1 to 80 inclusive; \"15\" means 15%. When campaign_detail.version from the 202612 campaign detail API is MVP or omitted, creator_commission_percentage and partner_commission_percentage are both required. MULTI_CREATOR_COMMISSION permits total_commission_percentage alone. If either split is supplied, both must be supplied and their sum must equal total_commission_percentage."
+          }
+        ],
+        "x-tiktok-response-parameters": [
+          {
+            "Properties": "code",
+            "Type": "int",
+            "Require": "N",
+            "Sample": "0",
+            "Properties description": "The success or failure status code returned in API response."
+          },
+          {
+            "Properties": "data",
+            "Type": "object",
+            "Require": "N",
+            "Sample": "{}",
+            "Properties description": "Specific return information."
+          },
+          {
+            "Properties": "message",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "Success",
+            "Properties description": "The success or failure messages returned in API response. Reasons of failure will be described in the message."
+          },
+          {
+            "Properties": "request_id",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "2026120100000000000000000000000000",
+            "Properties description": "Request log."
+          }
+        ],
+        "x-tiktok-error-codes": [],
+        "x-tiktok-source": {
+          "officialPage": "https://partner.tiktokshop.com/docv2/page/register-seller-partner-campaign-products-202612",
+          "documentId": "6b13362fbada7002896a2b02"
+        },
+        "x-tiktok-required-scopes": [
+          "seller.affiliate_collaboration.write"
+        ],
+        "x-tiktok-api-auth-info": [
+          {
+            "package": "Manage Seller Affiliate Collaboration",
+            "scope_key": "seller.affiliate_collaboration.write",
+            "package_type": "Public"
+          }
+        ],
+        "x-tiktok-shop-cipher-required": true
+      }
+    }
+  },
+  "x-tiktok-module": "creator-collaboration",
+  "x-tiktok-source-format": "TikTok Shop Partner Center Live API Meta"
+}

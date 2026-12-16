@@ -1,0 +1,1089 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Get Seller Partner Campaign Detail",
+    "version": "202612",
+    "description": "Returns a campaign visible to the authorized shop. Optional statistics, seller settings, agency invitations and shop information depend on campaign type and visibility. can_register describes campaign-state eligibility only; shop and product eligibility are still checked on registration. The commission model in campaign_detail.version determines whether legacy creator and partner split percentages are required when registering products. Querying this API does not change the campaign state. Current campaign state. DRAFT is not published. Publishing a valid draft submits it: SUBMITTED denotes a submitted campaign that has not yet entered its active time window, not an approval-review result. During the active time window it is ONLINE_REGISTRABLE; after the registration deadline an applicable campaign is ONLINE_UNREGISTRABLE. Passing the campaign end time, or a permitted offline action, yields ENDED. A permitted delete action yields DELETED; draft deletion and offline actions remain subject to campaign restrictions. ENDED and DELETED do not automatically reopen. These query APIs do not publish, end or delete campaigns, and invalid management transitions are rejected by their respective management operations. Only campaign_detail.invited_agency_details is paginated. Omit page_token for the first page, then pass data.next_page_token unchanged until it is empty. Keep the campaign, authorized shop, shop region and effective page_size unchanged. Other campaign detail fields are returned on every request. Pagination is not a snapshot; concurrent changes can cause repeated or omitted agencies. Within each configured invitation group, agencies default to ascending agency ID order. An OPS_CAMPAIGN group with no resolved invited agencies returns joined agencies in registration-time descending order. Groups retain their campaign configuration order and share one page limit."
+  },
+  "host": "open-api.tiktokglobalshop.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/",
+  "paths": {
+    "/affiliate_seller/202612/partner_campaigns/{campaign_id}": {
+      "get": {
+        "tags": [
+          "creator-collaboration"
+        ],
+        "operationId": "get_seller_partner_campaign_detail_202612",
+        "summary": "Get Seller Partner Campaign Detail",
+        "description": "Returns a campaign visible to the authorized shop. Optional statistics, seller settings, agency invitations and shop information depend on campaign type and visibility. can_register describes campaign-state eligibility only; shop and product eligibility are still checked on registration. The commission model in campaign_detail.version determines whether legacy creator and partner split percentages are required when registering products. Querying this API does not change the campaign state. Current campaign state. DRAFT is not published. Publishing a valid draft submits it: SUBMITTED denotes a submitted campaign that has not yet entered its active time window, not an approval-review result. During the active time window it is ONLINE_REGISTRABLE; after the registration deadline an applicable campaign is ONLINE_UNREGISTRABLE. Passing the campaign end time, or a permitted offline action, yields ENDED. A permitted delete action yields DELETED; draft deletion and offline actions remain subject to campaign restrictions. ENDED and DELETED do not automatically reopen. These query APIs do not publish, end or delete campaigns, and invalid management transitions are rejected by their respective management operations. Only campaign_detail.invited_agency_details is paginated. Omit page_token for the first page, then pass data.next_page_token unchanged until it is empty. Keep the campaign, authorized shop, shop region and effective page_size unchanged. Other campaign detail fields are returned on every request. Pagination is not a snapshot; concurrent changes can cause repeated or omitted agencies. Within each configured invitation group, agencies default to ascending agency ID order. An OPS_CAMPAIGN group with no resolved invited agencies returns joined agencies in registration-time descending order. Groups retain their campaign configuration order and share one page limit.",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "campaign_id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Path parameter: campaign_id"
+          },
+          {
+            "name": "x-tts-access-token",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "The seller access_token value from [Get Access Token](https://partner.tiktokshop.com/docv2/page/678e3a3292b0f40314a92d75#Get%20Access%20Token%20API), when user_type = 0. Follow this [guide](https://partner.tiktokshop.com/docv2/page/678e3a344ddec3030b238fa0) to get seller access_token."
+          },
+          {
+            "name": "content-type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Allowed type: application/json"
+          },
+          {
+            "name": "app_key",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Every single app will have a unique key. Please use the specific key assigned to your app."
+          },
+          {
+            "name": "sign",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Signature generated by gen algorithm. When you send API requests to TTS, you must sign them so that TTS can identify the senders."
+          },
+          {
+            "name": "timestamp",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "description": "Unix timestamp GMT (UTC+00:00). This timestamp is used across all API requests. Developers can use this convert to local time."
+          },
+          {
+            "name": "shop_cipher",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Cipher identifying the authorized shop, obtained from the authorized-shops API."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "description": "Maximum number of agency records per page in campaign_detail.invited_agency_details. Defaults to 20 when omitted; valid values are 1 to 100. Other campaign detail fields are not paginated."
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Omit or send an empty string for the first agency page. To continue, pass the previous response data.next_page_token unchanged with the same campaign_id, authorized shop, shop region and effective page_size. Tokens from other endpoints cannot be reused."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "The success or failure status code returned in API response.",
+                  "example": "0"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "campaign_detail": {
+                      "type": "object",
+                      "properties": {
+                        "affiliate_partner_name": {
+                          "type": "string",
+                          "description": "Name of the agency that initiated the campaign.",
+                          "example": "Example Agency"
+                        },
+                        "campaign_id": {
+                          "type": "string",
+                          "description": "Campaign ID encoded as a decimal string.",
+                          "example": "7702356308406863629"
+                        },
+                        "campaign_name": {
+                          "type": "string",
+                          "description": "@redact User-authored campaign display name. It can contain personal contact information.",
+                          "example": "Creator product collaboration"
+                        },
+                        "campaign_statistics": {
+                          "type": "object",
+                          "properties": {
+                            "closed_products_count": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Number of product registrations in the closed state.",
+                              "example": "0"
+                            },
+                            "currency": {
+                              "type": "string",
+                              "description": "ISO 4217 currency code for these statistics, such as USD. Omitted when the currency code is unavailable.",
+                              "example": "USD"
+                            },
+                            "currency_symbol": {
+                              "type": "string",
+                              "description": "Display symbol for the statistics currency. A symbol alone does not uniquely identify a currency.",
+                              "example": "$"
+                            },
+                            "declined_agency_count": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Number of agencies that have declined participation in the campaign.",
+                              "example": "0"
+                            },
+                            "estimated_total_commission_amount": {
+                              "type": "string",
+                              "description": "Estimated total commission amount, as a decimal string without currency symbols or grouping separators. The currency field identifies the ISO 4217 currency.",
+                              "example": "10.00"
+                            },
+                            "joined_agency_count": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Number of agencies that have joined the campaign.",
+                              "example": "0"
+                            },
+                            "ongoing_products_count": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Number of products currently participating in the campaign.",
+                              "example": "0"
+                            },
+                            "paid_gmv": {
+                              "type": "string",
+                              "description": "Gross merchandise value of paid orders attributed to the campaign, as a decimal string without currency symbols or grouping separators. The currency field identifies the ISO 4217 currency.",
+                              "example": "10.00"
+                            },
+                            "paid_order_count": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Number of paid orders attributed to the campaign. Returned as a full integer without abbreviation.",
+                              "example": "1000"
+                            },
+                            "pending_products_count": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Number of submitted products awaiting review.",
+                              "example": "0"
+                            },
+                            "rejected_products_count": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Number of products rejected from the campaign.",
+                              "example": "0"
+                            },
+                            "sale_products_count": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Number of campaign products with sales. Returned as a full integer without abbreviation.",
+                              "example": "1000"
+                            },
+                            "settled_gmv": {
+                              "type": "string",
+                              "description": "Gross merchandise value of settled orders attributed to the campaign, as a decimal string without currency symbols or grouping separators. The currency field identifies the ISO 4217 currency.",
+                              "example": "10.00"
+                            },
+                            "settled_order_count": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Number of settled orders attributed to the campaign. Returned as a full integer without abbreviation.",
+                              "example": "1000"
+                            },
+                            "settled_total_commission_amount": {
+                              "type": "string",
+                              "description": "Settled total commission amount, as a decimal string without currency symbols or grouping separators. The currency field identifies the ISO 4217 currency.",
+                              "example": "10.00"
+                            },
+                            "statistics_update_time": {
+                              "type": "string",
+                              "description": "Time through which the returned statistics have been updated, as an RFC 3339 UTC instant. Omitted when the statistics source supplies no update time; this is not the request time.",
+                              "example": "2026-12-01T00:00:00Z"
+                            }
+                          },
+                          "description": "Aggregate performance and participation statistics for the campaign.",
+                          "example": "{\"closed_products_count\":0,\"currency\":\"USD\",\"currency_symbol\":\"$\",\"declined_agency_count\":0,\"estimated_total_commission_amount\":\"10.00\",\"joined_agency_count\":0,\"ongoing_products_count\":0,\"paid_gmv\":\"10.00\",\"paid_order_count\":1000,\"pending_products_count\":0,\"rejected_products_count\":0,\"sale_products_count\":1000,\"settled_gmv\":\"10.00\",\"settled_order_count\":1000,\"settled_total_commission_amount\":\"10.00\",\"statistics_update_time\":\"2026-12-01T00:00:00Z\"}"
+                        },
+                        "can_register": {
+                          "type": "boolean",
+                          "description": "Campaign-level registration flag. Detail currently derives it from campaign status, not\ncomplete shop/product eligibility.",
+                          "example": "true"
+                        },
+                        "commission_percentage": {
+                          "type": "string",
+                          "description": "Minimum commission required by the campaign, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100.",
+                          "example": "15"
+                        },
+                        "description": {
+                          "type": "string",
+                          "description": "@redact Free-text campaign description; it may contain personal contact information.",
+                          "example": "Promote selected shop products with affiliate creators."
+                        },
+                        "end_time": {
+                          "type": "string",
+                          "description": "Campaign end time. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable.",
+                          "example": "2026-12-31T23:59:59Z"
+                        },
+                        "invited_agency_details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "partner_id": {
+                                "type": "string",
+                                "description": "ID of the agency or TikTok Shop affiliate partner, encoded as a string.",
+                                "example": "100001"
+                              },
+                              "partner_name": {
+                                "type": "string",
+                                "description": "Display name of the invited agency.",
+                                "example": "Example Agency"
+                              },
+                              "partner_status": {
+                                "type": "string",
+                                "description": "Agency participation state. INVITED means the invitation is pending; JOINED means the agency accepted; DECLINED means the agency rejected the invitation. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings. Accepting an invitation changes INVITED to JOINED; declining changes INVITED to DECLINED. This read operation does not change participation state.",
+                                "example": "INVITED"
+                              }
+                            }
+                          },
+                          "description": "Current page of agency relationships, restricted to the authorized campaign and shop. Each configured invitation group is ordered by ascending agency ID. An OPS_CAMPAIGN group with no resolved invited agencies contains joined agencies in registration-time descending order. Groups retain their campaign configuration order and share one page limit. Agencies whose profiles are unavailable are omitted; a page may therefore contain fewer than page_size records, including zero. Use data.next_page_token to determine whether to continue, rather than the page length. Concurrent changes and equal registration times can cause repeated or omitted records.",
+                          "example": "[{\"partner_id\":\"100001\",\"partner_name\":\"Example Agency\",\"partner_status\":\"INVITED\"}]"
+                        },
+                        "is_auto_register": {
+                          "type": "boolean",
+                          "description": "Indicates whether automatic registration or approval is enabled for the campaign.",
+                          "example": "false"
+                        },
+                        "is_registered": {
+                          "type": "boolean",
+                          "description": "Indicates whether the current shop has joined or registered for the campaign. It does not\nmean that every submitted product has been approved.",
+                          "example": "true"
+                        },
+                        "is_target_campaign": {
+                          "type": "boolean",
+                          "description": "Indicates whether the campaign is targeted or invitation-only.",
+                          "example": "false"
+                        },
+                        "partner_icon_uri": {
+                          "type": "string",
+                          "description": "Resource URI of the agency icon. A resource URI is not necessarily a publicly accessible\nURL."
+                        },
+                        "publish_time": {
+                          "type": "string",
+                          "description": "Time at which the campaign was published. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable.",
+                          "example": "2026-11-01T00:00:00Z"
+                        },
+                        "registration_end_time": {
+                          "type": "string",
+                          "description": "End of the campaign registration window. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable.",
+                          "example": "2026-12-15T23:59:59Z"
+                        },
+                        "registration_start_time": {
+                          "type": "string",
+                          "description": "Start of the campaign registration window. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable.",
+                          "example": "2026-11-01T00:00:00Z"
+                        },
+                        "seller_campaign_extra": {
+                          "type": "object",
+                          "properties": {
+                            "creator_preferences": {
+                              "type": "object",
+                              "properties": {
+                                "age_ranges": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "Selected creator age bands in years. Order and repeated selections are preserved. Omitted when no complete supported selection is available; omission must not be interpreted as an explicit empty selection.",
+                                  "example": "[\"AGE_18_TO_24\"]"
+                                },
+                                "content_formats": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "Selected content formats. Order and repeated selections are preserved. Omitted when no complete supported selection is available; omission must not be interpreted as an explicit empty selection.",
+                                  "example": "[\"ALL\"]"
+                                },
+                                "content_styles": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "Selected content-style keys or supported custom style text.",
+                                  "example": "[\"\"]"
+                                },
+                                "follower_sizes": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "Selected creator follower-count bands. Order and repeated selections are preserved. Omitted when no complete supported selection is available; omission must not be interpreted as an explicit empty selection.",
+                                  "example": "[\"FOLLOWERS_0_TO_10K\"]"
+                                },
+                                "notes": {
+                                  "type": "string",
+                                  "description": "@redact Free-text creator preferences; may contain contact information."
+                                },
+                                "product_category_ids": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "Product category IDs used to specify preferred creator categories.",
+                                  "example": "[\"\"]"
+                                }
+                              },
+                              "description": "Creator preferences configured for the seller campaign.",
+                              "example": "{\"age_ranges\":[\"AGE_18_TO_24\"],\"content_formats\":[\"ALL\"],\"content_styles\":[\"\"],\"follower_sizes\":[\"FOLLOWERS_0_TO_10K\"],\"notes\":\"\",\"product_category_ids\":[\"\"]}"
+                            },
+                            "exclusives": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "description": "Selected exclusive benefits, represented by the Starling keys from the campaign-\nconfiguration options.",
+                              "example": "[\"\"]"
+                            },
+                            "invited_agency_count": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Number of agencies invited to the seller campaign.",
+                              "example": "0"
+                            },
+                            "max_total_commission_percentage": {
+                              "type": "string",
+                              "description": "Maximum total commission for the seller campaign, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100.",
+                              "example": "15"
+                            },
+                            "min_total_commission_percentage": {
+                              "type": "string",
+                              "description": "Minimum total commission for the seller campaign, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100.",
+                              "example": "15"
+                            },
+                            "objectives": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "description": "Selected collaboration objectives, represented by the Starling keys from the campaign-\nconfiguration options.",
+                              "example": "[\"\"]"
+                            },
+                            "parent_campaign_id": {
+                              "type": "string",
+                              "description": "ID of the parent seller campaign associated with this sub-campaign, encoded as a string."
+                            },
+                            "registration_type": {
+                              "type": "string",
+                              "description": "Agency registration policy. ALL_AGENCIES allows all eligible agencies to register; INVITE_ONLY allows only invited agencies. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings.",
+                              "example": "ALL_AGENCIES"
+                            },
+                            "sample_availability": {
+                              "type": "string",
+                              "description": "Text describing sample availability for the campaign. This is distinct from a product-level\nsample quota."
+                            }
+                          },
+                          "description": "Additional settings for a seller-initiated campaign or its sub-campaign.",
+                          "example": "{\"creator_preferences\":{\"age_ranges\":[\"AGE_18_TO_24\"],\"content_formats\":[\"ALL\"],\"content_styles\":[\"\"],\"follower_sizes\":[\"FOLLOWERS_0_TO_10K\"],\"notes\":\"\",\"product_category_ids\":[\"\"]},\"exclusives\":[\"\"],\"invited_agency_count\":0,\"max_total_commission_percentage\":\"15\",\"min_total_commission_percentage\":\"15\",\"objectives\":[\"\"],\"parent_campaign_id\":\"\",\"registration_type\":\"ALL_AGENCIES\",\"sample_availability\":\"\"}"
+                        },
+                        "seller_info": {
+                          "type": "object",
+                          "properties": {
+                            "image": {
+                              "type": "object",
+                              "properties": {
+                                "height_pixels": {
+                                  "type": "integer",
+                                  "format": "int32",
+                                  "description": "Original image height in pixels.",
+                                  "example": "300"
+                                },
+                                "uri": {
+                                  "type": "string",
+                                  "description": "Internal resource URI of the image. It is distinct from a publicly accessible image URL."
+                                },
+                                "urls": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "URLs for the image.",
+                                  "example": "[\"\"]"
+                                },
+                                "width_pixels": {
+                                  "type": "integer",
+                                  "format": "int32",
+                                  "description": "Original image width in pixels.",
+                                  "example": "300"
+                                }
+                              },
+                              "description": "Shop image and its media metadata.",
+                              "example": "{\"height_pixels\":300,\"uri\":\"\",\"urls\":[\"\"],\"width_pixels\":300}"
+                            },
+                            "seller_id": {
+                              "type": "string",
+                              "description": "ID of the seller associated with the campaign, encoded as a decimal string.",
+                              "example": "7495666951294913072"
+                            },
+                            "shop_code": {
+                              "type": "string",
+                              "description": "Business code identifying the shop. This is distinct from seller_id.",
+                              "example": "USSHOP001"
+                            },
+                            "shop_name": {
+                              "type": "string",
+                              "description": "Display name of the shop.",
+                              "example": "Example Shop"
+                            }
+                          },
+                          "description": "Shop information returned for applicable seller-initiated campaigns within the authorized visibility scope.",
+                          "example": "{\"image\":{\"height_pixels\":300,\"uri\":\"\",\"urls\":[\"\"],\"width_pixels\":300},\"seller_id\":\"7495666951294913072\",\"shop_code\":\"USSHOP001\",\"shop_name\":\"Example Shop\"}"
+                        },
+                        "start_time": {
+                          "type": "string",
+                          "description": "Campaign start time. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable.",
+                          "example": "2026-12-01T00:00:00Z"
+                        },
+                        "status": {
+                          "type": "string",
+                          "description": "Current campaign state. DRAFT is not published. Publishing a valid draft submits it: SUBMITTED denotes a submitted campaign that has not yet entered its active time window, not an approval-review result. During the active time window it is ONLINE_REGISTRABLE; after the registration deadline an applicable campaign is ONLINE_UNREGISTRABLE. Passing the campaign end time, or a permitted offline action, yields ENDED. A permitted delete action yields DELETED; draft deletion and offline actions remain subject to campaign restrictions. ENDED and DELETED do not automatically reopen. These query APIs do not publish, end or delete campaigns, and invalid management transitions are rejected by their respective management operations. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings.",
+                          "example": "ONLINE_REGISTRABLE"
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "Campaign creation type. AGENCY_INITIATED is created by an agency; SELLER_INITIATED is created by a seller; SELLER_INITIATED_SUB is an agency sub-campaign of a seller campaign; OPS_CAMPAIGN is created by operations; OPS_SUB_CAMPAIGN is a sub-campaign of an operations campaign. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings.",
+                          "example": "AGENCY_INITIATED"
+                        },
+                        "version": {
+                          "type": "string",
+                          "description": "Commission model. MVP is the legacy creator/agency split model; MULTI_CREATOR_COMMISSION uses total commission. An omitted version has MVP behavior. This is distinct from the API path version. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings.",
+                          "example": "MULTI_CREATOR_COMMISSION"
+                        }
+                      },
+                      "description": "Absent on error. Optional subfields depend on campaign type and visibility.\nContact details and linked business account information are not returned.",
+                      "example": "{\"affiliate_partner_name\":\"Example Agency\",\"campaign_id\":\"7702356308406863629\",\"campaign_name\":\"Creator product collaboration\",\"campaign_statistics\":{\"closed_products_count\":0,\"currency\":\"USD\",\"currency_symbol\":\"$\",\"declined_agency_count\":0,\"estimated_total_commission_amount\":\"10.00\",\"joined_agency_count\":0,\"ongoing_products_count\":0,\"paid_gmv\":\"10.00\",\"paid_order_count\":1000,\"pending_products_count\":0,\"rejected_products_count\":0,\"sale_products_count\":1000,\"settled_gmv\":\"10.00\",\"settled_order_count\":1000,\"settled_total_commission_amount\":\"10.00\",\"statistics_update_time\":\"2026-12-01T00:00:00Z\"},\"can_register\":true,\"commission_percentage\":\"15\",\"description\":\"Promote selected shop products with affiliate creators.\",\"end_time\":\"2026-12-31T23:59:59Z\",\"is_registered\":true,\"is_target_campaign\":false,\"partner_icon_uri\":\"\",\"registration_end_time\":\"2026-12-15T23:59:59Z\",\"registration_start_time\":\"2026-11-01T00:00:00Z\",\"start_time\":\"2026-12-01T00:00:00Z\",\"status\":\"ONLINE_REGISTRABLE\",\"type\":\"AGENCY_INITIATED\",\"version\":\"MULTI_CREATOR_COMMISSION\"}"
+                    },
+                    "next_page_token": {
+                      "type": "string",
+                      "description": "Continuation token for campaign_detail.invited_agency_details. Always returned on success; an empty string means there are no more agency pages. Continue while this token is non-empty, even if the current agency list is empty because agency profiles are unavailable."
+                    }
+                  },
+                  "description": "Specific return information.",
+                  "example": "{\"campaign_detail\":{\"affiliate_partner_name\":\"Example Agency\",\"campaign_id\":\"7702356308406863629\",\"campaign_name\":\"Creator product collaboration\",\"campaign_statistics\":{\"closed_products_count\":0,\"currency\":\"USD\",\"currency_symbol\":\"$\",\"declined_agency_count\":0,\"estimated_total_commission_amount\":\"10.00\",\"joined_agency_count\":0,\"ongoing_products_count\":0,\"paid_gmv\":\"10.00\",\"paid_order_count\":1000,\"pending_products_count\":0,\"rejected_products_count\":0,\"sale_products_count\":1000,\"settled_gmv\":\"10.00\",\"settled_order_count\":1000,\"settled_total_commission_amount\":\"10.00\",\"statistics_update_time\":\"2026-12-01T00:00:00Z\"},\"can_register\":true,\"commission_percentage\":\"15\",\"description\":\"Promote selected shop products with affiliate creators.\",\"end_time\":\"2026-12-31T23:59:59Z\",\"is_registered\":true,\"is_target_campaign\":false,\"partner_icon_uri\":\"\",\"registration_end_time\":\"2026-12-15T23:59:59Z\",\"registration_start_time\":\"2026-11-01T00:00:00Z\",\"start_time\":\"2026-12-01T00:00:00Z\",\"status\":\"ONLINE_REGISTRABLE\",\"type\":\"AGENCY_INITIATED\",\"version\":\"MULTI_CREATOR_COMMISSION\"},\"next_page_token\":\"\"}",
+                  "required": [
+                    "next_page_token"
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "description": "The success or failure messages returned in API response. Reasons of failure will be described in the message.",
+                  "example": "Success"
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "Request log.",
+                  "example": "2026120100000000000000000000000000"
+                }
+              }
+            }
+          }
+        },
+        "x-tiktok-api-name": "Get Seller Partner Campaign Detail",
+        "x-tiktok-version": "202612",
+        "x-tiktok-request-samples": {
+          "query": "https://open-api.tiktokglobalshop.com/affiliate_seller/202612/partner_campaigns/7702356308406863629?app_key=38abcd&page_size=20&page_token=&shop_cipher=TTP_SHOP_CIPHER_EXAMPLE&sign=5361235029d141222525e303d742f9e38aea052d10896d3197ab9d6233730b8c&timestamp=1623812664",
+          "body": ""
+        },
+        "x-tiktok-response-sample": "{\"code\":0,\"data\":{\"campaign_detail\":{\"affiliate_partner_name\":\"Example Agency\",\"campaign_id\":\"7702356308406863629\",\"campaign_name\":\"Creator product collaboration\",\"campaign_statistics\":{\"closed_products_count\":0,\"currency\":\"USD\",\"currency_symbol\":\"$\",\"declined_agency_count\":0,\"estimated_total_commission_amount\":\"10.00\",\"joined_agency_count\":0,\"ongoing_products_count\":0,\"paid_gmv\":\"10.00\",\"paid_order_count\":1000,\"pending_products_count\":0,\"rejected_products_count\":0,\"sale_products_count\":1000,\"settled_gmv\":\"10.00\",\"settled_order_count\":1000,\"settled_total_commission_amount\":\"10.00\",\"statistics_update_time\":\"2026-12-01T00:00:00Z\"},\"can_register\":true,\"commission_percentage\":\"15\",\"description\":\"Promote selected shop products with affiliate creators.\",\"end_time\":\"2026-12-31T23:59:59Z\",\"is_registered\":true,\"is_target_campaign\":false,\"partner_icon_uri\":\"\",\"registration_end_time\":\"2026-12-15T23:59:59Z\",\"registration_start_time\":\"2026-11-01T00:00:00Z\",\"start_time\":\"2026-12-01T00:00:00Z\",\"status\":\"ONLINE_REGISTRABLE\",\"type\":\"AGENCY_INITIATED\",\"version\":\"MULTI_CREATOR_COMMISSION\"},\"next_page_token\":\"\"},\"message\":\"Success\",\"request_id\":\"2026120100000000000000000000000000\"}",
+        "x-tiktok-common-parameters": [
+          {
+            "Properties": "x-tts-access-token",
+            "Type": "string",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "The seller access_token value from [Get Access Token](https://partner.tiktokshop.com/docv2/page/678e3a3292b0f40314a92d75#Get%20Access%20Token%20API), when user_type = 0. Follow this [guide](https://partner.tiktokshop.com/docv2/page/678e3a344ddec3030b238fa0) to get seller access_token.",
+            "Location": "header"
+          },
+          {
+            "Properties": "Content-Type",
+            "Type": "string",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "Allowed type: application/json",
+            "Location": "header"
+          }
+        ],
+        "x-tiktok-request-query-parameters": [
+          {
+            "Properties": "app_key",
+            "Type": "string",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "Every single app will have a unique key. Please use the specific key assigned to your app."
+          },
+          {
+            "Properties": "sign",
+            "Type": "string",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "Signature generated by gen algorithm. When you send API requests to TTS, you must sign them so that TTS can identify the senders."
+          },
+          {
+            "Properties": "timestamp",
+            "Type": "int",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "Unix timestamp GMT (UTC+00:00). This timestamp is used across all API requests. Developers can use this convert to local time."
+          },
+          {
+            "Properties": "shop_cipher",
+            "Type": "string",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "Cipher identifying the authorized shop, obtained from the authorized-shops API."
+          },
+          {
+            "Properties": "page_size",
+            "Type": "int",
+            "Require": "N",
+            "Sample": "",
+            "Properties description": "Maximum number of agency records per page in campaign_detail.invited_agency_details. Defaults to 20 when omitted; valid values are 1 to 100. Other campaign detail fields are not paginated."
+          },
+          {
+            "Properties": "page_token",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "",
+            "Properties description": "Omit or send an empty string for the first agency page. To continue, pass the previous response data.next_page_token unchanged with the same campaign_id, authorized shop, shop region and effective page_size. Tokens from other endpoints cannot be reused."
+          }
+        ],
+        "x-tiktok-request-body-parameters": [],
+        "x-tiktok-response-parameters": [
+          {
+            "Properties": "code",
+            "Type": "int",
+            "Require": "N",
+            "Sample": "0",
+            "Properties description": "The success or failure status code returned in API response."
+          },
+          {
+            "Properties": "data",
+            "Type": "object",
+            "Require": "N",
+            "Sample": "{\"campaign_detail\":{\"affiliate_partner_name\":\"Example Agency\",\"campaign_id\":\"7702356308406863629\",\"campaign_name\":\"Creator product collaboration\",\"campaign_statistics\":{\"closed_products_count\":0,\"currency\":\"USD\",\"currency_symbol\":\"$\",\"declined_agency_count\":0,\"estimated_total_commission_amount\":\"10.00\",\"joined_agency_count\":0,\"ongoing_products_count\":0,\"paid_gmv\":\"10.00\",\"paid_order_count\":1000,\"pending_products_count\":0,\"rejected_products_count\":0,\"sale_products_count\":1000,\"settled_gmv\":\"10.00\",\"settled_order_count\":1000,\"settled_total_commission_amount\":\"10.00\",\"statistics_update_time\":\"2026-12-01T00:00:00Z\"},\"can_register\":true,\"commission_percentage\":\"15\",\"description\":\"Promote selected shop products with affiliate creators.\",\"end_time\":\"2026-12-31T23:59:59Z\",\"is_registered\":true,\"is_target_campaign\":false,\"partner_icon_uri\":\"\",\"registration_end_time\":\"2026-12-15T23:59:59Z\",\"registration_start_time\":\"2026-11-01T00:00:00Z\",\"start_time\":\"2026-12-01T00:00:00Z\",\"status\":\"ONLINE_REGISTRABLE\",\"type\":\"AGENCY_INITIATED\",\"version\":\"MULTI_CREATOR_COMMISSION\"},\"next_page_token\":\"\"}",
+            "Properties description": "Specific return information."
+          },
+          {
+            "Properties": "^campaign_detail",
+            "Type": "object",
+            "Require": "N",
+            "Sample": "{\"affiliate_partner_name\":\"Example Agency\",\"campaign_id\":\"7702356308406863629\",\"campaign_name\":\"Creator product collaboration\",\"campaign_statistics\":{\"closed_products_count\":0,\"currency\":\"USD\",\"currency_symbol\":\"$\",\"declined_agency_count\":0,\"estimated_total_commission_amount\":\"10.00\",\"joined_agency_count\":0,\"ongoing_products_count\":0,\"paid_gmv\":\"10.00\",\"paid_order_count\":1000,\"pending_products_count\":0,\"rejected_products_count\":0,\"sale_products_count\":1000,\"settled_gmv\":\"10.00\",\"settled_order_count\":1000,\"settled_total_commission_amount\":\"10.00\",\"statistics_update_time\":\"2026-12-01T00:00:00Z\"},\"can_register\":true,\"commission_percentage\":\"15\",\"description\":\"Promote selected shop products with affiliate creators.\",\"end_time\":\"2026-12-31T23:59:59Z\",\"is_registered\":true,\"is_target_campaign\":false,\"partner_icon_uri\":\"\",\"registration_end_time\":\"2026-12-15T23:59:59Z\",\"registration_start_time\":\"2026-11-01T00:00:00Z\",\"start_time\":\"2026-12-01T00:00:00Z\",\"status\":\"ONLINE_REGISTRABLE\",\"type\":\"AGENCY_INITIATED\",\"version\":\"MULTI_CREATOR_COMMISSION\"}",
+            "Properties description": "Absent on error. Optional subfields depend on campaign type and visibility.\nContact details and linked business account information are not returned."
+          },
+          {
+            "Properties": "^^affiliate_partner_name",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "Example Agency",
+            "Properties description": "Name of the agency that initiated the campaign."
+          },
+          {
+            "Properties": "^^campaign_id",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "7702356308406863629",
+            "Properties description": "Campaign ID encoded as a decimal string."
+          },
+          {
+            "Properties": "^^campaign_name",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "Creator product collaboration",
+            "Properties description": "@redact User-authored campaign display name. It can contain personal contact information."
+          },
+          {
+            "Properties": "^^campaign_statistics",
+            "Type": "object",
+            "Require": "N",
+            "Sample": "{\"closed_products_count\":0,\"currency\":\"USD\",\"currency_symbol\":\"$\",\"declined_agency_count\":0,\"estimated_total_commission_amount\":\"10.00\",\"joined_agency_count\":0,\"ongoing_products_count\":0,\"paid_gmv\":\"10.00\",\"paid_order_count\":1000,\"pending_products_count\":0,\"rejected_products_count\":0,\"sale_products_count\":1000,\"settled_gmv\":\"10.00\",\"settled_order_count\":1000,\"settled_total_commission_amount\":\"10.00\",\"statistics_update_time\":\"2026-12-01T00:00:00Z\"}",
+            "Properties description": "Aggregate performance and participation statistics for the campaign."
+          },
+          {
+            "Properties": "^^^closed_products_count",
+            "Type": "int",
+            "Require": "N",
+            "Sample": "0",
+            "Properties description": "Number of product registrations in the closed state."
+          },
+          {
+            "Properties": "^^^currency",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "USD",
+            "Properties description": "ISO 4217 currency code for these statistics, such as USD. Omitted when the currency code is unavailable."
+          },
+          {
+            "Properties": "^^^currency_symbol",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "$",
+            "Properties description": "Display symbol for the statistics currency. A symbol alone does not uniquely identify a currency."
+          },
+          {
+            "Properties": "^^^declined_agency_count",
+            "Type": "int",
+            "Require": "N",
+            "Sample": "0",
+            "Properties description": "Number of agencies that have declined participation in the campaign."
+          },
+          {
+            "Properties": "^^^estimated_total_commission_amount",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "10.00",
+            "Properties description": "Estimated total commission amount, as a decimal string without currency symbols or grouping separators. The currency field identifies the ISO 4217 currency."
+          },
+          {
+            "Properties": "^^^joined_agency_count",
+            "Type": "int",
+            "Require": "N",
+            "Sample": "0",
+            "Properties description": "Number of agencies that have joined the campaign."
+          },
+          {
+            "Properties": "^^^ongoing_products_count",
+            "Type": "int",
+            "Require": "N",
+            "Sample": "0",
+            "Properties description": "Number of products currently participating in the campaign."
+          },
+          {
+            "Properties": "^^^paid_gmv",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "10.00",
+            "Properties description": "Gross merchandise value of paid orders attributed to the campaign, as a decimal string without currency symbols or grouping separators. The currency field identifies the ISO 4217 currency."
+          },
+          {
+            "Properties": "^^^paid_order_count",
+            "Type": "int",
+            "Require": "N",
+            "Sample": "1000",
+            "Properties description": "Number of paid orders attributed to the campaign. Returned as a full integer without abbreviation."
+          },
+          {
+            "Properties": "^^^pending_products_count",
+            "Type": "int",
+            "Require": "N",
+            "Sample": "0",
+            "Properties description": "Number of submitted products awaiting review."
+          },
+          {
+            "Properties": "^^^rejected_products_count",
+            "Type": "int",
+            "Require": "N",
+            "Sample": "0",
+            "Properties description": "Number of products rejected from the campaign."
+          },
+          {
+            "Properties": "^^^sale_products_count",
+            "Type": "int",
+            "Require": "N",
+            "Sample": "1000",
+            "Properties description": "Number of campaign products with sales. Returned as a full integer without abbreviation."
+          },
+          {
+            "Properties": "^^^settled_gmv",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "10.00",
+            "Properties description": "Gross merchandise value of settled orders attributed to the campaign, as a decimal string without currency symbols or grouping separators. The currency field identifies the ISO 4217 currency."
+          },
+          {
+            "Properties": "^^^settled_order_count",
+            "Type": "int",
+            "Require": "N",
+            "Sample": "1000",
+            "Properties description": "Number of settled orders attributed to the campaign. Returned as a full integer without abbreviation."
+          },
+          {
+            "Properties": "^^^settled_total_commission_amount",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "10.00",
+            "Properties description": "Settled total commission amount, as a decimal string without currency symbols or grouping separators. The currency field identifies the ISO 4217 currency."
+          },
+          {
+            "Properties": "^^^statistics_update_time",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "2026-12-01T00:00:00Z",
+            "Properties description": "Time through which the returned statistics have been updated, as an RFC 3339 UTC instant. Omitted when the statistics source supplies no update time; this is not the request time."
+          },
+          {
+            "Properties": "^^can_register",
+            "Type": "bool",
+            "Require": "N",
+            "Sample": "true",
+            "Properties description": "Campaign-level registration flag. Detail currently derives it from campaign status, not\ncomplete shop/product eligibility."
+          },
+          {
+            "Properties": "^^commission_percentage",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "15",
+            "Properties description": "Minimum commission required by the campaign, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100."
+          },
+          {
+            "Properties": "^^description",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "Promote selected shop products with affiliate creators.",
+            "Properties description": "@redact Free-text campaign description; it may contain personal contact information."
+          },
+          {
+            "Properties": "^^end_time",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "2026-12-31T23:59:59Z",
+            "Properties description": "Campaign end time. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable."
+          },
+          {
+            "Properties": "^^invited_agency_details",
+            "Type": "[]object",
+            "Require": "N",
+            "Sample": "[{\"partner_id\":\"100001\",\"partner_name\":\"Example Agency\",\"partner_status\":\"INVITED\"}]",
+            "Properties description": "Current page of agency relationships, restricted to the authorized campaign and shop. Each configured invitation group is ordered by ascending agency ID. An OPS_CAMPAIGN group with no resolved invited agencies contains joined agencies in registration-time descending order. Groups retain their campaign configuration order and share one page limit. Agencies whose profiles are unavailable are omitted; a page may therefore contain fewer than page_size records, including zero. Use data.next_page_token to determine whether to continue, rather than the page length. Concurrent changes and equal registration times can cause repeated or omitted records."
+          },
+          {
+            "Properties": "^^^partner_id",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "100001",
+            "Properties description": "ID of the agency or TikTok Shop affiliate partner, encoded as a string."
+          },
+          {
+            "Properties": "^^^partner_name",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "Example Agency",
+            "Properties description": "Display name of the invited agency."
+          },
+          {
+            "Properties": "^^^partner_status",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "INVITED",
+            "Properties description": "Agency participation state. INVITED means the invitation is pending; JOINED means the agency accepted; DECLINED means the agency rejected the invitation. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings. Accepting an invitation changes INVITED to JOINED; declining changes INVITED to DECLINED. This read operation does not change participation state."
+          },
+          {
+            "Properties": "^^is_auto_register",
+            "Type": "bool",
+            "Require": "N",
+            "Sample": "false",
+            "Properties description": "Indicates whether automatic registration or approval is enabled for the campaign."
+          },
+          {
+            "Properties": "^^is_registered",
+            "Type": "bool",
+            "Require": "N",
+            "Sample": "true",
+            "Properties description": "Indicates whether the current shop has joined or registered for the campaign. It does not\nmean that every submitted product has been approved."
+          },
+          {
+            "Properties": "^^is_target_campaign",
+            "Type": "bool",
+            "Require": "N",
+            "Sample": "false",
+            "Properties description": "Indicates whether the campaign is targeted or invitation-only."
+          },
+          {
+            "Properties": "^^partner_icon_uri",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "",
+            "Properties description": "Resource URI of the agency icon. A resource URI is not necessarily a publicly accessible\nURL."
+          },
+          {
+            "Properties": "^^publish_time",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "2026-11-01T00:00:00Z",
+            "Properties description": "Time at which the campaign was published. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable."
+          },
+          {
+            "Properties": "^^registration_end_time",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "2026-12-15T23:59:59Z",
+            "Properties description": "End of the campaign registration window. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable."
+          },
+          {
+            "Properties": "^^registration_start_time",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "2026-11-01T00:00:00Z",
+            "Properties description": "Start of the campaign registration window. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable."
+          },
+          {
+            "Properties": "^^seller_campaign_extra",
+            "Type": "object",
+            "Require": "N",
+            "Sample": "{\"creator_preferences\":{\"age_ranges\":[\"AGE_18_TO_24\"],\"content_formats\":[\"ALL\"],\"content_styles\":[\"\"],\"follower_sizes\":[\"FOLLOWERS_0_TO_10K\"],\"notes\":\"\",\"product_category_ids\":[\"\"]},\"exclusives\":[\"\"],\"invited_agency_count\":0,\"max_total_commission_percentage\":\"15\",\"min_total_commission_percentage\":\"15\",\"objectives\":[\"\"],\"parent_campaign_id\":\"\",\"registration_type\":\"ALL_AGENCIES\",\"sample_availability\":\"\"}",
+            "Properties description": "Additional settings for a seller-initiated campaign or its sub-campaign."
+          },
+          {
+            "Properties": "^^^creator_preferences",
+            "Type": "object",
+            "Require": "N",
+            "Sample": "{\"age_ranges\":[\"AGE_18_TO_24\"],\"content_formats\":[\"ALL\"],\"content_styles\":[\"\"],\"follower_sizes\":[\"FOLLOWERS_0_TO_10K\"],\"notes\":\"\",\"product_category_ids\":[\"\"]}",
+            "Properties description": "Creator preferences configured for the seller campaign."
+          },
+          {
+            "Properties": "^^^^age_ranges",
+            "Type": "[]string",
+            "Require": "N",
+            "Sample": "[\"AGE_18_TO_24\"]",
+            "Properties description": "Selected creator age bands in years. Order and repeated selections are preserved. Omitted when no complete supported selection is available; omission must not be interpreted as an explicit empty selection."
+          },
+          {
+            "Properties": "^^^^content_formats",
+            "Type": "[]string",
+            "Require": "N",
+            "Sample": "[\"ALL\"]",
+            "Properties description": "Selected content formats. Order and repeated selections are preserved. Omitted when no complete supported selection is available; omission must not be interpreted as an explicit empty selection."
+          },
+          {
+            "Properties": "^^^^content_styles",
+            "Type": "[]string",
+            "Require": "N",
+            "Sample": "[\"\"]",
+            "Properties description": "Selected content-style keys or supported custom style text."
+          },
+          {
+            "Properties": "^^^^follower_sizes",
+            "Type": "[]string",
+            "Require": "N",
+            "Sample": "[\"FOLLOWERS_0_TO_10K\"]",
+            "Properties description": "Selected creator follower-count bands. Order and repeated selections are preserved. Omitted when no complete supported selection is available; omission must not be interpreted as an explicit empty selection."
+          },
+          {
+            "Properties": "^^^^notes",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "",
+            "Properties description": "@redact Free-text creator preferences; may contain contact information."
+          },
+          {
+            "Properties": "^^^^product_category_ids",
+            "Type": "[]string",
+            "Require": "N",
+            "Sample": "[\"\"]",
+            "Properties description": "Product category IDs used to specify preferred creator categories."
+          },
+          {
+            "Properties": "^^^exclusives",
+            "Type": "[]string",
+            "Require": "N",
+            "Sample": "[\"\"]",
+            "Properties description": "Selected exclusive benefits, represented by the Starling keys from the campaign-\nconfiguration options."
+          },
+          {
+            "Properties": "^^^invited_agency_count",
+            "Type": "int",
+            "Require": "N",
+            "Sample": "0",
+            "Properties description": "Number of agencies invited to the seller campaign."
+          },
+          {
+            "Properties": "^^^max_total_commission_percentage",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "15",
+            "Properties description": "Maximum total commission for the seller campaign, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100."
+          },
+          {
+            "Properties": "^^^min_total_commission_percentage",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "15",
+            "Properties description": "Minimum total commission for the seller campaign, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100."
+          },
+          {
+            "Properties": "^^^objectives",
+            "Type": "[]string",
+            "Require": "N",
+            "Sample": "[\"\"]",
+            "Properties description": "Selected collaboration objectives, represented by the Starling keys from the campaign-\nconfiguration options."
+          },
+          {
+            "Properties": "^^^parent_campaign_id",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "",
+            "Properties description": "ID of the parent seller campaign associated with this sub-campaign, encoded as a string."
+          },
+          {
+            "Properties": "^^^registration_type",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "ALL_AGENCIES",
+            "Properties description": "Agency registration policy. ALL_AGENCIES allows all eligible agencies to register; INVITE_ONLY allows only invited agencies. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings."
+          },
+          {
+            "Properties": "^^^sample_availability",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "",
+            "Properties description": "Text describing sample availability for the campaign. This is distinct from a product-level\nsample quota."
+          },
+          {
+            "Properties": "^^seller_info",
+            "Type": "object",
+            "Require": "N",
+            "Sample": "{\"image\":{\"height_pixels\":300,\"uri\":\"\",\"urls\":[\"\"],\"width_pixels\":300},\"seller_id\":\"7495666951294913072\",\"shop_code\":\"USSHOP001\",\"shop_name\":\"Example Shop\"}",
+            "Properties description": "Shop information returned for applicable seller-initiated campaigns within the authorized visibility scope."
+          },
+          {
+            "Properties": "^^^image",
+            "Type": "object",
+            "Require": "N",
+            "Sample": "{\"height_pixels\":300,\"uri\":\"\",\"urls\":[\"\"],\"width_pixels\":300}",
+            "Properties description": "Shop image and its media metadata."
+          },
+          {
+            "Properties": "^^^^height_pixels",
+            "Type": "int",
+            "Require": "N",
+            "Sample": "300",
+            "Properties description": "Original image height in pixels."
+          },
+          {
+            "Properties": "^^^^uri",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "",
+            "Properties description": "Internal resource URI of the image. It is distinct from a publicly accessible image URL."
+          },
+          {
+            "Properties": "^^^^urls",
+            "Type": "[]string",
+            "Require": "N",
+            "Sample": "[\"\"]",
+            "Properties description": "URLs for the image."
+          },
+          {
+            "Properties": "^^^^width_pixels",
+            "Type": "int",
+            "Require": "N",
+            "Sample": "300",
+            "Properties description": "Original image width in pixels."
+          },
+          {
+            "Properties": "^^^seller_id",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "7495666951294913072",
+            "Properties description": "ID of the seller associated with the campaign, encoded as a decimal string."
+          },
+          {
+            "Properties": "^^^shop_code",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "USSHOP001",
+            "Properties description": "Business code identifying the shop. This is distinct from seller_id."
+          },
+          {
+            "Properties": "^^^shop_name",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "Example Shop",
+            "Properties description": "Display name of the shop."
+          },
+          {
+            "Properties": "^^start_time",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "2026-12-01T00:00:00Z",
+            "Properties description": "Campaign start time. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable."
+          },
+          {
+            "Properties": "^^status",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "ONLINE_REGISTRABLE",
+            "Properties description": "Current campaign state. DRAFT is not published. Publishing a valid draft submits it: SUBMITTED denotes a submitted campaign that has not yet entered its active time window, not an approval-review result. During the active time window it is ONLINE_REGISTRABLE; after the registration deadline an applicable campaign is ONLINE_UNREGISTRABLE. Passing the campaign end time, or a permitted offline action, yields ENDED. A permitted delete action yields DELETED; draft deletion and offline actions remain subject to campaign restrictions. ENDED and DELETED do not automatically reopen. These query APIs do not publish, end or delete campaigns, and invalid management transitions are rejected by their respective management operations. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings."
+          },
+          {
+            "Properties": "^^type",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "AGENCY_INITIATED",
+            "Properties description": "Campaign creation type. AGENCY_INITIATED is created by an agency; SELLER_INITIATED is created by a seller; SELLER_INITIATED_SUB is an agency sub-campaign of a seller campaign; OPS_CAMPAIGN is created by operations; OPS_SUB_CAMPAIGN is a sub-campaign of an operations campaign. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings."
+          },
+          {
+            "Properties": "^^version",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "MULTI_CREATOR_COMMISSION",
+            "Properties description": "Commission model. MVP is the legacy creator/agency split model; MULTI_CREATOR_COMMISSION uses total commission. An omitted version has MVP behavior. This is distinct from the API path version. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings."
+          },
+          {
+            "Properties": "^next_page_token",
+            "Type": "string",
+            "Require": "Y",
+            "Sample": "",
+            "Properties description": "Continuation token for campaign_detail.invited_agency_details. Always returned on success; an empty string means there are no more agency pages. Continue while this token is non-empty, even if the current agency list is empty because agency profiles are unavailable."
+          },
+          {
+            "Properties": "message",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "Success",
+            "Properties description": "The success or failure messages returned in API response. Reasons of failure will be described in the message."
+          },
+          {
+            "Properties": "request_id",
+            "Type": "string",
+            "Require": "N",
+            "Sample": "2026120100000000000000000000000000",
+            "Properties description": "Request log."
+          }
+        ],
+        "x-tiktok-error-codes": [],
+        "x-tiktok-source": {
+          "officialPage": "https://partner.tiktokshop.com/docv2/page/get-seller-partner-campaign-detail-202612",
+          "documentId": "6b13362b62c0e8029861f5fc"
+        },
+        "x-tiktok-required-scopes": [
+          "seller.affiliate_collaboration.read"
+        ],
+        "x-tiktok-api-auth-info": [
+          {
+            "package": "Read Seller Affiliate Collaboration",
+            "scope_key": "seller.affiliate_collaboration.read",
+            "package_type": "Public"
+          }
+        ],
+        "x-tiktok-shop-cipher-required": true
+      }
+    }
+  },
+  "x-tiktok-module": "creator-collaboration",
+  "x-tiktok-source-format": "TikTok Shop Partner Center Live API Meta"
+}

@@ -1,11 +1,11 @@
 ---
 title: TikTok Shop API Models
-description: "TikTok Shop ERP and Full Service API models."
+description: "TikTok Shop ERP, Full Service, and Creator Collaboration (Affiliate Seller) API models."
 ---
 
 # TikTok Shop API Models
 
-This catalog contains 237 operation-level Swagger 2.0 JSON files in 14 modules. Start with a module below, then select an operation from its API list. Each operation JSON includes the official documentation URL in `x-tiktok-source.officialPage`.
+This catalog contains 290 operation-level Swagger 2.0 JSON files in 15 modules. Start with a module below, then select an operation from its API list. Each operation JSON includes the official documentation URL in `x-tiktok-source.officialPage`.
 
 The original 13 modules cover the **Enterprise Resource Planning (ERP)** app category. Actual access also depends on the app's approved scopes, registration country, target market, seller type, and shop authorization. Check [Manage API / API Scopes](https://partner.tiktokshop.com/) for the app before calling an endpoint. An operation's presence here does not guarantee access for every shop or market; for example, FBT and some promotion APIs have additional availability requirements.
 
@@ -16,6 +16,10 @@ See TikTok Shop's [App Category Selection Guide](https://partner.tiktokshop.com/
 ## Full Service
 
 - [TikTok Shop Full Service API](./full-service/README.md) — 56 operations across approved scopes, including 43 Full Service models and 13 shared authorization, order, fulfillment, and logistics models.
+
+## Creator Collaboration (Affiliate Seller)
+
+- [TikTok Shop Creator Collaboration API](./creator-collaboration/README.md) — 58 operations across approved Affiliate Seller scopes, including 53 live Affiliate Seller models (Creator Marketplace, Open & Target Collaborations, Partner Campaigns, Sample Applications, Affiliate Orders, Compass Offline Export, Creator Outreach IM), 5 shared authorization/seller/event models, and 3 official Affiliate Seller webhook definitions.
 
 ## Shop connection and access
 
