@@ -1,0 +1,396 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "The Selling Partner API for Fulfillment Inbound lets you create applications that create and update inbound shipments of inventory to Amazon's fulfillment network.",
+    "version": "v0",
+    "title": "Selling Partner API for Fulfillment Inbound",
+    "contact": {
+      "name": "Selling Partner API Developer Support",
+      "url": "https://sellercentral.amazon.com/gp/mws/contactus.html"
+    },
+    "license": {
+      "name": "Apache License 2.0",
+      "url": "http://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  "host": "sellingpartnerapi-na.amazon.com",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/fba/inbound/v0/shipments/{shipmentId}/labels": {
+      "get": {
+        "tags": [
+          "fbaInbound"
+        ],
+        "description": "Returns package/pallet labels for faster and more accurate shipment processing at the Amazon fulfillment center.\n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 2 | 30 |\n\nThe `x-amzn-RateLimit-Limit` response header returns the usage plan rate limits that were applied to the requested operation, when available. The table above indicates the default rate and burst values for this operation. Selling partners whose business demands require higher throughput may see higher rate and burst values than those shown here. For more information, see [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).",
+        "operationId": "getLabels",
+        "parameters": [
+          {
+            "name": "shipmentId",
+            "in": "path",
+            "description": "A shipment identifier originally returned by the createInboundShipmentPlan operation.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "PageType",
+            "in": "query",
+            "description": "The page type to use to print the labels. Submitting a PageType value that is not supported in your marketplace returns an error.",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "PackageLabel_Letter_2",
+              "PackageLabel_Letter_4",
+              "PackageLabel_Letter_6",
+              "PackageLabel_Letter_6_CarrierLeft",
+              "PackageLabel_A4_2",
+              "PackageLabel_A4_4",
+              "PackageLabel_Plain_Paper",
+              "PackageLabel_Plain_Paper_CarrierBottom",
+              "PackageLabel_Thermal",
+              "PackageLabel_Thermal_Unified",
+              "PackageLabel_Thermal_NonPCP",
+              "PackageLabel_Thermal_No_Carrier_Rotation"
+            ],
+            "x-docgen-enum-table-extension": [
+              {
+                "value": "PackageLabel_Letter_2",
+                "description": "Two labels per US Letter label sheet. This is the only valid value for Amazon-partnered shipments in the US that use United Parcel Service (UPS) as the carrier. Supported in Canada and the US."
+              },
+              {
+                "value": "PackageLabel_Letter_4",
+                "description": "Four labels per US Letter label sheet. This is the only valid value for non-Amazon-partnered shipments in the US. Supported in Canada and the US."
+              },
+              {
+                "value": "PackageLabel_Letter_6",
+                "description": "Six labels per US Letter label sheet. This is the only valid value for non-Amazon-partnered shipments in the US. Supported in Canada and the US."
+              },
+              {
+                "value": "PackageLabel_Letter_6_CarrierLeft",
+                "description": "PackageLabel_Letter_6_CarrierLeft"
+              },
+              {
+                "value": "PackageLabel_A4_2",
+                "description": "Two labels per A4 label sheet."
+              },
+              {
+                "value": "PackageLabel_A4_4",
+                "description": "Four labels per A4 label sheet."
+              },
+              {
+                "value": "PackageLabel_Plain_Paper",
+                "description": "One label per sheet of US Letter paper. Only for non-Amazon-partnered shipments. "
+              },
+              {
+                "value": "PackageLabel_Plain_Paper_CarrierBottom",
+                "description": "PackageLabel_Plain_Paper_CarrierBottom"
+              },
+              {
+                "value": "PackageLabel_Thermal",
+                "description": "For use of a thermal printer. Supports Amazon-partnered shipments with UPS."
+              },
+              {
+                "value": "PackageLabel_Thermal_Unified",
+                "description": "For use of a thermal printer. Supports shipments with ATS."
+              },
+              {
+                "value": "PackageLabel_Thermal_NonPCP",
+                "description": "For use of a thermal printer. Supports non-Amazon-partnered shipments."
+              },
+              {
+                "value": "PackageLabel_Thermal_No_Carrier_Rotation",
+                "description": "For use of a thermal printer. Supports Amazon-partnered shipments with DHL."
+              }
+            ]
+          },
+          {
+            "name": "LabelType",
+            "in": "query",
+            "description": "The type of labels requested. ",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "BARCODE_2D",
+              "UNIQUE",
+              "PALLET"
+            ],
+            "x-docgen-enum-table-extension": [
+              {
+                "value": "BARCODE_2D",
+                "description": "This option is provided only for shipments where 2D Barcodes will be applied to all packages. Amazon strongly recommends using the UNIQUE option to get package labels instead of the BARCODE_2D option."
+              },
+              {
+                "value": "UNIQUE",
+                "description": "Document data for printing unique shipping labels and carrier labels for an inbound shipment."
+              },
+              {
+                "value": "PALLET",
+                "description": "Document data for printing pallet labels for a Less Than Truckload/Full Truckload (LTL/FTL) inbound shipment."
+              }
+            ]
+          },
+          {
+            "name": "NumberOfPackages",
+            "in": "query",
+            "description": "The number of packages in the shipment.",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "PackageLabelsToPrint",
+            "in": "query",
+            "description": "A list of identifiers that specify packages for which you want package labels printed.\n\nIf you provide box content information with the [FBA Inbound Shipment Carton Information Feed](https://developer-docs.amazon.com/sp-api/docs/fulfillment-by-amazon-feed-type-values#fba-inbound-shipment-carton-information-feed), then `PackageLabelsToPrint` must match the `CartonId` values you provide through that feed. If you provide box content information with the Fulfillment Inbound API v2024-03-20, then `PackageLabelsToPrint` must match the `boxID` values from the [`listShipmentBoxes`](https://developer-docs.amazon.com/sp-api/reference/listshipmentboxes) response. If these values do not match as required, the operation returns the `IncorrectPackageIdentifier` error code.",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "NumberOfPallets",
+            "in": "query",
+            "description": "The number of pallets in the shipment. This returns four identical labels for each pallet.",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "PageSize",
+            "description": "The page size for paginating through the total packages' labels. This is a required parameter for Non-Partnered LTL Shipments. Max value:1000.",
+            "in": "query",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "PageStartIndex",
+            "description": "The page start index for paginating through the total packages' labels. This is a required parameter for Non-Partnered LTL Shipments.",
+            "in": "query",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "schema": {
+              "$ref": "#/definitions/GetLabelsResponse"
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "type": "string",
+                "description": "Your rate limit (requests per second) for this operation."
+              },
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            },
+            "x-amzn-api-sandbox": {
+              "static": [
+                {
+                  "request": {
+                    "parameters": {
+                      "shipmentId": {
+                        "value": "348975493"
+                      },
+                      "PageType": {
+                        "value": "PackageLabel_Letter_2"
+                      },
+                      "LabelType": {
+                        "value": "BARCODE_2D"
+                      }
+                    }
+                  },
+                  "response": {
+                    "payload": {
+                      "DownloadURL": "http://www.labels.url.com"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Request has missing or invalid parameters and cannot be parsed.",
+            "schema": {
+              "$ref": "#/definitions/GetLabelsResponse"
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "type": "string",
+                "description": "Your rate limit (requests per second) for this operation."
+              },
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            },
+            "x-amzn-api-sandbox": {
+              "static": [
+                {
+                  "request": {
+                    "parameters": {
+                      "shipmentId": {
+                        "value": "BADVALUE"
+                      },
+                      "PageType": {
+                        "value": "PackageLabel_Letter_2"
+                      },
+                      "LabelType": {
+                        "value": "BARCODE_2D"
+                      }
+                    }
+                  },
+                  "response": {
+                    "errors": [
+                      {
+                        "code": "Invalid Input",
+                        "message": "Data is invalid. Please check."
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "401": {
+            "description": "The request's Authorization header is not formatted correctly or does not contain a valid token.",
+            "schema": {
+              "$ref": "#/definitions/GetLabelsResponse"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "403": {
+            "description": "Indicates that access to the resource is forbidden. Possible reasons include Access Denied, Unauthorized, Expired Token, or Invalid Signature.",
+            "schema": {
+              "$ref": "#/definitions/GetLabelsResponse"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "404": {
+            "description": "The specified resource does not exist.",
+            "schema": {
+              "$ref": "#/definitions/GetLabelsResponse"
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "type": "string",
+                "description": "Your rate limit (requests per second) for this operation."
+              },
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "429": {
+            "description": "The frequency of requests was greater than allowed.",
+            "schema": {
+              "$ref": "#/definitions/GetLabelsResponse"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected condition occurred that prevented the server from fulfilling the request.",
+            "schema": {
+              "$ref": "#/definitions/GetLabelsResponse"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary overloading or maintenance of the server.",
+            "schema": {
+              "$ref": "#/definitions/GetLabelsResponse"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Error": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "An error code that identifies the type of error that occured."
+        },
+        "message": {
+          "type": "string",
+          "description": "A message that describes the error condition in a human-readable form."
+        },
+        "details": {
+          "type": "string",
+          "description": "Additional details that can help the caller understand or fix the issue."
+        }
+      },
+      "description": "Error response returned when the request is unsuccessful."
+    },
+    "ErrorList": {
+      "type": "array",
+      "description": "A list of error responses returned when a request is unsuccessful.",
+      "items": {
+        "$ref": "#/definitions/Error"
+      }
+    },
+    "LabelDownloadURL": {
+      "type": "object",
+      "properties": {
+        "DownloadURL": {
+          "type": "string",
+          "description": "URL to download the label for the package. Note: The URL will only be valid for 15 seconds"
+        }
+      },
+      "description": "Download URL for a label"
+    },
+    "GetLabelsResponse": {
+      "type": "object",
+      "properties": {
+        "payload": {
+          "description": "The payload for the getLabels operation.",
+          "$ref": "#/definitions/LabelDownloadURL"
+        },
+        "errors": {
+          "$ref": "#/definitions/ErrorList"
+        }
+      },
+      "description": "The response schema for the getLabels operation."
+    }
+  }
+}

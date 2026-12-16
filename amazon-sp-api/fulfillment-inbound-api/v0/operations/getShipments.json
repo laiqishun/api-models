@@ -1,0 +1,689 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "The Selling Partner API for Fulfillment Inbound lets you create applications that create and update inbound shipments of inventory to Amazon's fulfillment network.",
+    "version": "v0",
+    "title": "Selling Partner API for Fulfillment Inbound",
+    "contact": {
+      "name": "Selling Partner API Developer Support",
+      "url": "https://sellercentral.amazon.com/gp/mws/contactus.html"
+    },
+    "license": {
+      "name": "Apache License 2.0",
+      "url": "http://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  "host": "sellingpartnerapi-na.amazon.com",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/fba/inbound/v0/shipments": {
+      "get": {
+        "tags": [
+          "fbaInbound"
+        ],
+        "description": "Returns a list of inbound shipments based on criteria that you specify.\n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 2 | 30 |\n\nThe `x-amzn-RateLimit-Limit` response header returns the usage plan rate limits that were applied to the requested operation, when available. The table above indicates the default rate and burst values for this operation. Selling partners whose business demands require higher throughput may see higher rate and burst values than those shown here. For more information, see [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).",
+        "operationId": "getShipments",
+        "parameters": [
+          {
+            "name": "ShipmentStatusList",
+            "in": "query",
+            "description": "A list of ShipmentStatus values. Used to select shipments with a current status that matches the status values that you specify.",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "WORKING",
+                "READY_TO_SHIP",
+                "SHIPPED",
+                "RECEIVING",
+                "CANCELLED",
+                "DELETED",
+                "CLOSED",
+                "ERROR",
+                "IN_TRANSIT",
+                "DELIVERED",
+                "CHECKED_IN"
+              ],
+              "x-docgen-enum-table-extension": [
+                {
+                  "value": "WORKING",
+                  "description": "The shipment was created by the seller, but has not yet shipped."
+                },
+                {
+                  "value": "READY_TO_SHIP",
+                  "description": "The seller has printed box labels (for Small parcel shipments) or pallet labels (for Less Than Truckload shipments)."
+                },
+                {
+                  "value": "SHIPPED",
+                  "description": "The shipment was picked up by the carrier."
+                },
+                {
+                  "value": "RECEIVING",
+                  "description": "The shipment has arrived at the fulfillment center, but not all items have been marked as received."
+                },
+                {
+                  "value": "CANCELLED",
+                  "description": "The shipment was cancelled by the seller after the shipment was sent to the fulfillment center."
+                },
+                {
+                  "value": "DELETED",
+                  "description": "The shipment was cancelled by the seller before the shipment was sent to the  fulfillment center."
+                },
+                {
+                  "value": "CLOSED",
+                  "description": "The shipment has arrived at the fulfillment center and all items have been marked as received."
+                },
+                {
+                  "value": "ERROR",
+                  "description": "There was an error with the shipment and it was not processed by Amazon."
+                },
+                {
+                  "value": "IN_TRANSIT",
+                  "description": "The carrier has notified the fulfillment center that it is aware of the shipment."
+                },
+                {
+                  "value": "DELIVERED",
+                  "description": "The shipment was delivered by the carrier to the fulfillment center."
+                },
+                {
+                  "value": "CHECKED_IN",
+                  "description": "The shipment was checked-in at the receiving dock of the fulfillment center."
+                }
+              ]
+            }
+          },
+          {
+            "name": "ShipmentIdList",
+            "in": "query",
+            "description": "A list of shipment IDs used to select the shipments that you want. If both ShipmentStatusList and ShipmentIdList are specified, only shipments that match both parameters are returned.",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 999
+          },
+          {
+            "name": "LastUpdatedAfter",
+            "in": "query",
+            "description": "A date used for selecting inbound shipments that were last updated after (or at) a specified time. The selection includes updates made by Amazon and by the seller.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "LastUpdatedBefore",
+            "in": "query",
+            "description": "A date used for selecting inbound shipments that were last updated before (or at) a specified time. The selection includes updates made by Amazon and by the seller.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "QueryType",
+            "in": "query",
+            "description": "Indicates whether shipments are returned using shipment information (by providing the ShipmentStatusList or ShipmentIdList parameters), using a date range (by providing the LastUpdatedAfter and LastUpdatedBefore parameters), or by using NextToken to continue returning items specified in a previous request.",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "SHIPMENT",
+              "DATE_RANGE",
+              "NEXT_TOKEN"
+            ],
+            "x-docgen-enum-table-extension": [
+              {
+                "value": "SHIPMENT",
+                "description": "Returns shipments based on the shipment information provided by the ShipmentStatusList or ShipmentIdList parameters."
+              },
+              {
+                "value": "DATE_RANGE",
+                "description": "Returns shipments based on the date range information provided by the LastUpdatedAfter and LastUpdatedBefore parameters."
+              },
+              {
+                "value": "NEXT_TOKEN",
+                "description": "Returns shipments by using NextToken to continue returning items specified in a previous request."
+              }
+            ]
+          },
+          {
+            "name": "NextToken",
+            "in": "query",
+            "description": "A string token returned in the response to your previous request.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "MarketplaceId",
+            "in": "query",
+            "description": "A marketplace identifier. Specifies the marketplace where the product would be stored.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "schema": {
+              "$ref": "#/definitions/GetShipmentsResponse"
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "type": "string",
+                "description": "Your rate limit (requests per second) for this operation."
+              },
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            },
+            "x-amzn-api-sandbox": {
+              "static": [
+                {
+                  "request": {
+                    "parameters": {
+                      "MarketplaceId": {
+                        "value": "ATVPDKIKX0DER"
+                      },
+                      "QueryType": {
+                        "value": "SHIPMENT"
+                      }
+                    }
+                  },
+                  "response": {
+                    "payload": {
+                      "ShipmentData": [
+                        {
+                          "ShipmentId": "FBA15DJ9S3J5",
+                          "ShipmentName": "FBA (2/11/20, 11:18 AM) - 1",
+                          "ShipFromAddress": {
+                            "Name": "vungu+naperfectUS",
+                            "AddressLine1": "501 Fairview Ave N",
+                            "City": "Seattle",
+                            "StateOrProvinceCode": "WA",
+                            "CountryCode": "US",
+                            "PostalCode": "98109"
+                          },
+                          "DestinationFulfillmentCenterId": "MKC6",
+                          "ShipmentStatus": "SHIPPED",
+                          "LabelPrepType": "SELLER_LABEL",
+                          "BoxContentsSource": "INTERACTIVE"
+                        }
+                      ],
+                      "NextToken": "AAAAAAAAAADwtRhfSFJXzbRgKc+wYysmXwEAAAAAAACLuoztkDYG/ClQt9ELs4kYW6MrmpJdFf1QQYk6hSIZSsy5ipek26YvTwmkD9i4cbQny1EWwuuU88wghPxa7770q5R+YYCuP4pYWVy3AVAzWzAib6BRlDr4B0msx6sOKcYCy6ms4J021964JOS9nZhRBGfJ86d96S91rhJPli55+r7Jp+VHPly2FCJ2mAuC53sGTsNP108IUuPdbZqq2myWZ5U+EggLjhRBvXhHFFxRclETG7XfyX46A9nCKKhJYEjDFmMPQoQPtqSuxtMAUMDLPs4MttashstL96Oiu79VYhjV84L13mdMNZS6g21HKgU5E6CDivHvsgS5kC7joXHrXGjwpXMeLcfJqwg+DocBFiU2NELMEbfksrIGXVVjFqiLxHtTiDBsuDxDLbYeVepW0E9oA/ppbZJK4c0nDbgT3WSxxfsgpmAZ42O6iVMhW/KVlJZFDjKsmmHATcq5S5c="
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Request has missing or invalid parameters and cannot be parsed.",
+            "schema": {
+              "$ref": "#/definitions/GetShipmentsResponse"
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "type": "string",
+                "description": "Your rate limit (requests per second) for this operation."
+              },
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            },
+            "x-amzn-api-sandbox": {
+              "static": [
+                {
+                  "request": {
+                    "parameters": {
+                      "MarketplaceId": {
+                        "value": "BADATVPDKIKX0DER"
+                      },
+                      "QueryType": {
+                        "value": "BADSHIPMENT"
+                      }
+                    }
+                  },
+                  "response": {
+                    "errors": [
+                      {
+                        "code": "Invalid Input",
+                        "message": "Data is invalid. Please check."
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "401": {
+            "description": "The request's Authorization header is not formatted correctly or does not contain a valid token.",
+            "schema": {
+              "$ref": "#/definitions/GetShipmentsResponse"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "403": {
+            "description": "Indicates that access to the resource is forbidden. Possible reasons include Access Denied, Unauthorized, Expired Token, or Invalid Signature.",
+            "schema": {
+              "$ref": "#/definitions/GetShipmentsResponse"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "404": {
+            "description": "The specified resource does not exist.",
+            "schema": {
+              "$ref": "#/definitions/GetShipmentsResponse"
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "type": "string",
+                "description": "Your rate limit (requests per second) for this operation."
+              },
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "429": {
+            "description": "The frequency of requests was greater than allowed.",
+            "schema": {
+              "$ref": "#/definitions/GetShipmentsResponse"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected condition occurred that prevented the server from fulfilling the request.",
+            "schema": {
+              "$ref": "#/definitions/GetShipmentsResponse"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary overloading or maintenance of the server.",
+            "schema": {
+              "$ref": "#/definitions/GetShipmentsResponse"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Error": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "An error code that identifies the type of error that occured."
+        },
+        "message": {
+          "type": "string",
+          "description": "A message that describes the error condition in a human-readable form."
+        },
+        "details": {
+          "type": "string",
+          "description": "Additional details that can help the caller understand or fix the issue."
+        }
+      },
+      "description": "Error response returned when the request is unsuccessful."
+    },
+    "ErrorList": {
+      "type": "array",
+      "description": "A list of error responses returned when a request is unsuccessful.",
+      "items": {
+        "$ref": "#/definitions/Error"
+      }
+    },
+    "Address": {
+      "type": "object",
+      "description": "Specific details to identify a place.",
+      "required": [
+        "AddressLine1",
+        "City",
+        "CountryCode",
+        "Name",
+        "PostalCode",
+        "StateOrProvinceCode"
+      ],
+      "properties": {
+        "Name": {
+          "type": "string",
+          "description": "Name of the individual or business.",
+          "maxLength": 50
+        },
+        "AddressLine1": {
+          "type": "string",
+          "description": "The street address information.",
+          "maxLength": 180
+        },
+        "AddressLine2": {
+          "type": "string",
+          "description": "Additional street address information, if required.",
+          "maxLength": 60
+        },
+        "DistrictOrCounty": {
+          "type": "string",
+          "description": "The district or county.",
+          "maxLength": 25
+        },
+        "City": {
+          "type": "string",
+          "description": "The city.",
+          "maxLength": 30
+        },
+        "StateOrProvinceCode": {
+          "type": "string",
+          "description": "The state or province code.\n\nIf state or province codes are used in your marketplace, it is recommended that you include one with your request. This helps Amazon to select the most appropriate Amazon fulfillment center for your inbound shipment plan."
+        },
+        "CountryCode": {
+          "type": "string",
+          "description": "The country code in two-character ISO 3166-1 alpha-2 format."
+        },
+        "PostalCode": {
+          "type": "string",
+          "description": "The postal code.\n\nIf postal codes are used in your marketplace, we recommended that you include one with your request. This helps Amazon select the most appropriate Amazon fulfillment center for the inbound shipment plan.",
+          "maxLength": 30
+        }
+      }
+    },
+    "Amount": {
+      "type": "object",
+      "required": [
+        "CurrencyCode",
+        "Value"
+      ],
+      "properties": {
+        "CurrencyCode": {
+          "$ref": "#/definitions/CurrencyCode"
+        },
+        "Value": {
+          "description": "The amount.",
+          "$ref": "#/definitions/BigDecimalType"
+        }
+      },
+      "description": "The monetary value."
+    },
+    "BigDecimalType": {
+      "type": "number",
+      "format": "double",
+      "description": "Number format that supports decimal."
+    },
+    "BoxContentsFeeDetails": {
+      "type": "object",
+      "properties": {
+        "TotalUnits": {
+          "description": "The number of units to ship.",
+          "$ref": "#/definitions/Quantity"
+        },
+        "FeePerUnit": {
+          "description": "The manual processing fee per unit.",
+          "$ref": "#/definitions/Amount"
+        },
+        "TotalFee": {
+          "description": "The total manual processing fee for the shipment.",
+          "$ref": "#/definitions/Amount"
+        }
+      },
+      "description": "The manual processing fee per unit and total fee for a shipment."
+    },
+    "BoxContentsSource": {
+      "type": "string",
+      "description": "Where the seller provided box contents information for a shipment.",
+      "enum": [
+        "NONE",
+        "FEED",
+        "2D_BARCODE",
+        "INTERACTIVE"
+      ],
+      "x-docgen-enum-table-extension": [
+        {
+          "value": "NONE",
+          "description": "There is no box contents information for this shipment. Amazon will manually process the box contents information. This may incur a fee."
+        },
+        {
+          "value": "FEED",
+          "description": "Box contents information is provided through the _POST_FBA_INBOUND_CARTON_CONTENTS_ feed."
+        },
+        {
+          "value": "2D_BARCODE",
+          "description": "Box contents information is provided by a barcode on the shipment. For more information, see Using 2D barcodes for box content information on Seller Central."
+        },
+        {
+          "value": "INTERACTIVE",
+          "description": "Box contents information is provided by an interactive source, such as a web tool."
+        }
+      ]
+    },
+    "CurrencyCode": {
+      "type": "string",
+      "description": "The currency code.",
+      "enum": [
+        "USD",
+        "GBP"
+      ],
+      "x-docgen-enum-table-extension": [
+        {
+          "value": "USD",
+          "description": "United States Dollar."
+        },
+        {
+          "value": "GBP",
+          "description": "British pound sterling."
+        }
+      ]
+    },
+    "DateStringType": {
+      "type": "string",
+      "format": "date",
+      "description": "Type containing date in string format"
+    },
+    "InboundShipmentInfo": {
+      "type": "object",
+      "required": [
+        "AreCasesRequired",
+        "ShipFromAddress"
+      ],
+      "properties": {
+        "ShipmentId": {
+          "type": "string",
+          "description": "The shipment identifier submitted in the request."
+        },
+        "ShipmentName": {
+          "type": "string",
+          "description": "The name for the inbound shipment."
+        },
+        "ShipFromAddress": {
+          "description": "The return address.",
+          "$ref": "#/definitions/Address"
+        },
+        "DestinationFulfillmentCenterId": {
+          "type": "string",
+          "description": "An Amazon fulfillment center identifier created by Amazon."
+        },
+        "ShipmentStatus": {
+          "$ref": "#/definitions/ShipmentStatus"
+        },
+        "LabelPrepType": {
+          "$ref": "#/definitions/LabelPrepType"
+        },
+        "AreCasesRequired": {
+          "type": "boolean",
+          "description": "Indicates whether or not an inbound shipment contains case-packed boxes. When AreCasesRequired = true for an inbound shipment, all items in the inbound shipment must be case packed."
+        },
+        "ConfirmedNeedByDate": {
+          "description": "Date by which the shipment must arrive at the Amazon fulfillment center to avoid delivery promise breaks for pre-ordered items.",
+          "$ref": "#/definitions/DateStringType"
+        },
+        "BoxContentsSource": {
+          "$ref": "#/definitions/BoxContentsSource"
+        },
+        "EstimatedBoxContentsFee": {
+          "description": "An estimate of the manual processing fee charged by Amazon for boxes without box content information. This is only returned when BoxContentsSource is NONE.",
+          "$ref": "#/definitions/BoxContentsFeeDetails"
+        }
+      },
+      "description": "Information about the seller's inbound shipments. Returned by the listInboundShipments operation."
+    },
+    "InboundShipmentList": {
+      "type": "array",
+      "description": "A list of inbound shipment information.",
+      "items": {
+        "$ref": "#/definitions/InboundShipmentInfo"
+      }
+    },
+    "LabelPrepType": {
+      "type": "string",
+      "description": "The type of label preparation that is required for the inbound shipment.",
+      "enum": [
+        "NO_LABEL",
+        "SELLER_LABEL",
+        "AMAZON_LABEL"
+      ],
+      "x-docgen-enum-table-extension": [
+        {
+          "value": "NO_LABEL",
+          "description": "No label preparation is required. All items in this shipment will be handled as stickerless, commingled inventory."
+        },
+        {
+          "value": "SELLER_LABEL",
+          "description": "Label preparation by the seller is required."
+        },
+        {
+          "value": "AMAZON_LABEL",
+          "description": "Label preparation by Amazon is required.\n\n Note: AMAZON_LABEL is available only if you are enrolled in the FBA Label Service. For more information about the FBA Label Service, see the Seller Central Help for your marketplace."
+        }
+      ]
+    },
+    "GetShipmentsResult": {
+      "type": "object",
+      "properties": {
+        "ShipmentData": {
+          "description": "Information about your inbound shipments.",
+          "$ref": "#/definitions/InboundShipmentList"
+        },
+        "NextToken": {
+          "type": "string",
+          "description": "When present and not empty, pass this string token in the next request to return the next response page."
+        }
+      },
+      "description": "Result for the get shipments operation"
+    },
+    "GetShipmentsResponse": {
+      "type": "object",
+      "properties": {
+        "payload": {
+          "description": "The payload for the getShipments operation.",
+          "$ref": "#/definitions/GetShipmentsResult"
+        },
+        "errors": {
+          "$ref": "#/definitions/ErrorList"
+        }
+      },
+      "description": "The response schema for the getShipments operation."
+    },
+    "Quantity": {
+      "type": "integer",
+      "format": "int32",
+      "description": "The item quantity."
+    },
+    "ShipmentStatus": {
+      "type": "string",
+      "description": "Indicates the status of the inbound shipment. When used with the createInboundShipment operation, WORKING is the only valid value. When used with the updateInboundShipment operation, possible values are WORKING, SHIPPED or CANCELLED.",
+      "enum": [
+        "WORKING",
+        "SHIPPED",
+        "RECEIVING",
+        "CANCELLED",
+        "DELETED",
+        "CLOSED",
+        "ERROR",
+        "IN_TRANSIT",
+        "DELIVERED",
+        "CHECKED_IN"
+      ],
+      "x-docgen-enum-table-extension": [
+        {
+          "value": "WORKING",
+          "description": "The shipment was created by the seller, but has not yet shipped."
+        },
+        {
+          "value": "SHIPPED",
+          "description": "The shipment was picked up by the carrier."
+        },
+        {
+          "value": "RECEIVING",
+          "description": "The shipment has arrived at the fulfillment center, but not all items have been marked as received."
+        },
+        {
+          "value": "CANCELLED",
+          "description": "The shipment was cancelled by the seller after the shipment was sent to the fulfillment center."
+        },
+        {
+          "value": "DELETED",
+          "description": "The shipment was cancelled by the seller before the shipment was sent to the  fulfillment center."
+        },
+        {
+          "value": "CLOSED",
+          "description": "The shipment has arrived at the fulfillment center and all items have been marked as received."
+        },
+        {
+          "value": "ERROR",
+          "description": "There was an error with the shipment and it was not processed by Amazon."
+        },
+        {
+          "value": "IN_TRANSIT",
+          "description": "The carrier has notified the fulfillment center that it is aware of the shipment."
+        },
+        {
+          "value": "DELIVERED",
+          "description": "The shipment was delivered by the carrier to the fulfillment center."
+        },
+        {
+          "value": "CHECKED_IN",
+          "description": "The shipment was checked-in at the receiving dock of the fulfillment center."
+        }
+      ]
+    }
+  }
+}

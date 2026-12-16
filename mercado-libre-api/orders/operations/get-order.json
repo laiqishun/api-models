@@ -1,0 +1,492 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "查询订单详情",
+    "version": "unversioned",
+    "description": "查询一笔 Global Selling 订单。路径使用单笔订单 ID，组合购买的 pack ID 使用包裹接口。"
+  },
+  "schemes": [
+    "https"
+  ],
+  "paths": {
+    "/marketplace/orders/{order_id}": {
+      "get": {
+        "tags": [
+          "orders"
+        ],
+        "summary": "查询订单详情",
+        "operationId": "GetOrder",
+        "description": "查询一笔 Global Selling 订单。路径使用单笔订单 ID，组合购买的 pack ID 使用包裹接口。",
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "description": "单笔订单 ID。"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "官方成功响应中的常用字段。",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "format": "int64"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "date_created": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "date_closed": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "last_updated": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "total_amount": {
+                  "type": "number"
+                },
+                "currency_id": {
+                  "type": "string"
+                },
+                "order_items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "item": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "quantity": {
+                        "type": "integer"
+                      },
+                      "unit_price": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "seller": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "format": "int64"
+                    }
+                  }
+                },
+                "context": {
+                  "type": "object",
+                  "properties": {
+                    "site": {
+                      "type": "string"
+                    },
+                    "channel": {
+                      "type": "string"
+                    },
+                    "flows": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数无效。"
+          },
+          "401": {
+            "description": "Token 无效。"
+          },
+          "403": {
+            "description": "调用身份无权访问订单。"
+          },
+          "404": {
+            "description": "订单不存在，或传入了 pack ID。"
+          },
+          "451": {
+            "description": "订单关联资源受法律限制。"
+          },
+          "default": {
+            "description": "以上游实际 HTTP 状态和响应为准。"
+          }
+        },
+        "x-mercado-libre": {
+          "module": "mercado-libre-api",
+          "kind": "read",
+          "source": "https://global-selling.mercadolibre.com/devsite/zh_cn/ding-dan",
+          "officialReferences": [
+            {
+              "url": "https://global-selling.mercadolibre.com/devsite/zh_cn/jie-shou-tong-zhi",
+              "title": "接收通知",
+              "sections": [
+                "marketplace orders",
+                "marketplace orders on site"
+              ]
+            },
+            {
+              "url": "https://global-selling.mercadolibre.com/devsite/en_us/receive-notifications",
+              "title": "Receive notifications",
+              "sections": []
+            },
+            {
+              "url": "https://global-selling.mercadolibre.com/devsite/en_us/manage-orders-cbt",
+              "title": "Orders",
+              "sections": []
+            },
+            {
+              "url": "https://global-selling.mercadolibre.com/devsite/en_us/manage-shipments",
+              "title": "Shipments",
+              "sections": []
+            },
+            {
+              "url": "https://global-selling.mercadolibre.com/devsite/messaging-after-sale-global-selling/manage-orders-cbt",
+              "title": "订单",
+              "sections": []
+            }
+          ],
+          "exampleResponseShape": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "date_created": {
+                "type": "string"
+              },
+              "date_closed": {
+                "type": "string"
+              },
+              "last_updated": {
+                "type": "string"
+              },
+              "manufacturing_ending_date": {},
+              "feedback": {
+                "type": "object",
+                "properties": {
+                  "sale": {},
+                  "purchase": {}
+                }
+              },
+              "mediations": {
+                "type": "array",
+                "items": {}
+              },
+              "comments": {},
+              "pack_id": {},
+              "pickup_id": {},
+              "order_request": {
+                "type": "object",
+                "properties": {
+                  "return": {},
+                  "change": {}
+                }
+              },
+              "fulfilled": {},
+              "paid_amount": {
+                "type": "number"
+              },
+              "coupon": {
+                "type": "object",
+                "properties": {
+                  "id": {},
+                  "amount": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                }
+              },
+              "expiration_date": {
+                "type": "string"
+              },
+              "order_items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "category_id": {
+                          "type": "string"
+                        },
+                        "variation_id": {},
+                        "seller_custom_field": {},
+                        "variation_attributes": {
+                          "type": "array",
+                          "items": {}
+                        },
+                        "condition": {
+                          "type": "string"
+                        },
+                        "seller_sku": {},
+                        "parent_item_id": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "unit_price": {
+                      "type": "number"
+                    },
+                    "currency_id": {
+                      "type": "string"
+                    },
+                    "manufacturing_days": {},
+                    "sale_fee": {
+                      "type": "number"
+                    },
+                    "base_exchange_rate": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "currency_id": {
+                "type": "string"
+              },
+              "payments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "order_id": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "payer_id": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "collector": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "format": "int64"
+                        }
+                      }
+                    },
+                    "card_id": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "site_id": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "payment_method_id": {
+                      "type": "string"
+                    },
+                    "currency_id": {
+                      "type": "string"
+                    },
+                    "installments": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "issuer_id": {
+                      "type": "string"
+                    },
+                    "atm_transfer_reference": {
+                      "type": "object",
+                      "properties": {
+                        "company_id": {},
+                        "transaction_id": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "coupon_id": {},
+                    "activation_uri": {},
+                    "operation_type": {
+                      "type": "string"
+                    },
+                    "payment_type": {
+                      "type": "string"
+                    },
+                    "available_actions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "status_code": {},
+                    "status_detail": {
+                      "type": "string"
+                    },
+                    "transaction_amount": {
+                      "type": "number"
+                    },
+                    "taxes_amount": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "shipping_cost": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "coupon_amount": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "overpaid_amount": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "total_paid_amount": {
+                      "type": "number"
+                    },
+                    "installment_amount": {
+                      "type": "number"
+                    },
+                    "deferred_period": {},
+                    "date_approved": {
+                      "type": "string"
+                    },
+                    "authorization_code": {
+                      "type": "string"
+                    },
+                    "transaction_order_id": {},
+                    "date_created": {
+                      "type": "string"
+                    },
+                    "date_last_modified": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "shipping": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                }
+              },
+              "status": {
+                "type": "string"
+              },
+              "status_detail": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "description": {}
+                }
+              },
+              "buyer": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "nickname": {
+                    "type": "string"
+                  },
+                  "last_name": {
+                    "type": "string"
+                  },
+                  "first_name": {
+                    "type": "string"
+                  }
+                }
+              },
+              "seller": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                }
+              },
+              "taxes": {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "currency_id": {
+                    "type": "string"
+                  }
+                }
+              },
+              "context": {
+                "type": "object",
+                "properties": {
+                  "channel": {
+                    "type": "string"
+                  },
+                  "site": {
+                    "type": "string"
+                  },
+                  "flows": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "application": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "contractSource": "reviewed-official-documentation"
+        }
+      }
+    }
+  },
+  "host": "api.mercadolibre.com",
+  "basePath": "/"
+}

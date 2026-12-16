@@ -1,0 +1,557 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "The Selling Partner API for Fulfillment Inbound lets you create applications that create and update inbound shipments of inventory to Amazon's fulfillment network.",
+    "version": "v0",
+    "title": "Selling Partner API for Fulfillment Inbound",
+    "contact": {
+      "name": "Selling Partner API Developer Support",
+      "url": "https://sellercentral.amazon.com/gp/mws/contactus.html"
+    },
+    "license": {
+      "name": "Apache License 2.0",
+      "url": "http://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  "host": "sellingpartnerapi-na.amazon.com",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/fba/inbound/v0/shipmentItems": {
+      "get": {
+        "tags": [
+          "fbaInbound"
+        ],
+        "description": "Returns a list of items in a specified inbound shipment, or a list of items that were updated within a specified time frame.\n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 2 | 30 |\n\nThe `x-amzn-RateLimit-Limit` response header returns the usage plan rate limits that were applied to the requested operation, when available. The table above indicates the default rate and burst values for this operation. Selling partners whose business demands require higher throughput may see higher rate and burst values than those shown here. For more information, see [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).",
+        "operationId": "getShipmentItems",
+        "parameters": [
+          {
+            "name": "LastUpdatedAfter",
+            "in": "query",
+            "description": "A date used for selecting inbound shipment items that were last updated after (or at) a specified time. The selection includes updates made by Amazon and by the seller.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "LastUpdatedBefore",
+            "in": "query",
+            "description": "A date used for selecting inbound shipment items that were last updated before (or at) a specified time. The selection includes updates made by Amazon and by the seller.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "QueryType",
+            "in": "query",
+            "description": "Indicates whether items are returned using a date range (by providing the LastUpdatedAfter and LastUpdatedBefore parameters), or using NextToken, which continues returning items specified in a previous request.",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "DATE_RANGE",
+              "NEXT_TOKEN"
+            ],
+            "x-docgen-enum-table-extension": [
+              {
+                "value": "DATE_RANGE",
+                "description": "Returns items based on the date range information provided by the LastUpdatedAfter and LastUpdatedBefore parameters."
+              },
+              {
+                "value": "NEXT_TOKEN",
+                "description": "Returns items by using NextToken to continue returning items specified in a previous request."
+              }
+            ]
+          },
+          {
+            "name": "NextToken",
+            "in": "query",
+            "description": "A string token returned in the response to your previous request.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "MarketplaceId",
+            "in": "query",
+            "description": "A marketplace identifier. Specifies the marketplace where the product would be stored.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "schema": {
+              "$ref": "#/definitions/GetShipmentItemsResponse"
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "type": "string",
+                "description": "Your rate limit (requests per second) for this operation."
+              },
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            },
+            "x-amzn-api-sandbox": {
+              "static": [
+                {
+                  "request": {
+                    "parameters": {
+                      "MarketplaceId": {
+                        "value": "ATVPDKIKX0DER"
+                      },
+                      "QueryType": {
+                        "value": "SHIPMENT"
+                      },
+                      "NextToken": {
+                        "value": "NextToken"
+                      }
+                    }
+                  },
+                  "response": {
+                    "payload": {
+                      "ItemData": [
+                        {
+                          "ShipmentId": "FBA15DF2763D",
+                          "SellerSKU": "CR-47K6-H6QN",
+                          "FulfillmentNetworkSKU": "X0014BIZ8T",
+                          "QuantityShipped": 4,
+                          "QuantityReceived": 0,
+                          "QuantityInCase": 0,
+                          "ReleaseDate": "2013-05-29",
+                          "PrepDetailsList": [
+                            {
+                              "PrepInstruction": "Labeling",
+                              "PrepOwner": "SELLER"
+                            },
+                            {
+                              "PrepInstruction": "Polybagging",
+                              "PrepOwner": "SELLER"
+                            }
+                          ]
+                        }
+                      ],
+                      "NextToken": "AAAAAAAAAABtqoY6CcWi1L8mJB7Nnt2gaQEAAAAAAAD6ehPTas9PliWJK6QPwRpOgJJTgQphGOQ9o1k7PBrBe5GrNyGDQYBmz2D4yDT4FVSHVhpbKi8Mgrw3tfRTLrkcMQOn5CvEySS5ePVzv8WhjCDxM9FGwBzoeDWLKx9OEy29XlAFkeBdwaxOAxEMF97uQkxGhUQS5sGeXdSAXNXMgCoOXMgwJlsgzIq3BytyObIt8z9T0GPk440bqiQZl3ceVEiLX2g2LAa5qNwJBtCgYtizJsYSutX9zbR0Fe13bSqTOUEAXykYvQSTYCbuEPC3UFukVLobuP0lWWZzZxcbWRxEzBTHnlgorzdsCc4cBnWVhTdp5nxTPeiYGbda9KilRFXtVl1vgXCHq5npDNV9yULsgjAqFPDBaz8YMlKoJgCe2E1GmbHzenJW21IHcIo3gtmujxib3Y9j23SwCfEbsUR9OrFNvGxiZ0VS7qYzmfvElsU9jBx1PFrOigHnGD71Yq"
+                    }
+                  }
+                },
+                {
+                  "request": {
+                    "parameters": {
+                      "MarketplaceId": {
+                        "value": "ATVPDKIKX0DER"
+                      },
+                      "QueryType": {
+                        "value": "SHIPMENT"
+                      },
+                      "NextToken": {
+                        "value": "AAAAAAAAAABtqoY6CcWi1L8mJB7Nnt2gaQEAAAAAAAD6ehPTas9PliWJK6QPwRpOgJJTgQphGOQ9o1k7PBrBe5GrNyGDQYBmz2D4yDT4FVSHVhpbKi8Mgrw3tfRTLrkcMQOn5CvEySS5ePVzv8WhjCDxM9FGwBzoeDWLKx9OEy29XlAFkeBdwaxOAxEMF97uQkxGhUQS5sGeXdSAXNXMgCoOXMgwJlsgzIq3BytyObIt8z9T0GPk440bqiQZl3ceVEiLX2g2LAa5qNwJBtCgYtizJsYSutX9zbR0Fe13bSqTOUEAXykYvQSTYCbuEPC3UFukVLobuP0lWWZzZxcbWRxEzBTHnlgorzdsCc4cBnWVhTdp5nxTPeiYGbda9KilRFXtVl1vgXCHq5npDNV9yULsgjAqFPDBaz8YMlKoJgCe2E1GmbHzenJW21IHcIo3gtmujxib3Y9j23SwCfEbsUR9OrFNvGxiZ0VS7qYzmfvElsU9jBx1PFrOigHnGD71Yq"
+                      }
+                    }
+                  },
+                  "response": {
+                    "payload": {
+                      "ItemData": [
+                        {
+                          "ShipmentId": "FBA15DF2763D",
+                          "SellerSKU": "CR-47K6-H6QN",
+                          "FulfillmentNetworkSKU": "X0014BIZ8T",
+                          "QuantityShipped": 4,
+                          "QuantityReceived": 0,
+                          "QuantityInCase": 0,
+                          "ReleaseDate": "2013-05-29",
+                          "PrepDetailsList": [
+                            {
+                              "PrepInstruction": "Labeling",
+                              "PrepOwner": "SELLER"
+                            },
+                            {
+                              "PrepInstruction": "Polybagging",
+                              "PrepOwner": "SELLER"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Request has missing or invalid parameters and cannot be parsed.",
+            "schema": {
+              "$ref": "#/definitions/GetShipmentItemsResponse"
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "type": "string",
+                "description": "Your rate limit (requests per second) for this operation."
+              },
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            },
+            "x-amzn-api-sandbox": {
+              "static": [
+                {
+                  "request": {
+                    "parameters": {
+                      "MarketplaceId": {
+                        "value": "BADATVPDKIKX0DER"
+                      },
+                      "QueryType": {
+                        "value": "BADSHIPMENT"
+                      },
+                      "NextToken": {
+                        "value": "BADNextToken"
+                      }
+                    }
+                  },
+                  "response": {
+                    "errors": [
+                      {
+                        "code": "Invalid Input",
+                        "message": "Data is invalid. Please check."
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "401": {
+            "description": "The request's Authorization header is not formatted correctly or does not contain a valid token.",
+            "schema": {
+              "$ref": "#/definitions/GetShipmentItemsResponse"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "403": {
+            "description": "Indicates that access to the resource is forbidden. Possible reasons include Access Denied, Unauthorized, Expired Token, or Invalid Signature.",
+            "schema": {
+              "$ref": "#/definitions/GetShipmentItemsResponse"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "404": {
+            "description": "The specified resource does not exist.",
+            "schema": {
+              "$ref": "#/definitions/GetShipmentItemsResponse"
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "type": "string",
+                "description": "Your rate limit (requests per second) for this operation."
+              },
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "429": {
+            "description": "The frequency of requests was greater than allowed.",
+            "schema": {
+              "$ref": "#/definitions/GetShipmentItemsResponse"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected condition occurred that prevented the server from fulfilling the request.",
+            "schema": {
+              "$ref": "#/definitions/GetShipmentItemsResponse"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary overloading or maintenance of the server.",
+            "schema": {
+              "$ref": "#/definitions/GetShipmentItemsResponse"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Error": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "An error code that identifies the type of error that occured."
+        },
+        "message": {
+          "type": "string",
+          "description": "A message that describes the error condition in a human-readable form."
+        },
+        "details": {
+          "type": "string",
+          "description": "Additional details that can help the caller understand or fix the issue."
+        }
+      },
+      "description": "Error response returned when the request is unsuccessful."
+    },
+    "ErrorList": {
+      "type": "array",
+      "description": "A list of error responses returned when a request is unsuccessful.",
+      "items": {
+        "$ref": "#/definitions/Error"
+      }
+    },
+    "DateStringType": {
+      "type": "string",
+      "format": "date",
+      "description": "Type containing date in string format"
+    },
+    "InboundShipmentItem": {
+      "type": "object",
+      "required": [
+        "QuantityShipped",
+        "SellerSKU"
+      ],
+      "properties": {
+        "ShipmentId": {
+          "type": "string",
+          "description": "A shipment identifier originally returned by the createInboundShipmentPlan operation."
+        },
+        "SellerSKU": {
+          "type": "string",
+          "description": "The seller SKU of the item."
+        },
+        "FulfillmentNetworkSKU": {
+          "type": "string",
+          "description": "Amazon's fulfillment network SKU of the item."
+        },
+        "QuantityShipped": {
+          "description": "The item quantity that you are shipping.",
+          "$ref": "#/definitions/Quantity"
+        },
+        "QuantityReceived": {
+          "description": "The item quantity that has been received at an Amazon fulfillment center.",
+          "$ref": "#/definitions/Quantity"
+        },
+        "QuantityInCase": {
+          "description": "The item quantity in each case, for case-packed items. Note that QuantityInCase multiplied by the number of boxes in the inbound shipment equals QuantityShipped. Also note that all of the boxes of an inbound shipment must either be case packed or individually packed. For that reason, when you submit the createInboundShipment or the updateInboundShipment operation, the value of QuantityInCase must be provided for every item in the shipment or for none of the items in the shipment.",
+          "$ref": "#/definitions/Quantity"
+        },
+        "ReleaseDate": {
+          "description": "The date that a pre-order item will be available for sale.",
+          "$ref": "#/definitions/DateStringType"
+        },
+        "PrepDetailsList": {
+          "$ref": "#/definitions/PrepDetailsList"
+        }
+      },
+      "description": "Item information for an inbound shipment. Submitted with a call to the createInboundShipment or updateInboundShipment operation."
+    },
+    "InboundShipmentItemList": {
+      "type": "array",
+      "description": "A list of inbound shipment item information.",
+      "items": {
+        "$ref": "#/definitions/InboundShipmentItem"
+      }
+    },
+    "GetShipmentItemsResult": {
+      "type": "object",
+      "properties": {
+        "ItemData": {
+          "description": "A list of item information for an inbound shipment.",
+          "$ref": "#/definitions/InboundShipmentItemList"
+        },
+        "NextToken": {
+          "type": "string",
+          "description": "When present and not empty, pass this string token in the next request to return the next response page."
+        }
+      },
+      "description": "Result for the get shipment items operation"
+    },
+    "GetShipmentItemsResponse": {
+      "type": "object",
+      "properties": {
+        "payload": {
+          "description": "The payload for the getShipmentItems operation.",
+          "$ref": "#/definitions/GetShipmentItemsResult"
+        },
+        "errors": {
+          "$ref": "#/definitions/ErrorList"
+        }
+      },
+      "description": "The response schema for the getShipmentItems operation."
+    },
+    "PrepDetails": {
+      "type": "object",
+      "required": [
+        "PrepInstruction",
+        "PrepOwner"
+      ],
+      "properties": {
+        "PrepInstruction": {
+          "$ref": "#/definitions/PrepInstruction"
+        },
+        "PrepOwner": {
+          "$ref": "#/definitions/PrepOwner"
+        }
+      },
+      "description": "Preparation instructions and who is responsible for the preparation."
+    },
+    "PrepDetailsList": {
+      "type": "array",
+      "description": "A list of preparation instructions and who is responsible for that preparation.",
+      "items": {
+        "$ref": "#/definitions/PrepDetails"
+      }
+    },
+    "PrepInstruction": {
+      "type": "string",
+      "description": "Preparation instructions for shipping an item to Amazon's fulfillment network. For more information about preparing items for shipment to Amazon's fulfillment network, see the Seller Central Help for your marketplace.",
+      "enum": [
+        "Polybagging",
+        "BubbleWrapping",
+        "Taping",
+        "BlackShrinkWrapping",
+        "Labeling",
+        "HangGarment",
+        "SetCreation",
+        "Boxing",
+        "RemoveFromHanger",
+        "Debundle",
+        "SuffocationStickering",
+        "CapSealing",
+        "SetStickering",
+        "BlankStickering",
+        "ShipsInProductPackaging",
+        "NoPrep"
+      ],
+      "x-docgen-enum-table-extension": [
+        {
+          "value": "Polybagging",
+          "description": "Indicates that polybagging is required."
+        },
+        {
+          "value": "BubbleWrapping",
+          "description": "Indicates that bubble wrapping is required."
+        },
+        {
+          "value": "Taping",
+          "description": "Indicates that taping is required."
+        },
+        {
+          "value": "BlackShrinkWrapping",
+          "description": "Indicates that black shrink wrapping is required."
+        },
+        {
+          "value": "Labeling",
+          "description": "Indicates that the FNSKU label should be applied to the item."
+        },
+        {
+          "value": "HangGarment",
+          "description": "Indicates that the item should be placed on a hanger."
+        },
+        {
+          "value": "SetCreation",
+          "description": "Units that are sets must be labeled as sets on their packaging. The barcodes on the individual items must 1) not face outward and 2) not require covering."
+        },
+        {
+          "value": "Boxing",
+          "description": "Products may require overboxing when there are safety concerns over sharp items, fragile items, hazardous liquids, and vinyl records. For items over 4.5 kg, use double-wall corrugated boxes."
+        },
+        {
+          "value": "RemoveFromHanger",
+          "description": "Indicates that the item cannot be shipped on a hanger."
+        },
+        {
+          "value": "Debundle",
+          "description": "Indicates requiring taking apart a set of items labeled for individual sale. Remove tape or shrink wrap that groups multiple inventory units together."
+        },
+        {
+          "value": "SuffocationStickering",
+          "description": "Poly bags with an opening of 12 cm or larger (measured when flat) must have a suffocation warning. This warning must be printed on the bag or attached as a label."
+        },
+        {
+          "value": "CapSealing",
+          "description": "To prevent leakage, product needs to have a secondary seal in one of the following types: Induction seal, safety ring, clips, heat shrink plastic band, or boxing."
+        },
+        {
+          "value": "SetStickering",
+          "description": "Products that are sets (for example, a set of six unique toy cars that is sold as one unit) must be marked as sets on their packaging. Add a label to the unit that clearly states that the products are to be received and sold as a single unit."
+        },
+        {
+          "value": "BlankStickering",
+          "description": "Indicates applying a blank sticker to obscure a bad barcode that cannot be covered by another sticker."
+        },
+        {
+          "value": "ShipsInProductPackaging",
+          "description": "Indicates that item ships in its original product packaging."
+        },
+        {
+          "value": "NoPrep",
+          "description": "Indicates that the item does not require any prep."
+        }
+      ]
+    },
+    "PrepOwner": {
+      "type": "string",
+      "description": "Indicates who will prepare the item.",
+      "enum": [
+        "AMAZON",
+        "SELLER"
+      ],
+      "x-docgen-enum-table-extension": [
+        {
+          "value": "AMAZON",
+          "description": "Indicates Amazon will prepare the item."
+        },
+        {
+          "value": "SELLER",
+          "description": "Indicates the seller will prepare the item."
+        }
+      ]
+    },
+    "Quantity": {
+      "type": "integer",
+      "format": "int32",
+      "description": "The item quantity."
+    }
+  }
+}

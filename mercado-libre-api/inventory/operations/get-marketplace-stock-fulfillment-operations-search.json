@@ -1,0 +1,108 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "搜索库存操作",
+    "version": "unversioned",
+    "description": "按卖家、库存和日期搜索履约库存变动，保留官方 scroll 分页语义。"
+  },
+  "host": "api.mercadolibre.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/",
+  "paths": {
+    "/marketplace/stock/fulfillment/operations/search": {
+      "get": {
+        "tags": [
+          "inventory"
+        ],
+        "operationId": "get_marketplace_stock_fulfillment_operations_search",
+        "summary": "搜索库存操作",
+        "description": "按卖家、库存和日期搜索履约库存变动，保留官方 scroll 分页语义。",
+        "parameters": [
+          {
+            "name": "seller_id",
+            "in": "query",
+            "type": "integer",
+            "required": true,
+            "description": "当前授权全球卖家或其站点卖家 ID。"
+          },
+          {
+            "name": "inventory_id",
+            "in": "query",
+            "type": "string",
+            "required": true,
+            "description": "库存标识，多个值以逗号分隔。"
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "type": "string",
+            "required": true,
+            "description": "开始日期；日期范围不超过60天。",
+            "format": "date"
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "type": "string",
+            "required": true,
+            "description": "结束日期；结果不包含该日期当天。",
+            "format": "date"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "库存操作类型。"
+          },
+          {
+            "name": "external_references.shipment_id",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "按物流单筛选。"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "分页大小。",
+            "maximum": 1000,
+            "default": 1000
+          },
+          {
+            "name": "scroll",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "上一页返回的游标，有效期5分钟；返回 null 表示结束。"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "排序字段及顺序。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "返回上游业务结果；完整字段和错误码见官方章节。",
+            "schema": {
+              "type": "object"
+            }
+          }
+        },
+        "x-mercado-libre": {
+          "officialReferences": [
+            "https://global-selling.mercadolibre.com/devsite/en_us/fulfillment-stock-gs"
+          ],
+          "contractSource": "reviewed-official-documentation"
+        }
+      }
+    }
+  }
+}

@@ -4,6 +4,16 @@ description: "The Selling Partner API for Fulfillment By Amazon (FBA) Inbound. T
 ---
 
 # API List
+
+## 版本选择
+
+- 本页下方是 **v2024-03-20** 接口；保持现有 `operations/<operationId>.json` 发现路径。
+- 查询已有货件、发货/接收数量、标签或提单时，也可使用官方保留的 [FBA Inbound v0 接口](v0/README.md)。通过 `zn-eco skills get --path "amazon-sp-api fulfillment-inbound-api v0"` 继续发现。
+- 标签上的 `FBA...` 编号对应确认货件编号，用于 v0；新版 `shipmentId` 是不同的内部 ID。按所选版本的 operation 文档填写参数。
+- 查询异步操作状态使用 [getInboundOperationStatus](operations/getInboundOperationStatus.json) 定义的 `/inbound/fba/2024-03-20/operations/{operationId}`，不增加 `inboundPlans/{inboundPlanId}` 层级。
+
+## v2024-03-20 Operations
+
 - [listInboundPlans](operations/listInboundPlans.json) (GET /inbound/fba/2024-03-20/inboundPlans)：Provides a list of inbound plans with minimal information.
 - [createInboundPlan](operations/createInboundPlan.json) (POST /inbound/fba/2024-03-20/inboundPlans)：Creates an inbound plan. An inbound plan contains all the necessary information to send shipments into Amazon's fufillment network.
 - [getInboundPlan](operations/getInboundPlan.json) (GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId})：Fetches the top level information about an inbound plan.
